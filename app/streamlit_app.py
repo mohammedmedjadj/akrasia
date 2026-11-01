@@ -68,3 +68,17 @@ for col, (k, v) in zip(cols, benefit.items()):
     col.metric(k, f"{100 * v:.0f} %", None if k == "1 deadline" else f"{100 * (v - base):+.0f} pts")
 st.caption("Probability of reaching 80 % of the reward in a 35-day task, simulated for an agent with your "
            "estimated parameters. Same total work and reward in every schedule.")
+
+st.subheader("Best deadline schedule for your profile (simulation)")
+sched = demo.optimal_schedule(best, theta["disc"], ROOT / "results" / "optimal_schedules.csv")
+if sched is None:
+    st.write("Run `make simulate` to build the schedule table.")
+elif not sched["interim_days"]:
+    st.write("For the closest simulated profile, adding interim deadlines did not raise completion: "
+             "one final deadline was best.")
+else:
+    st.write(f"For the closest simulated profile, the best schedule for a 35-day task adds interim deadlines on "
+             f"day(s) **{', '.join(map(str, sched['interim_days']))}** "
+             f"(completion {100 * sched['completion_best']:.0f} % vs {100 * sched['completion_single']:.0f} % "
+             f"with one deadline).")
+st.caption("From Experiment 4 (results/optimal_schedules.csv): simulated agents, not evidence about what works for people.")

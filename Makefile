@@ -45,8 +45,9 @@ hier:            ## hierarchical (empirical Bayes) model, posterior predictive c
 exp5:            ## Experiment 5 (JAX)
 	$(PY) scripts/13_exp5.py
 
-paper:           ## numbers.tex for the paper (compile main.tex on Overleaf / with LaTeX)
+paper:           ## numbers.tex for the paper + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
+	$(PY) scripts/16_overleaf.py
 
 readme:          ## fill README key results from results/
 	$(PY) scripts/15_readme.py

@@ -60,33 +60,44 @@ November → December (done early)
 - Review pass logged in `docs/review_log.md` (14 items).
 - Paper not compiled here (no LaTeX in the VM) — compile on Overleaf.
 
-## Next steps (in order)
-1. **Mohammed:** compile `paper/` on Overleaf (upload `paper/` + `figures/`), read it, and answer
-   the open questions below.
-2. Sensitivity analyses promised in DECISIONS: c ∈ {0.001, 0.01} (D-023); δ = 0.999 for the β-δ
-   models (§6.1); κ_m from pre-cutoff windows only in Experiment 3 (review #6); student-cluster
-   bootstrap for Figure 1 CIs (D-014).
-3. **β-δ with free δ** (4 parameters; compare with 4-parameter versions of EXP/HYP or by BIC):
-   the posterior predictive check (Figure 3) shows that δ = 1 forces β-δ agents to jump only on
-   the deadline day, while data ramp up over ~5 days. This is the most likely reason H2 failed.
-   Re-run recovery first (rule 6) and pre-register the comparison as an amendment.
-4. Model the weekly cycle (a day-of-week cost term shared by all four agents) — the posterior
-   predictive check shows it is the largest visible misfit. Re-run recovery first (rule 6).
-5. Experiment 4: show results by β quintile in the paper (table from `results/exp4_by_profile.csv`);
-   compare with Loewenstein, Prelec & Seung (2026).
-6. Parametric NumPyro hierarchical model (D-027) and posterior predictive checks per module.
-7. Fifth competitor model in the spirit of Jagga & Srivastava (2021) (verify the reference first).
-8. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`) from
-   November; run `uv run python scripts/selfexp.py` once ≥ 2 deadlines are logged.
-9. Full paper polish, second review pass, then Mohammed sends it for feedback (Wei Ji Ma, Falk
-   Lieder) and posts to arXiv.
+## Not yet done relative to CLAUDE.md (honest audit, 2026-11-01)
+- §13 quality gate: `make all` not yet re-run end-to-end from a clean clone.
+- §6.1: δ = 0.999 robustness check of the β-δ models — not run.
+- §6.4 step 4: optional L-BFGS local refinement after the grid MLE — not implemented.
+- §10 / §11 "Hierarchical model": done as empirical Bayes on the grid, not NumPyro (D-027).
+- §7 Experiment 5: per-student f and λ with c fixed (D-022/D-023), not per-student c.
+- §9: paper not compiled in the VM; draft ≈ 8–9 pages, no appendix yet.
+- §10 extensions: effort-cost heterogeneity by resource type, the fifth (Jagga & Srivastava)
+  competitor and the CogSci short paper — not started.
+- Small items: student-cluster bootstrap for Figure 1 CIs (D-014); κ_m from pre-cutoff windows in
+  Experiment 3 (review #6); c ∈ {0.001, 0.01} sensitivity (D-023).
+
+## Publication gate (Mohammed, D-037)
+The first-version results are **not** to be published. Improve the model first; re-run the whole
+pipeline (recovery → fits → Experiments 2–5 → validation) on the improved model, with every
+change pre-registered as a dated amendment *before* fitting real data.
+
+## Model improvement plan (next sessions, in order)
+1. **β-δ with free daily δ** (QHN/QHS get δ; give EXP/HYP a matching 4th parameter or compare by
+   BIC and held-out LL): Figure 3 shows δ = 1 forces β-δ agents to jump only on the deadline day
+   while students ramp up over ~5 days — the most likely reason H2 failed. Covers the δ = 0.999
+   check. Recovery first (rule 6), amendment A4 first.
+2. **Weekly cycle**: a day-of-week effort-cost term shared by all agents (largest visible misfit in
+   Figure 3), and the deadline-day dip (submission early on the deadline day).
+3. **Hierarchical fitting as the primary fit** (empirical Bayes now; NumPyro parametric version)
+   — per-student MLE over-fits; with pooling the agents beat a pooled baseline.
+4. **Identifiability**: more informative effort scale (e.g. 5 levels or clicks counts), so that more
+   than ~8 % of students fall in the identifiable region.
+5. Fifth competitor (uncertainty about task difficulty, Jagga & Srivastava 2021 — verify reference).
+6. Then: re-run Experiments 2–5 and the Zhang & Ma validation, sensitivity analyses, full paper,
+   second review pass, and only then Mohammed decides about feedback/arXiv.
+
+Other: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`); run
+`uv run python scripts/selfexp.py` once ≥ 2 deadlines are logged.
 
 ## Open questions for Mohammed (his decisions)
-- Full name and affiliation line for the paper.
-- The pitch: keep "27,769 virtual students" (number actually calibrated) instead of "32,593"
-  (registrations in OULAD)? The README now uses the calibrated number.
-- The headline result is mostly *negative or null* (H2 contradicted, external validation not
-  supported, simulated deadlines help only moderately present-biased agents). Publish as is (our
-  recommendation: yes, honestly framed), or extend first (weekly-cycle model, step 3)?
 - Self-experiment: keep the worklog private (default) or publish anonymised numbers?
-- arXiv category: q-bio.NC (primary) or cs.CY / cs.LG?
+- arXiv category (later): q-bio.NC (primary) or cs.CY / cs.LG?
+
+Resolved 2026-11-01: author = Mohammed Reda Medjadj (D-036); pitch uses the calibrated count
+(D-035); no publication before the model is improved (D-037).

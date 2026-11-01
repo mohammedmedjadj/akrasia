@@ -104,3 +104,22 @@ def deadline_benefit(model: str, theta: dict, kappa: float, cfg: dict, n_runs: i
         r = run_schedule(model, th, kappa, 35, even_segments(35, nd), n_runs, rng, cfg["grid"]["c"]["lo"])
         out[s] = float(r["completion"][0])
     return out
+
+
+def optimal_schedule(model: str, disc: float, table_path: Path) -> dict | None:
+    """Closest profile (same model, nearest discount parameter) in results/optimal_schedules.csv
+    (Experiment 4, simulation). Returns None if the table or the model is missing."""
+    import polars as pl
+
+    if not Path(table_path).exists():
+        return None
+    t = pl.read_csv(table_path).filter(pl.col("model") == model)
+    if t.height == 0:
+        return None
+    scale = np.log if model == "HYP" else (lambda v: v)
+    i = int(np.argmin(np.abs(scale(t["disc"].to_numpy()) - scale(disc))))
+    r = t.row(i, named=True)
+    days = str(r["best_schedule_interim_days"] or "").split()
+    return {"interim_days": [int(d) for d in days], "n_deadlines": int(r["n_deadlines"]),
+            "completion_best": float(r["completion_best"]), "completion_single": float(r["completion_single"]),
+            "profile_disc": float(r["disc"]), "quintile": int(r["quintile"])}

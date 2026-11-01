@@ -20,3 +20,13 @@ def test_demo_runs_on_small_grid():
     b = demo.deadline_benefit(res["best_model"], th, 13.0, cfg, n_runs=50)
     assert all(0 <= v <= 1 for v in b.values())
     assert isinstance(demo.profile_text(res["best_model"], s), str)
+
+
+def test_optimal_schedule_lookup(tmp_path):
+    p = tmp_path / "opt.csv"
+    p.write_text("model,quintile,disc,f,lam,kappa,best_schedule_interim_days,n_deadlines,completion_best,completion_single\n"
+                 "QHN,0,0.2,0.1,10,13,10 20,3,0.5,0.3\nQHN,1,0.8,0.1,10,13,,1,0.9,0.9\n")
+    r = demo.optimal_schedule("QHN", 0.25, p)
+    assert r["interim_days"] == [10, 20] and r["n_deadlines"] == 3
+    assert demo.optimal_schedule("QHN", 0.9, p)["interim_days"] == []
+    assert demo.optimal_schedule("EXP", 0.9, p) is None

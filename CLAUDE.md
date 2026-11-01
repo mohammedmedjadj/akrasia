@@ -16,9 +16,11 @@ inferred parameters against a lab-measured discount rate (Zhang & Ma, 2024), and
 deadlines, whose best-known evidence (Ariely & Wertenbroch, 2002) failed replication in 2026.
 
 **Plain-language pitch (use in README and demo):**
-"I built 32,593 virtual students, each calibrated on a real student's daily study activity, and use
+"I built 27,769 virtual students, each calibrated on a real student's daily study activity, and use
 them as a flight simulator for motivation: to understand why we put things off, and to test what
 actually helps before trying it on people."
+(Mohammed's decision, 2026-11-01: use the number of student-presentations actually calibrated, generated
+from `results/trajectory_counts.json`, not the 32,593 OULAD registrations.)
 
 ---
 
@@ -418,10 +420,12 @@ the student. So:
 
 - LaTeX in `paper/`, arXiv-ready, ~10–14 pages + appendix. Suggested categories: q-bio.NC (primary)
   or cs.CY / cs.LG — check which categories Mohammed can post to (he has posted to arXiv before).
-- Author: Mohammed [full name to confirm with him], independent researcher, France. Acknowledge any
+- Author: Mohammed Reda Medjadj (family name: Medjadj), independent researcher, France. Acknowledge any
   advisor only with their permission.
-- Title (draft): *Akrasia: Calibrating Present-Biased Agents on 32,593 Students' Daily Study
-  Trajectories*.
+- Title (draft): *Akrasia: Calibrating Present-Biased Agents on Students' Daily Study Trajectories*
+  (any number in the title must be the calibrated count from `results/`).
+- **Publication gate (Mohammed's decision, 2026-11-01): the paper is NOT to be published with the
+  first-version results. The model must be improved first** (see PROGRESS.md, "Model improvement plan").
 - Structure:
   1. Abstract (≤ 200 words, numbers from results/).
   2. Introduction — akrasia, procrastination as intertemporal choice, the open status of interim

@@ -172,3 +172,11 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-034 (2026-11-01) — Deterministic simulation order.** Polars `group_by` does not guarantee
   group order, which made seeded simulations differ between runs; Experiment 4 now sorts and uses
   `maintain_order=True`. Experiment 5 uses one seed per module (resumable runs).
+
+## Mohammed's decisions
+
+- **D-035 (2026-11-01, Mohammed)** — Pitch and paper use the number of student-presentations
+  actually calibrated (27,769, generated from `results/`), not the 32,593 OULAD registrations.
+- **D-036 (2026-11-01, Mohammed)** — Author: Mohammed Reda Medjadj (family name Medjadj).
+- **D-037 (2026-11-01, Mohammed)** — The first-version results will NOT be published. The model must
+  be substantially improved first; the paper stays a working draft until then.
