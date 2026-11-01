@@ -106,3 +106,24 @@ def test_weekday_bias():
         assert (np.exp(b[0, 3, :, 0]) < np.exp(base[0, 3, :, 0])).all()     # less resting on the biased day
         if m != "QHS":                                                        # naive: other days unchanged
             assert np.allclose(np.delete(b, 3, axis=1), np.delete(base, 3, axis=1))
+
+
+def test_urgency_model():
+    from akrasia.policy_tables import table
+    # u = 0: plain undiscounted planner (EXP δ = 1)
+    a = log_policy("URG", 0.0, 0.01, 30.0, R, T, dtype=np.float64, f=0.05)
+    b = log_policy("EXP", 1.0, 0.01, 30.0, R, T, dtype=np.float64, f=0.05)
+    assert np.allclose(a, b)
+    # urgency makes choices more deterministic near the deadline only
+    def ent(lp):
+        return -(np.exp(lp) * lp).sum(-1)
+    hi = log_policy("URG", 20.0, 0.01, 30.0, R, T, dtype=np.float64, f=0.05)
+    assert ent(hi)[0, 0].mean() < ent(a)[0, 0].mean()
+    assert abs(ent(hi)[0, -1].mean() - ent(a)[0, -1].mean()) < abs(ent(hi)[0, 0].mean() - ent(a)[0, 0].mean())
+    # table path equals direct path
+    cfg = {"e_max": EMAX, "t_max": T, "grid": {"u": {"kind": "geom", "lo": 0.1, "hi": 10, "n": 3, "include_zero": True},
+           "c": {"kind": "lin", "lo": 0.01, "hi": 0.01, "n": 1}, "f": {"kind": "lin", "lo": 0.05, "hi": 0.05, "n": 1},
+           "lam": {"kind": "geom", "lo": 10, "hi": 30, "n": 2}}}
+    tab, gr = table("URG", KAPPA, cfg)
+    ref = log_policy("URG", gr["disc"], gr["c"], gr["lam"], R, T, f=gr["f"])
+    assert np.abs(tab - ref).max() < 1e-5

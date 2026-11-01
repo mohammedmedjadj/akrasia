@@ -21,7 +21,9 @@ from __future__ import annotations
 import numpy as np
 
 MODELS = ("EXP", "HYP", "QHN", "QHS")
-DISC_NAME = {"EXP": "delta", "HYP": "k", "QHN": "beta", "QHS": "beta"}
+# URG: fifth competitor without discounting (prereg A6, DECISIONS D-043) — urgency-gated choices.
+ALL_MODELS = MODELS + ("URG",)
+DISC_NAME = {"EXP": "delta", "HYP": "k", "QHN": "beta", "QHS": "beta", "URG": "u"}
 N_ACTIONS = 4
 ACTIONS = np.arange(N_ACTIONS)
 COST_SHAPE = ACTIONS.astype(np.float64) ** 2  # γ = 2
@@ -113,6 +115,13 @@ def bias_logits(bias, T: int) -> np.ndarray:
     return out
 
 
+def urgency(u, T: int) -> np.ndarray:
+    """[n, T] urgency gain g(τ) = 1 + u / (1 + τ): choices become more decisive near the deadline
+    (in the spirit of urgency-gated evidence accumulation; Jagga, Srinivasan & Srivastava, 2021)."""
+    u = np.atleast_1d(np.asarray(u, dtype=np.float64))
+    return 1.0 + u[:, None] / (1.0 + np.arange(T)[None, :])
+
+
 def log_policy(model: str, disc, c, lam, R: np.ndarray, T: int, dtype=np.float32, f=0.0, delta=1.0,
                bias=None) -> np.ndarray:
     """log π(e | τ, E) as [n, T, E_max+1, 4] for a batch of parameters (disc, c, λ, f, δ).
@@ -123,6 +132,11 @@ def log_policy(model: str, disc, c, lam, R: np.ndarray, T: int, dtype=np.float32
     disc, c, lam, f, delta = _as_batch(disc, c, lam, f, delta)
     if model == "QHS":
         return _qhs_log_policy(disc, c, lam, R, T, f, delta, bias).astype(dtype)
+    if model == "URG":
+        # no discounting (δ = 1 planner); "disc" is the urgency u: inverse temperature λ g(τ)
+        Q = naive_q("EXP", np.ones_like(disc), c, R, T, f)
+        lam_t = lam[:, None] * urgency(disc, T)
+        return _log_softmax(lam_t[:, :, None, None] * Q + bias_logits(bias, T)[None]).astype(dtype)
     Q = naive_q(model, disc, c, R, T, f, delta)
     return _log_softmax(lam[:, None, None, None] * Q + bias_logits(bias, T)[None]).astype(dtype)
 

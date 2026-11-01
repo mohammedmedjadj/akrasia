@@ -198,3 +198,18 @@ Consequences, fixed before fitting real data:
    reported as uninterpretable.
 4. H4a–c (simulation) use the fitted population distributions (agents sampled from them), not
    per-student point estimates.
+
+### A6 — 2026-11-01, fifth competitor (CLAUDE.md §10), before fitting it to real data
+
+**URG — urgency without discounting**, in the spirit of Jagga, Srinivasan & Srivastava (2021,
+"Modeling procrastination as rational metareasoning about task effort"; title and authors verified
+from the PDF, venue not verified). The agent does not discount (undiscounted naive planner, δ = 1,
+same costs, reward and weekday bias as the other agents); procrastination arises because choices
+are indecisive far from the deadline and become decisive as it approaches: inverse temperature
+λ·g(τ), g(τ) = 1 + u/(1 + τ). Free parameters: u (urgency), f, λ (3, like EXP and HYP).
+
+- Recovery (parameter + population-level comparison with EXP) is run first; u is interpreted only
+  if its EB recovery r ≥ 0.7.
+- **Comparison (no directional hypothesis):** population EB held-out log-likelihood per day of URG
+  vs the best discounting agent, paired bootstrap 95 % CI. If URG is at least as good, discounting
+  is not needed to explain the last-minute rush in these data; if worse, it is.

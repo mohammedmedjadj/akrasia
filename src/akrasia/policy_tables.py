@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from akrasia.agents import DISC_NAME, _log_softmax, bias_logits, log_policy, naive_q, reward_saturating
+from akrasia.agents import DISC_NAME, _log_softmax, bias_logits, log_policy, naive_q, reward_saturating, urgency
 
 PARAMS = ("disc", "c", "f", "delta", "lam")
 
@@ -77,7 +77,12 @@ def table(model: str, kappa: float, cfg: dict, chunk: int = 1500, R: np.ndarray 
     out = out.reshape(D.size, lam.size, T, n_e, 4)
     for i in range(0, D.size, chunk):
         sl = slice(i, i + chunk)
-        Q = naive_q(model, D[sl], C[sl], R, T, F[sl], DL[sl])
+        if model == "URG":                     # Q of the undiscounted planner; urgency multiplies λ
+            Q = naive_q("EXP", np.ones(D[sl].size), C[sl], R, T, F[sl])
+            g = urgency(D[sl], T)[:, :, None, None]
+        else:
+            Q = naive_q(model, D[sl], C[sl], R, T, F[sl], DL[sl])
+            g = 1.0
         for j, l in enumerate(lam):
-            out[sl, j] = _log_softmax(l * Q + bl)
+            out[sl, j] = _log_softmax(l * g * Q + bl)
     return out.reshape(n, T, n_e, 4), gr

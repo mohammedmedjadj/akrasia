@@ -4,6 +4,7 @@ Variants (pre-registered ablations, A4):
   main    — v2: all four agents, weekday bias, grid MLE + empirical Bayes (primary)
   nobias  — same without the weekday bias (H6)
   delta1  — QHN and QHS with δ fixed at 1, with the weekday bias (H7)
+  urg     — fifth competitor URG (urgency without discounting, prereg A6), with the weekday bias
 
 Resumable: one parquet per module in data/cache/fits_<variant>/. Outputs results/fits.parquet
 (main) or results/fits_<variant>.parquet; main also writes app/priors.npz and caches full-data
@@ -24,7 +25,7 @@ from akrasia.weekday import weekday_bias
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", default="main", choices=["main", "nobias", "delta1"])
+    ap.add_argument("--variant", default="main", choices=["main", "nobias", "delta1", "urg"])
     ap.add_argument("modules", nargs="*")
     args = ap.parse_args()
     cfg = load_config("models")
@@ -32,6 +33,8 @@ if __name__ == "__main__":
     use_bias = cfg.get("weekday_bias", False)
     if args.variant == "nobias":
         use_bias = False
+    if args.variant == "urg":               # fifth competitor (prereg A6)
+        models = ["URG"]
     if args.variant == "delta1":
         cfg = copy.deepcopy(cfg)
         cfg["grid"].pop("qh_delta")
