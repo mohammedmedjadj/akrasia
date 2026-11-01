@@ -183,7 +183,10 @@ evenly spaced deadlines, same total work and reward. Completion ($\ge 80\,\%$ of
 points (H4a \HfourAverdict); for EXP-best agents by \HfourBone{} and \HfourBtwo{} points (H4b
 \HfourBverdict); sophisticated minus naive benefit at matched $\beta$: \HfourCone{} and \HfourCtwo{} points
 (H4c \HfourCverdict). Sophisticated agents choose interim deadlines for themselves in \SthreeInterim{} of
-cases. Across the 22 presentations, the mean window length correlates with the rush ratio (last-three-days share
+cases. The average hides a dependence on present bias (Figure~\ref{fig:exp4}): in simulation, interim
+deadlines raise completion only for moderately present-biased agents, leave extremely present-biased agents
+(who act almost only on deadline days and fail under every schedule) unchanged, and lower completion for the
+most patient agents (possibly because each extra deadline forces extra paid starts; not tested here). Across the 22 presentations, the mean window length correlates with the rush ratio (last-three-days share
 divided by the uniform share) at $\rho = \obsRhoRush$ ($p = \obsPRush$) and with the submission rate at
 $\rho = \obsRhoSubmit$ --- descriptive only: schedules were not randomised and differ between modules. \textbf{These are properties of calibrated
 simulated agents, not evidence that interim deadlines help people.}
@@ -199,6 +202,11 @@ A monotone discount curve $D(s)$ shared by the students of a module (per-student
 gradient descent on a differentiable planner (\fiveNunits{} units per module). Mean held-out
 log-likelihood per day: learned \fiveLearned{} vs.\ EXP \fiveEXP, HYP \fiveHYP, QHN \fiveQHN, QHS \fiveQHS{};
 the learned curve beats every parametric model in \fiveDone{} of \fiveNmod{} modules (Figure~\ref{fig:exp5}).
+Qualitatively, the learned curves keep the next two to three days almost undiscounted and then drop steeply,
+a shape none of the parametric families has (the $\beta$-$\delta$ curve drops from the first day). This is
+exploratory: the comparison is not fully matched (shared flexible curve and continuous optimisation vs.\
+per-student grid estimates), plateaus may partly reflect flat regions of the loss, and the curves were
+estimated on subsamples.
 
 \begin{figure}[t]\centering
 \includegraphics[width=.6\linewidth]{fig5_learned_discount.pdf}

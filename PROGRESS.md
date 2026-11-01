@@ -43,10 +43,22 @@ Day 5 — Publish
 
 November → December (done early)
 - [x] Experiment 4 complete + `results/optimal_schedules.csv`.
-- [x] Experiment 5 (JAX learned discount) — see `results/exp5_summary.json`.
-- [x] Hierarchical model (empirical Bayes on the grid) + posterior predictive check (Figure 3).
+- [x] Experiment 5 (JAX learned discount): the learned curve beats all four parametric agents on
+      held-out data in 4 of 7 modules; it keeps the next 2–3 days almost undiscounted, then drops.
+- [x] Hierarchical model (empirical Bayes on the grid) + posterior predictive check (Figure 3):
+      with pooling, all four agents beat an equally pooled constant baseline in 6 of 7 modules
+      (EXP best). The PPC shows why β-δ (δ = 1) loses: it can only jump on the deadline day.
 - [x] Korpus protocol (design only), teacher dashboard prototype, self-experiment script.
 - [x] Internal review pass (`docs/review_log.md`).
+
+## Quality gate (§13) status
+- `pytest`: 35 passed. Paper macros: all 149 defined from `results/` (test_paper_macros).
+- Every step was run individually in this session; `make all` was not re-run end-to-end from a
+  clean clone in one go (≈ 1.5 h of CPU, dominated by Experiment 5 ≈ 55 min and the hierarchical
+  model ≈ 18 min). Do it once at the start of a future session (`make all`, background, resumable).
+- Figures checked visually (Figures 1, 1b, 2, 3, 4, 5, recovery, demo screenshot).
+- Review pass logged in `docs/review_log.md` (14 items).
+- Paper not compiled here (no LaTeX in the VM) — compile on Overleaf.
 
 ## Next steps (in order)
 1. **Mohammed:** compile `paper/` on Overleaf (upload `paper/` + `figures/`), read it, and answer

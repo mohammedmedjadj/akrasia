@@ -20,7 +20,15 @@ Experiments 1–3 and the validation are measurements on real data; **Experiment
 is not evidence that any intervention works on people.**
 
 <!-- RESULTS:START -->
-(run `make readme`)
+- **Data:** 149,028 (student, assessment-window) trajectories from 27,769 student-course registrations (25,039 students), 125 assessment windows.
+- **Experiment 1 — last-minute rush:** 16.8 % of a window's study effort happens in its last 3 days (uniform effort would give 12.1 %). Two trajectory profiles: steady (64 %) and late rush (36 %).
+- **Recovery (simulated agents):** the discount parameter is recoverable only for low-noise agents (r inside the identifiable region: EXP 0.75, HYP 0.85, QHN 0.77, QHS 0.77); model recovery 29 % correct (chance 25 %).
+- **Experiment 2 — best agent (pre-registered H2: QHN most frequent → contradicted):** EXP 33 %, HYP 25 %, QHN 20 %, QHS 23 % of 26,646 students. A per-student constant baseline still predicts held-out days better on average (log-lik/day -0.759 vs best agent -0.829); only 7.7 % of QHN fits are in the identifiable region.
+- **Hierarchical (empirical-Bayes) fits:** shrinking students towards their module's population raises held-out log-lik/day from -0.861 to -0.743 (EXP); with the same pooling, the constant baseline reaches -0.755. The pooled agents beat the pooled baseline in 6 of 7 modules — a small but real gain.
+- **Experiment 3 — predicting fail/withdraw before day 100:** 3 HYP parameters AUC 0.740 vs black box 0.820 (90 % of its AUC).
+- **Validation (Zhang & Ma 2024, n = 84 reproduced, r = 0.28):** task-fitted β vs lab ln k ρ = -0.19 (p = 0.10), HYP log k vs lab ln k ρ = 0.16 (p = 0.11) — not significant; HYP log k vs procrastination (MUCD) ρ = 0.32 (Holm p = 0.011, partly circular).
+- **Experiment 4 — interim deadlines (SIMULATION):** completion of calibrated agents 37.2 % with one deadline, 37.3 % with two, 37.3 % with three. H4a not supported, H4b supported, H4c not supported.
+- **Experiment 5 — learned discount curve:** beats all four parametric agents on held-out data in 4 of 7 modules.
 <!-- RESULTS:END -->
 
 ![Figure 1 — the last-minute rush](figures/fig1_mean_effort_by_tau.png)

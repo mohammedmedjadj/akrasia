@@ -128,8 +128,8 @@ if __name__ == "__main__":
     e4 = load("exp4_summary.json")
     if e4:
         a = e4["all_agents_best_model"]
-        for s in ("S0", "S1", "S2"):
-            put(f"comp{s}", pct(a[f"{s}_completion"], 1))
+        for s, w in (("S0", "zero"), ("S1", "one"), ("S2", "two")):
+            put(f"compS{w}", pct(a[f"{s}_completion"], 1))
         h = e4["H4a_QHN_inside_beta_lt_1"]
         put("HfourAn", intc(h["n"]))
         put("HfourAone", 100 * h["benefit_S1"], "{:.1f}")

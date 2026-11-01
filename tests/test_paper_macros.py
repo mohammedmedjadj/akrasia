@@ -17,7 +17,7 @@ def test_all_result_macros_defined():
     builtin = set(re.findall(r"\\([A-Za-z]+)", r"""\documentclass\usepackage\graphicspath\input\title\author\date
         \begin\end\maketitle\section\subsection\paragraph\citep\emph\item\label\ref\textbf\textcolor\today
         \includegraphics\linewidth\caption\centering\hfill\url\bibliographystyle\bibliography\beta\delta\lambda
-        \kappa\tau\theta\pi\mid\log\exp\ge\le\geq\leq\mathbb\to\infty\hline\times\cdot\ln\textit\mathrm""")) | {"rho", "sum", "approx", "in"}
+        \kappa\tau\theta\pi\mid\log\exp\ge\le\geq\leq\mathbb\to\infty\hline\times\cdot\ln\textit\mathrm""")) | {"rho", "sum", "approx", "in", "pm"}
     missing = sorted(m for m in used - builtin if m not in defined)
     assert not missing, f"undefined macros: {missing}"
     unknown = sorted(k for k in used & set(defined) if defined[k] == "??")

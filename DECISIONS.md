@@ -165,3 +165,10 @@ Format: `D-NNN (date) — decision. Reason.`
   then matrix–vector products); identical results to the logsumexp version on module AAA, ~10×
   faster. The posterior predictive check uses only grid points in the population support
   (π > 1e-8·max π).
+- **D-033 (2026-11-01) — Experiment 4 observational check uses the rush ratio** (last-3-days share
+  divided by the uniform share 3/H). The raw share correlates −0.91 with window length purely
+  mechanically (3 days are a smaller fraction of a longer window); the normalised ratio does not
+  (ρ = 0.15, p = 0.51). Both are stored in `results/exp4_summary.json`.
+- **D-034 (2026-11-01) — Deterministic simulation order.** Polars `group_by` does not guarantee
+  group order, which made seeded simulations differ between runs; Experiment 4 now sorts and uses
+  `maintain_order=True`. Experiment 5 uses one seed per module (resumable runs).
