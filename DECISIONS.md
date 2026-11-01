@@ -197,3 +197,20 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-041 (2026-11-01) — Inference moved to the population level** after the v2 recovery study
   (prereg A5): per-student discount parameters and per-student model labels are not recoverable
   from 6 windows of ≤ 35 days with 4 effort levels; population-level model comparison is.
+- **D-042 (2026-11-01) — NumPyro hierarchical model.** Parametric population (multivariate normal
+  on transformed axes, discretised on the grid, LKJ(2) correlations) marginalised over the cached
+  grid log-likelihoods (`src/akrasia/bayes_hier.py`). NUTS on all students × full grid was too slow
+  on the VM (> 15 min for 200 iterations on 300 students of one module while other jobs ran), so
+  it is run on student subsamples and likelihood-restricted grids, as a robustness check of the
+  non-parametric EB results, not as the primary estimator.
+- **D-043 (2026-11-01) — Fifth competitor URG** (prereg A6): undiscounted planner with
+  urgency-gated choice precision λ·(1 + u/(1+τ)). Recovery: u not recoverable per student
+  (EB r = 0.39); population-level URG vs EXP perfectly distinguishable (100 % of bootstrap
+  resamples in both directions), so the population comparison is informative.
+- **D-044 (2026-11-01) — Post-fit population recovery** (`results/population_recovery.json`):
+  simulating 2,000 students from the fitted DDD/BBB population distributions and refitting shows
+  (i) f and λ population medians recovered exactly; (ii) the share of students with β < 1 is
+  over-estimated (DDD 0.36 → 0.60; BBB 0.50 → 0.64), so real-data shares are upper bounds;
+  (iii) with realistic parameters a QHN-generated population is attributed to QHN in DDD but to
+  EXP in BBB, so the population-level QHN-vs-EXP comparison (H5) has insufficient power/validity:
+  "QHN not better than EXP" does not show that present bias is absent.

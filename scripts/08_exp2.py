@@ -57,6 +57,9 @@ if __name__ == "__main__":
         df = df.join(wide(pl.read_parquet(nb), "eb_ll_test", "_nobias").drop("days_test"), on=KEYS)
     if d1.exists():
         df = df.join(wide(pl.read_parquet(d1), "eb_ll_test", "_delta1").drop("days_test"), on=KEYS)
+    ur = path("results/fits_urg.parquet")
+    if ur.exists():   # fifth competitor (prereg A6)
+        df = df.join(wide(pl.read_parquet(ur), "eb_ll_test").drop("days_test"), on=KEYS)
     base = multinomial_baseline(traj).select(KEYS + [pl.col("ll_test").alias("BASE")])
     base_eb = multinomial_baseline_eb(traj).select(KEYS + [pl.col("ll_test").alias("BASE_EB")])
     df = df.join(base, on=KEYS).join(base_eb, on=KEYS)
@@ -73,6 +76,8 @@ if __name__ == "__main__":
     }
     best = max(MODELS, key=lambda m: pop[m])
     tests["best_agent_minus_pooled_baseline"] = {"agent": best, **paired(col(best), col("BASE_EB"), days, rng)}
+    if ur.exists():
+        tests["A6_URG_minus_best_discounting"] = {"best_discounting": best, **paired(col("URG"), col(best), days, rng)}
     if nb.exists():
         tests["H6_weekday_bias"] = {m: paired(col(m), col(f"{m}_nobias"), days, rng) for m in MODELS}
     if d1.exists():
@@ -90,7 +95,7 @@ if __name__ == "__main__":
         s = df.filter(pl.col("code_module") == mod)
         dd = s["days_test"].sum()
         row = {"code_module": mod, "n": s.height}
-        for c in [m for m in MODELS] + ["BASE_EB"]:
+        for c in [m for m in MODELS] + ["BASE_EB"] + (["URG"] if "URG" in s.columns else []):
             row[c] = float(s[c].sum() / dd)
         row["best"] = max(MODELS, key=lambda m: row[m])
         mods.append(row)

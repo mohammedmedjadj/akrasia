@@ -236,9 +236,9 @@ def fig2_v2(summary: dict, by_mod: pl.DataFrame, ppar: pl.DataFrame, root) -> No
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.4, 3.2), gridspec_kw={"width_ratios": [1.4, 1]})
     mods = by_mod["code_module"].to_list()
     x = np.arange(len(mods))
-    others = [m for m in MODELS if m != "EXP"] + ["BASE_EB"]
-    hatches = [None, "///", "...", "xxx"]
-    grays = ["0.25", "0.55", "0.8", "1.0"]
+    others = [m for m in MODELS if m != "EXP"] + (["URG"] if "URG" in by_mod.columns else []) + ["BASE_EB"]
+    hatches = [None, "///", "...", "\\\\", "xxx"]
+    grays = ["0.25", "0.55", "0.8", "0.4", "1.0"]
     wdt = 0.8 / len(others)
     for j, m in enumerate(others):
         v = 1000 * (by_mod[m].to_numpy() - by_mod["EXP"].to_numpy())

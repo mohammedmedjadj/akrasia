@@ -25,8 +25,9 @@ def discount_curve(w, T):
     return jnp.concatenate([jnp.ones(1), jnp.exp(-jnp.cumsum(jax.nn.softplus(w)))])[:T]
 
 
-def log_policy_learned(w, log_f, log_lam, R, c, T, temp):
-    """log π [n, T, E, 4] for per-unit f, λ and the shared learned discount."""
+def log_policy_learned(w, log_f, log_lam, R, c, T, temp, bias=None):
+    """log π [n, T, E, 4] for per-unit f, λ and the shared learned discount (optional weekday
+    logit bias for working, length T, as in model v2)."""
     n = log_f.shape[0]
     n_e = R.shape[0]
     D = discount_curve(w, T)                                         # [T]
@@ -46,29 +47,33 @@ def log_policy_learned(w, log_f, log_lam, R, c, T, temp):
     V, _ = jax.lax.scan(step, V0, jnp.arange(T - 1, 0, -1))
     Q = -cost[None, :, None, :] + V[:, :, nxt]                       # [τ, n, E, 4]; τ=0: V = D(0)R = R
     lam = jnp.exp(log_lam)[None, :, None, None]
-    lp = jax.nn.log_softmax(lam * Q, axis=-1)
+    logits = lam * Q
+    if bias is not None:
+        bl = jnp.zeros((T, 1, 1, 4)).at[:, 0, 0, 1:].set(jnp.asarray(bias, dtype=jnp.float32)[:T, None])
+        logits = logits + bl
+    lp = jax.nn.log_softmax(logits, axis=-1)
     return jnp.transpose(lp, (1, 0, 2, 3))                           # [n, τ, E, 4]
 
 
-def make_loss(counts_dense, R, c, T, n_e):
+def make_loss(counts_dense, R, c, T, n_e, bias=None):
     """Negative mean log-likelihood per day; counts_dense [n, T*E*4]."""
     counts = jnp.asarray(counts_dense)
     total = counts.sum()
 
     def loss(params, temp):
-        lp = log_policy_learned(params["w"], params["log_f"], params["log_lam"], R, c, T, temp)
+        lp = log_policy_learned(params["w"], params["log_f"], params["log_lam"], R, c, T, temp, bias)
         return -(counts * lp.reshape(lp.shape[0], -1)).sum() / total
 
     return loss
 
 
 def fit(counts_fit: np.ndarray, R: np.ndarray, c: float, T: int, init: dict, temps=(0.03, 0.01, 0.003),
-        maxiter: int = 150) -> tuple[dict, list]:
+        maxiter: int = 150, bias=None) -> tuple[dict, list]:
     """L-BFGS (scipy) on the flattened parameters, warm-started across temperatures."""
     from scipy.optimize import minimize
 
     n_e = R.size
-    loss = make_loss(counts_fit, jnp.asarray(R, dtype=jnp.float32), c, T, n_e)
+    loss = make_loss(counts_fit, jnp.asarray(R, dtype=jnp.float32), c, T, n_e, bias)
     shapes = {k: np.asarray(v).shape for k, v in init.items()}
     keys = list(init)
 
@@ -95,7 +100,7 @@ def fit(counts_fit: np.ndarray, R: np.ndarray, c: float, T: int, init: dict, tem
     return unflat(x), history
 
 
-def heldout_ll(params: dict, counts_test: np.ndarray, R, c, T, temp=0.003) -> np.ndarray:
+def heldout_ll(params: dict, counts_test: np.ndarray, R, c, T, temp=0.003, bias=None) -> np.ndarray:
     lp = log_policy_learned(params["w"], params["log_f"], params["log_lam"], jnp.asarray(R, dtype=jnp.float32),
-                            c, T, temp)
+                            c, T, temp, bias)
     return np.asarray((jnp.asarray(counts_test) * lp.reshape(lp.shape[0], -1)).sum(1))

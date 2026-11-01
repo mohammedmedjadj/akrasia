@@ -535,9 +535,11 @@ Checked on 2026-11-01 unless marked otherwise.
   procrastination and performance using learning analytics. *Assessment & Evaluation in Higher
   Education*, 45(7), 1046–1059. https://doi.org/10.1080/02602938.2019.1705244 —
   https://sure.sunderland.ac.uk/11813
-- Jagga, & Srivastava, N. (2021). Procrastination model based on evidence accumulation.
-  https://www.cse.iitk.ac.in/users/nsrivast/jagga_procrastination_2021.pdf **[check exact title and
-  venue before citing]**
+- Jagga, S., Srinivasan, N., & Srivastava, N. (2021). Modeling procrastination as rational
+  metareasoning about task effort. Manuscript.
+  https://www.cse.iitk.ac.in/users/nsrivast/jagga_procrastination_2021.pdf (title and three authors
+  verified from the PDF on 2026-11-01; venue not found in Crossref/OpenAlex/eScholarship — cite as a
+  manuscript; year from the file name)
 - Howard, E. et al. (2025). ouladFormat: preparing OULAD for analysis. arXiv:2501.08366.
   https://arxiv.org/html/2501.08366v2
 

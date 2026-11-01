@@ -1,0 +1,151 @@
+{
+  "model_version": "v2",
+  "n_agents": 2000,
+  "n_windows": 6,
+  "modules": {
+    "DDD": {
+      "EXP_population_recovery": {
+        "generating_sample": {
+          "share_beta_lt_1": 0.9664999999999999,
+          "median_disc": 0.6293990485572818,
+          "median_delta": 1.0,
+          "median_f": 0.27163446868076413,
+          "median_lam": 10.533575202645391
+        },
+        "generating_prior": {
+          "share_beta_lt_1": 0.9615965980111119,
+          "median_disc": 0.6293990485572818,
+          "median_delta": 1.0,
+          "median_f": 0.27163446868076413,
+          "median_lam": 10.533575202645391
+        },
+        "recovered": {
+          "share_beta_lt_1": 0.9847962286071525,
+          "median_disc": 0.6293990485572818,
+          "median_delta": 1.0,
+          "median_f": 0.27163446868076413,
+          "median_lam": 10.533575202645391
+        }
+      },
+      "EXP_generated_model_comparison": {
+        "heldout_ll_per_day": {
+          "EXP": -0.7818068843890731,
+          "QHN": -0.781886307097245
+        },
+        "QHN_minus_EXP": -7.942270817191011e-05,
+        "ci95": [
+          -0.00017579634107924263,
+          2.386579304448931e-05
+        ],
+        "winner": "EXP"
+      },
+      "QHN_population_recovery": {
+        "generating_sample": {
+          "share_beta_lt_1": 0.36350000000000005,
+          "median_disc": 1.0,
+          "median_delta": 0.5,
+          "median_f": 0.27163446868076413,
+          "median_lam": 10.533575202645391
+        },
+        "generating_prior": {
+          "share_beta_lt_1": 0.37608230990719416,
+          "median_disc": 1.0,
+          "median_delta": 0.5,
+          "median_f": 0.27163446868076413,
+          "median_lam": 10.533575202645391
+        },
+        "recovered": {
+          "share_beta_lt_1": 0.5992539996569862,
+          "median_disc": 0.936,
+          "median_delta": 0.7394996345206544,
+          "median_f": 0.27163446868076413,
+          "median_lam": 10.533575202645391
+        }
+      },
+      "QHN_generated_model_comparison": {
+        "heldout_ll_per_day": {
+          "EXP": -0.7804400486463351,
+          "QHN": -0.7803030446926125
+        },
+        "QHN_minus_EXP": 0.00013700395372271375,
+        "ci95": [
+          1.4243821078677199e-05,
+          0.0002761341686658744
+        ],
+        "winner": "QHN"
+      }
+    },
+    "BBB": {
+      "EXP_population_recovery": {
+        "generating_sample": {
+          "share_beta_lt_1": 0.9770000000000001,
+          "median_disc": 0.6293990485572818,
+          "median_delta": 1.0,
+          "median_f": 0.6049186910983003,
+          "median_lam": 5.621452268581151
+        },
+        "generating_prior": {
+          "share_beta_lt_1": 0.9742178629111693,
+          "median_disc": 0.6293990485572818,
+          "median_delta": 1.0,
+          "median_f": 0.6049186910983003,
+          "median_lam": 5.621452268581151
+        },
+        "recovered": {
+          "share_beta_lt_1": 0.9887288217927043,
+          "median_disc": 0.6293990485572818,
+          "median_delta": 1.0,
+          "median_f": 0.6049186910983003,
+          "median_lam": 5.621452268581151
+        }
+      },
+      "EXP_generated_model_comparison": {
+        "heldout_ll_per_day": {
+          "EXP": -0.5849237631762889,
+          "QHN": -0.58502595539506
+        },
+        "QHN_minus_EXP": -0.00010219221877106971,
+        "ci95": [
+          -0.00023560295453750428,
+          -4.503474290827424e-06
+        ],
+        "winner": "EXP"
+      },
+      "QHN_population_recovery": {
+        "generating_sample": {
+          "share_beta_lt_1": 0.5045,
+          "median_disc": 0.936,
+          "median_delta": 0.7394996345206544,
+          "median_f": 0.6049186910983003,
+          "median_lam": 5.621452268581151
+        },
+        "generating_prior": {
+          "share_beta_lt_1": 0.4974558422313947,
+          "median_disc": 1.0,
+          "median_delta": 0.7394996345206544,
+          "median_f": 0.6049186910983003,
+          "median_lam": 5.621452268581151
+        },
+        "recovered": {
+          "share_beta_lt_1": 0.6346850193338285,
+          "median_disc": 0.8720000000000001,
+          "median_delta": 0.7394996345206544,
+          "median_f": 0.6049186910983003,
+          "median_lam": 5.621452268581151
+        }
+      },
+      "QHN_generated_model_comparison": {
+        "heldout_ll_per_day": {
+          "EXP": -0.587805158460619,
+          "QHN": -0.5879209095336806
+        },
+        "QHN_minus_EXP": -0.00011575107306165343,
+        "ci95": [
+          -0.0001845617550394628,
+          -4.573770135217129e-05
+        ],
+        "winner": "EXP"
+      }
+    }
+  }
+}

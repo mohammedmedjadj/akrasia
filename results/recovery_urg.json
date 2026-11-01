@@ -1,0 +1,38 @@
+{
+  "model_version": "v2",
+  "parameter_recovery": {
+    "model": "URG",
+    "n_agents": 1000,
+    "n_windows": 6,
+    "params": {
+      "u": {
+        "pearson_r_sampling_scale": 0.2256735363063189,
+        "spearman_rho": 0.3418843963442945,
+        "pearson_r_eb_posterior_mean": 0.39103008508326137,
+        "scale": "log"
+      },
+      "f": {
+        "pearson_r_sampling_scale": 0.8230114605110986,
+        "spearman_rho": 0.946545655741744,
+        "pearson_r_eb_posterior_mean": 0.9419753338569623,
+        "scale": "log"
+      },
+      "lam": {
+        "pearson_r_sampling_scale": 0.6201733887760488,
+        "spearman_rho": 0.6085703299937986,
+        "pearson_r_eb_posterior_mean": 0.6677859068460013,
+        "scale": "log"
+      }
+    }
+  },
+  "population_comparison": {
+    "URG": {
+      "URG_minus_EXP_per_day": 0.009109088624713648,
+      "bootstrap_share_URG_wins": 1.0
+    },
+    "EXP": {
+      "URG_minus_EXP_per_day": -0.08924722041850809,
+      "bootstrap_share_URG_wins": 0.0
+    }
+  }
+}
