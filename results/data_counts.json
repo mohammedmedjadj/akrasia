@@ -1,0 +1,48 @@
+{
+  "zip_bytes": 46750706,
+  "tables": {
+    "assessments": {
+      "bytes": 8200,
+      "rows": 206
+    },
+    "courses": {
+      "bytes": 526,
+      "rows": 22
+    },
+    "studentAssessment": {
+      "bytes": 5690310,
+      "rows": 173912
+    },
+    "studentInfo": {
+      "bytes": 3461652,
+      "rows": 32593
+    },
+    "studentRegistration": {
+      "bytes": 1109984,
+      "rows": 32593
+    },
+    "studentVle": {
+      "bytes": 453836331,
+      "rows": 10655280
+    },
+    "vle": {
+      "bytes": 260126,
+      "rows": 6364
+    }
+  },
+  "registrations_student_presentation": 32593,
+  "unique_students": 28785,
+  "modules": 7,
+  "presentations_module_x_term": 22,
+  "final_result": {
+    "Distinction": 3024,
+    "Fail": 7052,
+    "Pass": 12361,
+    "Withdrawn": 10156
+  },
+  "assessment_types": {
+    "CMA": 76,
+    "Exam": 24,
+    "TMA": 106
+  }
+}

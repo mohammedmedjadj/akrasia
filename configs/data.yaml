@@ -1,0 +1,31 @@
+# Data configuration (CLAUDE.md §3.1, §5). All values used by src/akrasia/data.py and effort.py.
+oulad:
+  url: https://ndownloader.figshare.com/files/8606371
+  zip_path: data/raw/oulad.zip
+  zip_bytes: 46750706
+  raw_dir: data/raw/oulad
+  files: [assessments, courses, studentAssessment, studentInfo, studentRegistration, studentVle, vle]
+
+windows:
+  assessment_types: [TMA, CMA]   # §5.1; Exams excluded (deadline often missing)
+  h_max: 35                      # cap window length (keep the last 35 days)
+  h_min: 7                       # drop windows shorter than this
+  first_window_start: 0          # day 0 = module start
+  # Several assessments can share one deadline (e.g. BBB TMA+CMA, FFF/GGG end-of-module CMAs).
+  # They form a single window; the representative assessment is the one with the highest weight,
+  # ties broken by type (TMA before CMA) then id. See DECISIONS.md D-005.
+  representative_type_order: [TMA, CMA]
+  require_registered_at_start: true   # date_registration <= window start (DECISIONS.md D-006)
+  drop_banked: true                   # banked results were obtained in an earlier presentation
+
+effort:
+  # §5.2: study resources counted as effort. Everything else (homepage, page, oucollaborate, ...) excluded.
+  study_activity_types: [oucontent, resource, subpage, quiz, url, forumng]
+  n_levels: 4                  # 0 = no study clicks; 1/2/3 = per-module tertiles of non-zero daily clicks
+  tertiles_scope: module       # computed over all in-window student-days of the module
+
+experiment1:
+  last_days: 3                 # share of window effort in the last 3 days (tau = 0, 1, 2)
+  kmeans_k_range: [2, 6]
+  kmeans_sample: 20000         # silhouette computed on a random sample of this size (speed)
+  seed: 20261101

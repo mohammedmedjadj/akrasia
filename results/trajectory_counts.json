@@ -1,0 +1,23 @@
+{
+  "assessments_tma_cma_with_deadline": 182,
+  "windows_distinct_deadlines": 131,
+  "windows_capped_at_h_max": 50,
+  "windows_after_h_min": 125,
+  "pairs_all_registrations_x_windows": 197370,
+  "pairs_registered_until_deadline": 150760,
+  "pairs_registered_at_window_start": 150486,
+  "pairs_not_banked": 149028,
+  "student_days_with_study_clicks": 1548217,
+  "pairs_final": 149028,
+  "student_presentations_final": 27769,
+  "unique_students_final": 25039,
+  "windows_final": 125,
+  "pairs_with_zero_study_clicks": 22353,
+  "level_shares_nonzero_days": {
+    "1": 0.34550517490323596,
+    "2": 0.3340529606409219,
+    "3": 0.32044186445584216
+  },
+  "share_zero_days": 0.7367894941907627,
+  "parquet_bytes": 5130506
+}
