@@ -1,0 +1,60 @@
+"""Hierarchical model, empirical-Bayes version on the parameter grid (CLAUDE.md §10).
+
+For one module and one model, student parameters θ_i are drawn from a module-level population
+distribution π over the grid (non-parametric, estimated by EM = NPMLE):
+
+    p(θ_i = θ_j) = π_j,      π ← mean_i posterior_i,   posterior_i ∝ π · exp(LL_i).
+
+Student estimates are posterior means (shrunk towards the module population). Held-out evaluation
+uses the posterior predictive: log Σ_j post_i(θ_j | fit windows) exp(LL_test_i(θ_j)).
+A full NumPyro version with parametric hyper-priors is left for later (DECISIONS.md D-027).
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.special import logsumexp
+
+
+def npmle(ll: np.ndarray, n_iter: int = 300, tol: float = 1e-7) -> tuple[np.ndarray, list[float]]:
+    """EM for the population weights π over grid points. ll: [n_units, n_θ]. Returns π, history."""
+    n, k = ll.shape
+    log_pi = np.full(k, -np.log(k))
+    hist = []
+    for _ in range(n_iter):
+        a = ll + log_pi[None, :]
+        lse = logsumexp(a, axis=1, keepdims=True)
+        post = np.exp(a - lse)
+        new = post.mean(0)
+        hist.append(float(lse.sum()))
+        log_new = np.log(np.maximum(new, 1e-300))
+        if np.max(np.abs(np.exp(log_new) - np.exp(log_pi))) < tol:
+            log_pi = log_new
+            break
+        log_pi = log_new
+    return np.exp(log_pi), hist
+
+
+def posterior(ll: np.ndarray, pi: np.ndarray) -> np.ndarray:
+    a = ll + np.log(np.maximum(pi, 1e-300))[None, :]
+    return np.exp(a - logsumexp(a, axis=1, keepdims=True))
+
+
+def posterior_predictive_ll(ll_fit: np.ndarray, ll_test: np.ndarray, pi: np.ndarray) -> np.ndarray:
+    a = ll_fit + np.log(np.maximum(pi, 1e-300))[None, :]
+    log_post = a - logsumexp(a, axis=1, keepdims=True)
+    return logsumexp(log_post + ll_test, axis=1)
+
+
+def expected_effort_by_tau(counts_state, table: np.ndarray, weights: np.ndarray, T: int, n_e: int) -> np.ndarray:
+    """One-step-ahead predicted effort summed per τ.
+
+    counts_state: sparse [n_units, T*n_e] visits of (τ, E); weights: [n_units, n_θ] (posterior or
+    one-hot MLE). Returns [T] = Σ_units Σ_E N(τ,E) · E_post[e | τ, E].
+    """
+    X = (np.exp(table.astype(np.float64)) * np.arange(4)).sum(-1).reshape(table.shape[0], -1)   # [n_θ, T*n_e]
+    out = np.zeros(T * n_e)
+    for i in range(0, counts_state.shape[0], 500):
+        W = weights[i:i + 500]
+        pred = W @ X                                                     # [b, T*n_e]
+        out += np.asarray(counts_state[i:i + 500].multiply(pred).sum(0)).ravel()
+    return out.reshape(T, n_e).sum(1)

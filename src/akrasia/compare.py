@@ -89,3 +89,22 @@ def bootstrap_shares(w: np.ndarray, n_boot: int, rng: np.random.Generator) -> np
         idx = rng.integers(0, n, n)
         out[b] = w[idx].mean(axis=0)
     return out
+
+
+def multinomial_baseline(traj: pl.DataFrame, alpha: float = 0.5) -> pl.DataFrame:
+    """Reference model: per unit, constant probabilities of effort levels 0–3 (3 free parameters),
+    estimated on fit windows with add-α smoothing, scored on test windows."""
+    t, units = units_for_module(traj) if traj["code_module"].n_unique() == 1 else (None, None)
+    if t is None:
+        return pl.concat([multinomial_baseline(traj.filter(pl.col("code_module") == m), alpha)
+                          for m in sorted(traj["code_module"].unique().to_list())])
+    ex = t.select("unit", "split", "effort").explode("effort")
+    cnt = ex.group_by("unit", "split", "effort").len()
+    n_units = units.height
+    C = {s: np.zeros((n_units, 4)) for s in ("fit", "test")}
+    for s in ("fit", "test"):
+        c = cnt.filter(pl.col("split") == s)
+        np.add.at(C[s], (c["unit"].to_numpy(), c["effort"].to_numpy().astype(int)), c["len"].to_numpy())
+    p = (C["fit"] + alpha) / (C["fit"].sum(1, keepdims=True) + 4 * alpha)
+    ll_test = (C["test"] * np.log(p)).sum(1)
+    return units.with_columns(model=pl.lit("BASE"), ll_test=ll_test, days_test=C["test"].sum(1))

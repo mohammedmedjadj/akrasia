@@ -1,0 +1,15 @@
+# Experiment 3 (CLAUDE.md §7). DECISIONS.md D-025.
+cutoff_day: 100          # only windows with deadline < cutoff; only students registered at cutoff
+positive_classes: [Withdrawn, Fail]
+n_folds: 5
+group: presentation      # GroupKFold over the 22 module-presentations
+lightgbm:
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 50
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  verbose: -1
+seed: 20261101

@@ -13,3 +13,6 @@ data/cache/
 results/partial/
 # OS
 .DS_Store
+# Self-experiment: personal log and results stay private by default (CLAUDE.md §8.5)
+data/self/worklog.csv
+data/self/private/

@@ -100,3 +100,128 @@ def fig_recovery(samples: pl.DataFrame, mr: dict, cfg: dict, root) -> None:
     ax.set_title("Model recovery", fontsize=9)
     fig.tight_layout()
     save(fig, "recovery", root)
+
+
+def fig2_model_comparison(main: dict, secondary: dict, by_mod: pl.DataFrame, root) -> None:
+    """Left: share of students best fit by each model (95 % bootstrap CI), all units and units
+    inside the identifiable region. Right: shares per module (stacked)."""
+    from akrasia.agents import MODELS
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.0, 3.2), gridspec_kw={"width_ratios": [1, 1.4]})
+    x = np.arange(len(MODELS))
+    for k, (res, lab, col, off) in enumerate([(main, f"all students (n = {main['n']:,})", "0.25", -0.18),
+                                               (secondary, f"λ ≥ 100 (n = {secondary['n']:,})", "0.7", 0.18)]):
+        s = np.array([res["share"][m] for m in MODELS])
+        lo = np.array([res["ci95"][m][0] for m in MODELS])
+        hi = np.array([res["ci95"][m][1] for m in MODELS])
+        a1.bar(x + off, s, width=0.36, color=col, edgecolor="black", lw=0.5, label=lab,
+               hatch=None if k == 0 else "///")
+        a1.errorbar(x + off, s, yerr=[s - lo, hi - s], fmt="none", ecolor="black", lw=0.8, capsize=2)
+    a1.axhline(0.25, color="0.5", ls=":", lw=0.8)
+    a1.set_xticks(x, MODELS)
+    a1.set_ylabel("Share of students best fit\n(held-out log-likelihood)")
+    a1.legend(frameon=False, fontsize=7)
+    mods = by_mod["code_module"].to_list()
+    bottom = np.zeros(len(mods))
+    hatches = [None, "///", "...", "xxx"]
+    grays = ["0.2", "0.5", "0.75", "0.95"]
+    for j, m in enumerate(MODELS):
+        v = by_mod[m].to_numpy()
+        a2.bar(mods, v, bottom=bottom, color=grays[j], edgecolor="black", lw=0.5, hatch=hatches[j], label=m)
+        bottom += v
+    a2.set_ylabel("Share of students")
+    a2.set_xlabel("Module")
+    a2.legend(frameon=False, fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.15))
+    a2.set_ylim(0, 1)
+    fig.tight_layout()
+    save(fig, "fig2_model_comparison", root)
+
+
+def fig_zm_validation(fits: pl.DataFrame, lam_min: float, root) -> None:
+    """Fitted discount parameter (QHN β, HYP log k) vs lab ln k, Zhang & Ma students."""
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0))
+    for ax, (m, tr, lab) in zip(axes, [("QHN", lambda v: v, "fitted β (QHN)"),
+                                       ("HYP", np.log, "fitted log k (HYP)")]):
+        d = fits.filter(pl.col("model") == m)
+        ins = (d["lam"] >= lam_min).to_numpy()
+        x, y = d["lnk_lab"].to_numpy(), tr(d["disc"].to_numpy())
+        ax.scatter(x[~ins], y[~ins], s=10, facecolors="none", edgecolors="0.55", lw=0.6, label=f"λ < {lam_min:g}")
+        ax.scatter(x[ins], y[ins], s=10, color="0.1", label=f"λ ≥ {lam_min:g}")
+        ax.set_xlabel("lab discount rate ln k (Zhang & Ma)")
+        ax.set_ylabel(lab)
+        ax.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "fig_zm_validation", root)
+
+
+def fig4_interim(sims: pl.DataFrame, lam_min: float, root) -> None:
+    """Left: simulated benefit of interim deadlines (completion difference vs one deadline) as a
+    function of fitted β (QHN fits, λ ≥ lam_min). Right: mean benefit by best-fitting model."""
+    from akrasia.agents import MODELS
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.0, 3.2))
+    q = sims.filter((pl.col("set") == "QHN_all") & (pl.col("lam") >= lam_min))
+    for (sc, lab, ls, mk) in [("benefit_S1", "2 deadlines (S1)", "-", "o"), ("benefit_S2", "3 deadlines (S2)", "--", "s")]:
+        g = q.group_by("disc").agg(pl.col(sc).mean().alias("m"), pl.col(sc).std().alias("s"), pl.len().alias("n")).filter(
+            pl.col("n") >= 20).sort("disc")
+        x, m = g["disc"].to_numpy(), g["m"].to_numpy()
+        se = g["s"].to_numpy() / np.sqrt(g["n"].to_numpy())
+        a1.plot(x, 100 * m, ls=ls, marker=mk, ms=3.5, color="0.15", label=lab)
+        a1.fill_between(x, 100 * (m - 1.96 * se), 100 * (m + 1.96 * se), color="0.7", alpha=0.4, lw=0)
+    a1.axhline(0, color="0.5", lw=0.6, ls=":")
+    a1.set_xlabel("fitted present bias β (QHN; lower = more present-biased)")
+    a1.set_ylabel("Δ completion vs one deadline (pp)")
+    a1.legend(frameon=False, fontsize=7)
+    b = sims.filter(pl.col("set") == "best")
+    x = np.arange(len(MODELS))
+    for k, (sc, h, off) in enumerate([("benefit_S1", None, -0.18), ("benefit_S2", "///", 0.18)]):
+        vals = [100 * b.filter(pl.col("model") == m)[sc].mean() if b.filter(pl.col("model") == m).height else 0 for m in MODELS]
+        a2.bar(x + off, vals, width=0.36, color="0.6" if k else "0.3", edgecolor="black", lw=0.5, hatch=h,
+               label=["S1", "S2"][k])
+    a2.axhline(0, color="0.5", lw=0.6)
+    a2.set_xticks(x, MODELS)
+    a2.set_ylabel("mean Δ completion (pp)")
+    a2.set_xlabel("best-fitting model")
+    a2.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "fig4_interim_deadlines", root)
+
+
+def fig3_ppc(ppc: pl.DataFrame, root) -> None:
+    """Posterior predictive check: observed mean effort by τ vs the hierarchical models'
+    one-step-ahead prediction, pooled over modules (weighted by days)."""
+    from akrasia.agents import MODELS
+
+    fig, ax = plt.subplots(figsize=(5.6, 3.4))
+    g = ppc.with_columns(o=pl.col("observed") * pl.col("n_days"), p=pl.col("predicted_eb") * pl.col("n_days"))
+    obs = g.filter(pl.col("model") == MODELS[0]).group_by("tau").agg(pl.col("o").sum() / pl.col("n_days").sum()).sort("tau")
+    ax.plot(-obs["tau"].to_numpy(), obs["o"].to_numpy(), color="black", lw=2.0, label="observed")
+    for j, m in enumerate(MODELS):
+        p = g.filter(pl.col("model") == m).group_by("tau").agg(pl.col("p").sum() / pl.col("n_days").sum()).sort("tau")
+        ls, mk = STYLES[j + 1]
+        ax.plot(-p["tau"].to_numpy(), p["p"].to_numpy(), ls=ls, marker=mk, markevery=5, ms=3.5, lw=1.0,
+                color=GRAYS[j + 1], label=f"{m} (predicted)")
+    ax.set_xlabel("Days relative to the deadline (0 = deadline day)")
+    ax.set_ylabel("Mean daily effort level (0–3)")
+    ax.legend(frameon=False, fontsize=7)
+    save(fig, "fig3_ppc", root)
+
+
+def fig5_learned_discount(cv: pl.DataFrame, root) -> None:
+    """Learned discount curve D(s) per module (thin) and its mean (thick) vs the median fitted
+    exponential, hyperbolic and β-δ curves (averaged over modules)."""
+    fig, ax = plt.subplots(figsize=(5.4, 3.4))
+    for mod in sorted(cv["code_module"].unique().to_list()):
+        g = cv.filter((pl.col("code_module") == mod) & (pl.col("curve") == "learned")).sort("s")
+        ax.plot(g["s"], g["D"], color="0.75", lw=0.7)
+    for j, (k, lab) in enumerate([("learned", "learned (mean of modules)"), ("EXP", "exponential δ^s"),
+                                  ("HYP", "hyperbolic 1/(1+ks)"), ("QHN", "β-δ (δ = 1)")]):
+        g = cv.filter(pl.col("curve") == k).group_by("s").agg(pl.col("D").mean()).sort("s")
+        ls, mk = STYLES[j]
+        ax.plot(g["s"], g["D"], ls=ls, marker=mk, markevery=5, ms=3.5, lw=2.0 if k == "learned" else 1.1,
+                color="0.0" if k == "learned" else GRAYS[j], label=lab)
+    ax.set_xlabel("days ahead s")
+    ax.set_ylabel("discount weight D(s)")
+    ax.set_ylim(0, 1.05)
+    ax.legend(frameon=False, fontsize=7)
+    save(fig, "fig5_learned_discount", root)

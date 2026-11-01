@@ -119,3 +119,47 @@ def reproduce_sample() -> tuple[pl.DataFrame, dict]:
     report["paper_reported"] = {"n": 84, "r_lnk_mucd": 0.28, "mucd_mean": 49.6,
                                 "source": "Zhang & Ma (2024), Sci Rep 14:14642; authors' notebook outputs"}
     return sample, report
+
+
+# ---------------------------------------------------------------------------------------------
+# Day 4: fitting the four agents to the Zhang & Ma trajectories (§7, prereg HV1–HV3, A1, A2)
+# ---------------------------------------------------------------------------------------------
+N_UNITS_REQUIRED = 14
+
+
+def fit_zm(sample: pl.DataFrame, cfg: dict) -> pl.DataFrame:
+    """Grid MLE of the four agents for each Zhang & Ma student.
+
+    Environment: T = number of daily entries (110), E ∈ {0 … 14} units, reward R(E) = 1[E ≥ 14] on
+    the last day, actions = units that day in categories 0, 1, 2, 3+ (likelihood uses the category,
+    the state advances by the true number of units). Days after the 14th unit are dropped.
+    """
+    from akrasia.agents import MODELS, reward_step
+    from akrasia.fit import count_matrix, grid_mle, loglik
+    from akrasia.policy_tables import table
+
+    T = int(sample["n_days"].max())
+    R = reward_step(np.arange(N_UNITS_REQUIRED + 1), N_UNITS_REQUIRED)
+    seqs = sample["units_per_day"].to_list()
+    N = count_matrix(np.arange(len(seqs)), seqs, len(seqs), T, N_UNITS_REQUIRED, stop_at=N_UNITS_REQUIRED)
+    days = np.asarray(N.sum(1)).ravel()
+    rows = []
+    for m in MODELS:
+        tab, gr = table(m, None, cfg, R=R, T=T)
+        best, ll = grid_mle(loglik(N, tab))
+        rows.append(sample.select("sub_index_194", "lnk_lab", "mucd").with_columns(
+            model=pl.lit(m), disc=gr["disc"][best], f=gr["f"][best], lam=gr["lam"][best],
+            ll=ll, n_days_fitted=days))
+    return pl.concat(rows)
+
+
+def spearman_boot(x: np.ndarray, y: np.ndarray, alternative: str, n_boot: int, rng) -> dict:
+    res = stats.spearmanr(x, y, alternative=alternative)
+    n = x.size
+    boots = np.empty(n_boot)
+    for b in range(n_boot):
+        i = rng.integers(0, n, n)
+        boots[b] = stats.spearmanr(x[i], y[i]).statistic
+    lo, hi = np.nanpercentile(boots, [2.5, 97.5])
+    return {"n": int(n), "rho": float(res.statistic), "p_value": float(res.pvalue),
+            "alternative": alternative, "ci95": [float(lo), float(hi)]}

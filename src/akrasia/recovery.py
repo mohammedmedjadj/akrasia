@@ -70,8 +70,7 @@ def counts_for(seqs_by_agent, windows, cfg):
 def in_region(c, lam, f, reg: dict) -> np.ndarray:
     c, lam, f = map(np.asarray, (c, lam, f))
     ok = (lam >= reg["lam_min"]) & (c >= reg.get("c_min", -np.inf)) & (c <= reg.get("c_max", np.inf))
-    if "f_max" in reg:
-        ok &= f <= reg["f_max"]
+    ok &= (f >= reg.get("f_min", -np.inf)) & (f <= reg.get("f_max", np.inf))
     return ok
 
 

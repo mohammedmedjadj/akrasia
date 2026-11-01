@@ -119,3 +119,13 @@ Changes (DECISIONS.md D-022, D-023):
    discount parameter there). A1's rules apply with this new region.
 3. Experiment 2 also reports the per-student multinomial baseline (3 free parameters) as a
    reference; H2 itself still compares the four agents only.
+
+### A3 — 2026-11-01, grid widened after boundary pile-ups (before any hypothesis test)
+
+The first full fit with the A2 model put about half of the fitted parameters on a grid edge, so
+the grid was widened (DECISIONS.md D-024) and recovery was rerun. The identifiable region of A1/A2
+becomes: fitted λ ≥ 100 and 0.003 ≤ fitted f ≤ 0.3. Model winners of that first fit were printed
+by the analysis script (QHN was not the most frequent winner) and the HV1–HV3 tests had been run
+once on v3 fits (all non-significant: HV1 ρ = −0.17, HV2 ρ = 0.09, HV3a ρ = 0.07, HV3b ρ = 0.16;
+that output was not committed). This is disclosed here. No test of H4 had been run. All
+hypotheses are reported on the v4 fits.

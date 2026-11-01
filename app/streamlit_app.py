@@ -1,0 +1,64 @@
+"""Which procrastinator are you? — Streamlit demo (CLAUDE.md §8.1).
+
+Run: uv sync --extra app && uv run streamlit run app/streamlit_app.py
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from akrasia import demo  # noqa: E402
+from akrasia.config import load_config  # noqa: E402
+
+st.set_page_config(page_title="Which procrastinator are you?", layout="centered")
+st.title("Which procrastinator are you?")
+st.write(
+    "Think of one past deadline (an essay, a problem set, an exam). For each day before it, rate how much "
+    "you worked: **0** = nothing, **1** = a little, **2** = a fair amount, **3** = a lot. "
+    "The last number is the deadline day itself."
+)
+st.warning(
+    "One trajectory gives a rough estimate, not a diagnosis. The models were calibrated on UK distance-learning "
+    "students (OULAD, 2013–2014). Interim-deadline numbers are simulations, not evidence about what works for people."
+)
+
+cfg = load_config("models")
+KAPPA = 13.0  # median total window effort of the reference module (DDD), see demo.REFERENCE_MODULE
+example = "0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,2,0,0,0,1,0,0,2,0,1,2,3,3,2,3,1"
+txt = st.text_input("Your daily effort, oldest day first (14 to 35 numbers between 0 and 3)", example)
+try:
+    levels = [int(x) for x in txt.replace(" ", "").split(",") if x != ""]
+    ok = 14 <= len(levels) <= 35 and all(0 <= x <= 3 for x in levels)
+except ValueError:
+    ok = False
+if not ok:
+    st.error("Please enter 14 to 35 integers between 0 and 3, separated by commas.")
+    st.stop()
+
+
+@st.cache_data(show_spinner="Fitting the four models…")
+def run(levels):
+    return demo.analyse(list(levels), KAPPA, cfg, ROOT / "app" / "priors.npz")
+
+
+res = run(tuple(levels))
+best = res["best_model"]
+names = {"EXP": "Exponential (steady)", "HYP": "Hyperbolic", "QHN": "Naive present-biased (β-δ)",
+         "QHS": "Sophisticated present-biased (β-δ)"}
+st.subheader(f"Best model: {names[best]}")
+s = res["models"][best]
+st.write(demo.profile_text(best, s))
+st.write({names[m]: f"{100 * v['model_prob']:.0f} %" for m, v in res["models"].items()})
+
+theta = {"disc": s["post_mean_disc"], "f": s["post_mean_f"], "lam": float(np.exp(s["post_mean_log_lam"]))}
+curve = demo.expected_curve(best, theta, levels, KAPPA, cfg)
+st.line_chart({"you": levels, "model (expected)": curve.tolist()})
+
+st.subheader("Would interim deadlines help a virtual student like you? (simulation)")
+st.write(demo.deadline_benefit(best, theta, KAPPA, cfg))
+st.caption("Probability of reaching 80 % of the reward in a 35-day task, simulated for an agent with your "
+           "estimated parameters. Same total work and reward in every schedule.")

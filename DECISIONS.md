@@ -114,3 +114,34 @@ Format: `D-NNN (date) — decision. Reason.`
   the region (chance 25 %); EXP and HYP are often confused with each other. Grid v3: 25 discount
   × 16 f (incl. 0) × 16 λ = 6,400 θ. A sensitivity analysis with c ∈ {0.001, 0.01} is to be run
   (PROGRESS.md).
+- **D-024 (2026-11-01) — Grid v4: ranges widened after boundary pile-ups.** With grid v3, about
+  half of the real fits sat on a grid edge (f = 0.3 max, β = 0.1 min, EXP δ = 0.5 min). Ranges
+  widened to δ ∈ [0.1, 1], k ∈ [0.001, 100], β ∈ [0.04, 1], f ∈ {0} ∪ [0.001, 3]. Recovery rerun on
+  v4 (rule 6): over the uniform simulation prior, recovery of the discount drops because many
+  simulated agents (large f) almost never work. New identifiable region (fitted λ ≥ 100 and
+  0.003 ≤ fitted f ≤ 0.3; selected among 60 threshold combinations on simulated data only):
+  r = 0.75 (EXP), 0.85 (HYP), 0.77 (QHN), 0.77 (QHS), ≈ 30 % of simulated agents. Model recovery
+  29 % overall, 32 % inside (EXP over-selected as winner: when the truth is HYP, EXP wins more often
+  than HYP). Prereg amendment A3.
+
+## Experiments 3–4, hierarchical model
+
+- **D-025 (2026-11-01) — Experiment 3 settings** (`configs/predict.yaml`): cutoff day 100, windows
+  with deadline < 100, students registered at day 100; parameters = the population-best model of
+  Experiment 2 fitted (grid MLE) on those windows only; raw features = weekly effort sums (weeks
+  0–14), total effort/clicks, active days and share, mean last-3-days share, mean submission
+  lateness, share not submitted. Assessment *scores* are deliberately excluded (not in §7).
+  5-fold GroupKFold by module-presentation (22 groups). LightGBM default-ish settings, no tuning.
+- **D-026 (2026-11-01) — Experiment 4 simulation design** (`configs/simulate.yaml`): H = 35; a
+  schedule = consecutive segments, effort counts toward the current segment only; segment j gets
+  reward weight L_j/H and reward (L_j/H)(1 − exp(−E_j/(κ L_j/H))), so the total task and maximum
+  reward equal the single-deadline case. Completion = total reward ≥ 0.8. Agents = each unit's
+  full-data parameters of its best model (by full-data log-likelihood), plus "QHN for all" and
+  "QHS for all" sets. 200 runs per agent. S3 (self-chosen) only for QHS: the agent picks among
+  S0/S1/S2 the schedule with the highest long-run value W. Optimal schedules: one representative
+  agent per (best model × discount quintile) = median parameters of the cell, κ = median κ, all
+  schedules with 0–3 interim deadlines at days {5, 10, …, 30}, 2,000 runs each.
+- **D-027 (2026-11-01) — Hierarchical model = empirical Bayes on the grid** (non-parametric
+  population distribution per module × model, estimated by EM), not NumPyro. Reason: it reuses the
+  exact likelihood tables, runs in minutes on CPU and gives the demo its population prior. A
+  parametric NumPyro version stays in the backlog.
