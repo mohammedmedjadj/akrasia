@@ -59,12 +59,13 @@ def _as_batch(*arrays):
     return [np.broadcast_to(a, (n,)).copy() for a in out]
 
 
-def naive_q(model: str, disc, c, R: np.ndarray, T: int, f=0.0) -> np.ndarray:
+def naive_q(model: str, disc, c, R: np.ndarray, T: int, f=0.0, delta=1.0) -> np.ndarray:
     """Today's action values Q[n, τ, E, e] of a naive planner (EXP, HYP or QHN), §6.2.
 
-    R: terminal reward on the grid E = 0 … E_max.
+    R: terminal reward on the grid E = 0 … E_max. ``delta`` is the long-run daily factor of the β-δ
+    models (QHN: D(0) = 1, D(s ≥ 1) = β δ^s; δ = 1 gives the §6.1 specification).
     """
-    disc, c, f = _as_batch(disc, c, f)
+    disc, c, f, delta = _as_batch(disc, c, f, delta)
     n = disc.size
     e_max = R.size - 1
     nxt = next_index(e_max)
@@ -78,12 +79,19 @@ def naive_q(model: str, disc, c, R: np.ndarray, T: int, f=0.0) -> np.ndarray:
             Q[:, tau] = q
             F = q.max(axis=-1)
     elif model == "QHN":
-        # Q_τ = −c e² + β U_τ(E+e), U_0 = R, U_n = max_e[−c e² + U_{n−1}(E+e)]; β only for τ ≥ 1
-        U = np.broadcast_to(R, (n, e_max + 1)).copy()
+        # Weights β δ^s for s ≥ 1 = (β δ) × exponential(δ) from tomorrow on, so
+        # Q_τ = −cost + β δ F_{τ−1}(E+e) with F the exponential value function (F_0 = max[−cost + R]);
+        # Q_0 = −cost + R(E+e). With δ = 1 this is Q_τ = −cost + β U_τ(E+e) (v1).
+        cont = np.broadcast_to(R[nxt], (n, e_max + 1, N_ACTIONS))
+        bd = (disc * delta)[:, None, None]
+        dl = delta[:, None, None]
         for tau in range(T):
-            w = 1.0 if tau == 0 else disc[:, None, None]
-            Q[:, tau] = -cost + w * U[:, nxt]
-            U = (-cost + U[:, nxt]).max(axis=-1)
+            if tau == 0:
+                Q[:, 0] = -cost + cont
+                F = Q[:, 0].max(axis=-1)
+            else:
+                Q[:, tau] = -cost + bd * F[:, nxt]
+                F = (-cost + dl * F[:, nxt]).max(axis=-1)
     elif model == "HYP":
         # re-plan for every τ: D(s) = 1 / (1 + k s), s = 0 … τ
         for tau in range(T):
@@ -97,30 +105,51 @@ def naive_q(model: str, disc, c, R: np.ndarray, T: int, f=0.0) -> np.ndarray:
     return Q
 
 
-def log_policy(model: str, disc, c, lam, R: np.ndarray, T: int, dtype=np.float32, f=0.0) -> np.ndarray:
-    """log π(e | τ, E) as [n, T, E_max+1, 4] for a batch of parameters (disc, c, λ, f)."""
-    disc, c, lam, f = _as_batch(disc, c, lam, f)
+def bias_logits(bias, T: int) -> np.ndarray:
+    """[T, 1, 4] additive logit bias for working (e > 0) on each day τ (weekday effect, D-038)."""
+    out = np.zeros((T, 1, N_ACTIONS))
+    if bias is not None:
+        out[:, 0, 1:] = np.asarray(bias, dtype=np.float64)[:T, None]
+    return out
+
+
+def log_policy(model: str, disc, c, lam, R: np.ndarray, T: int, dtype=np.float32, f=0.0, delta=1.0,
+               bias=None) -> np.ndarray:
+    """log π(e | τ, E) as [n, T, E_max+1, 4] for a batch of parameters (disc, c, λ, f, δ).
+
+    bias: optional length-T array, logit bias added to every e > 0 on day τ (not anticipated by
+    naive planners; anticipated by QHS through its model of future selves).
+    """
+    disc, c, lam, f, delta = _as_batch(disc, c, lam, f, delta)
     if model == "QHS":
-        return _qhs_log_policy(disc, c, lam, R, T, f).astype(dtype)
-    Q = naive_q(model, disc, c, R, T, f)
-    return _log_softmax(lam[:, None, None, None] * Q).astype(dtype)
+        return _qhs_log_policy(disc, c, lam, R, T, f, delta, bias).astype(dtype)
+    Q = naive_q(model, disc, c, R, T, f, delta)
+    return _log_softmax(lam[:, None, None, None] * Q + bias_logits(bias, T)[None]).astype(dtype)
 
 
-def _qhs_log_policy(beta, c, lam, R, T, f):
-    """Sophisticated β-δ (δ = 1), §6.3."""
+def _qhs_log_policy(beta, c, lam, R, T, f, delta=None, bias=None):
+    """Sophisticated β-δ, §6.3, with long-run factor δ (δ = 1 in v1):
+    Q_τ = −cost + β δ W_{τ−1}(E+e), W_τ = Σ_e π_τ (−cost + δ W_{τ−1}(E+e))."""
     n = beta.size
+    delta = np.ones(n) if delta is None else delta
     e_max = R.size - 1
     nxt = next_index(e_max)
     cost = _cost(c, f)
+    bl = bias_logits(bias, T)
     out = np.empty((n, T, e_max + 1, N_ACTIONS))
     W = None
     for tau in range(T):
-        cont = np.broadcast_to(R[nxt], (n, e_max + 1, N_ACTIONS)) if tau == 0 else W[:, nxt]
-        b = 1.0 if tau == 0 else beta[:, None, None]
-        Q = -cost + b * cont
-        lp = _log_softmax(lam[:, None, None] * Q)
+        if tau == 0:
+            cont = np.broadcast_to(R[nxt], (n, e_max + 1, N_ACTIONS))
+            Q = -cost + cont
+            fut = cont
+        else:
+            cont = W[:, nxt]
+            Q = -cost + (beta * delta)[:, None, None] * cont
+            fut = delta[:, None, None] * cont
+        lp = _log_softmax(lam[:, None, None] * Q + bl[tau][None])
         out[:, tau] = lp
-        W = (np.exp(lp) * (-cost + cont)).sum(axis=-1)      # long-run value, δ = 1
+        W = (np.exp(lp) * (-cost + fut)).sum(axis=-1)      # long-run value
     return out
 
 

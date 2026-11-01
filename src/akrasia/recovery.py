@@ -6,7 +6,7 @@ from scipy.stats import spearmanr
 
 from akrasia.agents import MODELS, log_policy, reward_saturating, simulate
 from akrasia.fit import count_matrix, grid_mle, loglik
-from akrasia.policy_tables import PARAMS, axis_values, param_name
+from akrasia.policy_tables import PARAMS, _axis, param_name
 
 
 def transform(v: np.ndarray, kind: str) -> np.ndarray:
@@ -27,11 +27,11 @@ def sample_interior(model: str, cfg: dict, n: int, rng: np.random.Generator) -> 
     non-boundary grid values."""
     out = {}
     for key in PARAMS:
-        spec = cfg["grid"][param_name(model, key)]
-        ax = axis_values(spec)
+        ax = _axis(model, key, cfg)
         if ax.size == 1:                       # fixed parameter
             out[key] = np.full(n, ax[0])
             continue
+        spec = cfg["grid"][param_name(model, key)]
         if spec["kind"] == "one_minus_geom":
             ax = ax[ax < 1.0]
             out[key] = 1.0 - np.exp(rng.uniform(np.log(1 - ax[-2]), np.log(1 - ax[1]), n))
@@ -44,11 +44,12 @@ def sample_interior(model: str, cfg: dict, n: int, rng: np.random.Generator) -> 
 
 
 def simulate_agents(model: str, theta: dict, kappa: float, H_pool: np.ndarray, n_windows: int,
-                    cfg: dict, rng: np.random.Generator) -> list[list[list[int]]]:
+                    cfg: dict, rng: np.random.Generator, bias=None) -> list[list[list[int]]]:
     """Simulated effort sequences: [agent][window] -> chronological list of actions."""
     R = reward_saturating(np.arange(cfg["e_max"] + 1), kappa)
     n = theta["disc"].size
-    lp = log_policy(model, theta["disc"], theta["c"], theta["lam"], R, cfg["t_max"], f=theta["f"])
+    lp = log_policy(model, theta["disc"], theta["c"], theta["lam"], R, cfg["t_max"], f=theta["f"],
+                    delta=theta.get("delta", 1.0), bias=bias)
     out = [[None] * n_windows for _ in range(n)]
     for w in range(n_windows):
         H = rng.choice(H_pool, size=n)
@@ -83,10 +84,10 @@ def parameter_recovery(model: str, tab: np.ndarray, gr: dict, kappa: float, H_po
     res = {"model": model, "n_agents": n_agents, "n_windows": n_windows, "params": {}}
     for key in PARAMS:
         name = param_name(model, key)
-        kind = cfg["grid"][name]["kind"]
         t, r = theta[key], gr[key][best]
         if np.ptp(t) == 0:                     # fixed parameter: nothing to recover
             continue
+        kind = cfg["grid"][name]["kind"]
         res["params"][name] = {
             "pearson_r_sampling_scale": float(np.corrcoef(transform(t, kind), transform(r, kind))[0, 1]),
             "spearman_rho": float(spearmanr(t, r).statistic),

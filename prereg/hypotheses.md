@@ -129,3 +129,42 @@ by the analysis script (QHN was not the most frequent winner) and the HV1–HV3 
 once on v3 fits (all non-significant: HV1 ρ = −0.17, HV2 ρ = 0.09, HV3a ρ = 0.07, HV3b ρ = 0.16;
 that output was not committed). This is disclosed here. No test of H4 had been run. All
 hypotheses are reported on the v4 fits.
+
+### A4 — 2026-11-01, model v2 (before any v2 fit to real data)
+
+**Context, stated honestly.** Model v2 was designed *after* seeing the v1 results (H2 contradicted;
+posterior predictive check showing that β-δ agents with δ = 1 can only jump on the deadline day and
+that no agent reproduces the weekly cycle). Tests below are confirmatory for v2 but run on the same
+OULAD data that motivated the changes; they are weaker than tests on new data, and the paper will
+say so.
+
+**Model v2** (DECISIONS.md D-038–D-040):
+1. QHN and QHS get a free long-run daily factor δ (D(0) = 1, D(s ≥ 1) = β δ^s), grid of 8 values
+   in [0.5, 1]. EXP and HYP are unchanged. Parameters: EXP (δ, f, λ), HYP (k, f, λ), QHN/QHS
+   (β, δ, f, λ); c fixed at 0.003.
+2. All four agents get the same weekday logit bias for working, b(τ mod 7), estimated per module
+   from fitting windows on days τ ≥ 7 (`src/akrasia/weekday.py`), not fitted per student.
+3. Primary estimator: empirical-Bayes hierarchical model (non-parametric module-level population
+   distribution on the grid, EM). Held-out score = posterior predictive log-likelihood of the test
+   windows given the fit windows, with the population distribution estimated on fit windows only.
+   Grid MLE is reported as secondary.
+4. Recovery (parameter and model, OULAD environment and Zhang & Ma environment) is re-run on v2
+   before any real-data fit; the discount parameters are interpreted from EB posterior means; if
+   EB-posterior-mean recovery of a discount parameter is r < 0.7, it is reported as not recoverable.
+
+**Hypotheses (v2).**
+- **H2-v2.** With EB held-out scores, QHN wins for the largest share of students (same decision rule
+  as H2).
+- **H5.** Present bias matters out of sample: population EB held-out log-likelihood per day of QHN
+  exceeds that of EXP (which QHN nests at β = 1); paired bootstrap over students, 95 % CI > 0.
+- **H6.** The weekday bias improves held-out prediction: for every model, EB held-out log-likelihood
+  with the bias exceeds the same model without it (paired bootstrap 95 % CI > 0). Ablation fit
+  without bias.
+- **H7.** A free δ improves the β-δ agents: QHN (free δ) exceeds QHN with δ fixed at 1 (both with the
+  weekday bias), paired bootstrap 95 % CI > 0. Ablation fit with δ = 1.
+- **HV1–HV3** are re-tested with v2 agents on Zhang & Ma (no weekday bias there; EB posterior means
+  over the 84 students; one-sided Spearman as before; Holm over HV3a/b). The v1 identifiable-region
+  restriction is replaced by the EB posterior means (point 4); region-restricted results are reported
+  as secondary.
+- **H4a–c** are re-run in simulation with v2 parameters (EB posterior means), same scenarios and
+  decision rules as in the original pre-registration.

@@ -71,3 +71,38 @@ def test_simulate_shapes_and_range():
     acts = simulate(lp, np.array([T, 10]), np.random.default_rng(0))
     assert acts.shape == (2, T)
     assert (acts[0] >= 0).all() and (acts[1, :10] >= 0).all() and (acts[1, 10:] == -1).all()
+
+
+# ---- v2: free δ in the β-δ models and weekday bias (DECISIONS D-038) ----
+
+def test_qhn_beta1_equals_exp_any_delta():
+    for d in (0.6, 0.9, 1.0):
+        a = log_policy("QHN", 1.0, 0.01, 30.0, R, T, dtype=np.float64, f=0.05, delta=d)
+        b = log_policy("EXP", d, 0.01, 30.0, R, T, dtype=np.float64, f=0.05)
+        assert np.allclose(a, b)
+
+
+def test_qhs_beta1_matches_exp_for_large_lambda():
+    a = log_policy("QHS", 1.0, 0.01, 1e5, R, T, dtype=np.float64, f=0.05, delta=0.8)
+    b = log_policy("EXP", 0.8, 0.01, 1e5, R, T, dtype=np.float64, f=0.05)
+    assert np.mean(np.argmax(a, -1) == np.argmax(b, -1)) > 0.99
+
+
+def test_lower_delta_more_last_minute():
+    """With a fixed β, a smaller δ concentrates effort near the deadline."""
+    hi = expected_effort(log_policy("QHN", 0.8, 0.01, 100.0, R, T, dtype=np.float64, f=0.02, delta=1.0))
+    lo = expected_effort(log_policy("QHN", 0.8, 0.01, 100.0, R, T, dtype=np.float64, f=0.02, delta=0.7))
+    assert lo[0, 10:, 0].mean() < hi[0, 10:, 0].mean()
+
+
+def test_weekday_bias():
+    bias = np.zeros(T)
+    bias[3] = 2.0
+    for m in ("EXP", "QHN", "QHS"):
+        base = log_policy(m, 0.8, 0.01, 30.0, R, T, dtype=np.float64, f=0.05)
+        same = log_policy(m, 0.8, 0.01, 30.0, R, T, dtype=np.float64, f=0.05, bias=np.zeros(T))
+        b = log_policy(m, 0.8, 0.01, 30.0, R, T, dtype=np.float64, f=0.05, bias=bias)
+        assert np.allclose(base, same)
+        assert (np.exp(b[0, 3, :, 0]) < np.exp(base[0, 3, :, 0])).all()     # less resting on the biased day
+        if m != "QHS":                                                        # naive: other days unchanged
+            assert np.allclose(np.delete(b, 3, axis=1), np.delete(base, 3, axis=1))

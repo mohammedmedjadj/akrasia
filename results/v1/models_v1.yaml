@@ -1,0 +1,28 @@
+# Parameter grids (CLAUDE.md §6.4) — v4 (DECISIONS.md D-022, D-023, D-024: ranges widened).
+# Free parameters per model: discount (δ, k or β), f (fixed cost of starting work) and λ.
+# The quadratic cost c is FIXED (like κ): 25 × 16 × 16 = 6,400 θ per model.
+models: [EXP, HYP, QHN, QHS]
+e_max: 105            # 3 · H_max
+t_max: 35             # policy tables indexed by τ = 0 … 34
+grid:
+  delta:  {kind: one_minus_geom, lo: 0.001, hi: 0.9, n: 24, include_one: true}   # EXP: δ ∈ [0.1, 1]
+  k:      {kind: geom, lo: 0.001, hi: 100.0, n: 25}                               # HYP
+  beta:   {kind: lin, lo: 0.04, hi: 1.0, n: 25}                                    # QHN, QHS
+  c:      {kind: lin, lo: 0.003, hi: 0.003, n: 1}                                  # fixed quadratic cost
+  f:      {kind: geom, lo: 0.001, hi: 3.0, n: 15, include_zero: true}             # fixed start cost
+  lam:    {kind: geom, lo: 3.0, hi: 3000.0, n: 16}
+table_dtype: float32
+seed: 20261101
+recovery:
+  module: DDD          # κ and window lengths taken from this module (median κ among modules)
+  n_agents: 1000       # per model, parameter recovery
+  n_windows: 6         # median number of windows per student-presentation in OULAD
+  n_agents_model_recovery: 1000  # per generating model
+  target_r: 0.7
+# Identifiable region (DECISIONS.md D-023): defined on *recovered* (fitted) parameters in the
+# simulation study (v4 grid). Discount parameters are only interpreted for units with fitted
+# λ ≥ lam_min and f_min ≤ fitted f ≤ f_max.
+identifiable_region:
+  lam_min: 100.0
+  f_min: 0.003
+  f_max: 0.3
