@@ -9,7 +9,7 @@ naive β-δ (QHN) and sophisticated β-δ (QHS) — to the day-by-day study acti
 Open University (OULAD), checks the fitted parameters against a lab-measured discount rate
 (Zhang & Ma, 2024), and uses the calibrated "virtual students" to simulate interim deadlines.
 
-**Status:** first complete version (all experiments run). See `PROGRESS.md` for what is next,
+**Status:** model v2 (second version) — working draft, not for publication yet. See `PROGRESS.md` for what is next,
 `DECISIONS.md` for every methodological choice, `prereg/hypotheses.md` for the pre-registered
 hypotheses and their dated amendments, and `paper/main.tex` for the draft paper.
 
@@ -38,10 +38,18 @@ is not evidence that any intervention works on people.**
 ## What the models are
 
 Each day a student chooses an effort level 0–3. Effort has a cost (a fixed cost of getting started,
-f, plus a small quadratic cost) and the reward comes at the deadline. The four agents differ only in
-how they weigh the future: steadily (EXP), hyperbolically (HYP), or with a present bias β that they
-ignore (QHN, naive) or anticipate (QHS, sophisticated). Each agent has three free parameters
-(discount, f, choice noise λ), fitted per student on precomputed policy tables.
+f, plus a small quadratic cost) and the reward comes at the deadline. Five agents differ in how they
+weigh the future: exponential (EXP, δ), hyperbolic (HYP, k), naive and sophisticated quasi-hyperbolic
+(QHN, QHS: present bias β and daily δ), and an "urgency" agent without any discounting whose choices
+simply become more decisive near the deadline (URG). All agents share a weekly rhythm (students work
+less on two or three days of the week). Each student's parameters are estimated with an
+empirical-Bayes hierarchical model (students of a module share a population distribution).
+
+**What the data can and cannot tell** (recovery studies, `results/recovery_*.json`,
+`results/population_recovery.json`): the start cost and the choice noise of a student are
+recoverable; a single student's discount parameters and "type" (present-biased or not) are not. At the
+population level the data clearly require forward-looking discounting, but cannot reliably separate
+present bias from steep exponential discounting.
 
 ## Reproduce
 

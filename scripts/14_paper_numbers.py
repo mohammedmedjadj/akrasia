@@ -208,6 +208,10 @@ if __name__ == "__main__":
         for m in MODELS:
             put(f"five{m}", np.mean([v[key][m] for v in mods.values()]), "{:.4f}")
         put("fiveDone", str(sum(v["heldout_ll_per_day_learned"] > max(v[key].values()) for v in mods.values())))
+        mk = "heldout_ll_per_day_parametric_same_units"
+        put("fiveDoneMLE", str(sum(v["heldout_ll_per_day_learned"] > max(v[mk].values()) for v in mods.values())))
+        for m in MODELS:
+            put(f"fiveMLE{m}", np.mean([v[mk][m] for v in mods.values()]), "{:.4f}")
         put("fiveNmod", str(len(mods)))
         put("fiveNunits", str(e5["n_units_per_module"]))
 

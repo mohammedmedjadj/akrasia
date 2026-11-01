@@ -70,7 +70,9 @@ if __name__ == "__main__":
         key = "heldout_ll_per_day_parametric_eb_same_units"
         if all(key in v for v in mods.values()):
             wins = sum(v["heldout_ll_per_day_learned"] > max(v[key].values()) for v in mods.values())
-            L.append(f"- **Experiment 5 — learned discount curve:** best on held-out data in {wins} of {len(mods)} modules (exploratory).")
+            wm = sum(v["heldout_ll_per_day_learned"] > max(v["heldout_ll_per_day_parametric_same_units"].values()) for v in mods.values())
+            L.append(f"- **Experiment 5 — learned discount curve (exploratory):** beats the hierarchical agents in {wins} of {len(mods)} "
+                     f"modules (but per-student maximum-likelihood agents in {wm} of {len(mods)}): no evidence for a better discount shape.")
     txt = path("README.md").read_text()
     new = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
                  "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.S)

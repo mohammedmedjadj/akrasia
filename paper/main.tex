@@ -227,9 +227,11 @@ population (right). Simulation only.}\label{fig:exp4}
 A monotone discount curve $D(s)$ shared by the students of a module (per-student $f$, $\lambda$, weekday
 bias) was fitted by gradient descent on a differentiable planner (\fiveNunits{} students per module).
 Mean held-out log-likelihood per day: learned \fiveLearned{} vs.\ EB-fitted EXP \fiveEXP, HYP \fiveHYP, QHN
-\fiveQHN, QHS \fiveQHS{} on the same students; the learned curve is best in \fiveDone{} of \fiveNmod{}
-modules (Figure~\ref{fig:exp5}). This comparison is exploratory and not fully matched (a shared flexible
-curve vs.\ per-student grid posteriors).
+\fiveQHN, QHS \fiveQHS{} on the same students; the learned curve is best in \fiveDone{} of \fiveNmod{} modules
+against the hierarchical agents, but in \fiveDoneMLE{} of \fiveNmod{} against the same agents fitted by
+per-student maximum likelihood (EXP \fiveMLEEXP). Its apparent advantage in the first version therefore came
+from comparing a pooled curve with over-fitted individual estimates, not from a better shape of discounting
+(Figure~\ref{fig:exp5}). The comparison is exploratory and not fully matched.
 
 \begin{figure}[t]\centering
 \includegraphics[width=.6\linewidth]{fig5_learned_discount.pdf}
