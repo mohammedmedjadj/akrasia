@@ -56,7 +56,8 @@ st.caption("How well each model explains your trajectory (posterior probability,
 st.bar_chart({names[m]: 100 * v["model_prob"] for m, v in res["models"].items()}, horizontal=True,
              x_label="probability (%)")
 
-theta = {"disc": s["post_mean_disc"], "f": s["post_mean_f"], "lam": float(np.exp(s["post_mean_log_lam"]))}
+theta = {"disc": s["post_mean_disc"], "f": s["post_mean_f"], "lam": float(np.exp(s["post_mean_log_lam"])),
+         "delta": s.get("post_mean_delta", 1.0)}
 curve = demo.expected_curve(best, theta, levels, KAPPA, cfg)
 st.line_chart({"you": levels, "model (expected)": curve.tolist()})
 

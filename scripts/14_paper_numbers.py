@@ -1,16 +1,19 @@
 """Step 14: export every number used in the paper as LaTeX macros (paper/numbers.tex).
 
-The paper never contains a typed result (CLAUDE.md §1.1): it uses \\NUM{...} macros generated here
-from results/*.json|csv. Missing inputs produce a visible "??" macro instead of a number.
+The paper never contains a typed result (CLAUDE.md §1.1): it uses \\macro{} values generated here
+from results/*.json|csv (model v2) and results/v1/ (first version, appendix). A missing input gives
+a visible "??" (and makes tests/test_paper_macros.py fail).
 """
 import json
 import re
 
+import numpy as np
 import polars as pl
 
 from akrasia.config import path
 
 MACROS: dict[str, str] = {}
+MODELS = ("EXP", "HYP", "QHN", "QHS")
 
 
 def load(name):
@@ -21,7 +24,7 @@ def load(name):
 def put(name: str, value, fmt: str = "{:.2f}"):
     if not re.fullmatch(r"[A-Za-z]+", name):
         raise ValueError(f"macro names must be letters only: {name}")
-    if value is None:
+    if value is None or (isinstance(value, float) and np.isnan(value)):
         MACROS[name] = "??"
     elif isinstance(value, str):
         MACROS[name] = value
@@ -37,142 +40,206 @@ def pct(v, d=0):
     return f"{100 * v:.{d}f}\\,\\%"
 
 
+def milli(v, d=1):
+    """nats/day × 10^3 with sign."""
+    return f"{1000 * v:+.{d}f}"
+
+
+def ci_milli(ci, d=1):
+    return f"[{1000 * ci[0]:+.{d}f}, {1000 * ci[1]:+.{d}f}]"
+
+
 if __name__ == "__main__":
+    # ---------------- data and Experiment 1 ----------------
     dc, tc = load("data_counts.json"), load("trajectory_counts.json")
-    if dc:
-        put("nRegistrations", intc(dc["registrations_student_presentation"]))
-        put("nUniqueStudents", intc(dc["unique_students"]))
-        put("nVleRows", intc(dc["tables"]["studentVle"]["rows"]))
-    if tc:
-        for k, m in [("windows_after_h_min", "nWindows"), ("pairs_final", "nPairs"),
-                     ("student_presentations_final", "nUnits"), ("pairs_all_registrations_x_windows", "nPairsAll"),
-                     ("pairs_registered_until_deadline", "nPairsRegistered"), ("pairs_not_banked", "nPairsNotBanked"),
-                     ("pairs_with_zero_study_clicks", "nPairsZero")]:
-            put(m, intc(tc[k]))
-        put("shareZeroDays", pct(tc["share_zero_days"]))
-    sh = path("results/exp1_last3_share.csv")
-    if sh.exists():
-        s = pl.read_csv(sh)
-        allr = s.filter(pl.col("code_module") == "ALL").row(0, named=True)
-        put("lastThreeShare", pct(allr["share_effort_ratio_of_sums"], 1))
-        put("lastThreeUniform", pct(allr["uniform_baseline"], 1))
-        put("lastThreeShareMax", pct(s.filter(pl.col("code_module") != "ALL")["share_effort_ratio_of_sums"].max(), 1))
-        put("lastThreeShareMin", pct(s.filter(pl.col("code_module") != "ALL")["share_effort_ratio_of_sums"].min(), 1))
+    put("nRegistrations", intc(dc["registrations_student_presentation"]))
+    put("nUniqueStudents", intc(dc["unique_students"]))
+    put("nVleRows", intc(dc["tables"]["studentVle"]["rows"]))
+    for k, m in [("windows_after_h_min", "nWindows"), ("pairs_final", "nPairs"),
+                 ("student_presentations_final", "nUnits"), ("pairs_all_registrations_x_windows", "nPairsAll"),
+                 ("pairs_registered_until_deadline", "nPairsRegistered"), ("pairs_not_banked", "nPairsNotBanked")]:
+        put(m, intc(tc[k]))
+    put("shareZeroDays", pct(tc["share_zero_days"]))
+    s = pl.read_csv(path("results/exp1_last3_share.csv"))
+    allr = s.filter(pl.col("code_module") == "ALL").row(0, named=True)
+    put("lastThreeShare", pct(allr["share_effort_ratio_of_sums"], 1))
+    put("lastThreeUniform", pct(allr["uniform_baseline"], 1))
+    put("lastThreeShareMax", pct(s.filter(pl.col("code_module") != "ALL")["share_effort_ratio_of_sums"].max(), 1))
+    put("lastThreeShareMin", pct(s.filter(pl.col("code_module") != "ALL")["share_effort_ratio_of_sums"].min(), 1))
     cl = load("exp1_clusters.json")
-    if cl:
-        put("kClusters", str(cl["k_chosen"]))
-        put("silhouetteK", f"{cl['silhouette_by_k'][str(cl['k_chosen'])]:.2f}")
-        put("shareSteady", pct(cl["cluster_share"][0]))
-        put("shareLateRush", pct(cl["cluster_share"][1]))
+    put("kClusters", str(cl["k_chosen"]))
+    put("silhouetteK", f"{cl['silhouette_by_k'][str(cl['k_chosen'])]:.2f}")
+    put("shareSteady", pct(cl["cluster_share"][0]))
+    put("shareLateRush", pct(cl["cluster_share"][1]))
+    st = load("exp1_submission_timing.json")
+    put("subBefore", pct(st["share_submitted_before_deadline_day"]))
+    put("subOnDay", pct(st["share_submitted_on_deadline_day"]))
+    put("subLate", pct(st["share_submitted_late"]))
+    put("subNone", pct(st["share_not_submitted"]))
+    rt = load("resource_types_summary.json")
+    put("quizRatio", rt["ratio_near_over_far"]["quiz"])
+    put("forumRatio", rt["ratio_near_over_far"]["forumng"])
+    wb = load("weekday_bias.json")
+    put("weekdayAmp", max(max(abs(x) for x in v) for v in wb.values()))
+
+    # ---------------- recovery (v2) ----------------
     rp, rm = load("recovery_params.json"), load("recovery_models.json")
-    if rp:
-        for m in ("EXP", "HYP", "QHN", "QHS"):
-            mm = rp["models"][m]
-            put(f"recIn{m}", mm["identifiable_region"]["pearson_r_disc_inside"])
-            put(f"recOut{m}", mm["identifiable_region"]["pearson_r_disc_outside"])
-            put(f"recShareIn{m}", pct(mm["identifiable_region"]["share_inside"]))
-            disc = [k for k in mm["params"] if k not in ("f", "lam")][0]
-            put(f"recFull{m}", mm["params"][disc]["pearson_r_sampling_scale"])
-            put(f"recF{m}", mm["params"]["f"]["pearson_r_sampling_scale"])
-            put(f"recLam{m}", mm["params"]["lam"]["pearson_r_sampling_scale"])
-    if rm:
-        put("modelRecAll", pct(rm["share_correct"]))
-        put("modelRecIn", pct(rm["inside_region_true_params"]["share_correct"]))
+    for m in MODELS:
+        p = rp["models"][m]["params"]
+        disc = [k for k in p if k not in ("f", "lam", "qh_delta")][0]
+        put(f"recEB{m}", p[disc]["pearson_r_eb_posterior_mean"])
+        put(f"recMLE{m}", p[disc]["pearson_r_sampling_scale"])
+        put(f"recF{m}", p["f"]["pearson_r_eb_posterior_mean"])
+        put(f"recLam{m}", p["lam"]["pearson_r_eb_posterior_mean"])
+    put("recDeltaQHN", rp["models"]["QHN"]["params"]["qh_delta"]["pearson_r_eb_posterior_mean"])
+    put("modelRecMLE", pct(rm["share_correct"]))
+    put("modelRecEB", pct(rm["eb"]["share_correct"]))
+    for g in MODELS:
+        put(f"popRec{g}", pct(rm["population_level"][g]["bootstrap_share_correct_winner"]))
+    put("popRecEXPwinner", rm["population_level"]["EXP"]["winner_eb_total"])
+    pr = load("population_recovery.json")
+    for mod in ("DDD", "BBB"):
+        q = pr["modules"][mod]["QHN_population_recovery"]
+        put(f"prTrue{mod}", pct(q["generating_sample"]["share_beta_lt_1"]))
+        put(f"prRec{mod}", pct(q["recovered"]["share_beta_lt_1"]))
+        put(f"prWin{mod}", pr["modules"][mod]["QHN_generated_model_comparison"]["winner"])
+    zr = load("zm_recovery.json")
+    for m in MODELS:
+        put(f"zmRec{m}", zr["models"][m]["pearson_r_disc_eb_mean"])
+    ur = load("recovery_urg.json")
+    put("recU", ur["parameter_recovery"]["params"]["u"]["pearson_r_eb_posterior_mean"])
+    put("urgPopRec", pct(ur["population_comparison"]["URG"]["bootstrap_share_URG_wins"]))
+    gref = load("grid_refinement.json")
+    if gref:
+        for m, v in gref["models"].items():
+            put(f"gridGain{m}", v["median_gain_per_day"], "{:.4f}")
+            put(f"gridGainP{m}", v["p90_gain_per_day"], "{:.4f}")
+
+    # ---------------- Experiment 2 (v2, population level) ----------------
     e2 = load("exp2_summary.json")
-    if e2:
-        put("nCompared", intc(e2["n_units_compared"]))
-        put("nInsufficient", intc(e2["n_units_insufficient_data_lt2_windows"]))
-        for m in ("EXP", "HYP", "QHN", "QHS"):
-            put(f"win{m}", pct(e2["H2_all_units"]["share"][m]))
-            lo, hi = e2["H2_all_units"]["ci95"][m]
-            put(f"winCI{m}", f"{100 * lo:.1f}--{100 * hi:.1f}\\,\\%")
-            put(f"winIn{m}", pct(e2["H2_secondary_inside_identifiable_region"]["share"][m]))
-            put(f"pop{m}", e2["heldout_ll_per_day_population"][m], "{:.3f}")
-            put(f"beatsBase{m}", pct(e2["share_units_agent_beats_multinomial_baseline"][m]))
-            put(f"region{m}", pct(e2["share_units_full_fit_inside_region_by_model"][m], 1))
-        put("popBASE", e2["heldout_ll_per_day_population"]["BASE"], "{:.3f}")
-        put("bestAgentBeatsBase", pct(e2["share_units_best_agent_beats_baseline"]))
-        put("nInsideHtwo", intc(e2["H2_secondary_inside_identifiable_region"]["n"]))
-        put("HtwoVerdict", e2["H2_all_units"]["H2_verdict"])
-        put("HtwoVerdictIn", e2["H2_secondary_inside_identifiable_region"]["H2_verdict"])
-        put("medianBetaQHN", e2["fitted_param_medians_full"]["QHN"]["disc"])
-        put("medianLamQHN", e2["fitted_param_medians_full"]["QHN"]["lam"], "{:.1f}")
-        put("medianDeltaEXP", e2["fitted_param_medians_full"]["EXP"]["disc"])
-    zs, zv = load("zm_sample.json"), load("zm_validation.json")
-    if zs:
-        put("zmN", str(zs["n_final"]))
-        put("zmR", zs["pearson_r_lnk_mucd"], "{:.3f}")
-        put("zmMucd", zs["mucd_mean"], "{:.1f}")
-    if zv:
-        for k, m in [("HV1_QHN_beta_vs_lnk", "HVone"), ("HV2_HYP_logk_vs_lnk", "HVtwo"),
-                     ("HV3a_QHN_beta_vs_MUCD", "HVthreeA"), ("HV3b_HYP_logk_vs_MUCD", "HVthreeB")]:
-            r = zv[k]
-            put(f"{m}rho", r.get("rho"))
-            put(f"{m}n", str(r.get("n")))
-            put(f"{m}p", r.get("p_holm", r.get("p_value")), "{:.3f}")
-            lo, hi = r.get("ci95", [None, None])
-            put(f"{m}ci", f"[{lo:.2f}, {hi:.2f}]" if lo is not None else "??")
-        put("zmFMucd", zv["exploratory_all_students"]["QHN_f_vs_MUCD"]["rho"])
-        put("zmRefRho", zv["reference_lab_lnk_vs_MUCD"]["rho"])
+    pop, t = e2["heldout_ll_per_day_population"], e2["tests"]
+    for k in list(MODELS) + ["URG", "BASE", "BASE_EB"]:
+        if k in pop:
+            put("pop" + k.replace("_", ""), pop[k], "{:.4f}")
+    for m in MODELS:
+        put(f"popMLE{m}", pop[f"{m}_mle"], "{:.4f}")
+    put("nCompared", intc(e2["n_units_compared"]))
+    put("bestPop", e2["best_agent_population"])
+    put("HfiveDiff", milli(t["H5_QHN_minus_EXP"]["diff_ll_per_day"], 2))
+    put("HfiveCI", ci_milli(t["H5_QHN_minus_EXP"]["ci95"], 2))
+    put("HfiveVerdict", e2["verdicts"]["H5"])
+    put("HsixVerdict", e2["verdicts"]["H6"])
+    put("HsevenVerdict", e2["verdicts"]["H7"])
+    put("HsixDiffEXP", milli(t["H6_weekday_bias"]["EXP"]["diff_ll_per_day"]))
+    put("HsixDiffQHN", milli(t["H6_weekday_bias"]["QHN"]["diff_ll_per_day"]))
+    put("HsevenDiff", milli(t["H7_free_delta"]["QHN"]["diff_ll_per_day"]))
+    put("HsevenCI", ci_milli(t["H7_free_delta"]["QHN"]["ci95"]))
+    put("hypDiff", milli(t["HYP_minus_EXP"]["diff_ll_per_day"]))
+    b = t["best_agent_minus_pooled_baseline"]
+    put("bestVsBase", milli(b["diff_ll_per_day"]))
+    put("bestVsBaseShare", pct(b["share_students_a_better"]))
+    u = t["A6_URG_minus_best_discounting"]
+    put("urgDiff", milli(u["diff_ll_per_day"]))
+    put("urgCI", ci_milli(u["ci95"]))
+    sh = e2["H2_v2_per_student_shares"]["share"]
+    for m in MODELS:
+        put(f"win{m}", pct(sh[m]))
+    bm = pl.read_csv(path("results/exp2_by_module.csv"))
+    put("modsBaseBeaten", str(int((bm.select(list(MODELS)).max_horizontal() > bm["BASE_EB"]).sum())))
+    pp = pl.read_csv(path("results/exp2_population_params.csv")).filter(pl.col("model") == "QHN")
+    put("shareBetaMin", pct(pp["share_beta_lt_1"].min()))
+    put("shareBetaMax", pct(pp["share_beta_lt_1"].max()))
+    put("medianDeltaMin", pp["median_delta"].min())
+    put("medianDeltaMax", pp["median_delta"].max())
+    put("nModsMedianBetaOne", str(int((pp["median_beta"] >= 0.999).sum())))
+    fits = pl.read_parquet(path("results/fits.parquet"))
+    put("medianEbDeltaEXP", float(fits.filter(pl.col("model") == "EXP")["eb_disc"].median()))
+    put("medianEbF", float(fits.filter(pl.col("model") == "EXP")["eb_f"].median()))
+    ppc = load("ppc_summary.json")
+    if ppc:
+        for m, v in ppc["models"].items():
+            put(f"ppcRmse{m}", v["rmse_weighted"], "{:.3f}")
+
+    # ---------------- Experiment 3 ----------------
     e3 = load("exp3_summary.json")
-    if e3:
-        r = e3["results"]
-        put("expThreeModel", e3["model_for_parameters"])
-        put("expThreeN", intc(e3["n_units"]))
-        put("expThreePos", pct(e3["positive_rate"]))
-        for k, m in [("params_logistic", "aucParams"), ("raw_lightgbm", "aucRaw"), ("both_lightgbm", "aucBoth")]:
-            put(m, r[k]["auc_mean"], "{:.3f}")
-            put(m + "SD", r[k]["auc_sd"], "{:.3f}")
-        put("aucRatio", pct(e3["headline_ratio_auc_params_over_blackbox"]))
-        put("aucRatioChance", pct(e3["headline_ratio_above_chance"]))
+    r = e3["results"]
+    put("expThreeModel", e3["model_for_parameters"])
+    put("expThreeN", intc(e3["n_units"]))
+    put("expThreePos", pct(e3["positive_rate"]))
+    for k, m in [("params_logistic", "aucParams"), ("raw_lightgbm", "aucRaw"), ("both_lightgbm", "aucBoth"),
+                 ("params_mle_logistic", "aucParamsMLE")]:
+        put(m, r[k]["auc_mean"], "{:.3f}")
+        put(m + "SD", r[k]["auc_sd"], "{:.3f}")
+    put("aucRatio", pct(e3["headline_ratio_auc_params_over_blackbox"]))
+    put("aucRatioChance", pct(e3["headline_ratio_above_chance"]))
+
+    # ---------------- validation ----------------
+    zs, zv = load("zm_sample.json"), load("zm_validation.json")
+    put("zmN", str(zs["n_final"]))
+    put("zmR", zs["pearson_r_lnk_mucd"], "{:.3f}")
+    put("zmMucd", zs["mucd_mean"], "{:.1f}")
+    for k, m in [("HV1_QHN_beta_vs_lnk", "HVone"), ("HV2_HYP_logk_vs_lnk", "HVtwo"),
+                 ("HV3a_QHN_beta_vs_MUCD", "HVthreeA"), ("HV3b_HYP_logk_vs_MUCD", "HVthreeB")]:
+        put(f"{m}rho", zv[k].get("rho"))
+
+    # ---------------- Experiment 4 ----------------
     e4 = load("exp4_summary.json")
-    if e4:
-        a = e4["all_agents_best_model"]
-        for s, w in (("S0", "zero"), ("S1", "one"), ("S2", "two")):
-            put(f"compS{w}", pct(a[f"{s}_completion"], 1))
-        h = e4["H4a_QHN_inside_beta_lt_1"]
-        put("HfourAn", intc(h["n"]))
-        put("HfourAone", 100 * h["benefit_S1"], "{:.1f}")
-        put("HfourAtwo", 100 * h["benefit_S2"], "{:.1f}")
-        put("HfourAverdict", h["verdict"])
-        h = e4["H4b_EXP_best"]
-        put("HfourBn", intc(h["n"]))
-        put("HfourBone", 100 * h["benefit_S1"], "{:.1f}")
-        put("HfourBtwo", 100 * h["benefit_S2"], "{:.1f}")
-        put("HfourBverdict", h["verdict"])
-        h = e4["H4c"]
-        put("HfourCone", 100 * h["benefit_S1"]["pooled_diff_QHS_minus_QHN"], "{:.1f}")
-        put("HfourCtwo", 100 * h["benefit_S2"]["pooled_diff_QHS_minus_QHN"], "{:.1f}")
-        put("HfourCverdict", h["verdict"])
-        put("SthreeInterim", pct(1 - e4["S3_self_chosen_QHS"]["share_choosing"]["S0"]))
-        o = e4["observational"]
-        put("obsRhoRush", o["spearman_window_length_vs_rush_ratio"][0])
-        put("obsPRush", o["spearman_window_length_vs_rush_ratio"][1], "{:.3f}")
-        put("obsRhoSubmit", o["spearman_window_length_vs_submit_rate"][0])
-    hs = load("hierarchical_summary.json")
-    if hs:
-        for m in ("EXP", "HYP", "QHN", "QHS"):
-            put(f"hierMLE{m}", hs["overall"][f"{m}_mle_unit_weighted"], "{:.3f}")
-            put(f"hierEB{m}", hs["overall"][f"{m}_eb_unit_weighted"], "{:.3f}")
-        put("hierBASE", hs["overall"]["BASE_unit_weighted"], "{:.3f}")
-        put("hierBASEEB", hs["overall"]["BASE_EB_unit_weighted"], "{:.3f}")
-        wins = sum(1 for mod, v in hs["modules"].items()
-                   if max(v[m]["heldout_ll_per_day_eb"] for m in ("EXP", "HYP", "QHN", "QHS")) > v["BASE_EB_heldout_ll_per_day"])
-        put("hierWinsMods", str(wins))
-        put("hierNmods", str(len(hs["modules"])))
+    a = e4["population_best_model_agents"]
+    for s_, w in (("S0", "zero"), ("S1", "one"), ("S2", "two")):
+        put(f"compS{w}", pct(a[f"{s_}_completion"], 1))
+    for key, mac in (("H4a_QHN_beta_lt_1", "HfourA"), ("H4b_EXP", "HfourB")):
+        h = e4[key]
+        put(mac + "one", 100 * h["benefit_S1"], "{:+.1f}")
+        put(mac + "two", 100 * h["benefit_S2"], "{:+.1f}")
+        put(mac + "verdict", h["verdict"])
+    put("HfourCverdict", e4["H4c"]["verdict"])
+    put("SthreeInterim", pct(1 - e4["S3_self_chosen_QHS"]["share_choosing"]["S0"]))
+    o = e4["observational"]
+    put("obsRhoRush", o["spearman_window_length_vs_rush_ratio"][0])
+    put("obsPRush", o["spearman_window_length_vs_rush_ratio"][1], "{:.2f}")
+    put("obsRhoSubmit", o["spearman_window_length_vs_submit_rate"][0])
+
+    # ---------------- Experiment 5 ----------------
     e5 = load("exp5_summary.json")
     if e5:
         mods = e5["modules"]
-        learned = sum(v["heldout_ll_per_day_learned"] for v in mods.values()) / len(mods)
-        put("fiveLearned", learned, "{:.3f}")
-        for m in ("EXP", "HYP", "QHN", "QHS"):
-            put(f"five{m}", sum(v["heldout_ll_per_day_parametric_same_units"][m] for v in mods.values()) / len(mods), "{:.3f}")
-        put("fiveNunits", str(e5["n_units_per_module"]))
-        put("fiveDone", str(sum(1 for v in mods.values() if v["heldout_ll_per_day_learned"]
-                                > max(v["heldout_ll_per_day_parametric_same_units"].values()))))
+        key = "heldout_ll_per_day_parametric_eb_same_units"
+        put("fiveLearned", np.mean([v["heldout_ll_per_day_learned"] for v in mods.values()]), "{:.4f}")
+        for m in MODELS:
+            put(f"five{m}", np.mean([v[key][m] for v in mods.values()]), "{:.4f}")
+        put("fiveDone", str(sum(v["heldout_ll_per_day_learned"] > max(v[key].values()) for v in mods.values())))
         put("fiveNmod", str(len(mods)))
+        put("fiveNunits", str(e5["n_units_per_module"]))
+
+    # ---------------- robustness ----------------
+    cs = load("c_sensitivity.json")
+    if cs:
+        rr = pl.DataFrame(cs["results"])
+        best_c = rr.group_by("module", "model").agg(pl.col("c").sort_by("eb_heldout_ll_per_day").last())
+        put("cBestMain", str(int((best_c["c"] == 0.003).sum())))
+        put("cCells", str(best_c.height))
+        spread = rr.group_by("module", "model").agg((pl.col("eb_heldout_ll_per_day").max() - pl.col("eb_heldout_ll_per_day").min()).alias("d"))
+        put("cSpread", milli(float(spread["d"].max())))
+    nh = load("numpyro_hier.json")
+    if nh and nh["fits"]:
+        put("npFits", str(len(nh["fits"])))
+        q = [v for k, v in nh["fits"].items() if k.endswith("QHN")]
+        if q:
+            put("npShareBeta", "; ".join(f"{k.split('_')[0]}: {100 * v['posterior']['share_beta_lt_1']['mean']:.0f}\\,\\% "
+                                         f"(EB {100 * v['eb_npmle']['share_beta_lt_1']:.0f}\\,\\%)"
+                                         for k, v in nh["fits"].items() if k.endswith("QHN")))
+
+    # ---------------- v1 (appendix) ----------------
+    v1 = json.loads(path("results/v1/exp2_summary.json").read_text())
+    for m in MODELS:
+        put(f"vOneWin{m}", pct(v1["H2_all_units"]["share"][m]))
+    put("vOneBetaMedian", v1["fitted_param_medians_full"]["QHN"]["disc"])
+    put("vOneRegionQHN", pct(v1["share_units_full_fit_inside_region_by_model"]["QHN"], 1))
+    put("vOnePopBASE", v1["heldout_ll_per_day_population"]["BASE"], "{:.3f}")
+    put("vOnePopEXP", v1["heldout_ll_per_day_population"]["EXP"], "{:.3f}")
+
     out = path("paper/numbers.tex")
     lines = ["% AUTO-GENERATED by scripts/14_paper_numbers.py from results/ -- do not edit by hand."]
     lines += [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(MACROS.items())]
     out.write_text("\n".join(lines) + "\n")
-    print(f"wrote {len(MACROS)} macros to {out}")
+    print(f"wrote {len(MACROS)} macros to {out}; missing: {[k for k, v in MACROS.items() if v == '??']}")

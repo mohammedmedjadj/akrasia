@@ -41,7 +41,7 @@ def loglik_grid(model: str, levels: list[int], kappa: float, cfg: dict, chunk: i
     out = np.full(gr["disc"].size, -np.inf)
     for i in range(0, idx.size, chunk):
         j = idx[i:i + chunk]
-        lp = log_policy(model, gr["disc"][j], gr["c"][j], gr["lam"][j], R, T, f=gr["f"][j])
+        lp = log_policy(model, gr["disc"][j], gr["c"][j], gr["lam"][j], R, T, f=gr["f"][j], delta=gr["delta"][j])
         out[j] = lp[:, tau, E, a].sum(1)
     return out, gr
 
@@ -64,7 +64,9 @@ def analyse(levels: list[int], kappa: float, cfg: dict, priors_path: Path) -> di
         res["models"][m] = {
             "post_mean_disc": float(post @ gr["disc"]), "post_mean_f": float(post @ gr["f"]),
             "post_mean_log_lam": float(post @ np.log(gr["lam"])),
-            "map": {"disc": float(gr["disc"][j]), "f": float(gr["f"][j]), "lam": float(gr["lam"][j])},
+            "post_mean_delta": float(post @ gr["delta"]),
+            "map": {"disc": float(gr["disc"][j]), "f": float(gr["f"][j]), "lam": float(gr["lam"][j]),
+                    "delta": float(gr["delta"][j])},
             "post_sd_disc": float(np.sqrt(max(post @ gr["disc"] ** 2 - (post @ gr["disc"]) ** 2, 0.0))),
             "max_loglik": float(ll[np.isfinite(ll)].max()),
         }
@@ -82,7 +84,8 @@ def profile_text(model: str, summary: dict) -> str:
         bias = "strong" if d < 0.4 else "moderate" if d < 0.75 else "little"
         kind = ("You seem to anticipate your own future procrastination (sophisticated)."
                 if model == "QHS" else "You plan as if your future self will follow today's plan (naive).")
-        return f"Present bias: {bias} (β ≈ {d:.2f}; 1 = none). {kind}"
+        return (f"Present bias: {bias} (β ≈ {d:.2f}; 1 = none), daily discount δ ≈ {summary.get('post_mean_delta', 1.0):.2f}. "
+                f"{kind} (Rough estimate: β is hard to identify from one trajectory.)")
     if model == "HYP":
         return f"Hyperbolic discounting with k ≈ {d:.3g} per day: the near future loses value fast, the far future slowly."
     return f"Steady (exponential) discounting with δ ≈ {d:.3f} per day: your plans are time-consistent."
@@ -91,7 +94,8 @@ def profile_text(model: str, summary: dict) -> str:
 def expected_curve(model: str, theta: dict, levels: list[int], kappa: float, cfg: dict) -> np.ndarray:
     """Model's expected effort on each observed day given the observed state (one-step ahead)."""
     R = reward_saturating(np.arange(cfg["e_max"] + 1), kappa)
-    lp = log_policy(model, theta["disc"], cfg["grid"]["c"]["lo"], theta["lam"], R, len(levels), f=theta["f"])[0]
+    lp = log_policy(model, theta["disc"], cfg["grid"]["c"]["lo"], theta["lam"], R, len(levels), f=theta["f"],
+                    delta=theta.get("delta", 1.0))[0]
     tau, E, _ = trajectory_states(levels, cfg["e_max"])
     return (np.exp(lp[tau, E]) * np.arange(4)).sum(-1)
 

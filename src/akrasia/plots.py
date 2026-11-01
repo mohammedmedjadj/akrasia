@@ -311,3 +311,22 @@ def fig4_interim_v2(sims: pl.DataFrame, root) -> None:
     a2.legend(frameon=False, fontsize=7)
     fig.tight_layout()
     save(fig, "fig4_interim_deadlines", root)
+
+
+def fig3_ppc_v2(ppc: pl.DataFrame, root) -> None:
+    """Generative posterior predictive check (v2): observed vs simulated mean effort by τ, pooled
+    over modules (weighted by observed days)."""
+    fig, ax = plt.subplots(figsize=(5.8, 3.5))
+    g = ppc.with_columns(o=pl.col("observed") * pl.col("n_days"), p=pl.col("predicted") * pl.col("n_days"))
+    models = [m for m in ("EXP", "HYP", "QHN", "QHS", "URG") if m in ppc["model"].unique().to_list()]
+    obs = g.filter(pl.col("model") == models[0]).group_by("tau").agg(pl.col("o").sum() / pl.col("n_days").sum()).sort("tau")
+    ax.plot(-obs["tau"].to_numpy(), obs["o"].to_numpy(), color="black", lw=2.2, label="observed")
+    for j, m in enumerate(models):
+        p = g.filter(pl.col("model") == m).group_by("tau").agg(pl.col("p").sum() / pl.col("n_days").sum()).sort("tau")
+        ls, mk = STYLES[(j + 1) % len(STYLES)]
+        ax.plot(-p["tau"].to_numpy(), p["p"].to_numpy(), ls=ls, marker=mk, markevery=5, ms=3.5, lw=1.0,
+                color=GRAYS[(j + 1) % len(GRAYS)], label=f"{m} (simulated)")
+    ax.set_xlabel("Days relative to the deadline (0 = deadline day)")
+    ax.set_ylabel("Mean daily effort level (0–3)")
+    ax.legend(frameon=False, fontsize=7, ncol=2)
+    save(fig, "fig3_ppc", root)

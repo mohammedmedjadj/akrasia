@@ -60,8 +60,9 @@ if __name__ == "__main__":
                           module=m, bias=bias, priors=priors)
         fits = fits.with_columns(weekday_bias=pl.lit(use_bias))
         fits.write_parquet(out)
-        if args.variant == "main":
+        if args.variant in ("main", "urg"):
             np.savez_compressed(fdir / f"priors_{m}.npz", **priors)
+        if args.variant == "main":
             if bias is not None:
                 np.save(fdir / f"weekday_bias_{m}.npy", bias[:7])
         print(m, fits.height // len(models), "units", f"{time.time() - t0:.0f}s", flush=True)
@@ -69,6 +70,12 @@ if __name__ == "__main__":
         fits = pl.concat([pl.read_parquet(fdir / f"fits_{m}.parquet") for m in all_mods])
         fits.write_parquet(path(f"results/fits{suffix}.parquet"), compression="zstd")
         print(f"wrote results/fits{suffix}.parquet", fits.height)
+        if args.variant == "urg":            # add URG population weights to the demo/PPC priors
+            pri = dict(np.load(path("app/priors.npz"))) if path("app/priors.npz").exists() else {}
+            for m in all_mods:
+                with np.load(fdir / f"priors_{m}.npz") as z:
+                    pri.update({k: z[k] for k in z.files})
+            np.savez_compressed(path("app/priors.npz"), **pri)
         if args.variant == "main":
             pri = {}
             for m in all_mods:
