@@ -1,0 +1,25 @@
+# Parameter grids (CLAUDE.md §6.4). 25 × 20 × 12 = 6,000 θ per model. See DECISIONS.md D-018.
+models: [EXP, HYP, QHN, QHS]
+e_max: 105            # 3 · H_max
+t_max: 35             # policy tables indexed by τ = 0 … 34
+grid:
+  delta:  {kind: one_minus_geom, lo: 0.001, hi: 0.5, n: 24, include_one: true}   # EXP: δ ∈ [0.5, 1]
+  k:      {kind: geom, lo: 0.001, hi: 10.0, n: 25}                                # HYP
+  beta:   {kind: lin, lo: 0.2, hi: 1.0, n: 25}                                     # QHN, QHS
+  c:      {kind: geom, lo: 0.0001, hi: 0.3, n: 20}
+  lam:    {kind: geom, lo: 1.0, hi: 3000.0, n: 12}
+table_dtype: float32
+seed: 20261101
+recovery:
+  module: DDD          # κ and window lengths taken from this module (median κ among modules)
+  n_agents: 1000       # per model, parameter recovery
+  n_windows: 6         # median number of windows per student-presentation in OULAD
+  n_agents_model_recovery: 1000  # per generating model
+  target_r: 0.7
+# Identifiable region (DECISIONS.md D-020): defined on *recovered* (fitted) parameters from the
+# simulation study, before any real data is fitted. Discount parameters are only interpreted for
+# units whose fitted (c, λ) fall inside it.
+identifiable_region:
+  lam_min: 100.0
+  c_min: 0.001
+  c_max: 0.03

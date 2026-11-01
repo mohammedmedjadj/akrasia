@@ -88,4 +88,19 @@ schedules — is exploratory and will be labelled as such.
 
 ## Amendments
 
-(none)
+### A1 — 2026-11-01, after the simulation recovery study, before fitting any real data
+
+The recovery study (`results/recovery_params.json`, `results/recovery_models.json`) shows that the
+discount parameter is recoverable only when the fitted λ ≥ 100 and 0.001 ≤ fitted c ≤ 0.03
+("identifiable region", `configs/models.yaml`); EXP δ stays below the 0.7 target even there.
+Consequences, fixed before any real-data fit:
+
+1. **HV1–HV3** are tested on Zhang & Ma students whose fitted (c, λ) for the model in question lie
+   in the identifiable region. If fewer than 20 students qualify, the hypothesis is reported as
+   "not testable" and the all-student correlation is reported as exploratory.
+2. **H4a, H4c** (β-dependent) use agents inside the region for the β-quintile analyses; all agents
+   are shown as a sensitivity analysis. H4b does not use the δ value, only the EXP label.
+3. **H2** is tested as pre-registered on all students; because per-student model recovery is only
+   29 % (43 % inside the region), we add as secondary analyses (i) the same test restricted to
+   students inside the region of their winning model and (ii) the population-level held-out
+   log-likelihood totals per model.

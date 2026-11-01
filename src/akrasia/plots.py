@@ -55,3 +55,47 @@ def fig1b_clusters(centroids: np.ndarray, sizes: np.ndarray, names: list[str], r
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1.02)
     save(fig, "fig1b_trajectory_clusters", root)
+
+
+def fig_recovery(samples: pl.DataFrame, mr: dict, cfg: dict, root) -> None:
+    """Top: true vs recovered discount parameter per model (filled = inside identifiable region).
+    Bottom-right: model-recovery confusion matrix."""
+    from akrasia.agents import DISC_NAME, MODELS
+    from akrasia.recovery import transform
+
+    fig, axes = plt.subplots(1, 5, figsize=(12.5, 2.8))
+    for i, m in enumerate(MODELS):
+        ax = axes[i]
+        s = samples.filter(pl.col("model") == m)
+        name = DISC_NAME[m]
+        kind = cfg["grid"][name]["kind"]
+        t = transform(name, s["true_disc"].to_numpy(), kind)
+        r = transform(name, s["rec_disc"].to_numpy(), kind)
+        ins = s["inside_region"].to_numpy()
+        jitter = np.random.default_rng(0).normal(0, 0.01 * (r.max() - r.min() + 1e-9), r.size)
+        ax.scatter(t[~ins], r[~ins] + jitter[~ins], s=4, facecolors="none", edgecolors="0.6", lw=0.4, label="outside")
+        ax.scatter(t[ins], r[ins] + jitter[ins], s=4, color="0.1", label="inside region")
+        lo, hi = min(t.min(), r.min()), max(t.max(), r.max())
+        ax.plot([lo, hi], [lo, hi], color="0.5", lw=0.6, ls="--")
+        lab = {"log": f"log {name}", "log(1-delta)": "log(1 − δ)", "raw": name}[
+            {"geom": "log", "one_minus_geom": "log(1-delta)", "lin": "raw"}[kind]]
+        ax.set_title(m, fontsize=9)
+        ax.set_xlabel(f"true {lab}")
+        if i == 0:
+            ax.set_ylabel("recovered")
+            ax.legend(frameon=False, fontsize=6, loc="upper left")
+    ax = axes[4]
+    M = np.array(mr["rows_generating_cols_winning"], dtype=float)
+    P = M / M.sum(axis=1, keepdims=True)
+    ax.imshow(P, cmap="Greys", vmin=0, vmax=1)
+    for a in range(4):
+        for b in range(4):
+            ax.text(b, a, f"{P[a, b]:.2f}", ha="center", va="center", fontsize=7,
+                    color="white" if P[a, b] > 0.5 else "black")
+    ax.set_xticks(range(4), MODELS, fontsize=7)
+    ax.set_yticks(range(4), MODELS, fontsize=7)
+    ax.set_xlabel("winning model (held-out LL)")
+    ax.set_ylabel("generating model")
+    ax.set_title("Model recovery", fontsize=9)
+    fig.tight_layout()
+    save(fig, "recovery", root)

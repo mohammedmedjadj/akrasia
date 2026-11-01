@@ -1,0 +1,147 @@
+"""The four agents (CLAUDE.md §6): EXP, HYP, QHN (naive planners) and QHS (sophisticated β-δ).
+
+Everything is vectorised over a batch of n parameter vectors. The policy only depends on the number
+of days left τ (not on the window length H), so a policy array indexed by τ = 0 … T−1 serves every
+window with H ≤ T.
+
+Conventions
+-----------
+- State: τ (days left, τ = 0 is the deadline day) and cumulative effort E ∈ {0, …, E_max}.
+- Actions e ∈ {0, 1, 2, 3}; immediate cost c·e²; E' = min(E + e, E_max).
+- Reward R(E) received on the deadline day, right after the last action (not discounted relative
+  to that day's effort).
+- Choice: softmax with inverse temperature λ over today's action values Q(e).
+- Output arrays are indexed [n, τ, E, e].
+
+Discount parameter ("disc") per model: EXP δ, HYP k, QHN β, QHS β.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+MODELS = ("EXP", "HYP", "QHN", "QHS")
+DISC_NAME = {"EXP": "delta", "HYP": "k", "QHN": "beta", "QHS": "beta"}
+N_ACTIONS = 4
+ACTIONS = np.arange(N_ACTIONS)
+COST_SHAPE = ACTIONS.astype(np.float64) ** 2  # γ = 2
+
+
+def reward_saturating(E: np.ndarray, kappa: float) -> np.ndarray:
+    """R(E) = 1 − exp(−E / κ) (§6.1)."""
+    return 1.0 - np.exp(-np.asarray(E, dtype=np.float64) / kappa)
+
+
+def reward_step(E: np.ndarray, threshold: int) -> np.ndarray:
+    """R(E) = 1 if E ≥ threshold else 0 (Zhang & Ma environment, §7)."""
+    return (np.asarray(E) >= threshold).astype(np.float64)
+
+
+def next_index(e_max: int) -> np.ndarray:
+    """[E_max+1, 4] index of the next state."""
+    return np.minimum(np.arange(e_max + 1)[:, None] + ACTIONS[None, :], e_max)
+
+
+def _log_softmax(x: np.ndarray, axis: int = -1) -> np.ndarray:
+    m = x.max(axis=axis, keepdims=True)
+    z = x - m
+    return z - np.log(np.exp(z).sum(axis=axis, keepdims=True))
+
+
+def _as_batch(*arrays):
+    out = [np.atleast_1d(np.asarray(a, dtype=np.float64)) for a in arrays]
+    n = max(a.size for a in out)
+    return [np.broadcast_to(a, (n,)).copy() for a in out]
+
+
+def naive_q(model: str, disc, c, R: np.ndarray, T: int) -> np.ndarray:
+    """Today's action values Q[n, τ, E, e] of a naive planner (EXP, HYP or QHN), §6.2.
+
+    R: terminal reward on the grid E = 0 … E_max.
+    """
+    disc, c = _as_batch(disc, c)
+    n = disc.size
+    e_max = R.size - 1
+    nxt = next_index(e_max)
+    cost = c[:, None, None] * COST_SHAPE[None, None, :]          # [n, 1, 4]
+    Q = np.empty((n, T, e_max + 1, N_ACTIONS))
+    if model == "EXP":
+        # time-consistent: Q_τ = −c e² + δ F_{τ−1}(E+e), Q_0 = −c e² + R(E+e)
+        cont = np.broadcast_to(R[nxt], (n, e_max + 1, N_ACTIONS))
+        for tau in range(T):
+            q = -cost + (cont if tau == 0 else disc[:, None, None] * F[:, nxt])
+            Q[:, tau] = q
+            F = q.max(axis=-1)
+    elif model == "QHN":
+        # Q_τ = −c e² + β U_τ(E+e), U_0 = R, U_n = max_e[−c e² + U_{n−1}(E+e)]; β only for τ ≥ 1
+        U = np.broadcast_to(R, (n, e_max + 1)).copy()
+        for tau in range(T):
+            w = 1.0 if tau == 0 else disc[:, None, None]
+            Q[:, tau] = -cost + w * U[:, nxt]
+            U = (-cost + U[:, nxt]).max(axis=-1)
+    elif model == "HYP":
+        # re-plan for every τ: D(s) = 1 / (1 + k s), s = 0 … τ
+        for tau in range(T):
+            V = (1.0 / (1.0 + disc * tau))[:, None] * R[None, :]          # V_{τ+1}
+            for s in range(tau, 0, -1):
+                D = (1.0 / (1.0 + disc * s))[:, None, None]
+                V = (-D * cost + V[:, nxt]).max(axis=-1)
+            Q[:, tau] = -cost + V[:, nxt]
+    else:
+        raise ValueError(f"not a naive model: {model}")
+    return Q
+
+
+def log_policy(model: str, disc, c, lam, R: np.ndarray, T: int, dtype=np.float32) -> np.ndarray:
+    """log π(e | τ, E) as [n, T, E_max+1, 4] for a batch of parameters (disc, c, λ)."""
+    disc, c, lam = _as_batch(disc, c, lam)
+    if model == "QHS":
+        return _qhs_log_policy(disc, c, lam, R, T).astype(dtype)
+    Q = naive_q(model, disc, c, R, T)
+    return _log_softmax(lam[:, None, None, None] * Q).astype(dtype)
+
+
+def _qhs_log_policy(beta, c, lam, R, T):
+    """Sophisticated β-δ (δ = 1), §6.3."""
+    n = beta.size
+    e_max = R.size - 1
+    nxt = next_index(e_max)
+    cost = c[:, None, None] * COST_SHAPE[None, None, :]
+    out = np.empty((n, T, e_max + 1, N_ACTIONS))
+    W = None
+    for tau in range(T):
+        cont = np.broadcast_to(R[nxt], (n, e_max + 1, N_ACTIONS)) if tau == 0 else W[:, nxt]
+        b = 1.0 if tau == 0 else beta[:, None, None]
+        Q = -cost + b * cont
+        lp = _log_softmax(lam[:, None, None] * Q)
+        out[:, tau] = lp
+        W = (np.exp(lp) * (-cost + cont)).sum(axis=-1)      # long-run value, δ = 1
+    return out
+
+
+def simulate(logpi: np.ndarray, H: np.ndarray, rng: np.random.Generator, e_max: int | None = None):
+    """Simulate one window per row.
+
+    logpi: [n, T, E+1, 4] (one policy per row) ; H: [n] window lengths (≤ T).
+    Returns actions [n, max(H)] in chronological order (−1 padding after the window ends is NOT
+    used: rows are left-aligned, entries beyond H are −1).
+    """
+    n, T, n_e, _ = logpi.shape
+    e_max = n_e - 1 if e_max is None else e_max
+    H = np.asarray(H)
+    Hm = int(H.max())
+    acts = np.full((n, Hm), -1, dtype=np.int8)
+    E = np.zeros(n, dtype=np.int64)
+    rows = np.arange(n)
+    cum = np.cumsum(np.exp(logpi.astype(np.float64)), axis=-1)
+    for d in range(Hm):
+        tau = H - 1 - d
+        active = tau >= 0
+        if not active.any():
+            break
+        r = rows[active]
+        u = rng.random(r.size)[:, None]
+        a = (u > cum[r, tau[active], E[active]]).sum(axis=-1)
+        a = np.minimum(a, N_ACTIONS - 1)
+        acts[r, d] = a
+        E[active] = np.minimum(E[active] + a, e_max)
+    return acts

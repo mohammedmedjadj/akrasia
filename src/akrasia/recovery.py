@@ -1,0 +1,118 @@
+"""Parameter recovery and model recovery (CLAUDE.md §6.5)."""
+from __future__ import annotations
+
+import numpy as np
+
+from akrasia.agents import DISC_NAME, MODELS, log_policy, reward_saturating, simulate
+from akrasia.fit import count_matrix, grid_mle, loglik
+from akrasia.policy_tables import grid, table
+
+
+def transform(name: str, v: np.ndarray, kind: str) -> np.ndarray:
+    """Scale on which a parameter is sampled and correlated (log for geometric axes)."""
+    if kind == "geom":
+        return np.log(v)
+    if kind == "one_minus_geom":
+        return np.log(np.maximum(1.0 - v, 1e-6))
+    return v
+
+
+def sample_interior(model: str, cfg: dict, n: int, rng: np.random.Generator) -> dict[str, np.ndarray]:
+    """Continuous θ drawn uniformly (on the sampling scale) between the 2nd and 2nd-to-last grid values."""
+    from akrasia.policy_tables import axis_values
+    out = {}
+    for key, name in (("disc", DISC_NAME[model]), ("c", "c"), ("lam", "lam")):
+        spec = cfg["grid"][name]
+        ax = axis_values(spec)
+        if spec["kind"] == "one_minus_geom":
+            ax = ax[ax < 1.0]
+            lo, hi = np.log(1 - ax[-2]), np.log(1 - ax[1])
+            out[key] = 1.0 - np.exp(rng.uniform(lo, hi, n))
+        elif spec["kind"] == "geom":
+            out[key] = np.exp(rng.uniform(np.log(ax[1]), np.log(ax[-2]), n))
+        else:
+            out[key] = rng.uniform(ax[1], ax[-2], n)
+    return out
+
+
+def simulate_agents(model: str, theta: dict, kappa: float, H_pool: np.ndarray, n_windows: int,
+                    cfg: dict, rng: np.random.Generator) -> list[list[list[int]]]:
+    """Simulated effort sequences: [agent][window] -> chronological list of actions."""
+    R = reward_saturating(np.arange(cfg["e_max"] + 1), kappa)
+    n = theta["disc"].size
+    lp = log_policy(model, theta["disc"], theta["c"], theta["lam"], R, cfg["t_max"])
+    out = [[None] * n_windows for _ in range(n)]
+    for w in range(n_windows):
+        H = rng.choice(H_pool, size=n)
+        acts = simulate(lp, H, rng)
+        for i in range(n):
+            out[i][w] = acts[i, : H[i]].tolist()
+    return out
+
+
+def _counts(seqs_by_agent, windows, cfg):
+    ids, seqs = [], []
+    for i, ws in enumerate(seqs_by_agent):
+        for w in windows:
+            ids.append(i)
+            seqs.append(ws[w])
+    return count_matrix(np.array(ids), seqs, len(seqs_by_agent), cfg["t_max"], cfg["e_max"])
+
+
+def parameter_recovery(model: str, tab: np.ndarray, gr: dict, kappa: float, H_pool, cfg: dict,
+                       n_agents: int, n_windows: int, rng) -> dict:
+    theta = sample_interior(model, cfg, n_agents, rng)
+    seqs = simulate_agents(model, theta, kappa, H_pool, n_windows, cfg, rng)
+    N = _counts(seqs, range(n_windows), cfg)
+    best, _ = grid_mle(loglik(N, tab))
+    res = {"model": model, "n_agents": n_agents, "n_windows": n_windows, "params": {}}
+    for key, name in (("disc", DISC_NAME[model]), ("c", "c"), ("lam", "lam")):
+        kind = cfg["grid"][name]["kind"]
+        t = transform(name, theta[key], kind)
+        r = transform(name, gr[key][best], kind)
+        res["params"][name] = {
+            "pearson_r_sampling_scale": float(np.corrcoef(t, r)[0, 1]),
+            "pearson_r_raw": float(np.corrcoef(theta[key], gr[key][best])[0, 1]),
+            "spearman_rho": float(_spearman(theta[key], gr[key][best])),
+            "scale": {"geom": "log", "one_minus_geom": "log(1-delta)", "lin": "raw"}[kind],
+        }
+    res["true"] = {k: theta[k].tolist() for k in ("disc", "c", "lam")}
+    res["recovered"] = {k: gr[k][best].tolist() for k in ("disc", "c", "lam")}
+    return res
+
+
+def _spearman(a, b):
+    from scipy.stats import spearmanr
+    return spearmanr(a, b).statistic
+
+
+def model_recovery(tables: dict, grids: dict, kappa: float, H_pool, cfg: dict, n_agents: int,
+                   n_windows: int, rng) -> dict:
+    """Simulate from each model, fit all four on odd windows, pick the winner by held-out LL."""
+    fit_w = list(range(0, n_windows, 2))
+    test_w = list(range(1, n_windows, 2))
+    confusion = np.zeros((len(MODELS), len(MODELS)), dtype=int)
+    confusion_in = np.zeros_like(confusion)
+    reg = cfg.get("identifiable_region")
+    for i, gen in enumerate(MODELS):
+        theta = sample_interior(gen, cfg, n_agents, rng)
+        seqs = simulate_agents(gen, theta, kappa, H_pool, n_windows, cfg, rng)
+        Nf, Nt = _counts(seqs, fit_w, cfg), _counts(seqs, test_w, cfg)
+        test_ll = np.empty((n_agents, len(MODELS)))
+        for j, m in enumerate(MODELS):
+            best, _ = grid_mle(loglik(Nf, tables[m]))
+            flat = tables[m].reshape(tables[m].shape[0], -1)
+            # held-out LL at the fitted θ, unit by unit
+            test_ll[:, j] = np.asarray([Nt[u].dot(flat[best[u]].astype(np.float64))[0] for u in range(n_agents)])
+        winners = test_ll.argmax(axis=1)
+        confusion[i] = np.bincount(winners, minlength=len(MODELS))
+        if reg:
+            inside = (theta["lam"] >= reg["lam_min"]) & (theta["c"] >= reg["c_min"]) & (theta["c"] <= reg["c_max"])
+            confusion_in[i] = np.bincount(winners[inside], minlength=len(MODELS))
+    return {"models": list(MODELS), "rows_generating_cols_winning": confusion.tolist(),
+            "n_agents_per_model": n_agents, "n_windows": n_windows, "fit_windows": fit_w,
+            "test_windows": test_w,
+            "share_correct": (np.trace(confusion) / confusion.sum()).item(),
+            "inside_region_true_params": {
+                "rows_generating_cols_winning": confusion_in.tolist(),
+                "share_correct": (np.trace(confusion_in) / max(confusion_in.sum(), 1)).item()}}

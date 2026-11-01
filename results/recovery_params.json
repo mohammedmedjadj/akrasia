@@ -1,0 +1,155 @@
+{
+  "module": "DDD",
+  "kappa": 13.0,
+  "models": {
+    "EXP": {
+      "model": "EXP",
+      "n_agents": 1000,
+      "n_windows": 6,
+      "params": {
+        "delta": {
+          "pearson_r_sampling_scale": 0.2979271791638924,
+          "pearson_r_raw": 0.3223858715730161,
+          "spearman_rho": 0.3824530761150008,
+          "scale": "log(1-delta)"
+        },
+        "c": {
+          "pearson_r_sampling_scale": 0.8735508199828541,
+          "pearson_r_raw": 0.8082245559665621,
+          "spearman_rho": 0.880685091174181,
+          "scale": "log"
+        },
+        "lam": {
+          "pearson_r_sampling_scale": 0.7758058731724141,
+          "pearson_r_raw": 0.7554050798255988,
+          "spearman_rho": 0.8183748646643969,
+          "scale": "log"
+        }
+      },
+      "identifiable_region": {
+        "share_inside": 0.203,
+        "n_inside": 203,
+        "pearson_r_disc_inside": 0.6686513752065478,
+        "pearson_r_disc_outside": 0.24147313213719088
+      }
+    },
+    "HYP": {
+      "model": "HYP",
+      "n_agents": 1000,
+      "n_windows": 6,
+      "params": {
+        "k": {
+          "pearson_r_sampling_scale": 0.4114321125154281,
+          "pearson_r_raw": 0.28208691329534424,
+          "spearman_rho": 0.4082208833486463,
+          "scale": "log"
+        },
+        "c": {
+          "pearson_r_sampling_scale": 0.8537731685172766,
+          "pearson_r_raw": 0.7909228419940042,
+          "spearman_rho": 0.857965743856105,
+          "scale": "log"
+        },
+        "lam": {
+          "pearson_r_sampling_scale": 0.7515921425222069,
+          "pearson_r_raw": 0.6853088539786013,
+          "spearman_rho": 0.7889360568425411,
+          "scale": "log"
+        }
+      },
+      "identifiable_region": {
+        "share_inside": 0.174,
+        "n_inside": 174,
+        "pearson_r_disc_inside": 0.9172143480060939,
+        "pearson_r_disc_outside": 0.3400553140862588
+      }
+    },
+    "QHN": {
+      "model": "QHN",
+      "n_agents": 1000,
+      "n_windows": 6,
+      "params": {
+        "beta": {
+          "pearson_r_sampling_scale": 0.2682067850829078,
+          "pearson_r_raw": 0.2682067850829078,
+          "spearman_rho": 0.2495423942771016,
+          "scale": "raw"
+        },
+        "c": {
+          "pearson_r_sampling_scale": 0.8779567615080445,
+          "pearson_r_raw": 0.7521066047337615,
+          "spearman_rho": 0.882399900474339,
+          "scale": "log"
+        },
+        "lam": {
+          "pearson_r_sampling_scale": 0.7586789702552541,
+          "pearson_r_raw": 0.737731927640787,
+          "spearman_rho": 0.7963570751456623,
+          "scale": "log"
+        }
+      },
+      "identifiable_region": {
+        "share_inside": 0.175,
+        "n_inside": 175,
+        "pearson_r_disc_inside": 0.792073188744283,
+        "pearson_r_disc_outside": 0.19864711999225396
+      }
+    },
+    "QHS": {
+      "model": "QHS",
+      "n_agents": 1000,
+      "n_windows": 6,
+      "params": {
+        "beta": {
+          "pearson_r_sampling_scale": 0.29765068525675364,
+          "pearson_r_raw": 0.29765068525675364,
+          "spearman_rho": 0.28191728614885403,
+          "scale": "raw"
+        },
+        "c": {
+          "pearson_r_sampling_scale": 0.8643447478576114,
+          "pearson_r_raw": 0.78137606354009,
+          "spearman_rho": 0.8679775846552835,
+          "scale": "log"
+        },
+        "lam": {
+          "pearson_r_sampling_scale": 0.7593511156107664,
+          "pearson_r_raw": 0.7138308546069865,
+          "spearman_rho": 0.7934202019994279,
+          "scale": "log"
+        }
+      },
+      "identifiable_region": {
+        "share_inside": 0.162,
+        "n_inside": 162,
+        "pearson_r_disc_inside": 0.7751749068241681,
+        "pearson_r_disc_outside": 0.23224755059575347
+      }
+    }
+  },
+  "target_r": 0.7,
+  "passed_full_grid": {
+    "EXP": {
+      "delta": false,
+      "c": true
+    },
+    "HYP": {
+      "k": false,
+      "c": true
+    },
+    "QHN": {
+      "beta": false,
+      "c": true
+    },
+    "QHS": {
+      "beta": false,
+      "c": true
+    }
+  },
+  "passed_disc_inside_identifiable_region": {
+    "EXP": false,
+    "HYP": true,
+    "QHN": true,
+    "QHS": true
+  }
+}

@@ -18,10 +18,13 @@ zm_data:         ## download Zhang & Ma (2024) OSF data + reproduce n = 84
 features:        ## build effort trajectories
 	$(PY) scripts/03_trajectories.py
 
+recovery:        ## parameter + model recovery (§6.5)
+	$(PY) scripts/06_recovery.py
+
 exp1:            ## Experiment 1 figures and numbers
 	$(PY) scripts/04_exp1.py
 
-recovery fit compare predict simulate validate paper app:
+fit compare predict simulate validate paper app:
 	@echo "target '$@' not implemented yet (see PROGRESS.md)"; exit 1
 
 test:

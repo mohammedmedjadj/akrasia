@@ -69,3 +69,28 @@ Format: `D-NNN (date) — decision. Reason.`
   109: we keep all 110 (H = 110 in the validation environment unless Day 4 shows a reason not to).
 - **D-017 (2026-11-01) — Raw Zhang & Ma files and the per-student parsed table stay in
   `data/raw/zhang_ma/` (gitignored)**; only aggregate numbers go to `results/zm_sample.json`.
+
+## Agents, tables, recovery (Day 2)
+
+- **D-018 (2026-11-01) — Parameter grids** (`configs/models.yaml`): δ ∈ {1 − geomspace(0.5, 0.001, 24)} ∪ {1}
+  (EXP); k ∈ geomspace(0.001, 10, 25) (HYP); β ∈ linspace(0.2, 1, 25) (QHN, QHS);
+  c ∈ geomspace(1e-4, 0.3, 20); λ ∈ geomspace(1, 3000, 12). Ranges chosen so that the marginal
+  reward of one effort level (≈ 1/κ ≈ 0.05–0.17) spans "work is free" to "never worth working",
+  and λ spans "random" to "nearly deterministic". 6,000 θ per model as in §6.4.
+- **D-019 (2026-11-01) — Policy tables are indexed by τ (days left) only**, not by window length:
+  all four agents look only forward from today, so one table τ = 0…34 serves every window
+  (H ≤ 35). Tables are 356 MB per model × module in float32 and are recomputed on the fly (≈ 5 s)
+  instead of being stored. No local L-BFGS refinement in v1 (grid MLE only).
+- **D-020 (2026-11-01) — Recovery result and "identifiable region".** Over the full grid, c and λ
+  are recovered (r = 0.75–0.88, log scale) but the discount parameter is NOT (r = 0.27–0.41): when
+  choices are nearly random (small λ) or effort is nearly free / never worth it (extreme c), the
+  discount leaves no trace in behaviour. Inside the region fitted λ ≥ 100 and
+  0.001 ≤ fitted c ≤ 0.03 (chosen from the simulation study only, before fitting real data;
+  ≈ 17–20 % of the sampled prior) the discount is recovered: HYP r = 0.92, QHN 0.79, QHS 0.78,
+  EXP 0.67 (just below the 0.7 target → EXP δ is treated as not recoverable). Decision:
+  discount parameters are interpreted only for units inside this region; the share of real
+  units inside is reported. See prereg amendment A1.
+- **D-021 (2026-11-01) — Model recovery is weak**: 29 % correct overall (chance 25 %), 43 % for
+  agents inside the identifiable region (diagonal is the plurality in every row). Per-student
+  "best model" labels are therefore noisy; population-level held-out log-likelihood is reported
+  next to the per-student shares, and the confusion matrix is reported as is.
