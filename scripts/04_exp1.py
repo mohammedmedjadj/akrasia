@@ -62,4 +62,11 @@ if __name__ == "__main__":
     print("silhouette", scores, "k =", k)
     for j in range(k):
         print(names[j], sizes[j], np.round(centroids[j], 2))
+    sub = traj.filter(pl.col("submitted"))["submission_rel_deadline"]
+    save_json({"n_submitted": int(sub.len()), "share_not_submitted": float(1 - traj["submitted"].mean()),
+               "share_submitted_before_deadline_day": float((sub < 0).mean()),
+               "share_submitted_on_deadline_day": float((sub == 0).mean()),
+               "share_submitted_late": float((sub > 0).mean()),
+               "share_submitted_day_before": float((sub == -1).mean()),
+               "median_days_relative_to_deadline": float(sub.median())}, "results/exp1_submission_timing.json")
     print(f"done in {time.time() - t0:.0f}s")
