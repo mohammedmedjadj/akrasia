@@ -44,3 +44,15 @@ Format: `D-NNN (date) — decision. Reason.`
   §5.1).
 - **D-012 (2026-11-01) — Processed parquet committed?** `data/processed/trajectories.parquet` is
   ~5 MB (< 50 MB, §1.4), so it is committed, with the CC BY 4.0 attribution in README.
+
+## Experiment 1
+
+- **D-013 (2026-11-01) — Trajectory clustering.** Curves = cumulative effort / total effort sampled
+  at 20 relative-time points (windows have different lengths H, so time is normalised to [0, 1]).
+  Pairs with zero total effort (22,353) cannot be normalised and are excluded from clustering
+  (reported). Silhouette on a 20,000-pair sample picked **k = 2** (0.39; k = 3: 0.33). Names given
+  after inspecting the centroids: **"steady"** (64 %, close to the uniform diagonal, slightly
+  front-loaded) and **"late rush"** (36 %, ~48 % of the window's effort in its last 15 %).
+- **D-014 (2026-11-01) — 95 % CI in Figure 1** = mean ± 1.96 SE over (student, window) pairs. Pairs
+  of the same student are not independent, so these CIs are slightly too narrow; acceptable for a
+  descriptive figure, to be replaced by a student-cluster bootstrap in the paper version.

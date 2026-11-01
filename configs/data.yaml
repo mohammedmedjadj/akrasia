@@ -29,3 +29,8 @@ experiment1:
   kmeans_k_range: [2, 6]
   kmeans_sample: 20000         # silhouette computed on a random sample of this size (speed)
   seed: 20261101
+  # Named after inspecting the k=2 centroids on 2026-11-01 (DECISIONS.md D-013).
+  # Keys: k<k>_c<j>, clusters ordered by cumulative share at mid-window (descending).
+  cluster_names:
+    k2_c0: steady
+    k2_c1: late rush
