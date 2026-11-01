@@ -26,8 +26,19 @@ def units_for_module(traj: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
     return t, units
 
 
-def fit_module(traj: pl.DataFrame, kappa: float, cfg: dict, models=MODELS, cache_dir=None, module="") -> pl.DataFrame:
-    """Fit all models for one module. Returns one row per (unit, model)."""
+def fit_module(traj: pl.DataFrame, kappa: float, cfg: dict, models=MODELS, cache_dir=None, module="",
+               bias=None, eb: bool = True, priors: dict | None = None) -> pl.DataFrame:
+    """Fit all models for one module. Returns one row per (unit, model).
+
+    Grid MLE (fit windows → held-out test windows; full data) and, if ``eb``, the empirical-Bayes
+    hierarchical model (v2 primary): population distribution on the grid estimated by EM on fit
+    windows → posterior predictive held-out log-likelihood; and on all windows → posterior means.
+    ``priors`` (dict) receives the full-data population weights per model (for the demo).
+    """
+    from akrasia.hierarchical import npmle, posterior, posterior_predictive_ll
+    from akrasia.policy_tables import param_name
+    from akrasia.recovery import transform
+
     t, units = units_for_module(traj)
     n_units = units.height
     T, e_max = cfg["t_max"], cfg["e_max"]
@@ -36,29 +47,50 @@ def fit_module(traj: pl.DataFrame, kappa: float, cfg: dict, models=MODELS, cache
         sub = t.filter(pl.col("split") == s)
         split[s] = count_matrix(sub["unit"].to_numpy(), sub["effort"].to_list(), n_units, T, e_max)
     days_fit, days_test = n_days(split["fit"]), n_days(split["test"])
+    idx = np.arange(n_units)
     rows = []
     for m in models:
-        tab, gr = table(m, kappa, cfg)
+        tab, gr = table(m, kappa, cfg, bias=bias)
         ll_fit = loglik(split["fit"], tab)
         ll_test = loglik(split["test"], tab)
         del tab
         best_fit, llf = grid_mle(ll_fit)
-        held = ll_test[np.arange(n_units), best_fit]
+        held = ll_test[idx, best_fit]
+        cols = {}
+        if eb:
+            pi_fit, _ = npmle(ll_fit)
+            cols["eb_ll_test"] = posterior_predictive_ll(ll_fit, ll_test, pi_fit)
         ll_full = ll_fit + ll_test
+        del ll_fit, ll_test
         best_full, llfull = grid_mle(ll_full)
+        if eb:
+            pi, _ = npmle(ll_full)
+            post = posterior(ll_full, pi)
+            kind = cfg["grid"][param_name(m, "disc")]["kind"]
+            cols.update(
+                eb_disc=post @ gr["disc"],
+                eb_disc_sd=np.sqrt(np.maximum(post @ gr["disc"] ** 2 - (post @ gr["disc"]) ** 2, 0)),
+                eb_disc_tr=post @ transform(gr["disc"], kind),
+                eb_f=post @ gr["f"], eb_log_f=post @ np.log(gr["f"] + 1e-3),
+                eb_delta=post @ gr["delta"], eb_log_lam=post @ np.log(gr["lam"]),
+                eb_map_theta=post.argmax(1))
+            if priors is not None:
+                priors[f"{module}_{m}"] = pi.astype(np.float32)
+            del post
         if cache_dir is not None:
             np.save(cache_dir / f"ll_full_{module}_{m}.npy", ll_full.astype(np.float32))
-        del ll_fit, ll_test, ll_full
+        del ll_full
         df = units.with_columns(
             model=pl.lit(m),
             disc_name=pl.lit(DISC_NAME[m]),
             kappa=pl.lit(kappa),
             days_fit=days_fit, days_test=days_test,
             fit_theta=best_fit, fit_disc=gr["disc"][best_fit], fit_c=gr["c"][best_fit],
-            fit_f=gr["f"][best_fit], fit_lam=gr["lam"][best_fit],
+            fit_f=gr["f"][best_fit], fit_delta=gr["delta"][best_fit], fit_lam=gr["lam"][best_fit],
             ll_fit=llf, ll_test=held,
             full_theta=best_full, full_disc=gr["disc"][best_full], full_c=gr["c"][best_full],
-            full_f=gr["f"][best_full], full_lam=gr["lam"][best_full], ll_full=llfull,
+            full_f=gr["f"][best_full], full_delta=gr["delta"][best_full], full_lam=gr["lam"][best_full],
+            ll_full=llfull, **cols,
         )
         rows.append(df)
     return pl.concat(rows)

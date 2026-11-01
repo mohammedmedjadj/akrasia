@@ -1,24 +1,46 @@
-"""Step 7: fit the four agents to every student-presentation (CLAUDE.md §6.6).
+"""Step 7: fit the agents to every student-presentation (CLAUDE.md §6.6; model v2, prereg A4).
 
-Resumable: one parquet per module in data/cache/fits/ (skipped if present). Full-data
-log-likelihood matrices are cached in data/cache/ll/ for the hierarchical model and the demo.
-Final output: results/fits.parquet (one row per unit × model; parameters + log-likelihoods).
+Variants (pre-registered ablations, A4):
+  main    — v2: all four agents, weekday bias, grid MLE + empirical Bayes (primary)
+  nobias  — same without the weekday bias (H6)
+  delta1  — QHN and QHS with δ fixed at 1, with the weekday bias (H7)
 
-Usage: python scripts/07_fit.py [MODULE ...]
+Resumable: one parquet per module in data/cache/fits_<variant>/. Outputs results/fits.parquet
+(main) or results/fits_<variant>.parquet; main also writes app/priors.npz and caches full-data
+log-likelihood matrices in data/cache/ll/ (for the NumPyro hierarchical model).
+
+Usage: python scripts/07_fit.py [--variant main|nobias|delta1] [MODULE ...]
 """
-import sys
+import argparse
+import copy
 import time
 
+import numpy as np
 import polars as pl
 
-from akrasia.compare import fit_module
+from akrasia.compare import fit_module, units_for_module
 from akrasia.config import load_config, path
+from akrasia.weekday import weekday_bias
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--variant", default="main", choices=["main", "nobias", "delta1"])
+    ap.add_argument("modules", nargs="*")
+    args = ap.parse_args()
     cfg = load_config("models")
+    models = cfg["models"]
+    use_bias = cfg.get("weekday_bias", False)
+    if args.variant == "nobias":
+        use_bias = False
+    if args.variant == "delta1":
+        cfg = copy.deepcopy(cfg)
+        cfg["grid"].pop("qh_delta")
+        models = ["QHN", "QHS"]
     traj = pl.read_parquet(path("data/processed/trajectories.parquet"))
-    modules = sys.argv[1:] or sorted(traj["code_module"].unique().to_list())
-    fdir, ldir = path("data/cache/fits"), path("data/cache/ll")
+    all_mods = sorted(traj["code_module"].unique().to_list())
+    modules = args.modules or all_mods
+    suffix = "" if args.variant == "main" else f"_{args.variant}"
+    fdir, ldir = path(f"data/cache/fits{suffix}"), path("data/cache/ll")
     fdir.mkdir(parents=True, exist_ok=True)
     ldir.mkdir(parents=True, exist_ok=True)
     for m in modules:
@@ -29,11 +51,29 @@ if __name__ == "__main__":
         t0 = time.time()
         sub = traj.filter(pl.col("code_module") == m)
         kappa = float(sub["total_effort"].median())
-        fits = fit_module(sub, kappa, cfg, cache_dir=ldir, module=m)
+        bias = weekday_bias(units_for_module(sub)[0], cfg["t_max"]) if use_bias else None
+        priors = {}
+        fits = fit_module(sub, kappa, cfg, models=models, cache_dir=ldir if args.variant == "main" else None,
+                          module=m, bias=bias, priors=priors)
+        fits = fits.with_columns(weekday_bias=pl.lit(use_bias))
         fits.write_parquet(out)
-        print(m, fits.height // 4, "units", f"{time.time() - t0:.0f}s", flush=True)
-    all_mods = sorted(traj["code_module"].unique().to_list())
+        if args.variant == "main":
+            np.savez_compressed(fdir / f"priors_{m}.npz", **priors)
+            if bias is not None:
+                np.save(fdir / f"weekday_bias_{m}.npy", bias[:7])
+        print(m, fits.height // len(models), "units", f"{time.time() - t0:.0f}s", flush=True)
     if all((fdir / f"fits_{m}.parquet").exists() for m in all_mods):
         fits = pl.concat([pl.read_parquet(fdir / f"fits_{m}.parquet") for m in all_mods])
-        fits.write_parquet(path("results/fits.parquet"), compression="zstd")
-        print("wrote results/fits.parquet", fits.height)
+        fits.write_parquet(path(f"results/fits{suffix}.parquet"), compression="zstd")
+        print(f"wrote results/fits{suffix}.parquet", fits.height)
+        if args.variant == "main":
+            pri = {}
+            for m in all_mods:
+                with np.load(fdir / f"priors_{m}.npz") as z:
+                    pri.update({k: z[k] for k in z.files})
+            path("app").mkdir(exist_ok=True)
+            np.savez_compressed(path("app/priors.npz"), **pri)
+            wb = {m: np.load(fdir / f"weekday_bias_{m}.npy").tolist() for m in all_mods
+                  if (fdir / f"weekday_bias_{m}.npy").exists()}
+            import json
+            path("results/weekday_bias.json").write_text(json.dumps(wb, indent=1) + "\n")

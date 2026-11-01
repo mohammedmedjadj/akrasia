@@ -1,16 +1,20 @@
-# Parameter grids (CLAUDE.md §6.4) — v4 (DECISIONS.md D-022, D-023, D-024: ranges widened).
-# Free parameters per model: discount (δ, k or β), f (fixed cost of starting work) and λ.
-# The quadratic cost c is FIXED (like κ): 25 × 16 × 16 = 6,400 θ per model.
+# Parameter grids (CLAUDE.md §6.4) — model v2 (DECISIONS.md D-038–D-040, prereg A4).
+# v1 grid (v4 of the first version) archived in results/v1/models_v1.yaml.
+# EXP: δ × f × λ = 25 × 12 × 12 = 3,600 θ; HYP: k × f × λ = 3,600 θ;
+# QHN/QHS: β × qh_delta × f × λ = 16 × 8 × 12 × 12 = 18,432 θ. c is fixed.
 models: [EXP, HYP, QHN, QHS]
+version: v2
 e_max: 105            # 3 · H_max
 t_max: 35             # policy tables indexed by τ = 0 … 34
+weekday_bias: true    # module-level weekday logit bias for working (src/akrasia/weekday.py)
 grid:
-  delta:  {kind: one_minus_geom, lo: 0.001, hi: 0.9, n: 24, include_one: true}   # EXP: δ ∈ [0.1, 1]
-  k:      {kind: geom, lo: 0.001, hi: 100.0, n: 25}                               # HYP
-  beta:   {kind: lin, lo: 0.04, hi: 1.0, n: 25}                                    # QHN, QHS
-  c:      {kind: lin, lo: 0.003, hi: 0.003, n: 1}                                  # fixed quadratic cost
-  f:      {kind: geom, lo: 0.001, hi: 3.0, n: 15, include_zero: true}             # fixed start cost
-  lam:    {kind: geom, lo: 3.0, hi: 3000.0, n: 16}
+  delta:    {kind: one_minus_geom, lo: 0.001, hi: 0.9, n: 24, include_one: true}  # EXP: δ ∈ [0.1, 1]
+  k:        {kind: geom, lo: 0.001, hi: 100.0, n: 25}                              # HYP
+  beta:     {kind: lin, lo: 0.04, hi: 1.0, n: 16}                                   # QHN, QHS
+  qh_delta: {kind: one_minus_geom, lo: 0.01, hi: 0.5, n: 7, include_one: true}    # QHN, QHS: δ ∈ [0.5, 1]
+  c:        {kind: lin, lo: 0.003, hi: 0.003, n: 1}                                 # fixed quadratic cost
+  f:        {kind: geom, lo: 0.001, hi: 3.0, n: 11, include_zero: true}            # fixed start cost
+  lam:      {kind: geom, lo: 3.0, hi: 3000.0, n: 12}
 table_dtype: float32
 seed: 20261101
 recovery:

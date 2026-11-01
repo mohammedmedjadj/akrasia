@@ -180,3 +180,19 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-036 (2026-11-01, Mohammed)** — Author: Mohammed Reda Medjadj (family name Medjadj).
 - **D-037 (2026-11-01, Mohammed)** — The first-version results will NOT be published. The model must
   be substantially improved first; the paper stays a working draft until then.
+
+## Model v2 (prereg A4–A5)
+
+- **D-038 (2026-11-01) — Weekday bias.** 124/125 windows end on the same weekday within their
+  presentation, so the weekday is τ mod 7. A module-level logit bias for working, b(τ mod 7), is
+  estimated from fitting windows on days τ ≥ 7 (`src/akrasia/weekday.py`) and added to every
+  agent's choice logits. Naive planners do not anticipate it; QHS anticipates it through its model
+  of future selves. Amplitude ≈ ±0.3 logits (two or three low days per week).
+- **D-039 (2026-11-01) — Free δ in the β-δ agents.** D(0) = 1, D(s ≥ 1) = β δ^s with δ on an
+  8-value grid in [0.5, 1]; QHN(β = 1, δ) equals EXP(δ) exactly (test). Grids: EXP/HYP 3,600 θ,
+  QHN/QHS 18,432 θ (`configs/models.yaml`).
+- **D-040 (2026-11-01) — Empirical Bayes is the primary estimator** (v2), computed in the same
+  pass as the grid MLE (`compare.fit_module`).
+- **D-041 (2026-11-01) — Inference moved to the population level** after the v2 recovery study
+  (prereg A5): per-student discount parameters and per-student model labels are not recoverable
+  from 6 windows of ≤ 35 days with 4 effort levels; population-level model comparison is.

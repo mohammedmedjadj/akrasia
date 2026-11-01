@@ -76,11 +76,18 @@ def in_region(c, lam, f, reg: dict) -> np.ndarray:
 
 
 def parameter_recovery(model: str, tab: np.ndarray, gr: dict, kappa: float, H_pool, cfg: dict,
-                       n_agents: int, n_windows: int, rng) -> dict:
+                       n_agents: int, n_windows: int, rng, bias=None) -> dict:
+    """Simulate agents, refit by grid MLE and by empirical Bayes (posterior means on the sampling
+    scale, population distribution estimated by EM on the simulated population)."""
+    from akrasia.hierarchical import npmle, posterior
+
     theta = sample_interior(model, cfg, n_agents, rng)
-    seqs = simulate_agents(model, theta, kappa, H_pool, n_windows, cfg, rng)
+    seqs = simulate_agents(model, theta, kappa, H_pool, n_windows, cfg, rng, bias=bias)
     N = counts_for(seqs, range(n_windows), cfg)
-    best, _ = grid_mle(loglik(N, tab))
+    ll = loglik(N, tab)
+    best, _ = grid_mle(ll)
+    pi, _ = npmle(ll)
+    post = posterior(ll, pi)
     res = {"model": model, "n_agents": n_agents, "n_windows": n_windows, "params": {}}
     for key in PARAMS:
         name = param_name(model, key)
@@ -88,36 +95,54 @@ def parameter_recovery(model: str, tab: np.ndarray, gr: dict, kappa: float, H_po
         if np.ptp(t) == 0:                     # fixed parameter: nothing to recover
             continue
         kind = cfg["grid"][name]["kind"]
+        eb = post @ transform(gr[key], kind)
         res["params"][name] = {
             "pearson_r_sampling_scale": float(np.corrcoef(transform(t, kind), transform(r, kind))[0, 1]),
             "spearman_rho": float(spearmanr(t, r).statistic),
+            "pearson_r_eb_posterior_mean": float(np.corrcoef(transform(t, kind), eb)[0, 1]),
             "scale": SCALE_LABEL[kind],
         }
     res["true"] = {k: theta[k].tolist() for k in PARAMS}
     res["recovered"] = {k: gr[k][best].tolist() for k in PARAMS}
+    res["eb_post_mean_disc_sampling_scale"] = (post @ transform(gr["disc"], cfg["grid"][param_name(model, "disc")]["kind"])).tolist()
     return res
 
 
-def model_recovery(tables: dict, kappa: float, H_pool, cfg: dict, n_agents: int, n_windows: int, rng) -> dict:
-    """Simulate from each model, fit all four on odd windows, pick the winner by held-out LL."""
+def model_recovery(tables: dict, kappa: float, H_pool, cfg: dict, n_agents: int, n_windows: int, rng,
+                   bias=None) -> dict:
+    """Simulate from each model, fit all four on odd windows, pick the winner by held-out LL
+    (grid MLE) and by empirical-Bayes posterior predictive held-out LL (v2 primary)."""
+    from akrasia.hierarchical import npmle, posterior_predictive_ll
     fit_w = list(range(0, n_windows, 2))
     test_w = list(range(1, n_windows, 2))
     k = len(MODELS)
     confusion = np.zeros((k, k), dtype=int)
     confusion_in = np.zeros_like(confusion)
+    confusion_eb = np.zeros_like(confusion)
+    pop = {}                                       # population-level comparison (sum over agents)
     reg = cfg.get("identifiable_region")
     for i, gen in enumerate(MODELS):
         theta = sample_interior(gen, cfg, n_agents, rng)
-        seqs = simulate_agents(gen, theta, kappa, H_pool, n_windows, cfg, rng)
+        seqs = simulate_agents(gen, theta, kappa, H_pool, n_windows, cfg, rng, bias=bias)
         Nf, Nt = counts_for(seqs, fit_w, cfg), counts_for(seqs, test_w, cfg)
         test_ll = np.empty((n_agents, k))
+        test_eb = np.empty((n_agents, k))
         for j, m in enumerate(MODELS):
-            best, _ = grid_mle(loglik(Nf, tables[m]))
-            flat = tables[m].reshape(tables[m].shape[0], -1)
-            rows = flat[best].astype(np.float64)                        # [n_agents, n_states]
-            test_ll[:, j] = np.asarray(Nt.multiply(rows).sum(axis=1)).ravel()
+            llf, llt = loglik(Nf, tables[m]), loglik(Nt, tables[m])
+            best, _ = grid_mle(llf)
+            test_ll[:, j] = llt[np.arange(n_agents), best]
+            pi, _ = npmle(llf)
+            test_eb[:, j] = posterior_predictive_ll(llf, llt, pi)
         winners = test_ll.argmax(axis=1)
         confusion[i] = np.bincount(winners, minlength=k)
+        confusion_eb[i] = np.bincount(test_eb.argmax(axis=1), minlength=k)
+        # population level: total held-out LL per fitted model; bootstrap over agents
+        tot = test_eb.sum(0)
+        boot = np.array([test_eb[rng.integers(0, n_agents, n_agents)].sum(0).argmax() for _ in range(1000)])
+        pop[gen] = {"winner_eb_total": MODELS[int(tot.argmax())],
+                    "eb_total_ll_per_day": dict(zip(MODELS, (tot / Nt.sum()).tolist())),
+                    "bootstrap_share_correct_winner": float(np.mean(boot == i)),
+                    "winner_mle_total": MODELS[int(test_ll.sum(0).argmax())]}
         if reg:
             inside = in_region(theta["c"], theta["lam"], theta["f"], reg)
             confusion_in[i] = np.bincount(winners[inside], minlength=k)
@@ -125,6 +150,9 @@ def model_recovery(tables: dict, kappa: float, H_pool, cfg: dict, n_agents: int,
             "n_agents_per_model": n_agents, "n_windows": n_windows, "fit_windows": fit_w,
             "test_windows": test_w,
             "share_correct": (np.trace(confusion) / confusion.sum()).item(),
+            "eb": {"rows_generating_cols_winning": confusion_eb.tolist(),
+                   "share_correct": (np.trace(confusion_eb) / confusion_eb.sum()).item()},
+            "population_level": pop,
             "inside_region_true_params": {
                 "rows_generating_cols_winning": confusion_in.tolist(),
                 "share_correct": (np.trace(confusion_in) / max(confusion_in.sum(), 1)).item()}}

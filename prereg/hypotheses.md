@@ -168,3 +168,33 @@ say so.
   as secondary.
 - **H4a–c** are re-run in simulation with v2 parameters (EB posterior means), same scenarios and
   decision rules as in the original pre-registration.
+
+### A5 — 2026-11-01, after the v2 recovery study, before any v2 fit to real data
+
+v2 recovery (`results/recovery_params.json`, `results/recovery_models.json`; simulated agents drawn
+uniformly from the grid interior, module DDD, 6 windows each):
+
+- Per-student discount parameters are **not recoverable** (EB posterior-mean r: EXP δ 0.55, HYP k
+  0.67, QHN β 0.37 and δ 0.15, QHS β 0.34 and δ 0.11; f ≈ 0.91–0.94 and λ ≈ 0.82–0.85 are). As
+  pre-registered in A4 (point 4), they are reported as not recoverable; individual β/δ/k values are
+  not interpreted.
+- Per-student model recovery is at chance (MLE 26 %, EB 18 %), so per-student winner shares
+  (H2-v2) are **not interpretable**; they are reported for completeness only and H2-v2 is declared
+  "not testable".
+- Population-level model recovery works for three of four models: with EB held-out log-likelihood
+  summed over 1,000 simulated students, the generating model wins in 84 % (HYP), 88 % (QHN) and
+  87 % (QHS) of bootstrap resamples; EXP-generated populations are attributed to HYP (39 % correct).
+
+Consequences, fixed before fitting real data:
+1. **Primary model comparison is population-level**: EB held-out log-likelihood per day summed over
+   students, per model, overall and per module, with paired bootstrap CIs over students. H5, H6 and
+   H7 (already population-level) are the confirmatory tests. An EXP-vs-HYP difference is not
+   interpreted (they are not distinguishable in recovery).
+2. **Parameters are interpreted at the population level** (module-level EB distributions, e.g. the
+   share of students with β < 1 and the median β), with a post-fit check that simulates students
+   from the fitted population distributions and verifies that EB recovers those distributions.
+3. HV1–HV3 (Zhang & Ma) still use per-student EB posterior means, as pre-registered, but a separate
+   recovery in the Zhang & Ma environment is run first; if it fails (r < 0.7), HV results are
+   reported as uninterpretable.
+4. H4a–c (simulation) use the fitted population distributions (agents sampled from them), not
+   per-student point estimates.
