@@ -17,7 +17,8 @@ plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.righ
 
 def save(fig, stem: str, root) -> None:
     for ext in ("pdf", "png"):
-        fig.savefig(root / f"{stem}.{ext}", dpi=200 if ext == "png" else None)
+        meta = {"CreationDate": None} if ext == "pdf" else {"Software": None}
+        fig.savefig(root / f"{stem}.{ext}", dpi=200 if ext == "png" else None, metadata=meta)
     plt.close(fig)
 
 
