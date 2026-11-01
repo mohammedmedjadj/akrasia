@@ -159,6 +159,8 @@ if __name__ == "__main__":
     if ppc:
         for m, v in ppc["models"].items():
             put(f"ppcRmse{m}", v["rmse_weighted"], "{:.3f}")
+            put(f"ppcLast{m}", v["mean_pred_last3"])
+        put("ppcLastObs", next(iter(ppc["models"].values()))["mean_obs_last3"])
 
     # ---------------- Experiment 3 ----------------
     e3 = load("exp3_summary.json")
@@ -224,6 +226,9 @@ if __name__ == "__main__":
         put("cCells", str(best_c.height))
         spread = rr.group_by("module", "model").agg((pl.col("eb_heldout_ll_per_day").max() - pl.col("eb_heldout_ll_per_day").min()).alias("d"))
         put("cSpread", milli(float(spread["d"].max())))
+        q = rr.filter((pl.col("model") == "QHN") & (pl.col("module") == "DDD")).sort("c")
+        put("cShareLow", pct(q["share_eb_beta_lt_0.9"][0]))
+        put("cShareHigh", pct(q["share_eb_beta_lt_0.9"][-1]))
     nh = load("numpyro_hier.json")
     if nh and nh["fits"]:
         put("npFits", str(len(nh["fits"])))
