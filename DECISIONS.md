@@ -224,3 +224,8 @@ Format: `D-NNN (date) — decision. Reason.`
   gains. Reported as a caveat for between-agent differences of a few millinats/day.
 - **D-047 (2026-11-01) — v1 artefacts archived** in `results/v1/` (summaries, v1 config, v1
   hierarchical script and outputs); the paper's Appendix A reads v1 numbers from there.
+- **D-048 (2026-11-01) — NumPyro scope.** Run for EXP on GGG and AAA (200 students, 200 warm-up +
+  200 draws, one chain); the QHN fit (4-D population, 18k grid points) did not finish within the
+  session's compute budget and was stopped. Reported as indicative robustness only.
+- **D-049 (2026-11-01) — Reproducibility check.** A fresh clone reproduces the Day-1 outputs byte for
+  byte; JSON outputs built from Polars group-bys are written with sorted keys.

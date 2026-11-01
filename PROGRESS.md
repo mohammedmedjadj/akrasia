@@ -37,16 +37,21 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] Grid adequacy (L-BFGS refinement).
 - [x] Experiment 5 with weekday bias — see `results/exp5_summary.json` (key
       `heldout_ll_per_day_parametric_eb_same_units`; if absent, run `make exp5`).
-- [x] Generative PPC (`results/ppc_summary.json`), c sensitivity (`results/c_sensitivity.json`),
-      NumPyro on a subset of modules (`results/numpyro_hier.json`) — check that the files exist; rerun
-      `make ppc robustness numpyro` if not.
+- [x] Generative PPC (`results/ppc_summary.json`): v2 agents reproduce the weekly cycle and a ramp,
+      under-predict its height (last 3 days ≈ 0.71 vs 0.85) and miss the deadline-day dip; URG fails.
+- [x] c sensitivity (`results/c_sensitivity.json`): held-out fit barely changes, but the share of
+      present-biased students depends on the fixed c (another sign of non-identifiability).
+- [~] NumPyro parametric hierarchical model (`results/numpyro_hier.json`): EXP on GGG and AAA only
+      (AAA agrees with EB; GGG mixes poorly). QHN was too slow on the VM (stopped) — backlog.
 - [x] Paper rewritten for v2 (identifiability-centred), numbers generated, v1 in an appendix.
 
 ## Quality gate (§13)
-- `pytest` passes (run it). Paper macros: `tests/test_paper_macros.py` must pass after `make paper`.
-- `make all` from a clean clone has NOT been run end-to-end (≈ 3–4 h). Each step was run separately.
-- Review pass: `docs/review_log.md` (Review 2 for v2).
-- Paper not compiled in the VM (no LaTeX) — Overleaf zip via `make paper`.
+- `pytest`: 42 passed (incl. `tests/test_paper_macros.py`: all 180 paper macros come from `results/`).
+- Clean-clone smoke test (2026-11-01): `make data features exp1 resources zm_data test` in a fresh clone
+  reproduces the committed outputs byte for byte (after sorting JSON keys in the resource-type summary).
+  The full `make all` (≈ 3–4 h: fits, ablations, Exp 5, robustness) has NOT been re-run end-to-end.
+- Review passes: `docs/review_log.md` (Review 1 for v1, Review 2 for v2).
+- Paper not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
 1. **Identifiability is the bottleneck.** Options to get more information per student: (a) use raw
@@ -57,7 +62,7 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 2. Deadline-day dip and late submissions (29 % of submissions are late): model the deadline as soft.
 3. Test the β-δ vs exponential distinction where it should be identifiable: designs with
    commitment choices or varying deadline spacing (Korpus study protocol, `docs/korpus_study_protocol.md`).
-4. NumPyro on all modules (needs a faster likelihood: GPU or a coarser grid).
+4. NumPyro for QHN and all modules (needs a faster likelihood: GPU, a coarser grid, or SVI).
 5. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`).
 
 ## Open questions for Mohammed (his decisions)

@@ -40,6 +40,6 @@ if __name__ == "__main__":
     summary = {"share_far_tau_ge_7": {k: float(v) for k, v in far.items()},
                "share_near_tau_le_2": {k: float(v) for k, v in near.items()},
                "ratio_near_over_far": {k: float(near[k] / far[k]) for k in far if k in near}}
-    path("results/resource_types_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    path("results/resource_types_summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
     plots.fig1c_resource_types(df, path("figures"))
     print(json.dumps(summary, indent=1))
