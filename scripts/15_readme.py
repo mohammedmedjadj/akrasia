@@ -41,6 +41,16 @@ if __name__ == "__main__":
                  f"better on average (log-lik/day {e2['heldout_ll_per_day_population']['BASE']:.3f} vs best agent "
                  f"{max(v for k, v in e2['heldout_ll_per_day_population'].items() if k != 'BASE'):.3f}); only "
                  f"{pc(e2['share_units_full_fit_inside_region_by_model']['QHN'], 1)} of QHN fits are in the identifiable region.")
+    hs = j("hierarchical_summary.json")
+    if hs:
+        o = hs["overall"]
+        best = max(("EXP", "HYP", "QHN", "QHS"), key=lambda m: o[f"{m}_eb_unit_weighted"])
+        wins = sum(1 for v in hs["modules"].values()
+                   if max(v[m]["heldout_ll_per_day_eb"] for m in ("EXP", "HYP", "QHN", "QHS")) > v["BASE_EB_heldout_ll_per_day"])
+        L.append(f"- **Hierarchical (empirical-Bayes) fits:** shrinking students towards their module's population "
+                 f"raises held-out log-lik/day from {o[f'{best}_mle_unit_weighted']:.3f} to {o[f'{best}_eb_unit_weighted']:.3f} "
+                 f"({best}); with the same pooling, the constant baseline reaches {o['BASE_EB_unit_weighted']:.3f}. "
+                 f"The pooled agents beat the pooled baseline in {wins} of {len(hs['modules'])} modules — a small but real gain.")
     e3 = j("exp3_summary.json")
     if e3:
         r = e3["results"]
@@ -70,5 +80,6 @@ if __name__ == "__main__":
     txt = path("README.md").read_text()
     new = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
                  "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.S)
+    new = re.sub(r"I built [\d,]+ virtual students", f"I built {tc['student_presentations_final']:,} virtual students", new)
     path("README.md").write_text(new)
     print("\n".join(L))

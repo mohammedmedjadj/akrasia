@@ -145,3 +145,23 @@ Format: `D-NNN (date) — decision. Reason.`
   population distribution per module × model, estimated by EM), not NumPyro. Reason: it reuses the
   exact likelihood tables, runs in minutes on CPU and gives the demo its population prior. A
   parametric NumPyro version stays in the backlog.
+- **D-028 (2026-11-01) — Experiment 5 settings.** One learned curve D(s) per module, fitted on 400
+  randomly chosen units with ≥ 2 windows per module (CPU budget; JAX memory), per-unit f and λ
+  initialised at the QHN fit-window MLE; c fixed (0.003). Soft-max temperature annealed
+  0.03 → 0.01 → 0.003, L-BFGS-B (scipy, JAX gradients), 60 iterations per temperature. Held-out
+  evaluation at temperature 0.003 on the even windows of the same units, compared with the
+  parametric agents' held-out log-likelihood on the same units and windows (grid MLE).
+  Correctness check: `tests/test_neural_discount.py` shows the learned planner reproduces QHN
+  when D is a β step.
+- **D-029 (2026-11-01) — LaTeX is not compiled in the cloud VM** (no TeX installation; downloading
+  an external TeX binary was blocked by the environment's permission policy). `paper/main.tex`
+  + `paper/numbers.tex` + `paper/refs.bib` + `figures/*.pdf` compile on Overleaf.
+- **D-030 (2026-11-01) — Self-experiment privacy default.** `data/self/worklog.csv` and
+  `data/self/private/` are gitignored; only `worklog_template.csv` is committed. Mohammed decides
+  whether to publish anything.
+- **D-031 (2026-11-01) — README and paper numbers are generated** by `scripts/15_readme.py` and
+  `scripts/14_paper_numbers.py` from `results/` (rule §1.1).
+- **D-032 (2026-11-01) — Hierarchical EM vectorised** (likelihoods exponentiated once per unit,
+  then matrix–vector products); identical results to the logsumexp version on module AAA, ~10×
+  faster. The posterior predictive check uses only grid points in the population support
+  (π > 1e-8·max π).

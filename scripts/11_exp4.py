@@ -81,7 +81,7 @@ if __name__ == "__main__":
         for s in cfg["scenarios"]:
             res[f"{s}_completion"] = float(d[f"{s}_completion"].mean())
             res[f"{s}_mean_reward"] = float(d[f"{s}_mean_reward"].mean())
-            res[f"{s}_last_days_share"] = float(d[f"{s}_last_days_share"].mean())
+            res[f"{s}_last_days_share"] = float(d[f"{s}_last_days_share"].drop_nans().mean())
             res[f"{s}_long_run_utility"] = float(d[f"{s}_long_run_utility"].mean())
         for b in ("benefit_S1", "benefit_S2"):
             x = d[b].to_numpy()

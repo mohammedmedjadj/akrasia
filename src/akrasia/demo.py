@@ -29,17 +29,20 @@ def load_prior(priors_path: Path, model: str, module: str = REFERENCE_MODULE) ->
         return z[key].astype(np.float64) if key in z else None
 
 
-def loglik_grid(model: str, levels: list[int], kappa: float, cfg: dict, chunk: int = 1600) -> tuple[np.ndarray, dict]:
-    """Log-likelihood of one trajectory for every grid θ of a model."""
+def loglik_grid(model: str, levels: list[int], kappa: float, cfg: dict, chunk: int = 1600,
+                idx: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
+    """Log-likelihood of one trajectory for every grid θ of a model (or only the θ in ``idx``;
+    the others get −inf)."""
     gr = grid(model, cfg)
     R = reward_saturating(np.arange(cfg["e_max"] + 1), kappa)
     tau, E, a = trajectory_states(levels, cfg["e_max"])
     T = len(levels)
-    out = np.empty(gr["disc"].size)
-    for i in range(0, out.size, chunk):
-        sl = slice(i, i + chunk)
-        lp = log_policy(model, gr["disc"][sl], gr["c"][sl], gr["lam"][sl], R, T, f=gr["f"][sl])
-        out[sl] = lp[:, tau, E, a].sum(1)
+    idx = np.arange(gr["disc"].size) if idx is None else idx
+    out = np.full(gr["disc"].size, -np.inf)
+    for i in range(0, idx.size, chunk):
+        j = idx[i:i + chunk]
+        lp = log_policy(model, gr["disc"][j], gr["c"][j], gr["lam"][j], R, T, f=gr["f"][j])
+        out[j] = lp[:, tau, E, a].sum(1)
     return out, gr
 
 
@@ -48,10 +51,12 @@ def analyse(levels: list[int], kappa: float, cfg: dict, priors_path: Path) -> di
     res = {"models": {}}
     log_ev = {}
     for m in MODELS:
-        ll, gr = loglik_grid(m, levels, kappa, cfg)
         prior = load_prior(priors_path, m)
-        if prior is None or prior.size != ll.size:
-            prior = np.full(ll.size, 1.0 / ll.size)
+        n_theta = grid(m, cfg)["disc"].size
+        if prior is None or prior.size != n_theta:
+            prior = np.full(n_theta, 1.0 / n_theta)
+        support = np.flatnonzero(prior > 1e-10 * prior.max())     # population support only (speed)
+        ll, gr = loglik_grid(m, levels, kappa, cfg, idx=support)
         lp = ll + np.log(np.maximum(prior, 1e-300))
         log_ev[m] = float(logsumexp(lp))
         post = np.exp(lp - log_ev[m])
@@ -61,7 +66,7 @@ def analyse(levels: list[int], kappa: float, cfg: dict, priors_path: Path) -> di
             "post_mean_log_lam": float(post @ np.log(gr["lam"])),
             "map": {"disc": float(gr["disc"][j]), "f": float(gr["f"][j]), "lam": float(gr["lam"][j])},
             "post_sd_disc": float(np.sqrt(max(post @ gr["disc"] ** 2 - (post @ gr["disc"]) ** 2, 0.0))),
-            "max_loglik": float(ll.max()),
+            "max_loglik": float(ll[np.isfinite(ll)].max()),
         }
     lev = np.array([log_ev[m] for m in MODELS])
     prob = np.exp(lev - logsumexp(lev))

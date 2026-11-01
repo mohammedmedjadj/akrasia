@@ -153,6 +153,12 @@ if __name__ == "__main__":
         for m in ("EXP", "HYP", "QHN", "QHS"):
             put(f"hierMLE{m}", hs["overall"][f"{m}_mle_unit_weighted"], "{:.3f}")
             put(f"hierEB{m}", hs["overall"][f"{m}_eb_unit_weighted"], "{:.3f}")
+        put("hierBASE", hs["overall"]["BASE_unit_weighted"], "{:.3f}")
+        put("hierBASEEB", hs["overall"]["BASE_EB_unit_weighted"], "{:.3f}")
+        wins = sum(1 for mod, v in hs["modules"].items()
+                   if max(v[m]["heldout_ll_per_day_eb"] for m in ("EXP", "HYP", "QHN", "QHS")) > v["BASE_EB_heldout_ll_per_day"])
+        put("hierWinsMods", str(wins))
+        put("hierNmods", str(len(hs["modules"])))
     e5 = load("exp5_summary.json")
     if e5:
         mods = e5["modules"]

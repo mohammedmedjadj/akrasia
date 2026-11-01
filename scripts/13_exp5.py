@@ -4,6 +4,7 @@ parametric models on the same units and windows.
 
 Outputs: results/exp5_summary.json, results/exp5_discount_curves.csv, figures/fig5_learned_discount.{pdf,png}.
 """
+import json
 import time
 
 import numpy as np
@@ -26,13 +27,22 @@ if __name__ == "__main__":
     cfg = load_config("models")
     T, e_max = cfg["t_max"], cfg["e_max"]
     c = float(cfg["grid"]["c"]["lo"])
-    rng = np.random.default_rng(cfg["seed"])
     traj = pl.read_parquet(path("data/processed/trajectories.parquet"))
     fits = pl.read_parquet(path("results/fits.parquet"))
     keys = ["code_module", "code_presentation", "id_student"]
     summary, curves = {"n_units_per_module": N_UNITS, "modules": {}}, []
     mods = MODULES.split(",") if MODULES else sorted(traj["code_module"].unique().to_list())
+    cache = path("data/cache/exp5")
+    cache.mkdir(parents=True, exist_ok=True)
     for mod in mods:
+        cfile = cache / f"{mod}.json"
+        if cfile.exists():                       # resumable: one cached result per module
+            cached = json.loads(cfile.read_text())
+            summary["modules"][mod] = cached["summary"]
+            curves += cached["curves"]
+            print(mod, "cached", flush=True)
+            continue
+        rng = np.random.default_rng([cfg["seed"], ord(mod[0])])
         sub = traj.filter(pl.col("code_module") == mod)
         kappa = float(sub["total_effort"].median())
         t, units = units_for_module(sub)
@@ -66,6 +76,8 @@ if __name__ == "__main__":
                                    "heldout_ll_per_day_parametric_same_units": para,
                                    "median_fitted_disc_same_units": med, "optimizer": hist,
                                    "D_learned": D.tolist()}
+        cfile.write_text(json.dumps({"summary": summary["modules"][mod],
+                                     "curves": [c for c in curves if c["code_module"] == mod]}))
         print(mod, summary["modules"][mod]["heldout_ll_per_day_learned"], para, f"{time.time() - t0:.0f}s", flush=True)
     save_json(summary, "results/exp5_summary.json")
     cv = pl.DataFrame(curves)

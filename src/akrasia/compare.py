@@ -108,3 +108,34 @@ def multinomial_baseline(traj: pl.DataFrame, alpha: float = 0.5) -> pl.DataFrame
     p = (C["fit"] + alpha) / (C["fit"].sum(1, keepdims=True) + 4 * alpha)
     ll_test = (C["test"] * np.log(p)).sum(1)
     return units.with_columns(model=pl.lit("BASE"), ll_test=ll_test, days_test=C["test"].sum(1))
+
+
+def multinomial_baseline_eb(traj: pl.DataFrame) -> pl.DataFrame:
+    """Hierarchical reference model: per-unit constant level probabilities with a module-level
+    Dirichlet prior (α fitted by maximum marginal likelihood on fit windows); held-out score uses
+    the posterior predictive (n_fit + α) / (N_fit + Σα). Same pooling advantage as the
+    empirical-Bayes agents."""
+    from scipy.optimize import minimize
+    from scipy.special import gammaln
+
+    out = []
+    for mod in sorted(traj["code_module"].unique().to_list()):
+        t, units = units_for_module(traj.filter(pl.col("code_module") == mod))
+        ex = t.select("unit", "split", "effort").explode("effort")
+        cnt = ex.group_by("unit", "split", "effort").len()
+        C = {s: np.zeros((units.height, 4)) for s in ("fit", "test")}
+        for s in ("fit", "test"):
+            c = cnt.filter(pl.col("split") == s)
+            np.add.at(C[s], (c["unit"].to_numpy(), c["effort"].to_numpy().astype(int)), c["len"].to_numpy())
+        F = C["fit"]
+
+        def nll(la):
+            a = np.exp(la)
+            A = a.sum()
+            return -(gammaln(A) - gammaln(F.sum(1) + A) + (gammaln(F + a) - gammaln(a)).sum(1)).sum()
+
+        a = np.exp(minimize(nll, np.zeros(4), method="L-BFGS-B").x)
+        p = (F + a) / (F.sum(1, keepdims=True) + a.sum())
+        out.append(units.with_columns(model=pl.lit("BASE_EB"), ll_test=(C["test"] * np.log(p)).sum(1),
+                                      days_test=C["test"].sum(1), alpha=pl.lit(str(np.round(a, 3).tolist()))))
+    return pl.concat(out)

@@ -19,7 +19,8 @@ We fit four agents --- exponential, hyperbolic, naive and sophisticated quasi-hy
 discounters --- to the daily study activity of \nUnits{} student-course registrations of the Open University
 Learning Analytics Dataset (\nPairs{} assessment windows). Students show a clear last-minute rush
 (\lastThreeShare{} of window effort in the last three days vs.\ \lastThreeUniform{} if uniform). A fixed cost of
-starting work was necessary for the agents to approach a simple per-student baseline. Parameter recovery
+starting work was necessary for the agents to approach a simple per-student baseline, and with
+hierarchical shrinkage they beat a pooled baseline in \hierWinsMods{} of \hierNmods{} modules. Parameter recovery
 shows that discounting is identifiable only for low-noise agents, and the real data are mostly noisy:
 only \regionQHN{} of students' QHN fits fall in the identifiable region. Contrary to our pre-registered
 hypothesis, the naive $\beta$-$\delta$ agent is not the most frequent best model (\winQHN{} of students;
@@ -203,9 +204,14 @@ the learned curve beats every parametric model in \fiveDone{} of \fiveNmod{} mod
 
 \subsection{Hierarchical model}
 An empirical-Bayes population distribution per module and model (estimated by EM on the grid) shrinks
-individual fits. Held-out log-likelihood per day (unit-weighted): EXP \hierMLEEXP{} $\to$ \hierEBEXP, HYP
-\hierMLEHYP{} $\to$ \hierEBHYP, QHN \hierMLEQHN{} $\to$ \hierEBQHN, QHS \hierMLEQHS{} $\to$ \hierEBQHS{}
-(grid MLE $\to$ posterior predictive).
+individual fits. Held-out log-likelihood per day (unit-weighted over modules), grid MLE $\to$ posterior
+predictive: EXP \hierMLEEXP{} $\to$ \hierEBEXP, HYP \hierMLEHYP{} $\to$ \hierEBHYP, QHN \hierMLEQHN{} $\to$
+\hierEBQHN, QHS \hierMLEQHS{} $\to$ \hierEBQHS. Given the same pooling (a module-level Dirichlet prior), the
+constant baseline reaches \hierBASEEB{} (\hierBASE{} without pooling): the pooled agents beat the pooled
+baseline in \hierWinsMods{} of \hierNmods{} modules. Most of the agents' deficit in Experiment~2 was
+over-fitting of per-student maximum likelihood; with shrinkage they capture a small but real share of
+day-to-day structure beyond each student's activity level. Figure~\ref{fig:ppc} shows the posterior
+predictive check.
 
 \section{Discussion}
 The rush before deadlines is large and universal in OULAD, and three-parameter discounting agents capture

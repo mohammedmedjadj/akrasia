@@ -39,6 +39,12 @@ def simulate_segment(logpi: np.ndarray, n_runs: int, rng: np.random.Generator) -
     return acts
 
 
+def _nanmean_rows(x: np.ndarray) -> np.ndarray:
+    ok = ~np.isnan(x)
+    cnt = ok.sum(1)
+    return np.where(cnt > 0, np.where(ok, x, 0).sum(1) / np.maximum(cnt, 1), np.nan)
+
+
 def run_schedule(model: str, theta: dict, kappa: float, H: int, seg_lengths: list[int], n_runs: int,
                  rng: np.random.Generator, c: float, last_days: int = 3, threshold: float = 0.8) -> dict:
     """Simulate n agents (arrays in theta: disc, f, lam) under one schedule. Per-agent outcomes."""
@@ -61,7 +67,8 @@ def run_schedule(model: str, theta: dict, kappa: float, H: int, seg_lengths: lis
     return {
         "completion": (total_reward >= threshold).mean(1),
         "mean_reward": total_reward.mean(1),
-        "last_days_share": np.where(total_effort > 0, last_effort / np.maximum(total_effort, 1), np.nan).mean(1),
+        # share of effort in the last days before each deadline, over runs with any effort (NaN if none)
+        "last_days_share": _nanmean_rows(np.where(total_effort > 0, last_effort / np.maximum(total_effort, 1), np.nan)),
         "long_run_utility": (total_reward - total_cost).mean(1),
     }
 

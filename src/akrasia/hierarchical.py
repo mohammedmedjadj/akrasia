@@ -15,23 +15,26 @@ import numpy as np
 from scipy.special import logsumexp
 
 
-def npmle(ll: np.ndarray, n_iter: int = 300, tol: float = 1e-7) -> tuple[np.ndarray, list[float]]:
-    """EM for the population weights π over grid points. ll: [n_units, n_θ]. Returns π, history."""
+def npmle(ll: np.ndarray, n_iter: int = 300, tol: float = 1e-6) -> tuple[np.ndarray, list[float]]:
+    """EM for the population weights π over grid points. ll: [n_units, n_θ]. Returns π, history.
+
+    Likelihoods are exponentiated once relative to each unit's maximum (L_i = exp(ll_i − max ll_i)),
+    so each EM step is two matrix-vector products: d = L π, π ← π ⊙ (Lᵀ (1/d)) / n.
+    """
     n, k = ll.shape
-    log_pi = np.full(k, -np.log(k))
+    mx = ll.max(axis=1, keepdims=True)
+    L = np.exp(ll - mx)
+    pi = np.full(k, 1.0 / k)
     hist = []
     for _ in range(n_iter):
-        a = ll + log_pi[None, :]
-        lse = logsumexp(a, axis=1, keepdims=True)
-        post = np.exp(a - lse)
-        new = post.mean(0)
-        hist.append(float(lse.sum()))
-        log_new = np.log(np.maximum(new, 1e-300))
-        if np.max(np.abs(np.exp(log_new) - np.exp(log_pi))) < tol:
-            log_pi = log_new
+        d = L @ pi
+        hist.append(float(np.log(d).sum() + mx.sum()))
+        new = pi * (L.T @ (1.0 / d)) / n
+        if np.max(np.abs(new - pi)) < tol:
+            pi = new
             break
-        log_pi = log_new
-    return np.exp(log_pi), hist
+        pi = new
+    return pi / pi.sum(), hist
 
 
 def posterior(ll: np.ndarray, pi: np.ndarray) -> np.ndarray:

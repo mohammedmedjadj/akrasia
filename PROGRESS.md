@@ -3,50 +3,74 @@
 How to resume in a new session: read `CLAUDE.md`, this file and `DECISIONS.md`; then
 
 ```bash
-uv sync
-make data features exp1 zm_data   # re-downloads raw data (seconds) and rebuilds everything of Day 1
+uv sync --extra jax --extra app
+make data features exp1 zm_data      # re-downloads raw data (seconds) and rebuilds Day-1 outputs
+make fit                             # ≈ 5 min, needed by everything after Experiment 2 (cache in data/cache/)
 uv run pytest -q
 ```
 
-and continue at **Next step** below.
+and continue at **Next steps** below. Key numbers: README "Key results" (generated) and `results/`.
 
-## Done — Day 1 (2026-11-01), all items of CLAUDE.md §11 "Day 1"
-- [x] CLAUDE.md committed verbatim.
-- [x] Literature check → `docs/literature_check.md`. No β-δ / discounting model fitted to OULAD found.
-      Closest overlap: Chebolu, Zhang, Ma & Dayan (2026) fit an RL discounting model to the
-      Zhang & Ma trajectories (overlaps our validation step, must be cited).
-- [x] Repo scaffold, pyproject + uv.lock, Makefile, configs, .gitignore.
-- [x] OULAD downloaded and verified (46,750,706 bytes) → `results/data_counts.json`.
-- [x] Trajectories (§5) → `data/processed/trajectories.parquet` (149,028 student × window pairs,
-      27,769 student-presentations, 125 windows); counts per filter step in
-      `results/trajectory_counts.json`.
-- [x] Experiment 1 → `figures/fig1_mean_effort_by_tau.pdf`, `figures/fig1b_trajectory_clusters.pdf`,
-      `results/exp1_*.{csv,json}`.
-- [x] `prereg/hypotheses.md` committed (c32b9e2) before any Zhang & Ma file was downloaded.
-- [x] Zhang & Ma data downloaded (`scripts/02_download_zm.py`); n = 84 reproduced exactly
-      → `results/zm_sample.json`.
+## Done (2026-11-01) — first complete version (§11 Days 1–5 and most of November → December)
 
-## Next step — Day 2 (Agents)
-1. `src/akrasia/agents.py`: EXP, HYP, QHN (naive planner, §6.2) and QHS (§6.3), vectorised over θ.
-2. Unit tests (`tests/test_agents.py`): β = 1 QHN == EXP(δ = 1); QHS(β = 1) ≈ QHN(β = 1) as λ → ∞;
-   higher c → less effort; higher λ → more deterministic.
-3. Policy tables (§6.4) with memory check; then recovery (§6.5) on a small sample first.
+Day 1 — Data
+- [x] CLAUDE.md committed verbatim; §12 later updated with verified references (as §1.2 requires).
+- [x] Literature check (`docs/literature_check.md`): nobody fitted discounting agents to OULAD;
+      closest overlap = Chebolu, Zhang, Ma & Dayan (2026) on the Zhang & Ma data.
+- [x] Scaffold, OULAD download + counts, trajectories, Experiment 1, prereg, Zhang & Ma n = 84
+      reproduced exactly (r = 0.282).
 
-## Notes for later steps (found on Day 1)
-- **Weekly rhythm.** Figure 1 shows a strong 7-day cycle in effort (deadlines fall on the same
-  weekday). The four agents have no day-of-week term: expect misfit; consider a weekday cost term as
-  an extension (would apply equally to all four models) — discuss in Limitations at least.
-- **Deadline-day dip.** Mean effort peaks the day *before* the deadline (τ = 1) and drops on τ = 0
-  in all modules, whereas the §6.2 timing convention makes τ = 0 the peak. Check on Day 2 how this
-  affects fits (e.g. submission early on deadline day).
-- **Zhang & Ma actions.** 54 % of the 84 students did > 3 units (1.5 h) on at least one day, so
-  capping the action at "3+" loses work. Day 4 decision: let cumulative progress E increase by the
-  true number of units while the choice likelihood uses the capped category, or widen the action set;
-  record in DECISIONS.md.
-- Literature to cite: Heidhues & Strack (2021) identification caveat; Loewenstein, Prelec & Seung
-  (2026) theory of task division for Experiment 4; Izourane et al. (2026) OULAD clustering for
-  Experiment 1. CLAUDE.md §12 lists Zhang & Ma's first author as "Zhang, S."; Crossref says
-  Pei Yuan Zhang — fix in refs.bib.
+Day 2 — Agents
+- [x] Four agents + unit tests; policy tables; parameter and model recovery.
+- [x] **Model change** (DECISIONS D-022–D-024, prereg A2–A3): fixed start cost f added, c fixed,
+      grid widened. Recovery passes for all four discount parameters only inside the identifiable
+      region (fitted λ ≥ 100, 0.003 ≤ f ≤ 0.3); model recovery weak (≈ 30 %).
 
-## Open questions for Mohammed
-- (none blocking)
+Day 3 — Fitting
+- [x] All 27,769 student-presentations fitted (4 models, grid MLE) → `results/fits.parquet`.
+- [x] Experiment 2 + Figure 2: **H2 contradicted** (EXP most frequent winner, QHN ≈ 20 %); agents
+      do not beat a per-student constant baseline on average.
+
+Day 4 — Prediction and validation
+- [x] Experiment 3: 3 HYP parameters AUC 0.74 vs LightGBM 0.82 (≈ 90 % of the AUC).
+- [x] Zhang & Ma validation: HV1, HV2 not supported; HV3b supported (partly circular); HV3a not.
+- [x] Experiment 4 (S0–S2, S3 for QHS, optimal schedules, observational check).
+
+Day 5 — Publish
+- [x] README with generated key results; Streamlit demo (`app/streamlit_app.py`, logic in
+      `src/akrasia/demo.py`, tested); paper draft `paper/main.tex` (all sections, numbers from
+      `paper/numbers.tex`).
+
+November → December (done early)
+- [x] Experiment 4 complete + `results/optimal_schedules.csv`.
+- [x] Experiment 5 (JAX learned discount) — see `results/exp5_summary.json`.
+- [x] Hierarchical model (empirical Bayes on the grid) + posterior predictive check (Figure 3).
+- [x] Korpus protocol (design only), teacher dashboard prototype, self-experiment script.
+- [x] Internal review pass (`docs/review_log.md`).
+
+## Next steps (in order)
+1. **Mohammed:** compile `paper/` on Overleaf (upload `paper/` + `figures/`), read it, and answer
+   the open questions below.
+2. Sensitivity analyses promised in DECISIONS: c ∈ {0.001, 0.01} (D-023); δ = 0.999 for the β-δ
+   models (§6.1); κ_m from pre-cutoff windows only in Experiment 3 (review #6); student-cluster
+   bootstrap for Figure 1 CIs (D-014).
+3. Model the weekly cycle (a day-of-week cost term shared by all four agents) — the posterior
+   predictive check shows it is the largest visible misfit. Re-run recovery first (rule 6).
+4. Experiment 4: show results by β quintile in the paper (table from `results/exp4_by_profile.csv`);
+   compare with Loewenstein, Prelec & Seung (2026).
+5. Parametric NumPyro hierarchical model (D-027) and posterior predictive checks per module.
+6. Fifth competitor model in the spirit of Jagga & Srivastava (2021) (verify the reference first).
+7. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`) from
+   November; run `uv run python scripts/selfexp.py` once ≥ 2 deadlines are logged.
+8. Full paper polish, second review pass, then Mohammed sends it for feedback (Wei Ji Ma, Falk
+   Lieder) and posts to arXiv.
+
+## Open questions for Mohammed (his decisions)
+- Full name and affiliation line for the paper.
+- The pitch: keep "27,769 virtual students" (number actually calibrated) instead of "32,593"
+  (registrations in OULAD)? The README now uses the calibrated number.
+- The headline result is mostly *negative or null* (H2 contradicted, external validation not
+  supported, simulated deadlines help only moderately present-biased agents). Publish as is (our
+  recommendation: yes, honestly framed), or extend first (weekly-cycle model, step 3)?
+- Self-experiment: keep the worklog private (default) or publish anonymised numbers?
+- arXiv category: q-bio.NC (primary) or cs.CY / cs.LG?

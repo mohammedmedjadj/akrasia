@@ -13,7 +13,7 @@ import scipy.sparse as sp
 from akrasia import hierarchical as hb
 from akrasia import plots
 from akrasia.agents import MODELS
-from akrasia.compare import units_for_module
+from akrasia.compare import multinomial_baseline, multinomial_baseline_eb, units_for_module
 from akrasia.config import load_config, path
 from akrasia.data import save_json
 from akrasia.fit import count_matrix, grid_mle, loglik
@@ -62,9 +62,8 @@ if __name__ == "__main__":
             est_rows.append(units.select("code_module", "code_presentation", "id_student").with_columns(
                 model=pl.lit(m), **{f"eb_{k}": v for k, v in pm.items()}))
             priors[f"{mod}_{m}"] = pi.astype(np.float32)
-            onehot = np.zeros((n, gr["disc"].size))
-            onehot[np.arange(n), grid_mle(llfull)[0]] = 1.0
-            pred_eb = hb.expected_effort_by_tau(S, tab, post, T, n_e)
+            sup = pi > 1e-8 * pi.max()                     # population support (EM sets most weights to ~0)
+            pred_eb = hb.expected_effort_by_tau(S, tab[sup], post[:, sup], T, n_e)
             visits = np.asarray(S.sum(0)).ravel().reshape(T, n_e).sum(1)
             for tau in range(T):
                 if visits[tau] > 0:
@@ -85,6 +84,18 @@ if __name__ == "__main__":
             num = sum(summary["modules"][mod][m][f"heldout_ll_per_day_{k}"] * summary["modules"][mod]["n_units"]
                       for mod in summary["modules"])
             tot[f"{m}_{k}_unit_weighted"] = num / sum(summary["modules"][mod]["n_units"] for mod in summary["modules"])
+    base = multinomial_baseline(traj)
+    for mod in summary["modules"]:
+        b = base.filter((pl.col("code_module") == mod) & (pl.col("days_test") > 0))
+        summary["modules"][mod]["BASE_heldout_ll_per_day"] = float(b["ll_test"].sum() / b["days_test"].sum())
+    base_eb = multinomial_baseline_eb(traj)
+    for mod in summary["modules"]:
+        b = base_eb.filter((pl.col("code_module") == mod) & (pl.col("days_test") > 0))
+        summary["modules"][mod]["BASE_EB_heldout_ll_per_day"] = float(b["ll_test"].sum() / b["days_test"].sum())
+    tot["BASE_EB_unit_weighted"] = sum(summary["modules"][mod]["BASE_EB_heldout_ll_per_day"] * summary["modules"][mod]["n_units"]
+                                       for mod in summary["modules"]) / sum(summary["modules"][mod]["n_units"] for mod in summary["modules"])
+    tot["BASE_unit_weighted"] = sum(summary["modules"][mod]["BASE_heldout_ll_per_day"] * summary["modules"][mod]["n_units"]
+                                    for mod in summary["modules"]) / sum(summary["modules"][mod]["n_units"] for mod in summary["modules"])
     summary["overall"] = tot
     save_json(summary, "results/hierarchical_summary.json")
     pl.concat(est_rows).write_parquet(path("results/hier_estimates.parquet"), compression="zstd")

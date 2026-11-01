@@ -1,6 +1,6 @@
 # Akrasia — a computational model of procrastination
 
-> "I built 32,593 virtual students, each calibrated on a real student's daily study activity, and use
+> "I built 27,769 virtual students, each calibrated on a real student's daily study activity, and use
 > them as a flight simulator for motivation: to understand why we put things off, and to test what
 > actually helps before trying it on people."
 
