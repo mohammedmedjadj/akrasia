@@ -232,11 +232,16 @@ if __name__ == "__main__":
     nh = load("numpyro_hier.json")
     if nh and nh["fits"]:
         put("npFits", str(len(nh["fits"])))
-        q = [v for k, v in nh["fits"].items() if k.endswith("QHN")]
-        if q:
-            put("npShareBeta", "; ".join(f"{k.split('_')[0]}: {100 * v['posterior']['share_beta_lt_1']['mean']:.0f}\\,\\% "
-                                         f"(EB {100 * v['eb_npmle']['share_beta_lt_1']:.0f}\\,\\%)"
-                                         for k, v in nh["fits"].items() if k.endswith("QHN")))
+        put("npMinEss", f"{min(v['ess_mu_min'] for v in nh['fits'].values()):.0f}")
+        put("npMaxDiv", str(max(v['divergences'] or 0 for v in nh['fits'].values())))
+        put("npMedDelta", "; ".join(
+            f"{k.replace('_', ' ')}: {v['posterior']['median_delta']['mean']:.2f} "
+            f"[{v['posterior']['median_delta']['ci95'][0]:.2f}, {v['posterior']['median_delta']['ci95'][1]:.2f}] "
+            f"(EB {v['eb_npmle']['median_delta']:.2f})" for k, v in nh["fits"].items()))
+        q = {k: v for k, v in nh["fits"].items() if k.endswith("QHN")}
+        put("npShareBeta", "; ".join(f"{k.split('_')[0]}: {100 * v['posterior']['share_beta_lt_1']['mean']:.0f}\\,\\% "
+                                     f"(EB {100 * v['eb_npmle']['share_beta_lt_1']:.0f}\\,\\%)" for k, v in q.items())
+            if q else "not obtained within the compute budget")
 
     # ---------------- v1 (appendix) ----------------
     v1 = json.loads(path("results/v1/exp2_summary.json").read_text())

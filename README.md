@@ -21,14 +21,13 @@ is not evidence that any intervention works on people.**
 
 <!-- RESULTS:START -->
 - **Data:** 149,028 (student, assessment-window) trajectories from 27,769 student-course registrations (25,039 students), 125 assessment windows.
-- **Experiment 1 — last-minute rush:** 16.8 % of a window's study effort happens in its last 3 days (uniform effort would give 12.1 %). Two trajectory profiles: steady (64 %) and late rush (36 %).
-- **Recovery (simulated agents):** the discount parameter is recoverable only for low-noise agents (r inside the identifiable region: EXP 0.75, HYP 0.85, QHN 0.77, QHS 0.77); model recovery 29 % correct (chance 25 %).
-- **Experiment 2 — best agent (pre-registered H2: QHN most frequent → contradicted):** EXP 33 %, HYP 25 %, QHN 20 %, QHS 23 % of 26,646 students. A per-student constant baseline still predicts held-out days better on average (log-lik/day -0.759 vs best agent -0.829); only 7.7 % of QHN fits are in the identifiable region.
-- **Hierarchical (empirical-Bayes) fits:** shrinking students towards their module's population raises held-out log-lik/day from -0.861 to -0.743 (EXP); with the same pooling, the constant baseline reaches -0.755. The pooled agents beat the pooled baseline in 6 of 7 modules — a small but real gain.
-- **Experiment 3 — predicting fail/withdraw before day 100:** 3 HYP parameters AUC 0.740 vs black box 0.820 (90 % of its AUC).
-- **Validation (Zhang & Ma 2024, n = 84 reproduced, r = 0.28):** task-fitted β vs lab ln k ρ = -0.19 (p = 0.10), HYP log k vs lab ln k ρ = 0.16 (p = 0.11) — not significant; HYP log k vs procrastination (MUCD) ρ = 0.32 (Holm p = 0.011, partly circular).
-- **Experiment 4 — interim deadlines (SIMULATION):** completion of calibrated agents 37.2 % with one deadline, 37.3 % with two, 37.3 % with three. H4a not supported, H4b supported, H4c not supported.
-- **Experiment 5 — learned discount curve:** beats all four parametric agents on held-out data in 4 of 7 modules.
+- **Experiment 1 — the last-minute rush:** 16.8 % of a window's study effort happens in its last 3 days (uniform effort would give 12.1 %); two profiles, steady (64 %) and late rush (36 %); a weekly rhythm; near deadlines the share of quiz clicks is ×1.32.
+- **Identifiability (simulation):** start cost and noise are recoverable, individual discount parameters are not (EB r: EXP 0.55, HYP 0.67, QHN 0.37, QHS 0.34); per-student model recovery is at chance (26 %); population-level comparison recovers HYP/QHN/QHS but not EXP vs HYP, and present bias vs exponential discounting is not reliably separable even at the population level (`results/population_recovery.json`).
+- **Experiment 2 — population-level comparison (held-out, empirical Bayes):** the weekly rhythm improves every agent (H6 supported), a free daily δ improves the β-δ agent by +5.3 millinats/day (H7 supported); QHN vs EXP -0.04 (H5 contradicted, but uninformative given recovery); an agent without discounting (URG) is far worse (-29.4); the best agent beats a pooled constant baseline by +12.7 millinats/day.
+- **Experiment 3 — predicting fail/withdraw before day 100:** 3 EXP parameters AUC 0.736 vs black box 0.819 (90 % of its AUC).
+- **Validation (Zhang & Ma 2024, n = 84 reproduced, r = 0.28):** discount parameters are not recoverable from one 110-day trajectory (EB r ≤ 0.35), so the pre-registered correlations are uninterpretable.
+- **Experiment 4 — interim deadlines (SIMULATION, not evidence about people):** completion 35.7 % / 35.3 % / 35.4 % with 1 / 2 / 3 deadlines (EXP population); H4a not supported, H4b supported, H4c not supported.
+- **Experiment 5 — learned discount curve (exploratory):** beats the hierarchical agents in 0 of 7 modules (but per-student maximum-likelihood agents in 4 of 7): no evidence for a better discount shape.
 <!-- RESULTS:END -->
 
 ![Figure 1 — the last-minute rush](figures/fig1_mean_effort_by_tau.png)

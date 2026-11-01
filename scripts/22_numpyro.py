@@ -34,7 +34,7 @@ if __name__ == "__main__":
     outp = path("results/numpyro_hier.json")
     out = json.loads(outp.read_text()) if outp.exists() else {"n_units": N_UNITS, "warmup": WARM, "samples": SAMP, "fits": {}}
     for mod in MODULES:
-        for model in ("EXP", "QHN"):
+        for model in os.environ.get("NP_MODELS", "EXP,QHN").split(","):
             key = f"{mod}_{model}"
             if key in out["fits"]:
                 continue

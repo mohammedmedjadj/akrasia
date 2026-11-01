@@ -241,9 +241,9 @@ from comparing a pooled curve with over-fitted individual estimates, not from a 
 \end{figure}
 
 \section{Discussion}
-Three-parameter planning agents with a cost of getting started and a weekly rhythm reproduce the last-minute
-rush and predict held-out days better than a pooled per-student baseline; an agent without discounting does
-not. Within discounting accounts, however, click logs at this resolution identify the speed of discounting
+Three-parameter planning agents with a cost of getting started and a weekly rhythm reproduce the weekly cycle
+and the rise before deadlines (though not its full height, nor the dip on the deadline day) and predict held-out
+days better than a pooled per-student baseline; an agent without discounting does not produce the rise. Within discounting accounts, however, click logs at this resolution identify the speed of discounting
 and the start cost of a population, not whether individual students are present-biased: the data are
 consistent with steep, mostly time-consistent daily discounting, and recovery shows that a moderate share
 of present-biased students would be hard to detect. This is an empirical counterpart to the identification
@@ -286,8 +286,11 @@ Sensitivity to the fixed quadratic cost ($c \in \{0.001, 0.003, 0.01\}$, EXP and
 value is best in \cBestMain{} of \cCells{} module-model cells and held-out log-likelihood varies by at most
 \cSpread{} millinats per day; but the share of DDD students with an estimated $\beta < 0.9$ moves from \cShareLow{}
 ($c = 0.001$) to \cShareHigh{} ($c = 0.01$), another sign that present bias is not identified. A parametric hierarchical Bayesian model (NumPyro, multivariate-normal population
-on the transformed parameters, NUTS) was fitted on student subsamples of \npFits{} module-model pairs as a
-check of the non-parametric population distributions; share of $\beta<1$ (QHN): \npShareBeta.
+on the transformed parameters, NUTS, one chain) was fitted on student subsamples of \npFits{} module-model pairs as
+a check of the non-parametric population distributions. Mixing was poor (minimum effective sample size of the
+population means \npMinEss, up to \npMaxDiv{} divergent transitions), so these numbers are indicative only.
+Population median daily $\delta$ (posterior mean [95\,\% interval], EB in parentheses): \npMedDelta. Share of
+$\beta<1$ (QHN): \npShareBeta.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
