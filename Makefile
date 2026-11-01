@@ -1,12 +1,14 @@
-# One target per pipeline step (CLAUDE.md §1.5). Run `make all` from a clean clone.
+# One target per pipeline step (CLAUDE.md §1.5). Model v2. Run `make all` from a clean clone
+# (≈ 3–4 h on 4 CPUs; long steps are resumable through data/cache/).
 PY := uv run python
 
-.PHONY: all install data zm_data features exp1 recovery fit compare predict validate simulate hier exp5 paper readme app test clean
+.PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
+        simulate ppc poprec exp5 robustness numpyro paper readme app test clean
 
-all: data features exp1 zm_data recovery fit compare predict validate simulate hier exp5 paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness paper readme test
 
 install:
-	uv sync --extra jax --extra app
+	uv sync --extra jax --extra app --extra bayes
 
 data:            ## download OULAD + raw counts
 	$(PY) scripts/01_download.py
@@ -18,19 +20,28 @@ zm_data:         ## download Zhang & Ma (2024) OSF data + reproduce n = 84
 features:        ## build effort trajectories
 	$(PY) scripts/03_trajectories.py
 
-exp1:            ## Experiment 1 figures and numbers
+exp1:            ## Experiment 1 figures and numbers (+ submission timing)
 	$(PY) scripts/04_exp1.py
 
-recovery:        ## parameter + model recovery (§6.5) — must pass before fitting
+resources:       ## clicks by resource type vs days to deadline
+	$(PY) scripts/17_resource_types.py
+
+recovery:        ## parameter + model recovery (§6.5), v2 and fifth model — before fitting
 	$(PY) scripts/06_recovery.py
+	$(PY) scripts/19_recovery_urg.py
 
-fit:             ## fit the four agents to every student (resumable)
-	$(PY) scripts/07_fit.py
+fit:             ## fit the four agents (main, v2) — writes results/fits.parquet, app/priors.npz
+	$(PY) scripts/07_fit.py --variant main
 
-compare:         ## Experiment 2
+ablations:       ## pre-registered ablations (H6, H7) and fifth model URG (A6)
+	$(PY) scripts/07_fit.py --variant nobias
+	$(PY) scripts/07_fit.py --variant delta1
+	$(PY) scripts/07_fit.py --variant urg
+
+compare:         ## Experiment 2 (population level)
 	$(PY) scripts/08_exp2.py
 
-validate:        ## Zhang & Ma validation
+validate:        ## Zhang & Ma recovery + validation
 	$(PY) scripts/09_validate_zm.py
 
 predict:         ## Experiment 3
@@ -39,13 +50,23 @@ predict:         ## Experiment 3
 simulate:        ## Experiment 4 (simulation)
 	$(PY) scripts/11_exp4.py
 
-hier:            ## hierarchical (empirical Bayes) model, posterior predictive check, demo priors
-	$(PY) scripts/12_hierarchical.py
+ppc:             ## generative posterior predictive check (Figure 3)
+	$(PY) scripts/12_ppc.py
+
+poprec:          ## post-fit population-level recovery (prereg A5)
+	$(PY) scripts/18_population_recovery.py
 
 exp5:            ## Experiment 5 (JAX)
 	$(PY) scripts/13_exp5.py
 
-paper:           ## numbers.tex for the paper + Overleaf zip (compile on Overleaf / with LaTeX)
+robustness:      ## grid adequacy (L-BFGS) and sensitivity to c
+	$(PY) scripts/20_grid_refinement.py
+	$(PY) scripts/21_c_sensitivity.py
+
+numpyro:         ## parametric hierarchical model (slow; subset of modules, see DECISIONS D-042)
+	NP_MODULES=GGG,AAA NP_N_UNITS=200 NP_WARMUP=200 NP_SAMPLES=200 $(PY) scripts/22_numpyro.py
+
+paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
 	$(PY) scripts/16_overleaf.py
 

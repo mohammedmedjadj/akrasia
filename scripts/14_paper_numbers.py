@@ -201,7 +201,7 @@ if __name__ == "__main__":
 
     # ---------------- Experiment 5 ----------------
     e5 = load("exp5_summary.json")
-    if e5:
+    if e5 and all("heldout_ll_per_day_parametric_eb_same_units" in v for v in e5["modules"].values()):
         mods = e5["modules"]
         key = "heldout_ll_per_day_parametric_eb_same_units"
         put("fiveLearned", np.mean([v["heldout_ll_per_day_learned"] for v in mods.values()]), "{:.4f}")

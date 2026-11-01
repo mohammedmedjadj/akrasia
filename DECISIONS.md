@@ -214,3 +214,13 @@ Format: `D-NNN (date) — decision. Reason.`
   (iii) with realistic parameters a QHN-generated population is attributed to QHN in DDD but to
   EXP in BBB, so the population-level QHN-vs-EXP comparison (H5) has insufficient power/validity:
   "QHN not better than EXP" does not show that present bias is absent.
+- **D-045 (2026-11-01) — Experiment 4 v2** samples 1,500 agents per module × model from the fitted
+  EB population distributions (prereg A5 point 4), with δ and the weekday bias (aligned to calendar
+  days for interim deadlines, `simulate.segment_bias`). Optimal schedules use median parameters per
+  (model × discount quintile) without weekday bias.
+- **D-046 (2026-11-01) — Grid adequacy** (`results/grid_refinement.json`): continuous L-BFGS refinement
+  of 150 DDD students gains a median 0.003 (EXP) / 0.0002 (QHN) nats/day; refinement starts are
+  clipped away from grid boundaries (f = 0 → 1e-4, δ = 1 → 0.9999), which explains small negative
+  gains. Reported as a caveat for between-agent differences of a few millinats/day.
+- **D-047 (2026-11-01) — v1 artefacts archived** in `results/v1/` (summaries, v1 config, v1
+  hierarchical script and outputs); the paper's Appendix A reads v1 numbers from there.

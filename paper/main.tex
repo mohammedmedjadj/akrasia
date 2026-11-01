@@ -109,9 +109,12 @@ inverse temperature $\lambda\,(1 + u/(1+\tau))$.
 $\theta$ is a sparse count matrix times the table. The primary estimator is empirical Bayes: a
 non-parametric population distribution on the grid per module and model, estimated by EM; students are
 scored by the posterior predictive log-likelihood of their held-out windows (odd windows fit, even windows
-test, population distribution estimated on fitting windows only). Local continuous refinement of the grid
-optimum (L-BFGS) changes the log-likelihood by a median of \gridGainEXP{} (EXP) and \gridGainQHN{} (QHN)
-nats per day (90th percentiles \gridGainPEXP{} and \gridGainPQHN), so the grid is adequate.
+test, population distribution estimated on fitting windows only). Local continuous refinement of the
+per-student grid optimum (L-BFGS, 150 students of one module) raises the log-likelihood by a median of
+\gridGainEXP{} (EXP) and \gridGainQHN{} (QHN) nats per day (90th percentiles \gridGainPEXP{} and
+\gridGainPQHN). These gains are small for individual fits but of the same order as some population-level
+differences between agents (millinats per day), so between-agent differences of that size are interpreted
+with caution.
 
 \section{What can be identified? Recovery studies}\label{sec:recovery}
 Before any real-data fit we simulated 1{,}000 agents per model drawn uniformly from the grid interior (6

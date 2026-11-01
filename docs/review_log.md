@@ -23,3 +23,16 @@ as evidence? Findings and what was done.
 | 14 | **Hierarchical vs baseline fairness.** The agents beat the per-student baseline only after pooling; the baseline was given the same pooling (module-level Dirichlet prior) before comparing. | Medium | Both pooled numbers reported (Hierarchical model section). |
 | 15 | **Mechanical correlation in the observational check** (raw last-3-days share vs window length, ρ = −0.91). | Medium | Replaced by the rush ratio (share / uniform share), which shows no relation (DECISIONS D-033). |
 | 16 | **Non-deterministic simulation order** (Polars group order) broke seeded reproducibility of Experiment 4. | Medium | Fixed (D-034) and Experiment 4 re-run. |
+
+## Review 2 — 2026-11-01, model v2 (skeptical-reviewer pass)
+
+| # | Issue | Severity | Action |
+|---|---|---|---|
+| 17 | **Garden of forking paths, round 2.** v2 (free δ, weekday bias, EB) was designed after seeing v1 results; confirmatory tests use the same data. | High | Stated in prereg A4, in the paper's Limitations and introduction; v1 reported in Appendix A. |
+| 18 | **Claims about present bias.** With free δ the population median β is 1 in most modules, but recovery shows the share of β < 1 is over-estimated and QHN vs EXP is not separable in BBB. | High | Paper reports shares as upper bounds and states that the data do not identify individual present bias; H5 called uninformative. |
+| 19 | **Zhang & Ma validation.** Recovery in that environment fails (r ≤ 0.35). | High | HV1–HV3 reported as uninterpretable (pre-registered rule A4/A5); no conclusion drawn. |
+| 20 | **Simulated interim deadlines lower completion for present-biased agents.** Could be read as "deadlines hurt". | High | Text: property of simulated agents with a start cost; not evidence about people; inherits identification limits. |
+| 21 | **Grid resolution vs effect sizes.** Grid refinement gains (EXP median 3 millinats/day) are of the same order as H5/H6 differences. | Medium | Caveat in the Estimation paragraph; H7 and URG differences are larger. |
+| 22 | **URG comparison fairness.** URG has 3 parameters like EXP/HYP; recovery shows URG vs EXP is distinguishable. | Low | Reported with recovery evidence. |
+| 23 | **Experiment 3 EB features.** The population distribution is estimated on all eligible students (unsupervised, no labels), i.e. transductive. | Low | Documented in `predict.fit_pre_cutoff`; MLE features (no pooling) give a similar AUC (reported). |
+| 24 | Review 1 item 6 (κ_m leakage in Experiment 3) was a false alarm: κ_m is computed from pre-cutoff windows. | — | Corrected here. |

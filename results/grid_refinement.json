@@ -1,0 +1,20 @@
+{
+  "module": "DDD",
+  "n_units": 150,
+  "models": {
+    "EXP": {
+      "median_gain_per_day": 0.0029577489806942715,
+      "mean_gain_per_day": 0.005453305052385447,
+      "p90_gain_per_day": 0.012952647585576162,
+      "max_gain_per_day": 0.06050363677702573,
+      "share_gain_gt_0.01_per_day": 0.14666666666666667
+    },
+    "QHN": {
+      "median_gain_per_day": 0.00016447525511029368,
+      "mean_gain_per_day": -0.0037769341756241598,
+      "p90_gain_per_day": 0.006962945897891812,
+      "max_gain_per_day": 0.017066039155342497,
+      "share_gain_gt_0.01_per_day": 0.04666666666666667
+    }
+  }
+}
