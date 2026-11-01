@@ -56,3 +56,16 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-014 (2026-11-01) — 95 % CI in Figure 1** = mean ± 1.96 SE over (student, window) pairs. Pairs
   of the same student are not independent, so these CIs are slightly too narrow; acceptable for a
   descriptive figure, to be replaced by a student-cluster bootstrap in the paper version.
+
+## Zhang & Ma (2024) data
+
+- **D-015 (2026-11-01) — n = 84 sample** = rows of `FollowUpStudymatrixDf_finalpaper_loose7Credit.csv`
+  with non-missing `DiscountRate_lnk`, exactly as the authors' notebook (cell 59). We checked that
+  the missing ln k rows are exactly the 9 students flagged by the two pre-registered exclusion
+  criteria (3 attention-check failures, 7 always-same-option, 1 overlap); no random responders
+  (`SubjectExclusion.m`). MUCD computed as in their cell 29. Reproduction is exact: n = 84,
+  Pearson r(ln k, MUCD) = 0.2823 (paper 0.28), mean MUCD 49.595.
+- **D-016 (2026-11-01) — Trajectory length is 110 daily entries** (days 0–109) in the OSF data, not
+  109: we keep all 110 (H = 110 in the validation environment unless Day 4 shows a reason not to).
+- **D-017 (2026-11-01) — Raw Zhang & Ma files and the per-student parsed table stay in
+  `data/raw/zhang_ma/` (gitignored)**; only aggregate numbers go to `results/zm_sample.json`.

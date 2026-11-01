@@ -1,0 +1,33 @@
+{
+  "n_loose7credit_file": 93,
+  "n_excluded_attention": 3,
+  "n_excluded_always_same_option": 7,
+  "n_excluded_union": 9,
+  "n_missing_lnk": 9,
+  "exclusion_flags_match_missing_lnk": true,
+  "n_final": 84,
+  "n_days_per_student": [
+    110
+  ],
+  "units_total_per_student": [
+    14
+  ],
+  "share_students_with_day_over_3_units": 0.5357142857142857,
+  "mucd_mean": 49.59523809523809,
+  "mucd_sd_ddof0": 18.15778997831684,
+  "mucd_min": 19.071428571428573,
+  "mucd_max": 100.92857142857143,
+  "task_completion_day_mean": 77.5,
+  "lnk_min": -7.8674761,
+  "lnk_max": -1.386177856,
+  "pearson_r_lnk_mucd": 0.28232241186256135,
+  "pearson_p_lnk_mucd": 0.00927043625845483,
+  "spearman_rho_lnk_mucd": 0.24340756418060897,
+  "spearman_p_lnk_mucd": 0.025673798080337113,
+  "paper_reported": {
+    "n": 84,
+    "r_lnk_mucd": 0.28,
+    "mucd_mean": 49.6,
+    "source": "Zhang & Ma (2024), Sci Rep 14:14642; authors' notebook outputs"
+  }
+}
