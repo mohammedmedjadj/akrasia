@@ -7,7 +7,8 @@ window with H ≤ T.
 Conventions
 -----------
 - State: τ (days left, τ = 0 is the deadline day) and cumulative effort E ∈ {0, …, E_max}.
-- Actions e ∈ {0, 1, 2, 3}; immediate cost c·e²; E' = min(E + e, E_max).
+- Actions e ∈ {0, 1, 2, 3}; immediate cost c·e² + f·[e > 0] (f = fixed cost of getting started,
+  DECISIONS.md D-022; f = 0 gives the original §6.1 cost); E' = min(E + e, E_max).
 - Reward R(E) received on the deadline day, right after the last action (not discounted relative
   to that day's effort).
 - Choice: softmax with inverse temperature λ over today's action values Q(e).
@@ -47,22 +48,27 @@ def _log_softmax(x: np.ndarray, axis: int = -1) -> np.ndarray:
     return z - np.log(np.exp(z).sum(axis=axis, keepdims=True))
 
 
+def _cost(c: np.ndarray, f: np.ndarray) -> np.ndarray:
+    """[n, 1, 4] immediate cost c·e² + f·[e > 0]."""
+    return (c[:, None] * COST_SHAPE[None, :] + f[:, None] * (ACTIONS > 0)[None, :])[:, None, :]
+
+
 def _as_batch(*arrays):
     out = [np.atleast_1d(np.asarray(a, dtype=np.float64)) for a in arrays]
     n = max(a.size for a in out)
     return [np.broadcast_to(a, (n,)).copy() for a in out]
 
 
-def naive_q(model: str, disc, c, R: np.ndarray, T: int) -> np.ndarray:
+def naive_q(model: str, disc, c, R: np.ndarray, T: int, f=0.0) -> np.ndarray:
     """Today's action values Q[n, τ, E, e] of a naive planner (EXP, HYP or QHN), §6.2.
 
     R: terminal reward on the grid E = 0 … E_max.
     """
-    disc, c = _as_batch(disc, c)
+    disc, c, f = _as_batch(disc, c, f)
     n = disc.size
     e_max = R.size - 1
     nxt = next_index(e_max)
-    cost = c[:, None, None] * COST_SHAPE[None, None, :]          # [n, 1, 4]
+    cost = _cost(c, f)                                            # [n, 1, 4]
     Q = np.empty((n, T, e_max + 1, N_ACTIONS))
     if model == "EXP":
         # time-consistent: Q_τ = −c e² + δ F_{τ−1}(E+e), Q_0 = −c e² + R(E+e)
@@ -91,21 +97,21 @@ def naive_q(model: str, disc, c, R: np.ndarray, T: int) -> np.ndarray:
     return Q
 
 
-def log_policy(model: str, disc, c, lam, R: np.ndarray, T: int, dtype=np.float32) -> np.ndarray:
-    """log π(e | τ, E) as [n, T, E_max+1, 4] for a batch of parameters (disc, c, λ)."""
-    disc, c, lam = _as_batch(disc, c, lam)
+def log_policy(model: str, disc, c, lam, R: np.ndarray, T: int, dtype=np.float32, f=0.0) -> np.ndarray:
+    """log π(e | τ, E) as [n, T, E_max+1, 4] for a batch of parameters (disc, c, λ, f)."""
+    disc, c, lam, f = _as_batch(disc, c, lam, f)
     if model == "QHS":
-        return _qhs_log_policy(disc, c, lam, R, T).astype(dtype)
-    Q = naive_q(model, disc, c, R, T)
+        return _qhs_log_policy(disc, c, lam, R, T, f).astype(dtype)
+    Q = naive_q(model, disc, c, R, T, f)
     return _log_softmax(lam[:, None, None, None] * Q).astype(dtype)
 
 
-def _qhs_log_policy(beta, c, lam, R, T):
+def _qhs_log_policy(beta, c, lam, R, T, f):
     """Sophisticated β-δ (δ = 1), §6.3."""
     n = beta.size
     e_max = R.size - 1
     nxt = next_index(e_max)
-    cost = c[:, None, None] * COST_SHAPE[None, None, :]
+    cost = _cost(c, f)
     out = np.empty((n, T, e_max + 1, N_ACTIONS))
     W = None
     for tau in range(T):

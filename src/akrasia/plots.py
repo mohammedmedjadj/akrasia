@@ -58,27 +58,28 @@ def fig1b_clusters(centroids: np.ndarray, sizes: np.ndarray, names: list[str], r
 
 
 def fig_recovery(samples: pl.DataFrame, mr: dict, cfg: dict, root) -> None:
-    """Top: true vs recovered discount parameter per model (filled = inside identifiable region).
-    Bottom-right: model-recovery confusion matrix."""
-    from akrasia.agents import DISC_NAME, MODELS
-    from akrasia.recovery import transform
+    """Panels 1-4: true vs recovered discount parameter per model (filled = inside identifiable
+    region). Panel 5: model-recovery confusion matrix (row-normalised)."""
+    from akrasia.agents import MODELS
+    from akrasia.policy_tables import param_name
+    from akrasia.recovery import SCALE_LABEL, transform
 
     fig, axes = plt.subplots(1, 5, figsize=(12.5, 2.8))
     for i, m in enumerate(MODELS):
         ax = axes[i]
         s = samples.filter(pl.col("model") == m)
-        name = DISC_NAME[m]
+        name = param_name(m, "disc")
         kind = cfg["grid"][name]["kind"]
-        t = transform(name, s["true_disc"].to_numpy(), kind)
-        r = transform(name, s["rec_disc"].to_numpy(), kind)
+        t = transform(s["true_disc"].to_numpy(), kind)
+        r = transform(s["rec_disc"].to_numpy(), kind)
         ins = s["inside_region"].to_numpy()
         jitter = np.random.default_rng(0).normal(0, 0.01 * (r.max() - r.min() + 1e-9), r.size)
-        ax.scatter(t[~ins], r[~ins] + jitter[~ins], s=4, facecolors="none", edgecolors="0.6", lw=0.4, label="outside")
+        ax.scatter(t[~ins], r[~ins] + jitter[~ins], s=4, facecolors="none", edgecolors="0.6", lw=0.4,
+                   label="outside region")
         ax.scatter(t[ins], r[ins] + jitter[ins], s=4, color="0.1", label="inside region")
-        lo, hi = min(t.min(), r.min()), max(t.max(), r.max())
+        lo, hi = t.min(), t.max()
         ax.plot([lo, hi], [lo, hi], color="0.5", lw=0.6, ls="--")
-        lab = {"log": f"log {name}", "log(1-delta)": "log(1 − δ)", "raw": name}[
-            {"geom": "log", "one_minus_geom": "log(1-delta)", "lin": "raw"}[kind]]
+        lab = {"log": f"log {name}", "log(1-delta)": "log(1 − δ)", "raw": name}[SCALE_LABEL[kind]]
         ax.set_title(m, fontsize=9)
         ax.set_xlabel(f"true {lab}")
         if i == 0:

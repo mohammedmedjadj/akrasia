@@ -94,3 +94,23 @@ Format: `D-NNN (date) — decision. Reason.`
   agents inside the identifiable region (diagonal is the plurality in every row). Per-student
   "best model" labels are therefore noisy; population-level held-out log-likelihood is reported
   next to the per-student shares, and the confusion matrix is reported as is.
+- **D-022 (2026-11-01) — Model change: a fixed cost of getting started, f·[e > 0].** A diagnostic
+  fit of the original 3-parameter agents (δ/k/β, c, λ; cost c·e²) on ONE module (AAA, 717 units)
+  showed that all four agents predicted held-out days *worse* than a trivial per-student
+  multinomial baseline with the same number of parameters (median held-out log-lik per day −1.13
+  vs −0.94; agents better for only ~10 % of students), with fits piling up at grid edges. Cause:
+  real students either do nothing (74 % of days) or work at any level 1–3 about equally often; a
+  pure convex cost c·e² cannot produce this "hurdle" pattern (log-odds of e = 1, 2, 3 vs 0 would
+  have to be equal and negative, impossible with −λc·e² + b·e). Adding f·[e > 0] (the effort of
+  starting a study session, a central idea in procrastination research) fixed most of the gap
+  (median −0.96 vs baseline −0.94; agents better for ~42 %). f is added to all four models.
+  The multinomial baseline is kept as a reference model in Experiment 2.
+- **D-023 (2026-11-01) — c fixed at 0.003, free parameters = (discount, f, λ).** With four free
+  parameters the discount was not recoverable anywhere (r ≤ 0.6, c and f trade off). Fixing c at
+  0.003 (the median fitted c of all four models in the AAA diagnostic) restores three free
+  parameters per model as in §6.1 and makes the discount recoverable for units with fitted
+  λ ≥ 100 (≈ 50 % of simulated agents): r = 0.71 (EXP log(1−δ)), 0.92 (HYP log k), 0.75 (QHN β),
+  0.75 (QHS β); f r = 0.65–0.69, λ r ≈ 0.91. Model recovery: 33 % correct overall, 39 % inside
+  the region (chance 25 %); EXP and HYP are often confused with each other. Grid v3: 25 discount
+  × 16 f (incl. 0) × 16 λ = 6,400 θ. A sensitivity analysis with c ∈ {0.001, 0.01} is to be run
+  (PROGRESS.md).

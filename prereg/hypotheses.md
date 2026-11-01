@@ -104,3 +104,18 @@ Consequences, fixed before any real-data fit:
    29 % (43 % inside the region), we add as secondary analyses (i) the same test restricted to
    students inside the region of their winning model and (ii) the population-level held-out
    log-likelihood totals per model.
+
+### A2 — 2026-11-01, model change after a diagnostic fit, before fitting all real data
+
+A diagnostic fit of the original agents on one OULAD module (AAA) — done only to check model
+adequacy — showed they predicted worse than a per-student multinomial baseline. We looked at:
+held-out log-likelihood per day vs the baseline, the share of students at grid boundaries and the
+median fitted c, f, λ. We did not look at model winners or at any quantity used in H2, H4 or HV.
+Changes (DECISIONS.md D-022, D-023):
+
+1. All four agents get a fixed cost of starting work, f·[e > 0]; the quadratic cost c is fixed
+   at 0.003. Free parameters per model: discount (δ, k or β), f, λ.
+2. The identifiable region of A1 is replaced by: fitted λ ≥ 100 (recovery r ≥ 0.7 for every
+   discount parameter there). A1's rules apply with this new region.
+3. Experiment 2 also reports the per-student multinomial baseline (3 free parameters) as a
+   reference; H2 itself still compares the four agents only.
