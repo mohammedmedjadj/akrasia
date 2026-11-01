@@ -225,3 +225,89 @@ def fig5_learned_discount(cv: pl.DataFrame, root) -> None:
     ax.set_ylim(0, 1.05)
     ax.legend(frameon=False, fontsize=7)
     save(fig, "fig5_learned_discount", root)
+
+
+def fig2_v2(summary: dict, by_mod: pl.DataFrame, ppar: pl.DataFrame, root) -> None:
+    """Model v2. Left: population held-out log-likelihood per day relative to EXP, per module.
+    Right: module population distribution of the β-δ parameters (QHN): share of students with
+    β < 1 and with δ < 1."""
+    from akrasia.agents import MODELS
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.4, 3.2), gridspec_kw={"width_ratios": [1.4, 1]})
+    mods = by_mod["code_module"].to_list()
+    x = np.arange(len(mods))
+    others = [m for m in MODELS if m != "EXP"] + ["BASE_EB"]
+    hatches = [None, "///", "...", "xxx"]
+    grays = ["0.25", "0.55", "0.8", "1.0"]
+    wdt = 0.8 / len(others)
+    for j, m in enumerate(others):
+        v = 1000 * (by_mod[m].to_numpy() - by_mod["EXP"].to_numpy())
+        a1.bar(x - 0.4 + wdt * (j + 0.5), v, width=wdt, color=grays[j], edgecolor="black", lw=0.5,
+               hatch=hatches[j], label="pooled baseline" if m == "BASE_EB" else m)
+    a1.axhline(0, color="black", lw=0.6)
+    a1.set_xticks(x, mods)
+    a1.set_xlabel("Module")
+    a1.set_ylabel("Held-out log-lik per day vs EXP\n(×10⁻³ nats; > 0 = better)")
+    a1.legend(frameon=False, fontsize=7, ncol=2)
+    q = ppar.filter(pl.col("model") == "QHN").sort("code_module")
+    xm = np.arange(q.height)
+    a2.bar(xm - 0.2, q["share_beta_lt_1"].to_numpy(), width=0.4, color="0.3", edgecolor="black", lw=0.5, label="β < 1")
+    a2.bar(xm + 0.2, q["share_delta_lt_1"].to_numpy(), width=0.4, color="0.75", edgecolor="black", lw=0.5,
+           hatch="///", label="δ < 1")
+    a2.set_xticks(xm, q["code_module"].to_list())
+    a2.set_ylim(0, 1)
+    a2.set_ylabel("Share of the module population\n(EB, naive β-δ agent)")
+    a2.set_xlabel("Module")
+    a2.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "fig2_model_comparison", root)
+
+
+def fig1c_resource_types(df: pl.DataFrame, root, max_tau: int = 34) -> None:
+    """Share of study clicks by resource type as a function of days to deadline."""
+    d = df.filter(pl.col("tau") <= max_tau)
+    types = d.group_by("activity_type").agg(pl.col("clicks").sum()).sort("clicks", descending=True)["activity_type"].to_list()
+    taus = np.arange(max_tau, -1, -1)
+    fig, ax = plt.subplots(figsize=(5.8, 3.4))
+    for j, t in enumerate(types):
+        g = d.filter(pl.col("activity_type") == t)
+        sh = dict(zip(g["tau"].to_list(), g["share"].to_list()))
+        ls, mk = STYLES[j % len(STYLES)]
+        ax.plot(-taus, [sh.get(int(x), 0) for x in taus], ls=ls, marker=mk, markevery=5, ms=3.5, lw=1.1,
+                color=GRAYS[j % len(GRAYS)], label=t)
+    ax.set_xlabel("Days relative to the deadline (0 = deadline day)")
+    ax.set_ylabel("Share of study clicks")
+    ax.legend(frameon=False, fontsize=7, ncol=2)
+    save(fig, "fig1c_resource_types", root)
+
+
+def fig4_interim_v2(sims: pl.DataFrame, root) -> None:
+    """Model v2. Left: simulated benefit of interim deadlines vs present bias β (agents drawn from
+    the fitted QHN population distributions). Right: mean benefit by model population."""
+    from akrasia.agents import MODELS
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.0, 3.2))
+    q = sims.filter(pl.col("model") == "QHN")
+    for (sc, lab, ls, mk) in [("benefit_S1", "2 deadlines (S1)", "-", "o"), ("benefit_S2", "3 deadlines (S2)", "--", "s")]:
+        g = q.group_by("disc").agg(pl.col(sc).mean().alias("m"), pl.col(sc).std().alias("s"), pl.len().alias("n")).filter(
+            pl.col("n") >= 30).sort("disc")
+        x, m = g["disc"].to_numpy(), g["m"].to_numpy()
+        se = g["s"].to_numpy() / np.sqrt(g["n"].to_numpy())
+        a1.plot(x, 100 * m, ls=ls, marker=mk, ms=3.5, color="0.15", label=lab)
+        a1.fill_between(x, 100 * (m - 1.96 * se), 100 * (m + 1.96 * se), color="0.7", alpha=0.4, lw=0)
+    a1.axhline(0, color="0.5", lw=0.6, ls=":")
+    a1.set_xlabel("present bias β of simulated QHN agents (lower = more present-biased)")
+    a1.set_ylabel("Δ completion vs one deadline (pp)")
+    a1.legend(frameon=False, fontsize=7)
+    x = np.arange(len(MODELS))
+    for k, (sc, h, off) in enumerate([("benefit_S1", None, -0.18), ("benefit_S2", "///", 0.18)]):
+        vals = [100 * sims.filter(pl.col("model") == m)[sc].mean() for m in MODELS]
+        a2.bar(x + off, vals, width=0.36, color="0.6" if k else "0.3", edgecolor="black", lw=0.5, hatch=h,
+               label=["S1", "S2"][k])
+    a2.axhline(0, color="0.5", lw=0.6)
+    a2.set_xticks(x, MODELS)
+    a2.set_ylabel("mean Δ completion (pp)")
+    a2.set_xlabel("population of simulated agents")
+    a2.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "fig4_interim_deadlines", root)

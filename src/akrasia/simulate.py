@@ -45,19 +45,38 @@ def _nanmean_rows(x: np.ndarray) -> np.ndarray:
     return np.where(cnt > 0, np.where(ok, x, 0).sum(1) / np.maximum(cnt, 1), np.nan)
 
 
+def segment_bias(bias7, H: int, seg_lengths: list[int]) -> list:
+    """Weekday bias for each segment, indexed by the segment's own τ.
+
+    ``bias7[r]`` is the bias on days whose distance to the FINAL deadline is ≡ r (mod 7) (the
+    weekday convention of `akrasia.weekday`). A segment ending on day D (counted from the start)
+    has τ_seg = τ_final − (H − D)."""
+    if bias7 is None:
+        return [None] * len(seg_lengths)
+    b7 = np.asarray(bias7, dtype=np.float64)
+    out, end = [], 0
+    for L in seg_lengths:
+        end += L
+        out.append(b7[(np.arange(L) + (H - end)) % 7])
+    return out
+
+
 def run_schedule(model: str, theta: dict, kappa: float, H: int, seg_lengths: list[int], n_runs: int,
-                 rng: np.random.Generator, c: float, last_days: int = 3, threshold: float = 0.8) -> dict:
-    """Simulate n agents (arrays in theta: disc, f, lam) under one schedule. Per-agent outcomes."""
+                 rng: np.random.Generator, c: float, last_days: int = 3, threshold: float = 0.8,
+                 bias7=None) -> dict:
+    """Simulate n agents (arrays in theta: disc, f, lam and optionally delta) under one schedule.
+    Per-agent outcomes. ``bias7``: optional weekday bias (see `segment_bias`)."""
     n = theta["disc"].size
+    delta = theta.get("delta", np.ones(n))
     total_reward = np.zeros((n, n_runs))
     total_cost = np.zeros((n, n_runs))
     total_effort = np.zeros((n, n_runs))
     last_effort = np.zeros((n, n_runs))
-    for L in seg_lengths:
+    for L, bseg in zip(seg_lengths, segment_bias(bias7, H, seg_lengths)):
         w = L / H
         e_max = 3 * L
         R = w * reward_saturating(np.arange(e_max + 1), kappa * w)
-        lp = log_policy(model, theta["disc"], c, theta["lam"], R, L, f=theta["f"])
+        lp = log_policy(model, theta["disc"], c, theta["lam"], R, L, f=theta["f"], delta=delta, bias=bseg)
         acts = simulate_segment(lp, n_runs, rng)
         E = acts.sum(-1)
         total_reward += R[np.minimum(E, e_max)]
@@ -73,28 +92,38 @@ def run_schedule(model: str, theta: dict, kappa: float, H: int, seg_lengths: lis
     }
 
 
-def qhs_expected_value(theta: dict, kappa: float, H: int, seg_lengths: list[int], c: float) -> np.ndarray:
-    """Long-run expected value W (δ = 1) of a schedule for sophisticated agents, from the start.
+def qhs_expected_value(theta: dict, kappa: float, H: int, seg_lengths: list[int], c: float, bias7=None) -> np.ndarray:
+    """Long-run expected value W of a schedule for sophisticated agents, from the start (δ from
+    theta, default 1; weekday bias optional).
 
     Used for S3 (self-chosen deadlines): a sophisticated agent knows how its future selves will
     behave in each schedule and picks the one with the highest W (β applies equally to all
     schedules' future payoffs, so it does not change the ranking except through today's action,
     which we neglect)."""
-    from akrasia.agents import _cost, _log_softmax, next_index
+    from akrasia.agents import _cost, _log_softmax, bias_logits, next_index
     n = theta["disc"].size
+    delta = theta.get("delta", np.ones(n))[:, None, None]
     total = np.zeros(n)
-    for L in seg_lengths:
+    end = 0
+    for L, bseg in zip(seg_lengths, segment_bias(bias7, H, seg_lengths)):
+        end += L
         w = L / H
         e_max = 3 * L
         R = w * reward_saturating(np.arange(e_max + 1), kappa * w)
         nxt = next_index(e_max)
         cost = _cost(np.full(n, c), theta["f"])
         beta, lam = theta["disc"][:, None, None], theta["lam"][:, None, None]
+        bl = bias_logits(bseg, L)
         W = None
         for tau in range(L):
-            cont = np.broadcast_to(R[nxt], (n, e_max + 1, 4)) if tau == 0 else W[:, nxt]
-            b = 1.0 if tau == 0 else beta
-            lp = _log_softmax(lam * (-cost + b * cont))
-            W = (np.exp(lp) * (-cost + cont)).sum(-1)
-        total += W[:, 0]
+            if tau == 0:
+                cont = np.broadcast_to(R[nxt], (n, e_max + 1, 4))
+                q, fut = -cost + cont, cont
+            else:
+                cont = W[:, nxt]
+                q, fut = -cost + beta * delta * cont, delta * cont
+            lp = _log_softmax(lam * q + bl[tau][None])
+            W = (np.exp(lp) * (-cost + fut)).sum(-1)
+        # value of a later segment is discounted by δ^(days until it starts) from the start
+        total += W[:, 0] * (theta.get("delta", np.ones(n)) ** (end - L))
     return total

@@ -53,7 +53,8 @@ Format: `D-NNN (date) — decision. Reason.`
   (reported). Silhouette on a 20,000-pair sample picked **k = 2** (0.39; k = 3: 0.33). Names given
   after inspecting the centroids: **"steady"** (64 %, close to the uniform diagonal, slightly
   front-loaded) and **"late rush"** (36 %, ~48 % of the window's effort in its last 15 %).
-- **D-014 (2026-11-01) — 95 % CI in Figure 1** = mean ± 1.96 SE over (student, window) pairs. Pairs
+- **D-014 (2026-11-01) — 95 % CI in Figure 1** (v1: mean ± 1.96 SE over pairs; replaced 2026-11-01 by a
+  student-cluster bootstrap, 1,000 Poisson-weight resamples of students). Original note: pairs
   of the same student are not independent, so these CIs are slightly too narrow; acceptable for a
   descriptive figure, to be replaced by a student-cluster bootstrap in the paper version.
 

@@ -26,18 +26,37 @@ def eligible_windows(traj: pl.DataFrame, cutoff: int) -> pl.DataFrame:
 
 
 def fit_pre_cutoff(t: pl.DataFrame, model: str, cfg: dict) -> pl.DataFrame:
-    """Grid MLE of one model per student-presentation on pre-cutoff windows (all of them)."""
+    """Fit one model per student-presentation on pre-cutoff windows only.
+
+    κ_m and the weekday bias are computed from the same pre-cutoff windows (no post-cutoff
+    information). Model v2: features are empirical-Bayes posterior means (population distribution
+    estimated by EM on the pre-cutoff behaviour of all eligible students — unsupervised, no labels).
+    """
+    from akrasia.hierarchical import npmle, posterior
+    from akrasia.policy_tables import param_name
+    from akrasia.recovery import transform
+    from akrasia.weekday import weekday_bias
+
     out = []
     for m in sorted(t["code_module"].unique().to_list()):
         sub = t.filter(pl.col("code_module") == m)
-        kappa = float(sub["total_effort"].median())     # same κ definition as the main fit
+        kappa = float(sub["total_effort"].median())     # pre-cutoff windows only
         tt, units = units_for_module(sub)
+        bias = weekday_bias(tt.drop("split"), cfg["t_max"]) if cfg.get("weekday_bias") else None
         N = count_matrix(tt["unit"].to_numpy(), tt["effort"].to_list(), units.height, cfg["t_max"], cfg["e_max"])
-        tab, gr = table(model, kappa, cfg)
-        best, ll = grid_mle(loglik(N, tab))
+        tab, gr = table(model, kappa, cfg, bias=bias)
+        ll = loglik(N, tab)
         del tab
+        best, llb = grid_mle(ll)
+        pi, _ = npmle(ll)
+        post = posterior(ll, pi)
+        kind = cfg["grid"][param_name(model, "disc")]["kind"]
         out.append(units.select(KEYS).with_columns(
-            p_disc=gr["disc"][best], p_f=gr["f"][best], p_lam=gr["lam"][best], p_ll_per_day=ll / np.asarray(N.sum(1)).ravel()))
+            p_disc=gr["disc"][best], p_f=gr["f"][best], p_lam=gr["lam"][best], p_delta=gr["delta"][best],
+            p_ll_per_day=llb / np.asarray(N.sum(1)).ravel(),
+            eb_disc_tr=post @ transform(gr["disc"], kind), eb_log_f=post @ np.log(gr["f"] + 1e-3),
+            eb_log_lam=post @ np.log(gr["lam"]), eb_delta=post @ gr["delta"]))
+        del ll, post
     return pl.concat(out)
 
 

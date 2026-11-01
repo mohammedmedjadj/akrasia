@@ -17,21 +17,29 @@ def effort_matrix(traj: pl.DataFrame, h_max: int) -> np.ndarray:
     return out
 
 
-def mean_by_tau(traj: pl.DataFrame, h_max: int) -> pl.DataFrame:
-    """Mean effort level per module and tau with a normal-approximation 95 % CI over pairs."""
+def mean_by_tau(traj: pl.DataFrame, h_max: int, n_boot: int = 1000, seed: int = 0) -> pl.DataFrame:
+    """Mean effort level per module and tau with a 95 % CI from a student-cluster bootstrap
+    (students resampled with Poisson(1) weights, so windows of the same student stay together)."""
     E = effort_matrix(traj, h_max)
     modules = traj["code_module"].to_numpy()
+    unit = (traj["code_presentation"] + "_" + traj["id_student"].cast(pl.Utf8)).to_numpy()
+    rng = np.random.default_rng(seed)
     rows = []
     for m in sorted(set(modules)):
         X = E[modules == m]
-        n = np.sum(~np.isnan(X), axis=0)
-        mu = np.nanmean(X, axis=0)
-        sd = np.nanstd(X, axis=0, ddof=1)
-        se = sd / np.sqrt(np.maximum(n, 1))
+        u_ids, inv = np.unique(unit[modules == m], return_inverse=True)
+        S = np.zeros((u_ids.size, h_max))
+        N = np.zeros((u_ids.size, h_max))
+        np.add.at(S, inv, np.nan_to_num(X))
+        np.add.at(N, inv, ~np.isnan(X))
+        mu = S.sum(0) / np.maximum(N.sum(0), 1)
+        W = rng.poisson(1.0, size=(n_boot, u_ids.size)).astype(np.float64)
+        boot = (W @ S) / np.maximum(W @ N, 1)
+        lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+        n = N.sum(0)
         for tau in range(h_max):
             if n[tau] > 0:
-                rows.append((m, tau, int(n[tau]), float(mu[tau]), float(mu[tau] - 1.96 * se[tau]),
-                             float(mu[tau] + 1.96 * se[tau])))
+                rows.append((m, tau, int(n[tau]), float(mu[tau]), float(lo[tau]), float(hi[tau])))
     return pl.DataFrame(rows, schema=["code_module", "tau", "n", "mean", "ci_low", "ci_high"], orient="row")
 
 

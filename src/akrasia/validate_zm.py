@@ -127,30 +127,85 @@ def reproduce_sample() -> tuple[pl.DataFrame, dict]:
 N_UNITS_REQUIRED = 14
 
 
+def _zm_env(T: int):
+    from akrasia.agents import reward_step
+    return reward_step(np.arange(N_UNITS_REQUIRED + 1), N_UNITS_REQUIRED)
+
+
+def _eb_columns(ll: np.ndarray, gr: dict, model: str, cfg: dict) -> dict:
+    from akrasia.hierarchical import npmle, posterior
+    from akrasia.policy_tables import param_name
+    from akrasia.recovery import transform
+
+    pi, _ = npmle(ll)
+    post = posterior(ll, pi)
+    kind = cfg["grid"][param_name(model, "disc")]["kind"]
+    return {"eb_disc": post @ gr["disc"], "eb_disc_tr": post @ transform(gr["disc"], kind),
+            "eb_f": post @ gr["f"], "eb_delta": post @ gr["delta"], "eb_log_lam": post @ np.log(gr["lam"])}
+
+
 def fit_zm(sample: pl.DataFrame, cfg: dict) -> pl.DataFrame:
-    """Grid MLE of the four agents for each Zhang & Ma student.
+    """Grid MLE and empirical Bayes (v2 primary) of the four agents for each Zhang & Ma student.
 
     Environment: T = number of daily entries (110), E ∈ {0 … 14} units, reward R(E) = 1[E ≥ 14] on
     the last day, actions = units that day in categories 0, 1, 2, 3+ (likelihood uses the category,
-    the state advances by the true number of units). Days after the 14th unit are dropped.
+    the state advances by the true number of units). Days after the 14th unit are dropped. No
+    weekday bias (Zhang & Ma's sessions are scheduled lab slots).
     """
-    from akrasia.agents import MODELS, reward_step
+    from akrasia.agents import MODELS
     from akrasia.fit import count_matrix, grid_mle, loglik
     from akrasia.policy_tables import table
 
     T = int(sample["n_days"].max())
-    R = reward_step(np.arange(N_UNITS_REQUIRED + 1), N_UNITS_REQUIRED)
+    R = _zm_env(T)
     seqs = sample["units_per_day"].to_list()
     N = count_matrix(np.arange(len(seqs)), seqs, len(seqs), T, N_UNITS_REQUIRED, stop_at=N_UNITS_REQUIRED)
     days = np.asarray(N.sum(1)).ravel()
     rows = []
     for m in MODELS:
         tab, gr = table(m, None, cfg, R=R, T=T)
-        best, ll = grid_mle(loglik(N, tab))
+        ll = loglik(N, tab)
+        del tab
+        best, llb = grid_mle(ll)
         rows.append(sample.select("sub_index_194", "lnk_lab", "mucd").with_columns(
-            model=pl.lit(m), disc=gr["disc"][best], f=gr["f"][best], lam=gr["lam"][best],
-            ll=ll, n_days_fitted=days))
+            model=pl.lit(m), disc=gr["disc"][best], f=gr["f"][best], lam=gr["lam"][best], delta=gr["delta"][best],
+            ll=llb, n_days_fitted=days, **_eb_columns(ll, gr, m, cfg)))
     return pl.concat(rows)
+
+
+def zm_recovery(cfg: dict, n_agents: int = 84, n_reps: int = 5, seed: int = 0, T: int = 110) -> dict:
+    """Parameter recovery in the Zhang & Ma environment (prereg A5, point 3): agents drawn uniformly
+    from the grid interior, one 110-day trajectory each, refit by grid MLE and EB (population
+    distribution estimated on the n_agents simulated students, as for the real n = 84)."""
+    from akrasia.agents import MODELS, log_policy, simulate
+    from akrasia.fit import count_matrix, grid_mle, loglik
+    from akrasia.policy_tables import param_name, table
+    from akrasia.recovery import sample_interior, transform
+
+    rng = np.random.default_rng(seed)
+    R = _zm_env(T)
+    out = {}
+    for m in MODELS:
+        tab, gr = table(m, None, cfg, R=R, T=T)
+        kind = cfg["grid"][param_name(m, "disc")]["kind"]
+        r_mle, r_eb, done_share = [], [], []
+        for _ in range(n_reps):
+            th = sample_interior(m, cfg, n_agents, rng)
+            lp = log_policy(m, th["disc"], th["c"], th["lam"], R, T, f=th["f"], delta=th["delta"])
+            acts = simulate(lp, np.full(n_agents, T), rng)
+            seqs = [a.tolist() for a in acts]
+            done_share.append(float(np.mean([sum(x) >= N_UNITS_REQUIRED for x in seqs])))
+            N = count_matrix(np.arange(n_agents), seqs, n_agents, T, N_UNITS_REQUIRED, stop_at=N_UNITS_REQUIRED)
+            ll = loglik(N, tab)
+            best, _ = grid_mle(ll)
+            eb = _eb_columns(ll, gr, m, cfg)
+            t = transform(th["disc"], kind)
+            r_mle.append(float(np.corrcoef(t, transform(gr["disc"][best], kind))[0, 1]))
+            r_eb.append(float(np.corrcoef(t, eb["eb_disc_tr"])[0, 1]))
+        out[m] = {"pearson_r_disc_mle_mean": float(np.nanmean(r_mle)), "pearson_r_disc_eb_mean": float(np.nanmean(r_eb)),
+                  "reps_mle": r_mle, "reps_eb": r_eb, "share_simulated_completing_14_units": float(np.mean(done_share))}
+        del tab
+    return out
 
 
 def spearman_boot(x: np.ndarray, y: np.ndarray, alternative: str, n_boot: int, rng) -> dict:

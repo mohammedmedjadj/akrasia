@@ -29,3 +29,12 @@ def test_qhs_value_finite():
     th = {"disc": np.array([0.5, 0.9]), "f": np.array([0.05, 0.05]), "lam": np.array([30.0, 30.0])}
     W = qhs_expected_value(th, 10.0, 21, even_segments(21, 2), 0.003)
     assert np.isfinite(W).all()
+
+
+def test_segment_bias_alignment():
+    from akrasia.simulate import segment_bias
+    b7 = np.arange(7, dtype=float)
+    one = segment_bias(b7, 14, [14])[0]
+    two = segment_bias(b7, 14, [7, 7])
+    # the same calendar day gets the same bias whatever the schedule
+    assert np.allclose(np.concatenate([two[0][::-1], two[1][::-1]]), one[::-1])
