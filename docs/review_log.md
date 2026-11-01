@@ -19,3 +19,5 @@ as evidence? Findings and what was done.
 | 10 | **Weekly cycle and deadline-day dip** are not modelled. | Medium | Posterior predictive check figure shows it; Limitations section. |
 | 11 | Figure 1 CIs ignore within-student correlation. | Low | DECISIONS D-014; to replace by a student-cluster bootstrap. |
 | 12 | Paper not compiled in the VM (no LaTeX). | Low | Compile on Overleaf; check every macro resolves (no "??"). |
+| 13 | **H2 failure may be a specification artefact.** The posterior predictive check shows β-δ agents with δ = 1 can only jump on the deadline day, while students ramp up over ~5 days (EXP/HYP can). | High | Stated in Discussion and Figure 3 caption: the result concerns the δ = 1 specification, not present bias in general. β-δ with free δ is next step #3 in PROGRESS.md. |
+| 14 | **Hierarchical vs baseline fairness.** The agents beat the per-student baseline only after pooling; the baseline was given the same pooling (module-level Dirichlet prior) before comparing. | Medium | Both pooled numbers reported (Hierarchical model section). |

@@ -54,15 +54,19 @@ November → December (done early)
 2. Sensitivity analyses promised in DECISIONS: c ∈ {0.001, 0.01} (D-023); δ = 0.999 for the β-δ
    models (§6.1); κ_m from pre-cutoff windows only in Experiment 3 (review #6); student-cluster
    bootstrap for Figure 1 CIs (D-014).
-3. Model the weekly cycle (a day-of-week cost term shared by all four agents) — the posterior
+3. **β-δ with free δ** (4 parameters; compare with 4-parameter versions of EXP/HYP or by BIC):
+   the posterior predictive check (Figure 3) shows that δ = 1 forces β-δ agents to jump only on
+   the deadline day, while data ramp up over ~5 days. This is the most likely reason H2 failed.
+   Re-run recovery first (rule 6) and pre-register the comparison as an amendment.
+4. Model the weekly cycle (a day-of-week cost term shared by all four agents) — the posterior
    predictive check shows it is the largest visible misfit. Re-run recovery first (rule 6).
-4. Experiment 4: show results by β quintile in the paper (table from `results/exp4_by_profile.csv`);
+5. Experiment 4: show results by β quintile in the paper (table from `results/exp4_by_profile.csv`);
    compare with Loewenstein, Prelec & Seung (2026).
-5. Parametric NumPyro hierarchical model (D-027) and posterior predictive checks per module.
-6. Fifth competitor model in the spirit of Jagga & Srivastava (2021) (verify the reference first).
-7. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`) from
+6. Parametric NumPyro hierarchical model (D-027) and posterior predictive checks per module.
+7. Fifth competitor model in the spirit of Jagga & Srivastava (2021) (verify the reference first).
+8. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`) from
    November; run `uv run python scripts/selfexp.py` once ≥ 2 deadlines are logged.
-8. Full paper polish, second review pass, then Mohammed sends it for feedback (Wei Ji Ma, Falk
+9. Full paper polish, second review pass, then Mohammed sends it for feedback (Wei Ji Ma, Falk
    Lieder) and posts to arXiv.
 
 ## Open questions for Mohammed (his decisions)

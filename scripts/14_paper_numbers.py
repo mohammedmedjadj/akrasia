@@ -146,8 +146,9 @@ if __name__ == "__main__":
         put("HfourCverdict", h["verdict"])
         put("SthreeInterim", pct(1 - e4["S3_self_chosen_QHS"]["share_choosing"]["S0"]))
         o = e4["observational"]
-        put("obsRhoRush", o["spearman_window_length_vs_last3_share"][0])
-        put("obsPRush", o["spearman_window_length_vs_last3_share"][1], "{:.2f}")
+        put("obsRhoRush", o["spearman_window_length_vs_rush_ratio"][0])
+        put("obsPRush", o["spearman_window_length_vs_rush_ratio"][1], "{:.3f}")
+        put("obsRhoSubmit", o["spearman_window_length_vs_submit_rate"][0])
     hs = load("hierarchical_summary.json")
     if hs:
         for m in ("EXP", "HYP", "QHN", "QHS"):

@@ -52,13 +52,19 @@ names = {"EXP": "Exponential (steady)", "HYP": "Hyperbolic", "QHN": "Naive prese
 st.subheader(f"Best model: {names[best]}")
 s = res["models"][best]
 st.write(demo.profile_text(best, s))
-st.write({names[m]: f"{100 * v['model_prob']:.0f} %" for m, v in res["models"].items()})
+st.caption("How well each model explains your trajectory (posterior probability, equal prior on models):")
+st.bar_chart({names[m]: 100 * v["model_prob"] for m, v in res["models"].items()}, horizontal=True,
+             x_label="probability (%)")
 
 theta = {"disc": s["post_mean_disc"], "f": s["post_mean_f"], "lam": float(np.exp(s["post_mean_log_lam"]))}
 curve = demo.expected_curve(best, theta, levels, KAPPA, cfg)
 st.line_chart({"you": levels, "model (expected)": curve.tolist()})
 
 st.subheader("Would interim deadlines help a virtual student like you? (simulation)")
-st.write(demo.deadline_benefit(best, theta, KAPPA, cfg))
+benefit = demo.deadline_benefit(best, theta, KAPPA, cfg)
+cols = st.columns(3)
+base = benefit["1 deadline"]
+for col, (k, v) in zip(cols, benefit.items()):
+    col.metric(k, f"{100 * v:.0f} %", None if k == "1 deadline" else f"{100 * (v - base):+.0f} pts")
 st.caption("Probability of reaching 80 % of the reward in a 35-day task, simulated for an agent with your "
            "estimated parameters. Same total work and reward in every schedule.")

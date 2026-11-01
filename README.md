@@ -48,11 +48,14 @@ uv run pytest -q
 
 Individual steps: `make data features exp1 recovery fit compare predict simulate validate hier exp5 paper readme`.
 
-Demo — "Which procrastinator are you?":
+Demo — "Which procrastinator are you?" (enter one past deadline's daily effort, get the closest
+agent, its parameters and a simulated effect of interim deadlines; a rough estimate, not a diagnosis):
 
 ```bash
 uv run streamlit run app/streamlit_app.py
 ```
+
+<img src="figures/app_screenshot.png" width="480" alt="Screenshot of the demo">
 
 Teacher dashboard prototype: `uv run python scripts/teacher_dashboard.py` (format in
 `docs/teacher_dashboard.md`). The paper (`paper/main.tex`) compiles on Overleaf or with any LaTeX

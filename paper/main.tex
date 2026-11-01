@@ -152,7 +152,9 @@ $\beta$-$\delta$ agent is not the most frequent winner.}\label{fig:exp2}
 \begin{figure}[t]\centering
 \includegraphics[width=.6\linewidth]{fig3_ppc.pdf}
 \caption{Posterior predictive check (hierarchical fits): observed vs.\ predicted mean effort by days to
-deadline. The agents reproduce the rise before the deadline but not the weekly cycle.}\label{fig:ppc}
+deadline. Exponential and hyperbolic agents reproduce a gradual rise over the last days; $\beta$-$\delta$
+agents with $\delta = 1$ only jump on the deadline day; no agent reproduces the weekly cycle or the peak on
+the day before the deadline.}\label{fig:ppc}
 \end{figure}
 
 \subsection{Experiment 3: three numbers vs.\ a black box}
@@ -181,8 +183,9 @@ evenly spaced deadlines, same total work and reward. Completion ($\ge 80\,\%$ of
 points (H4a \HfourAverdict); for EXP-best agents by \HfourBone{} and \HfourBtwo{} points (H4b
 \HfourBverdict); sophisticated minus naive benefit at matched $\beta$: \HfourCone{} and \HfourCtwo{} points
 (H4c \HfourCverdict). Sophisticated agents choose interim deadlines for themselves in \SthreeInterim{} of
-cases. Across the 22 presentations, longer windows go with a rush share of $\rho = \obsRhoRush$ ($p =
-\obsPRush$) --- descriptive only, schedules were not randomised. \textbf{These are properties of calibrated
+cases. Across the 22 presentations, the mean window length correlates with the rush ratio (last-three-days share
+divided by the uniform share) at $\rho = \obsRhoRush$ ($p = \obsPRush$) and with the submission rate at
+$\rho = \obsRhoSubmit$ --- descriptive only: schedules were not randomised and differ between modules. \textbf{These are properties of calibrated
 simulated agents, not evidence that interim deadlines help people.}
 
 \begin{figure}[t]\centering
@@ -218,7 +221,11 @@ The rush before deadlines is large and universal in OULAD, and three-parameter d
 it together with a strong cost of getting started. But individual discounting is hard to read from click
 data: most students' choices look noisy relative to the planning models, model recovery is weak, and the
 pre-registered advantage of the naive $\beta$-$\delta$ agent did not appear. Parameters still carry
-information about outcomes (Experiment~3). Neural interpretations (two systems \citep{mcclure2004separate}
+information about outcomes (Experiment~3). The posterior predictive check suggests why the
+$\beta$-$\delta$ agents lose: with $\delta = 1$, every day after today has the same weight $\beta$, so the
+plan cannot produce the gradual ramp seen over the last five days, only a jump on the deadline day.
+A $\beta$-$\delta$ agent with a free daily $\delta$ (one more parameter) is the natural next test; our
+result is therefore about the $\delta = 1$ specification, not about present bias in general. Neural interpretations (two systems \citep{mcclure2004separate}
 vs.\ one \citep{kable2007neural}) cannot be decided by behavioural fits and we make none. For deadline
 design, the simulator suggests for which profiles interim deadlines would matter, which is a hypothesis
 for a randomised study, not a recommendation.

@@ -37,7 +37,8 @@ def simulate_set(agents: pl.DataFrame, model_col: str | None, fixed_model: str |
     """agents: one row per unit with columns code_module, kappa, disc, f, lam, (model)."""
     out = []
     H = cfg["horizon"]
-    groups = agents.group_by(["code_module", "kappa"] + ([model_col] if model_col else []))
+    gcols = ["code_module", "kappa"] + ([model_col] if model_col else [])
+    groups = agents.sort(gcols + KEYS).group_by(gcols, maintain_order=True)   # deterministic order (seeded RNG)
     for key, g in groups:
         m = fixed_model or key[2]
         kappa = key[1]
@@ -124,7 +125,7 @@ if __name__ == "__main__":
     # S3 — self-chosen deadlines for sophisticated agents (QHS_all, all units)
     qhs_all = base.filter(pl.col("model") == "QHS")
     choice = []
-    for (mod, kappa), g in qhs_all.group_by(["code_module", "kappa"]):
+    for (mod, kappa), g in qhs_all.sort(["code_module"] + KEYS).group_by(["code_module", "kappa"], maintain_order=True):
         th = {k: g[k].to_numpy().astype(float) for k in ("disc", "f", "lam")}
         W = np.column_stack([qhs_expected_value(th, kappa, cfg["horizon"], even_segments(cfg["horizon"], nd), c)
                              for nd in cfg["scenarios"].values()])
@@ -176,9 +177,13 @@ if __name__ == "__main__":
     obs = traj.group_by("code_module", "code_presentation").agg(
         n_windows=pl.col("deadline").n_unique(), mean_window_length=pl.col("length_raw").mean(),
         last3_share=pl.col("effort").list.tail(3).list.sum().sum() / pl.col("total_effort").sum(),
+        uniform_baseline=(3 / pl.col("H")).mean(),
         submit_rate=pl.col("submitted").mean()).sort("code_module", "code_presentation")
+    # rush ratio = last-3-days share relative to uniform effort (removes the mechanical 3/H effect)
+    obs = obs.with_columns(rush_ratio=pl.col("last3_share") / pl.col("uniform_baseline"))
     obs.write_csv(path("results/exp4_observational.csv"))
-    rho = stats.spearmanr(obs["mean_window_length"], obs["last3_share"])
+    rho = stats.spearmanr(obs["mean_window_length"], obs["rush_ratio"])
+    rho_raw = stats.spearmanr(obs["mean_window_length"], obs["last3_share"])
     rho2 = stats.spearmanr(obs["mean_window_length"], obs["submit_rate"])
     summary = {
         "note": "SIMULATION of calibrated agents; not evidence about the effect of deadlines on people.",
@@ -188,7 +193,8 @@ if __name__ == "__main__":
         "QHN_all_sensitivity": summ(sims.filter(pl.col("set") == "QHN_all")),
         "H4a_QHN_inside_beta_lt_1": h4a, "H4b_EXP_best": h4b, "H4c": h4c, "S3_self_chosen_QHS": S3,
         "observational": {"n_presentations": obs.height,
-                          "spearman_window_length_vs_last3_share": [float(rho.statistic), float(rho.pvalue)],
+                          "spearman_window_length_vs_rush_ratio": [float(rho.statistic), float(rho.pvalue)],
+                          "spearman_window_length_vs_last3_share_raw_mechanical": [float(rho_raw.statistic), float(rho_raw.pvalue)],
                           "spearman_window_length_vs_submit_rate": [float(rho2.statistic), float(rho2.pvalue)],
                           "caveat": "descriptive across 22 presentations; schedules were not randomised"},
     }
