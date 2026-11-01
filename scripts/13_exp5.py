@@ -49,7 +49,7 @@ if __name__ == "__main__":
         init = {"w": np.full(T - 1, np.log(np.expm1(0.05)), dtype=np.float32),
                 "log_f": np.log(q["fit_f"].to_numpy() + 1e-3).astype(np.float32),
                 "log_lam": np.log(q["fit_lam"].to_numpy()).astype(np.float32)}
-        params, hist = nd.fit(Nf, R, c, T, init)
+        params, hist = nd.fit(Nf, R, c, T, init, maxiter=60)
         ll_test = nd.heldout_ll(params, Nt, R, c, T)
         days = Nt.sum(1)
         par = sel.select(keys).join(fits, on=keys).filter(pl.col("n_windows") >= 2)

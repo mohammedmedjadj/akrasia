@@ -501,21 +501,26 @@ Checked on 2026-11-01 unless marked otherwise.
 
 - Kuzilek, J., Hlosta, M., & Zdrahal, Z. (2017). Open University Learning Analytics dataset.
   *Scientific Data*, 4, 170171. https://doi.org/10.1038/sdata.2017.171 — CC BY 4.0.
-- Zhang, S., & Ma, W. J. (2024). Temporal discounting predicts procrastination in the real world.
-  *Scientific Reports*. https://pmc.ncbi.nlm.nih.gov/articles/PMC11199680 — data: https://osf.io/z548y/
+- Zhang, P. Y., & Ma, W. J. (2024). Temporal discounting predicts procrastination in the real world.
+  *Scientific Reports*, 14, 14642. https://doi.org/10.1038/s41598-024-65110-4 —
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC11199680 — data: https://osf.io/z548y/ (first author's
+  initials corrected from "S." via Crossref, 2026-11-01)
 - O'Donoghue, T., & Rabin, M. (1999). Doing it now or later. *American Economic Review*, 89(1),
   103–124. https://doi.org/10.1257/aer.89.1.103
 - McClure, S. M., Laibson, D. I., Loewenstein, G., & Cohen, J. D. (2004). Separate neural systems
   value immediate and delayed monetary rewards. *Science*, 306(5695), 503–507.
 - Kable, J. W., & Glimcher, P. W. (2007). The neural correlates of subjective value during
-  intertemporal choice. *Nature Neuroscience*. **[UNVERIFIED — check before citing]**
+  intertemporal choice. *Nature Neuroscience*, 10(12), 1625–1633. https://doi.org/10.1038/nn2007
+  (verified via Crossref 2026-11-01)
 - Ariely, D., & Wertenbroch, K. (2002). Procrastination, deadlines, and performance: Self-control by
-  precommitment. *Psychological Science*, 13(3), 219–224. **Cite only as a contested claim.**
+  precommitment. *Psychological Science*, 13(3), 219–224. https://doi.org/10.1111/1467-9280.00441
+  **Cite only as a contested claim. Crossref lists the article as RETRACTED (checked 2026-11-01).**
 - Hyndman, K., & Bisin, A. (2026). Replication of Ariely & Wertenbroch (2002), Study 2.
-  *Psychological Science*, 37(8). https://journals.sagepub.com/doi/full/10.1177/09567976261460772
+  *Psychological Science*, 37(8), 557–571. https://journals.sagepub.com/doi/full/10.1177/09567976261460772
 - Data Colada [138] and [139] (2026). https://datacolada.org/138 — https://datacolada.org/139
-- Bisin, A., & Hyndman, K. (2019). Present-bias, procrastination and deadlines in a field experiment.
-  *Games and Economic Behavior*. NBER WP 19874: https://www.nber.org/papers/w19874
+- Bisin, A., & Hyndman, K. (2020). Present-bias, procrastination and deadlines in a field experiment.
+  *Games and Economic Behavior*, 119, 339–357. https://doi.org/10.1016/j.geb.2019.11.010 (year
+  corrected from 2019 via Crossref, 2026-11-01). NBER WP 19874: https://www.nber.org/papers/w19874
 - Lieder, F., Chen, O. X., Krueger, P. M., & Griffiths, T. L. (2019). Cognitive prostheses for goal
   achievement. *Nature Human Behaviour*, 3, 1096–1106.
   https://re.is.mpg.de/publications/liederetal2019prostheses
@@ -524,7 +529,8 @@ Checked on 2026-11-01 unless marked otherwise.
   *Science*, 372(6547), 1209–1214. https://cocosci.princeton.edu/papers/peterson2021-science.pdf
 - Cormack, S. H., Eagle, L. A., & Davies, M. S. (2020). A large-scale test of the relationship between
   procrastination and performance using learning analytics. *Assessment & Evaluation in Higher
-  Education*. https://sure.sunderland.ac.uk/11813
+  Education*, 45(7), 1046–1059. https://doi.org/10.1080/02602938.2019.1705244 —
+  https://sure.sunderland.ac.uk/11813
 - Jagga, & Srivastava, N. (2021). Procrastination model based on evidence accumulation.
   https://www.cse.iitk.ac.in/users/nsrivast/jagga_procrastination_2021.pdf **[check exact title and
   venue before citing]**
@@ -534,6 +540,23 @@ Checked on 2026-11-01 unless marked otherwise.
 Volume, issue and page numbers not shown on the source pages above (McClure 306(5695), O'Donoghue &
 Rabin page range, Ariely & Wertenbroch 13(3), Lieder page range, Peterson 372(6547)) were written from
 memory: confirm each one against the DOI page when building `paper/refs.bib`.
+
+**Update 2026-11-01 (during the build of `paper/refs.bib`):** McClure 306(5695) 503–507,
+O'Donoghue & Rabin 89(1) 103–124, Ariely & Wertenbroch 13(3) 219–224, Lieder 3(10) 1096–1106 and
+Peterson 372(6547) 1209–1214 confirmed via Crossref. References added after verification (Crossref /
+OpenAlex metadata, see `docs/literature_check.md`):
+
+- Heidhues, P., & Strack, P. (2021). Identifying present bias from the timing of choices. *American
+  Economic Review*, 111(8), 2594–2622. https://doi.org/10.1257/aer.20191258
+- Chebolu, S., Zhang, P., Ma, W. J., & Dayan, P. (2026). Now or later: A reinforcement learning model
+  of behavioural delay. PsyArXiv. https://doi.org/10.31234/osf.io/a6nz8_v1
+- Chebolu, S., & Dayan, P. (2024). Optimal and sub-optimal temporal decisions can explain
+  procrastination in a real-world task. PsyArXiv. https://doi.org/10.31234/osf.io/69zhd
+- Loewenstein, Y., Prelec, D., & Seung, H. S. (2026). Stochastic procrastination and optimal task
+  division. openRxiv. https://doi.org/10.64898/2026.09.05.749376
+- Izourane, F., Bella, B., Ardchir, S., Ounacer, S., & Azzouazi, M. (2026). Decoding online student
+  behavior and procrastination using clustering and predictive analytics. *iJOE*, 22(7).
+  https://doi.org/10.3991/ijoe.v22i07.61225
 
 ---
 
