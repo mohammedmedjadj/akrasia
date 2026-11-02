@@ -45,6 +45,16 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       (AAA agrees with EB; GGG mixes poorly). QHN was too slow on the VM (stopped) — backlog.
 - [x] Paper rewritten for v2 (identifiability-centred), numbers generated, v1 in an appendix.
 
+### Session 3 (2026-11-02) — done
+- [x] Title chosen (D-050): "What Daily Study Logs Can and Cannot Reveal About Procrastination: Discounting
+      Agents Calibrated on 27,769 Course Enrolments".
+- [x] Submission-aware robustness (prereg A7, `results/subtrunc_summary.json`): all v2 conclusions hold;
+      the deadline-day dip shrinks but remains.
+- [x] Data-design study (`results/data_design.json`, Figure 6, 3 replicates): individual β is not
+      recoverable even with 48 windows per student; population-level detection of present bias needs
+      ≈ 24 windows (OULAD median: 6).
+- [x] CogSci-style short paper `paper/cogsci/main.tex` (+ `paper/akrasia_cogsci_overleaf.zip`).
+
 ## Quality gate (§13)
 - `pytest`: 42 passed (incl. `tests/test_paper_macros.py`: all 180 paper macros come from `results/`).
 - Clean-clone smoke test (2026-11-01): `make data features exp1 resources zm_data test` in a fresh clone
@@ -54,11 +64,11 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - Paper not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
-1. **Identifiability is the bottleneck.** Options to get more information per student: (a) use raw
-   click counts or 5–6 effort levels instead of 4 tertiles; (b) model all windows of a student jointly
-   with a shared state (carry-over of study across windows); (c) add submission time as an observed
-   choice (a student who submits early stops working — currently ignored). Re-run recovery before
-   any fit (rule 6), pre-register each change.
+1. **Identifiability is the bottleneck** — the data-design study shows that more windows of the same
+   kind do not identify individual β. What could: (a) choices that separate present bias from
+   impatience (commitment options, self-set deadlines → Korpus protocol); (b) submission time as an
+   observed stopping choice (a structural model of "finish now vs later"); (c) a finer effort scale
+   (needs a larger action set in the agents). Re-run recovery before any fit (rule 6), pre-register.
 2. Deadline-day dip and late submissions (29 % of submissions are late): model the deadline as soft.
 3. Test the β-δ vs exponential distinction where it should be identifiable: designs with
    commitment choices or varying deadline spacing (Korpus study protocol, `docs/korpus_study_protocol.md`).
@@ -66,10 +76,8 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 5. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`).
 
 ## Open questions for Mohammed (his decisions)
-- Title: keep "Calibrating Present-Biased Agents…" or switch to an identifiability-centred title
-  (e.g. "What daily study logs can and cannot reveal about procrastination")?
 - Self-experiment: keep the worklog private (default) or publish anonymised numbers?
 - arXiv category (later): q-bio.NC (primary) or cs.CY / cs.LG?
 
-Resolved: author = Mohammed Reda Medjadj (D-036); pitch uses the calibrated count (D-035);
+Resolved: title (delegated, D-050); author = Mohammed Reda Medjadj (D-036); pitch uses the calibrated count (D-035);
 no publication of v1 results (D-037).
