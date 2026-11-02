@@ -229,3 +229,9 @@ Format: `D-NNN (date) — decision. Reason.`
   session's compute budget and was stopped. Reported as indicative robustness only.
 - **D-049 (2026-11-01) — Reproducibility check.** A fresh clone reproduces the Day-1 outputs byte for
   byte; JSON outputs built from Polars group-bys are written with sorted keys.
+
+## Session 3 (2026-11-02)
+
+- **D-050 (2026-11-02, delegated by Mohammed) — Paper title**: "What Daily Study Logs Can and Cannot
+  Reveal About Procrastination: Discounting Agents Calibrated on 27,769 Course Enrolments". Reason:
+  the main contribution of v2 is the identifiability analysis; the number is generated (`\nUnits`).

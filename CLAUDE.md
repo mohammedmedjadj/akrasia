@@ -422,8 +422,10 @@ the student. So:
   or cs.CY / cs.LG — check which categories Mohammed can post to (he has posted to arXiv before).
 - Author: Mohammed Reda Medjadj (family name: Medjadj), independent researcher, France. Acknowledge any
   advisor only with their permission.
-- Title (draft): *Akrasia: Calibrating Present-Biased Agents on Students' Daily Study Trajectories*
-  (any number in the title must be the calibrated count from `results/`).
+- Title: *What Daily Study Logs Can and Cannot Reveal About Procrastination: Discounting Agents
+  Calibrated on 27,769 Course Enrolments* (chosen 2026-11-02, Mohammed delegated the choice; the number
+  is the macro `\nUnits` generated from `results/`). Earlier draft: *Akrasia: Calibrating Present-Biased
+  Agents on Students' Daily Study Trajectories*.
 - **Publication gate (Mohammed's decision, 2026-11-01): the paper is NOT to be published with the
   first-version results. The model must be improved first** (see PROGRESS.md, "Model improvement plan").
 - Structure:
