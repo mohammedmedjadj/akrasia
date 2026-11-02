@@ -213,3 +213,16 @@ are indecisive far from the deadline and become decisive as it approaches: inver
 - **Comparison (no directional hypothesis):** population EB held-out log-likelihood per day of URG
   vs the best discounting agent, paired bootstrap 95 % CI. If URG is at least as good, discounting
   is not needed to explain the last-minute rush in these data; if worse, it is.
+
+### A7 — 2026-11-02, submission-aware robustness analysis (before fitting it)
+
+48 % of submitted assessments are handed in before the deadline day; after submission the student
+no longer decides about that assessment, so post-submission days are not choices the agents model.
+**Robustness variant "subtrunc":** for pairs submitted before the deadline, days after the submission
+day are removed from the likelihood (the submission day itself is kept; states keep their true τ);
+pairs submitted before their window starts are dropped (counted). Same models (EXP, HYP, QHN, QHS,
+URG), same grid, weekday bias and EB estimator as v2 main. This is a sensitivity analysis, not a new
+confirmatory test. We will report whether the v2 conclusions hold: (i) URG worse than the best
+discounting agent; (ii) the ranking EXP ≈ QHN ≈ QHS > HYP; (iii) whether the observed deadline-day dip
+shrinks once post-submission days are removed. No new hypothesis about present bias is tested
+(not identifiable, A5).
