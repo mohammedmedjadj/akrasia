@@ -1,0 +1,61 @@
+{
+  "n_units_compared": 26637,
+  "heldout_ll_per_day_population": {
+    "EXP": -0.7241852879524231,
+    "HYP": -0.7255379557609558,
+    "QHN": -0.7241972088813782,
+    "QHS": -0.724297046661377,
+    "URG": -0.7570000886917114
+  },
+  "best_discounting_agent": "EXP",
+  "tests": {
+    "URG_minus_best": {
+      "best": "EXP",
+      "diff_ll_per_day": -0.03281474018172498,
+      "ci95": [
+        -0.03336115892281074,
+        -0.03224356135060001
+      ]
+    },
+    "QHN_minus_EXP": {
+      "diff_ll_per_day": -1.1836974792430445e-05,
+      "ci95": [
+        -4.412422940461604e-05,
+        1.8945512668940038e-05
+      ]
+    },
+    "HYP_minus_EXP": {
+      "diff_ll_per_day": -0.0013526735699999739,
+      "ci95": [
+        -0.0014313963337460444,
+        -0.0012765861114588147
+      ]
+    }
+  },
+  "mean_effort_near_deadline": {
+    "tau0": {
+      "all_days": 0.7908345991443582,
+      "pre_submission_days": 0.87152942189316
+    },
+    "tau1": {
+      "all_days": 0.9430942460179211,
+      "pre_submission_days": 0.9989105725927514
+    },
+    "tau2": {
+      "all_days": 0.8175977926113798,
+      "pre_submission_days": 0.8341345005968961
+    }
+  },
+  "main_v2_population_for_reference": {
+    "EXP": -0.744229438302535,
+    "HYP": -0.7456068265123523,
+    "QHN": -0.7442677145304889,
+    "QHS": -0.7443332877556768,
+    "URG": -0.7736476227657112
+  },
+  "conclusions_hold": {
+    "URG_worse": true,
+    "HYP_worse_than_EXP": true,
+    "dip_shrinks": true
+  }
+}

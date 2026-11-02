@@ -18,3 +18,15 @@ if __name__ == "__main__":
                 raise FileNotFoundError(src)
             z.write(src, f"figures/{f}")
     print(f"wrote {out} ({out.stat().st_size // 1024} KB): main.tex, numbers.tex, refs.bib + {len(figs)} figures")
+    # CogSci short paper (paths flattened for Overleaf)
+    ctex = path("paper/cogsci/main.tex").read_text()
+    cfigs = sorted(set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", ctex)))
+    flat = ctex.replace("\\input{../numbers}", "\\input{numbers}").replace("\\bibliography{../refs}", "\\bibliography{refs}")
+    cout = path("paper/akrasia_cogsci_overleaf.zip")
+    with zipfile.ZipFile(cout, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("main.tex", flat)
+        z.write(path("paper/numbers.tex"), "numbers.tex")
+        z.write(path("paper/refs.bib"), "refs.bib")
+        for f in cfigs:
+            z.write(path(f"figures/{f}"), f"figures/{f}")
+    print(f"wrote {cout} ({cout.stat().st_size // 1024} KB): CogSci short paper + {len(cfigs)} figures")

@@ -330,3 +330,46 @@ def fig3_ppc_v2(ppc: pl.DataFrame, root) -> None:
     ax.set_ylabel("Mean daily effort level (0–3)")
     ax.legend(frameon=False, fontsize=7, ncol=2)
     save(fig, "fig3_ppc", root)
+
+
+def fig6_data_design(out: dict, root) -> None:
+    """Data-design study: individual recovery of QHN parameters (left) and population-level
+    detection of present bias (right) as a function of the number of windows per student."""
+    d = sorted(out["designs"].items(), key=lambda kv: int(kv[0]))
+    mm = out.get("designs_min_max", {})
+    nw = np.array([int(k) for k, _ in d])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.0, 3.2))
+
+    def err(block, key):
+        if not mm:
+            return None
+        lo = [v[block][key] - mm[k][block][key][0] for k, v in d]
+        hi = [mm[k][block][key][1] - v[block][key] for k, v in d]
+        return [lo, hi]
+    for j, (key, lab) in enumerate([("beta", "β"), ("log_1m_delta", "log(1 − δ)"), ("log_f", "log f"), ("log_lam", "log λ")]):
+        ls, mk = STYLES[j]
+        a1.errorbar(nw, [v["individual_recovery_QHN"][key] for _, v in d], yerr=err("individual_recovery_QHN", key),
+                    ls=ls, marker=mk, color=GRAYS[j], label=lab, capsize=2, lw=1.1)
+    a1.axhline(0.7, color="0.5", ls=":", lw=0.8)
+    a1.axvline(6, color="0.7", ls="--", lw=0.8)
+    a1.set_xscale("log", base=2)
+    a1.set_xticks(nw, [str(x) for x in nw])
+    a1.set_xlabel("assessment windows per student (OULAD median: 6)")
+    a1.set_ylabel("recovery r (EB posterior mean;\nmean and range of replicates)")
+    a1.set_ylim(0, 1)
+    a1.legend(frameon=False, fontsize=7)
+    a2.errorbar(nw, [v["QHN_generated"]["bootstrap_share_QHN_wins"] for _, v in d],
+                yerr=err("QHN_generated", "bootstrap_share_QHN_wins"), marker="o", color="0.1", capsize=2,
+                label="truth: present-biased population (power)")
+    a2.errorbar(nw, [v["EXP_generated"]["bootstrap_share_QHN_wins"] for _, v in d],
+                yerr=err("EXP_generated", "bootstrap_share_QHN_wins"), marker="s", ls="--", color="0.5", capsize=2,
+                label="truth: exponential population (false alarm)")
+    a2.axvline(6, color="0.7", ls="--", lw=0.8)
+    a2.set_xscale("log", base=2)
+    a2.set_xticks(nw, [str(x) for x in nw])
+    a2.set_ylim(-0.02, 1.02)
+    a2.set_xlabel("assessment windows per student")
+    a2.set_ylabel("P(QHN preferred over EXP)")
+    a2.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "fig6_data_design", root)

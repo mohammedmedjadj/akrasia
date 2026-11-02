@@ -47,6 +47,18 @@ if __name__ == "__main__":
              f"(H7 {v['H7']}); QHN vs EXP {mn(t['H5_QHN_minus_EXP']['diff_ll_per_day'], 2)} (H5 {v['H5']}, but uninformative given recovery); "
              f"an agent without discounting (URG) is far worse ({mn(t['A6_URG_minus_best_discounting']['diff_ll_per_day'])}); the best agent "
              f"beats a pooled constant baseline by {mn(t['best_agent_minus_pooled_baseline']['diff_ll_per_day'])} millinats/day.")
+    dd, st = j("data_design.json"), j("subtrunc_summary.json")
+    if dd and dd.get("designs"):
+        ds = sorted(dd["designs"].items(), key=lambda kv: int(kv[0]))
+        six, mx = dict(ds).get("6"), ds[-1]
+        L.append(f"- **How much data would be needed? (simulation):** with the OULAD median of 6 assessment windows per student, "
+                 f"a present-biased population is detected in {pc(six['QHN_generated']['bootstrap_share_QHN_wins'])} of bootstrap resamples; "
+                 f"with {mx[0]} windows in {pc(mx[1]['QHN_generated']['bootstrap_share_QHN_wins'])}. Individual β stays hard to recover "
+                 f"(r = {mx[1]['individual_recovery_QHN']['beta']:.2f} at {mx[0]} windows).")
+    if st:
+        ok = all(st["conclusions_hold"][k] for k in ("URG_worse", "HYP_worse_than_EXP"))
+        L.append(f"- **Robustness (days after an early submission removed, prereg A7):** conclusions "
+                 f"{'hold' if ok else 'change'}; the deadline-day dip shrinks but remains.")
     e3 = j("exp3_summary.json")
     r = e3["results"]
     L.append(f"- **Experiment 3 — predicting fail/withdraw before day {e3['cutoff_day']}:** 3 {e3['model_for_parameters']} parameters "

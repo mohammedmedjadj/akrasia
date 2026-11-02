@@ -45,7 +45,8 @@ def fit_module(traj: pl.DataFrame, kappa: float, cfg: dict, models=MODELS, cache
     split = {}
     for s in ("fit", "test"):
         sub = t.filter(pl.col("split") == s)
-        split[s] = count_matrix(sub["unit"].to_numpy(), sub["effort"].to_list(), n_units, T, e_max)
+        mt = sub["min_tau"].to_list() if "min_tau" in sub.columns else None
+        split[s] = count_matrix(sub["unit"].to_numpy(), sub["effort"].to_list(), n_units, T, e_max, min_tau=mt)
     days_fit, days_test = n_days(split["fit"]), n_days(split["test"])
     idx = np.arange(n_units)
     rows = []

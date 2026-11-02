@@ -28,18 +28,23 @@ def trajectory_states(seq, e_max: int, cap_action: int = 3):
 
 
 def count_matrix(unit_ids: np.ndarray, seqs: list, n_units: int, T: int, e_max: int,
-                 stop_at: int | None = None) -> sp.csr_matrix:
+                 stop_at: int | None = None, min_tau=None) -> sp.csr_matrix:
     """Sparse [n_units, T*(E_max+1)*4] counts of visited (τ, E, e).
 
     stop_at: if given, days after cumulative effort reached this value are dropped (used for the
     Zhang & Ma environment, where nothing is left to do after completion).
+    min_tau: optional per-sequence minimum τ kept (days with τ < min_tau are dropped, e.g. days after
+    an early submission — prereg A7); states keep their true τ and cumulative effort.
     """
     rows, cols = [], []
-    for u, seq in zip(unit_ids, seqs):
+    if min_tau is None:
+        min_tau = [0] * len(seqs)
+    for u, seq, mt in zip(unit_ids, seqs, min_tau):
         tau, E, a = trajectory_states(seq, e_max)
+        keep = tau >= mt
         if stop_at is not None:
-            keep = E < stop_at
-            tau, E, a = tau[keep], E[keep], a[keep]
+            keep &= E < stop_at
+        tau, E, a = tau[keep], E[keep], a[keep]
         rows.append(np.full(tau.size, u, dtype=np.int64))
         cols.append(flat_index(tau, E, a, e_max))
     rows = np.concatenate(rows) if rows else np.zeros(0, np.int64)

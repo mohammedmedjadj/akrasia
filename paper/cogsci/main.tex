@@ -1,0 +1,112 @@
+% CogSci-style short paper (6 pages incl. references). Two-column article layout; the official
+% cogsci.sty can be swapped in on Overleaf. Numbers come from ../numbers.tex (generated from results/).
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\graphicspath{{../../figures/}{figures/}}
+\input{../numbers}
+
+\title{\vspace{-1.5em}What Daily Study Logs Can and Cannot Reveal About Procrastination}
+\author{Mohammed Reda Medjadj\\ Independent researcher, France}
+\date{Working draft --- not for circulation}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Procrastination is commonly explained by discounting: effort costs now, rewards come later. We ask what
+large-scale learning logs can tell us about this mechanism. We fit forward-looking planning agents
+(exponential, hyperbolic, naive and sophisticated quasi-hyperbolic) and an undiscounted ``urgency'' agent to
+the daily study activity of \nUnits{} course enrolments (Open University Learning Analytics Dataset), with a
+start cost, a weekly rhythm and hierarchical estimation. Students do \lastThreeShare{} of a window's work in
+its last three days (\lastThreeUniform{} if uniform). Agents that discount the future reproduce this rush and
+predict held-out days better than a pooled baseline, whereas the urgency agent does not. But simulation-based
+recovery shows that individual discount parameters, and the difference between present bias and steep
+exponential discounting, are not identifiable from such logs; a data-design analysis estimates how much
+behaviour per student would be required. We argue that large behavioural datasets need identifiability
+analyses before their parameters are read psychologically.
+\end{abstract}
+
+\section{Introduction}
+If future rewards are discounted, effort is postponed; if the near future is discounted more steeply than
+the far future (present bias), plans are not kept \citep{odonoghue1999doing}. Lab-measured discounting
+correlates with real procrastination \citep{zhang2024temporal,chebolu2026now}, and whether deadlines help is
+contested \citep{ariely2002procrastination,hyndman2026replication,bisin2020present}. Learning-management
+logs record what students actually do every day, for tens of thousands of students. Can we read discounting
+--- and present bias in particular --- from them? Timing data alone cannot identify present bias without
+assumptions \citep{heidhues2021identifying}. We make this concrete with a full modelling pipeline and
+simulation-based recovery at three levels: individual parameters, individual model labels, and populations.
+
+\section{Data and models}
+OULAD \citep{kuzilek2017oulad} gives daily clicks of \nRegistrations{} registrations. We build \nPairs{}
+windows of up to 35 days before tutor- or computer-marked deadlines (\nUnits{} enrolments with at least one
+window) and discretise daily study clicks into four levels (0 on \shareZeroDays{} of days). Each day an agent
+chooses effort $e \in \{0,1,2,3\}$ at cost $c e^2 + f\,\mathbb{1}[e>0]$ ($f$: cost of getting started) toward a
+saturating reward at the deadline; choices are softmax ($\lambda$) with a module-level weekday bias. Naive
+planners use $D(s)=\delta^s$ (EXP), $1/(1+ks)$ (HYP) or $\beta\delta^s$ (QHN); QHS is sophisticated; URG does not
+discount but becomes more decisive near the deadline \citep{jagga2021modeling}. Policies are precomputed on
+parameter grids; students are fitted by empirical Bayes (a population distribution per module) and scored
+on held-out windows.
+
+\section{Results}
+\paragraph{The rush.} Effort rises before every deadline and follows a weekly cycle (Fig.~\ref{fig:rush});
+\shareLateRush{} of trajectories are back-loaded.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig1_mean_effort_by_tau.pdf}
+\caption{Mean effort by days to deadline (7 modules; student-cluster bootstrap CIs).}\label{fig:rush}
+\end{figure}
+
+\paragraph{Discounting is needed.} Population held-out log-likelihood per day: EXP \popEXP, QHN \popQHN, QHS
+\popQHS, HYP \popHYP, URG \popURG; a pooled constant baseline \popBASEEB. The undiscounted urgency agent is
+worse than the best discounting agent by \urgDiff{} millinats/day (CI \urgCI) and does not produce the rise
+(Fig.~\ref{fig:ppc}); recovery shows this comparison is reliable (\urgPopRec). Freeing $\delta$ in the
+$\beta$-$\delta$ agent (\HsevenDiff) and modelling the weekly rhythm (\HsixDiffEXP{} for EXP) both improve
+prediction.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig3_ppc.pdf}
+\caption{Students simulated from the fitted populations vs.\ observed effort. Discounting agents reproduce
+the weekly cycle and the rise but not its full height; the urgency agent misses the rise.}\label{fig:ppc}
+\end{figure}
+
+\paragraph{Present bias is not identifiable.} With 6 windows per student (the median), individual discount
+parameters are not recovered (EB posterior means: $r$ = \recEBEXP{} for $\delta$, \recEBQHN{} for $\beta$),
+per-student model recovery is at chance (\modelRecMLE), and a population simulated with the fitted share of
+present-biased students is preferred over EXP in one module (\prWinDDD) but not another (\prWinBBB). The
+estimated share of students with $\beta<1$ (\shareBetaMin--\shareBetaMax{} across modules) is biased upward
+(DDD: \prTrueDDD{} true, \prRecDDD{} recovered) and depends on a fixed cost parameter (\cShareLow{} to
+\cShareHigh). In an external semester task \citep{zhang2024temporal}, recovery is worse ($r \le$
+\zmRecHYP), so correlations with a lab discount rate are uninterpretable.
+
+\paragraph{How much data would be needed?} Simulating students from the fitted population with more
+assessment windows (Fig.~\ref{fig:design}): recovery of $\beta$ reaches \ddBetaMax{} with \ddMaxWindows{}
+windows (\ddBetaSix{} with 6), and a present-biased population is preferred over EXP in \ddPowerMax{} of
+bootstrap resamples with \ddMaxWindows{} windows (\ddPowerSix{} with 6), with a false-alarm rate of
+\ddFalseMax{} (one simulated population per design). Individual $\beta$ stays below the 0.7 recovery
+threshold up to \ddMaxWindows{} windows.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig6_data_design.pdf}
+\caption{Data design (simulation from the fitted DDD population). Left: individual recovery. Right:
+population-level detection of present bias (power) and false alarms.}\label{fig:design}
+\end{figure}
+
+\paragraph{Prediction.} Three empirical-Bayes parameters predict failure or withdrawal (before day 100)
+with ROC AUC \aucParams{}, \aucRatio{} of a gradient-boosting black box (\aucRaw).
+
+\section{Discussion}
+Daily logs identify that students discount steeply, face a large cost of getting started and follow a weekly
+rhythm, and they rule out an undiscounted urgency account of the rush. They do not identify individual
+present bias. Behavioural parameters from big data should be accompanied by recovery analyses at the level
+at which they are interpreted; designs with many more decisions per person, or choices that separate
+present bias from impatience (e.g. commitment options), are needed to answer the present-bias question.
+All analyses were pre-registered as dated amendments; code and results:
+\url{https://github.com/mohammedmedjadj/akrasia}.
+
+\bibliographystyle{unsrtnat}
+{\small \bibliography{../refs}}
+\end{document}

@@ -243,6 +243,38 @@ if __name__ == "__main__":
                                      f"(EB {100 * v['eb_npmle']['share_beta_lt_1']:.0f}\\,\\%)" for k, v in q.items())
             if q else "not obtained within the compute budget")
 
+    # ---------------- data-design study ----------------
+    dd = load("data_design.json")
+    if dd and dd["designs"]:
+        ds = sorted(dd["designs"].items(), key=lambda kv: int(kv[0]))
+        mx = ds[-1]
+        put("ddMaxWindows", mx[0])
+        put("ddBetaMax", mx[1]["individual_recovery_QHN"]["beta"])
+        put("ddDeltaMax", mx[1]["individual_recovery_QHN"]["log_1m_delta"])
+        put("ddPowerMax", pct(mx[1]["QHN_generated"]["bootstrap_share_QHN_wins"]))
+        put("ddFalseMax", pct(mx[1]["EXP_generated"]["bootstrap_share_QHN_wins"]))
+        six = dict(ds).get("6")
+        if six:
+            put("ddBetaSix", six["individual_recovery_QHN"]["beta"])
+            put("ddPowerSix", pct(six["QHN_generated"]["bootstrap_share_QHN_wins"]))
+        ok = [int(k) for k, v in ds if v["individual_recovery_QHN"]["beta"] >= 0.7]
+        put("ddWindowsNeeded", str(min(ok)) if ok else f"more than {mx[0]}")
+
+    # ---------------- submission-aware robustness (A7) ----------------
+    st = load("subtrunc_summary.json")
+    if st:
+        put("stUrgDiff", milli(st["tests"]["URG_minus_best"]["diff_ll_per_day"]))
+        put("stQhnExp", milli(st["tests"]["QHN_minus_EXP"]["diff_ll_per_day"], 2))
+        put("stHypExp", milli(st["tests"]["HYP_minus_EXP"]["diff_ll_per_day"]))
+        put("stBest", st["best_discounting_agent"])
+        d = st["mean_effort_near_deadline"]
+        put("stDipAllZero", d["tau0"]["all_days"])
+        put("stDipAllOne", d["tau1"]["all_days"])
+        put("stDipTruncZero", d["tau0"]["pre_submission_days"])
+        put("stDipTruncOne", d["tau1"]["pre_submission_days"])
+        put("stHold", "hold" if all(st["conclusions_hold"][k] for k in ("URG_worse", "HYP_worse_than_EXP")) else "do not all hold")
+    tcs = load("trajectory_counts.json")
+
     # ---------------- v1 (appendix) ----------------
     v1 = json.loads(path("results/v1/exp2_summary.json").read_text())
     for m in MODELS:

@@ -141,6 +141,26 @@ and determine the scope of every claim below.
 the per-student model-recovery confusion matrix (right) is close to chance.}\label{fig:recovery}
 \end{figure}
 
+\subsection{How much data would be needed?}
+To turn the identifiability problem into a design question, we simulated students from the fitted DDD
+populations with more assessment windows per student (Figure~\ref{fig:design}). Recovery of individual
+$\beta$ reaches $r=$ \ddBetaMax{} with \ddMaxWindows{} windows (\ddBetaSix{} with the OULAD median of 6; the
+pre-registered threshold 0.7 needs \ddWindowsNeeded{} windows), and a present-biased population is
+preferred over EXP in \ddPowerMax{} of bootstrap resamples with \ddMaxWindows{} windows (\ddPowerSix{} with 6),
+with a false-alarm rate of \ddFalseMax{} when the truth is exponential. Separating present bias from
+impatience in such logs therefore requires far more decisions per person than a course provides, or designs
+that elicit choices which separate the two (e.g.\ commitment options). Caveats: one simulated population per
+design (the curves fluctuate), and part of the false alarms may come from the different grid resolutions of
+EXP ($\delta$: 25 values) and QHN ($\delta$: 8 values).
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig6_data_design.pdf}
+\caption{Data-design simulation (students drawn from the fitted DDD populations). Left: individual recovery
+of QHN parameters vs.\ windows per student (dashed: OULAD median). Right: probability that population-level
+comparison prefers QHN over EXP when the truth is present-biased (power) or exponential (false alarm).}
+\label{fig:design}
+\end{figure}
+
 \section{Experiments}
 \subsection{Experiment 1: the last-minute rush}
 Effort rises towards every deadline (Figure~\ref{fig:rush}): \lastThreeShare{} of window effort happens in
@@ -282,6 +302,14 @@ population held-out log-likelihood per day (EXP \vOnePopEXP) was below the per-s
 $\delta = 1$ can only jump on the deadline day, which motivated the second version.
 
 \section{Robustness}
+\paragraph{Submission-aware likelihood (pre-registered A7).} Removing the days after an early submission
+(post-submission days are not decisions about the assessment) leaves the conclusions intact: the urgency
+agent remains worse than the best discounting agent (\stUrgDiff{} millinats per day), HYP remains worse than
+EXP (\stHypExp), and QHN vs.\ EXP is \stQhnExp. Mean observed effort on the day before vs.\ the deadline day
+changes from \stDipAllOne{} vs.\ \stDipAllZero{} (all days) to \stDipTruncOne{} vs.\ \stDipTruncZero{}
+(pre-submission days only): the dip shrinks but does not disappear, so only part of it comes from students
+who have already submitted.
+
 Sensitivity to the fixed quadratic cost ($c \in \{0.001, 0.003, 0.01\}$, EXP and QHN, two modules): the main
 value is best in \cBestMain{} of \cCells{} module-model cells and held-out log-likelihood varies by at most
 \cSpread{} millinats per day; but the share of DDD students with an estimated $\beta < 0.9$ moves from \cShareLow{}

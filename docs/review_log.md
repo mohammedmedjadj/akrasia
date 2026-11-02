@@ -36,3 +36,12 @@ as evidence? Findings and what was done.
 | 22 | **URG comparison fairness.** URG has 3 parameters like EXP/HYP; recovery shows URG vs EXP is distinguishable. | Low | Reported with recovery evidence. |
 | 23 | **Experiment 3 EB features.** The population distribution is estimated on all eligible students (unsupervised, no labels), i.e. transductive. | Low | Documented in `predict.fit_pre_cutoff`; MLE features (no pooling) give a similar AUC (reported). |
 | 24 | Review 1 item 6 (κ_m leakage in Experiment 3) was a false alarm: κ_m is computed from pre-cutoff windows. | — | Corrected here. |
+
+## Review 3 — 2026-11-02 (session 3 additions)
+
+| # | Issue | Severity | Action |
+|---|---|---|---|
+| 25 | **Robustness text written before results** (A7 paragraph). | Medium | Wording checked against `results/subtrunc_summary.json` and corrected ("dip shrinks but remains"). |
+| 26 | **Data-design curves are single simulated populations** and non-monotonic. | Medium | Stated in the paper; replicates are a backlog item. |
+| 27 | **False alarms in the data-design study** (EXP-generated populations attributed to QHN at 3 and 12 windows) may come from the coarser δ grid of QHN. | Medium | Stated as a caveat; a matched-grid rerun is a backlog item. |
+| 28 | **Title** now states the identifiability contribution; no overclaim of present bias. | — | D-050. |

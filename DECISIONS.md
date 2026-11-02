@@ -235,3 +235,12 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-050 (2026-11-02, delegated by Mohammed) — Paper title**: "What Daily Study Logs Can and Cannot
   Reveal About Procrastination: Discounting Agents Calibrated on 27,769 Course Enrolments". Reason:
   the main contribution of v2 is the identifiability analysis; the number is generated (`\nUnits`).
+- **D-051 (2026-11-02) — Data-design study** (`scripts/23_data_design.py`, simulation only): 800
+  students per design drawn from the fitted DDD QHN/EXP populations, 3–48 windows each, one simulated
+  population per design. Individual β never reaches r = 0.7 (max 0.58 at 48 windows); δ reaches 0.95 at
+  48; population-level detection of present bias becomes reliable from ≈ 24 windows (power 0.81, false
+  alarms 0.00), not at the OULAD median of 6 (power 0.04). Grid-resolution differences between EXP and
+  QHN may produce some false alarms.
+- **D-052 (2026-11-02) — Submission-aware robustness (A7) result**: 5,510 pairs submitted before their
+  window were dropped and 50,594 truncated; all v2 conclusions hold (URG −33 millinats/day vs EXP; HYP
+  worse than EXP; QHN ≈ EXP); the deadline-day dip shrinks (τ1 − τ0 gap 0.152 → 0.127) but remains.

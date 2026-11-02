@@ -22,3 +22,13 @@ def test_qhn_recovery_small():
     assert res["params"]["c"]["pearson_r_sampling_scale"] > 0.5
     assert res["params"]["lam"]["pearson_r_sampling_scale"] > 0.3
     assert res["params"]["beta"]["pearson_r_sampling_scale"] > 0.3
+
+
+def test_count_matrix_min_tau_drops_late_days():
+    import numpy as np
+
+    from akrasia.fit import count_matrix
+    seq = [0, 1, 2, 0, 3]                       # τ = 4 … 0
+    full = count_matrix(np.array([0]), [seq], 1, 5, 20)
+    cut = count_matrix(np.array([0]), [seq], 1, 5, 20, min_tau=[2])
+    assert full.sum() == 5 and cut.sum() == 3   # τ = 4, 3, 2 kept
