@@ -244,3 +244,7 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-052 (2026-11-02) — Submission-aware robustness (A7) result**: 5,510 pairs submitted before their
   window were dropped and 50,594 truncated; all v2 conclusions hold (URG −33 millinats/day vs EXP; HYP
   worse than EXP; QHN ≈ EXP); the deadline-day dip shrinks (τ1 − τ0 gap 0.152 → 0.127) but remains.
+- **D-053 (2026-11-02) — `make all` runs sequentially.** The fit step peaks at ≈ 8 GB on the largest
+  module (BBB, QHN/QHS, 18,432 θ × 6,526 students, float64 log-likelihood matrices + EM). Running four
+  heavy targets in parallel was killed by the OOM killer (16 GB VM); sequentially every step stays
+  under the ~10 GB budget of rule 9. At most one light target (Exp 5, data design) may run alongside.
