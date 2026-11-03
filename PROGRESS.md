@@ -62,7 +62,7 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - **Full `make all` from a clean clone (2026-11-02/03): done.** Every committed result was reproduced
   byte for byte (data, trajectories, Exp 1, recovery, fits + ablations + URG, Exp 2–5, validation,
   PPC, population recovery, grid/c robustness, submission-aware robustness, data design, paper
-  numbers). It uncovered four determinism problems, fixed in D-054–D-056 (the last one: the NumPyro check
+  numbers; NumPyro identical apart from run times). It uncovered four determinism problems, fixed in D-054–D-056 (the last one: the NumPyro check
   was not in `make all` and its subsample depended on resume history; it now runs 3 seeded subsamples). `make all` must run
   sequentially (fit peak ≈ 8 GB, D-053); total ≈ 5–6 h of CPU on the 4-vCPU VM, so run it in
   chunks of targets in the background (each chunk < 2 h).
