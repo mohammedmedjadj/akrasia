@@ -62,7 +62,7 @@ if __name__ == "__main__":
     ppc = pl.DataFrame(rows)
     ppc.write_csv(path("results/ppc_effort_by_tau.csv"))
     summ = {}
-    for m in ppc["model"].unique().to_list():
+    for m in sorted(ppc["model"].unique().to_list()):
         g = ppc.filter(pl.col("model") == m)
         w = g["n_days"].to_numpy()
         err = g["predicted"].to_numpy() - g["observed"].to_numpy()

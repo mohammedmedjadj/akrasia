@@ -69,6 +69,8 @@ def raw_features(t: pl.DataFrame, cutoff: int) -> pl.DataFrame:
     weekly = ex.group_by(KEYS + ["week"]).agg(pl.col("effort").cast(pl.Int32).sum().alias("e")).pivot(
         on="week", index=KEYS, values="e")
     weekly = weekly.rename({str(w): f"week_{w:02d}" for w in range(n_weeks) if str(w) in weekly.columns})
+    # deterministic column order (pivot order follows the data and is not stable across runs)
+    weekly = weekly.select(KEYS + sorted(c for c in weekly.columns if c not in KEYS))
     agg = t.group_by(KEYS).agg(
         n_windows=pl.len(),
         total_effort=pl.col("total_effort").sum(),

@@ -1,9 +1,9 @@
 {
   "n_sim_per_module_model": 3000,
   "models": {
-    "URG": {
-      "rmse_weighted": 0.15723977542023793,
-      "mean_pred_last3": 0.5095705587018696,
+    "EXP": {
+      "rmse_weighted": 0.082479283972657,
+      "mean_pred_last3": 0.7118792941222082,
       "mean_obs_last3": 0.8545306922189119
     },
     "HYP": {
@@ -11,9 +11,9 @@
       "mean_pred_last3": 0.6989160523152993,
       "mean_obs_last3": 0.8545306922189119
     },
-    "EXP": {
-      "rmse_weighted": 0.082479283972657,
-      "mean_pred_last3": 0.7118792941222082,
+    "QHN": {
+      "rmse_weighted": 0.08643104231848499,
+      "mean_pred_last3": 0.7029239359941308,
       "mean_obs_last3": 0.8545306922189119
     },
     "QHS": {
@@ -21,9 +21,9 @@
       "mean_pred_last3": 0.7104564377164023,
       "mean_obs_last3": 0.8545306922189119
     },
-    "QHN": {
-      "rmse_weighted": 0.08643104231848499,
-      "mean_pred_last3": 0.7029239359941308,
+    "URG": {
+      "rmse_weighted": 0.15723977542023793,
+      "mean_pred_last3": 0.5095705587018696,
       "mean_obs_last3": 0.8545306922189119
     }
   }

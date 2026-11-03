@@ -248,3 +248,8 @@ Format: `D-NNN (date) — decision. Reason.`
   module (BBB, QHN/QHS, 18,432 θ × 6,526 students, float64 log-likelihood matrices + EM). Running four
   heavy targets in parallel was killed by the OOM killer (16 GB VM); sequentially every step stays
   under the ~10 GB budget of rule 9. At most one light target (Exp 5, data design) may run alongside.
+- **D-054 (2026-11-03) — Two ordering bugs found by the clean-clone `make all`** and fixed: (i) the
+  weekly feature columns of Experiment 3 came from a Polars pivot whose order varies between runs,
+  which changed the LightGBM AUC in the 4th decimal (0.8196 vs 0.8192) — columns are now sorted;
+  (ii) the PPC summary iterated models in pivot order — now sorted. Experiment 3 and the PPC were
+  re-run; reported numbers (3 decimals) are unchanged.
