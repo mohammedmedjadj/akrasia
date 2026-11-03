@@ -1,192 +1,95 @@
 {
   "module": "DDD",
   "n_students": 800,
-  "designs": {
-    "3": {
-      "individual_recovery_QHN": {
-        "beta": 0.34968487167534085,
-        "log_1m_delta": 0.5992536201540183,
-        "log_f": 0.8291819393895262,
-        "log_lam": 0.7027382364966915,
-        "true_share_beta_lt_1": 0.37125,
-        "eb_mean_prob_beta_lt_1": 0.7003208075170168
-      },
-      "QHN_generated": {
-        "QHN_minus_EXP_per_day": -0.0003223168992767764,
-        "bootstrap_share_QHN_wins": 0.17
-      },
-      "EXP_generated": {
-        "QHN_minus_EXP_per_day": -0.0004254138138266225,
-        "bootstrap_share_QHN_wins": 0.211
-      },
-      "n_replicates": 3
-    },
-    "6": {
-      "individual_recovery_QHN": {
-        "beta": 0.3790603941861872,
-        "log_1m_delta": 0.5891903207832093,
-        "log_f": 0.9105492462069483,
-        "log_lam": 0.8468441289976206,
-        "true_share_beta_lt_1": 0.385,
-        "eb_mean_prob_beta_lt_1": 0.6723707259937548
-      },
-      "QHN_generated": {
-        "QHN_minus_EXP_per_day": -0.00017098852484463234,
-        "bootstrap_share_QHN_wins": 0.10766666666666667
-      },
-      "EXP_generated": {
-        "QHN_minus_EXP_per_day": -0.00017297225049167186,
-        "bootstrap_share_QHN_wins": 0.12366666666666666
-      },
-      "n_replicates": 3
-    },
-    "12": {
-      "individual_recovery_QHN": {
-        "beta": 0.5520297686730372,
-        "log_1m_delta": 0.7520447232423914,
-        "log_f": 0.957597781144313,
-        "log_lam": 0.9170440093069615,
-        "true_share_beta_lt_1": 0.38208333333333333,
-        "eb_mean_prob_beta_lt_1": 0.6121851348744435
-      },
-      "QHN_generated": {
-        "QHN_minus_EXP_per_day": 5.583856833147506e-05,
-        "bootstrap_share_QHN_wins": 0.6906666666666667
-      },
-      "EXP_generated": {
-        "QHN_minus_EXP_per_day": -0.00012202218785092987,
-        "bootstrap_share_QHN_wins": 0.10766666666666667
-      },
-      "n_replicates": 3
-    },
-    "24": {
-      "individual_recovery_QHN": {
-        "beta": 0.46773587854612697,
-        "log_1m_delta": 0.8827326210055414,
-        "log_f": 0.9811869364552502,
-        "log_lam": 0.9737388194094994,
-        "true_share_beta_lt_1": 0.3525,
-        "eb_mean_prob_beta_lt_1": 0.5532115826913767
-      },
-      "QHN_generated": {
-        "QHN_minus_EXP_per_day": 7.111219667340337e-05,
-        "bootstrap_share_QHN_wins": 0.8323333333333333
-      },
-      "EXP_generated": {
-        "QHN_minus_EXP_per_day": -0.00014463573979902098,
-        "bootstrap_share_QHN_wins": 0.0013333333333333333
-      },
-      "n_replicates": 3
-    },
-    "48": {
-      "individual_recovery_QHN": {
-        "beta": 0.54827398439329,
-        "log_1m_delta": 0.9077222609356053,
-        "log_f": 0.9912494384934855,
-        "log_lam": 0.9704233222959019,
-        "true_share_beta_lt_1": 0.37125,
-        "eb_mean_prob_beta_lt_1": 0.4469600592881146
-      },
-      "QHN_generated": {
-        "QHN_minus_EXP_per_day": 0.00024093891659208015,
-        "bootstrap_share_QHN_wins": 0.9936666666666666
-      },
-      "EXP_generated": {
-        "QHN_minus_EXP_per_day": -0.00011926115431855541,
-        "bootstrap_share_QHN_wins": 0.0
-      },
-      "n_replicates": 3
-    }
-  },
   "runs": {
     "0": {
       "3": {
         "individual_recovery_QHN": {
-          "beta": 0.2779130295889402,
-          "log_1m_delta": 0.5139708104438252,
-          "log_f": 0.7999398450507706,
-          "log_lam": 0.6842876420277478,
-          "true_share_beta_lt_1": 0.37,
-          "eb_mean_prob_beta_lt_1": 0.667303444451996
+          "beta": 0.2860945565616825,
+          "log_1m_delta": 0.6768637569993141,
+          "log_f": 0.8011801839613357,
+          "log_lam": 0.6717431803834762,
+          "true_share_beta_lt_1": 0.40125,
+          "eb_mean_prob_beta_lt_1": 0.7394746401093687
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": -0.00012771568366885114,
-          "bootstrap_share_QHN_wins": 0.273
+          "QHN_minus_EXP_per_day": -0.00015452192518149952,
+          "bootstrap_share_QHN_wins": 0.137
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": 3.205419500127298e-05,
-          "bootstrap_share_QHN_wins": 0.575
+          "QHN_minus_EXP_per_day": -8.503491001710949e-05,
+          "bootstrap_share_QHN_wins": 0.347
         }
       },
       "6": {
         "individual_recovery_QHN": {
-          "beta": 0.2466315617084618,
-          "log_1m_delta": 0.6475124018730387,
-          "log_f": 0.9171455351632495,
-          "log_lam": 0.8630071886138029,
-          "true_share_beta_lt_1": 0.42375,
-          "eb_mean_prob_beta_lt_1": 0.689208678459067
+          "beta": 0.5421935328967447,
+          "log_1m_delta": 0.6318868679288436,
+          "log_f": 0.8785073058893623,
+          "log_lam": 0.8419769976327401,
+          "true_share_beta_lt_1": 0.38375,
+          "eb_mean_prob_beta_lt_1": 0.6209708983000857
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": -0.00013381359495731506,
-          "bootstrap_share_QHN_wins": 0.043
+          "QHN_minus_EXP_per_day": -0.0002034739743608612,
+          "bootstrap_share_QHN_wins": 0.027
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.00022350814013822752,
-          "bootstrap_share_QHN_wins": 0.02
+          "QHN_minus_EXP_per_day": -0.00026537106183311375,
+          "bootstrap_share_QHN_wins": 0.003
         }
       },
       "12": {
         "individual_recovery_QHN": {
-          "beta": 0.574955662820468,
-          "log_1m_delta": 0.6092602927153375,
-          "log_f": 0.9606217613557071,
-          "log_lam": 0.9131088021594297,
-          "true_share_beta_lt_1": 0.36625,
-          "eb_mean_prob_beta_lt_1": 0.5600991250837386
+          "beta": 0.35989042356634443,
+          "log_1m_delta": 0.6963687761246534,
+          "log_f": 0.9600727406828768,
+          "log_lam": 0.8703959871744243,
+          "true_share_beta_lt_1": 0.37,
+          "eb_mean_prob_beta_lt_1": 0.6212284216313183
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 4.212437215980902e-05,
-          "bootstrap_share_QHN_wins": 0.678
+          "QHN_minus_EXP_per_day": 7.001070501547616e-05,
+          "bootstrap_share_QHN_wins": 0.76
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -2.642259053445897e-05,
-          "bootstrap_share_QHN_wins": 0.323
+          "QHN_minus_EXP_per_day": -0.00011472201039836995,
+          "bootstrap_share_QHN_wins": 0.01
         }
       },
       "24": {
         "individual_recovery_QHN": {
-          "beta": 0.439709809698077,
-          "log_1m_delta": 0.8842105235828008,
-          "log_f": 0.9766642686487839,
-          "log_lam": 0.97467891529208,
-          "true_share_beta_lt_1": 0.35375,
-          "eb_mean_prob_beta_lt_1": 0.5717120758759623
+          "beta": 0.5109008927515191,
+          "log_1m_delta": 0.9008486181774292,
+          "log_f": 0.986785687327264,
+          "log_lam": 0.9731627535722215,
+          "true_share_beta_lt_1": 0.395,
+          "eb_mean_prob_beta_lt_1": 0.6068207834360008
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 5.906720861065654e-05,
-          "bootstrap_share_QHN_wins": 0.809
+          "QHN_minus_EXP_per_day": 6.563777184003014e-05,
+          "bootstrap_share_QHN_wins": 0.734
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.0001342925176052639,
-          "bootstrap_share_QHN_wins": 0.0
+          "QHN_minus_EXP_per_day": -9.809642265590517e-05,
+          "bootstrap_share_QHN_wins": 0.02
         }
       },
       "48": {
         "individual_recovery_QHN": {
-          "beta": 0.5785426910018245,
-          "log_1m_delta": 0.9512137066108385,
-          "log_f": 0.9881031316541422,
-          "log_lam": 0.9614557813557189,
-          "true_share_beta_lt_1": 0.35875,
-          "eb_mean_prob_beta_lt_1": 0.46562145207610867
+          "beta": 0.6074293919792386,
+          "log_1m_delta": 0.9290548025205565,
+          "log_f": 0.9895635016026331,
+          "log_lam": 0.9616257949196935,
+          "true_share_beta_lt_1": 0.37125,
+          "eb_mean_prob_beta_lt_1": 0.51069595529634
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 0.0002905022993972917,
-          "bootstrap_share_QHN_wins": 1.0
+          "QHN_minus_EXP_per_day": 0.00018380261937961685,
+          "bootstrap_share_QHN_wins": 0.999
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.0001159625346556563,
+          "QHN_minus_EXP_per_day": -0.00018058735114124543,
           "bootstrap_share_QHN_wins": 0.0
         }
       }
@@ -194,91 +97,91 @@
     "1": {
       "3": {
         "individual_recovery_QHN": {
-          "beta": 0.3100872662736895,
-          "log_1m_delta": 0.5624816761215762,
-          "log_f": 0.835157840230747,
-          "log_lam": 0.6754956640369126,
-          "true_share_beta_lt_1": 0.38375,
-          "eb_mean_prob_beta_lt_1": 0.7546998683340098
+          "beta": 0.18551655274331272,
+          "log_1m_delta": 0.3773749688581749,
+          "log_f": 0.8313902811297409,
+          "log_lam": 0.6954928366744109,
+          "true_share_beta_lt_1": 0.39,
+          "eb_mean_prob_beta_lt_1": 0.727678670710724
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": -0.0006960292481522776,
-          "bootstrap_share_QHN_wins": 0.0
+          "QHN_minus_EXP_per_day": -5.67246649489615e-05,
+          "bootstrap_share_QHN_wins": 0.42
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.000380291455780152,
-          "bootstrap_share_QHN_wins": 0.051
+          "QHN_minus_EXP_per_day": 0.0001944342983955573,
+          "bootstrap_share_QHN_wins": 0.867
         }
       },
       "6": {
         "individual_recovery_QHN": {
-          "beta": 0.43282610017121215,
-          "log_1m_delta": 0.42420254261624135,
-          "log_f": 0.9031664052418306,
-          "log_lam": 0.8294175756083393,
-          "true_share_beta_lt_1": 0.36125,
-          "eb_mean_prob_beta_lt_1": 0.6849560798976563
+          "beta": 0.24906126355371266,
+          "log_1m_delta": 0.6367426599025799,
+          "log_f": 0.9205372585744166,
+          "log_lam": 0.856414653640746,
+          "true_share_beta_lt_1": 0.38625,
+          "eb_mean_prob_beta_lt_1": 0.7072586523508626
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": -0.0002374962185289655,
-          "bootstrap_share_QHN_wins": 0.05
+          "QHN_minus_EXP_per_day": -0.0003852745789086737,
+          "bootstrap_share_QHN_wins": 0.002
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -1.809481993529266e-05,
-          "bootstrap_share_QHN_wins": 0.35
+          "QHN_minus_EXP_per_day": 3.372164440450901e-05,
+          "bootstrap_share_QHN_wins": 0.547
         }
       },
       "12": {
         "individual_recovery_QHN": {
-          "beta": 0.5590209433647518,
-          "log_1m_delta": 0.8173328812518014,
-          "log_f": 0.9542036809971431,
-          "log_lam": 0.9005575234545753,
-          "true_share_beta_lt_1": 0.3825,
-          "eb_mean_prob_beta_lt_1": 0.642612671816033
+          "beta": 0.3708698868299313,
+          "log_1m_delta": 0.788035164606141,
+          "log_f": 0.9568571111716825,
+          "log_lam": 0.9379950482100284,
+          "true_share_beta_lt_1": 0.37375,
+          "eb_mean_prob_beta_lt_1": 0.5649911449519825
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 0.00011420973899896958,
-          "bootstrap_share_QHN_wins": 0.883
+          "QHN_minus_EXP_per_day": 0.00011316304127781416,
+          "bootstrap_share_QHN_wins": 0.857
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.0001781379177399336,
-          "bootstrap_share_QHN_wins": 0.0
+          "QHN_minus_EXP_per_day": -6.499530597325633e-05,
+          "bootstrap_share_QHN_wins": 0.236
         }
       },
       "24": {
         "individual_recovery_QHN": {
-          "beta": 0.36465368170754586,
-          "log_1m_delta": 0.8867494310181855,
-          "log_f": 0.9854759104363704,
-          "log_lam": 0.97289669056677,
-          "true_share_beta_lt_1": 0.34625,
-          "eb_mean_prob_beta_lt_1": 0.5386750704745148
+          "beta": 0.5668131301688577,
+          "log_1m_delta": 0.7869371798877541,
+          "log_f": 0.9739639671847432,
+          "log_lam": 0.9685118211699888,
+          "true_share_beta_lt_1": 0.38625,
+          "eb_mean_prob_beta_lt_1": 0.5416444631085943
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 0.00010615384842821264,
-          "bootstrap_share_QHN_wins": 0.924
+          "QHN_minus_EXP_per_day": 0.00020855462504309281,
+          "bootstrap_share_QHN_wins": 0.998
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -7.138458814043146e-05,
-          "bootstrap_share_QHN_wins": 0.004
+          "QHN_minus_EXP_per_day": -0.000120395060258986,
+          "bootstrap_share_QHN_wins": 0.002
         }
       },
       "48": {
         "individual_recovery_QHN": {
-          "beta": 0.48577283847883707,
-          "log_1m_delta": 0.8746435185140469,
-          "log_f": 0.9921438817034034,
-          "log_lam": 0.9774280837220202,
-          "true_share_beta_lt_1": 0.36625,
-          "eb_mean_prob_beta_lt_1": 0.48035040890087644
+          "beta": 0.612859360604025,
+          "log_1m_delta": 0.8943347596296143,
+          "log_f": 0.9907585117898011,
+          "log_lam": 0.9737531841565773,
+          "true_share_beta_lt_1": 0.3825,
+          "eb_mean_prob_beta_lt_1": 0.5133750879140346
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 0.00028861634824757585,
+          "QHN_minus_EXP_per_day": 0.00023994579309563854,
           "bootstrap_share_QHN_wins": 1.0
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.00013204829888369238,
+          "QHN_minus_EXP_per_day": -0.0001361117527335532,
           "bootstrap_share_QHN_wins": 0.0
         }
       }
@@ -286,334 +189,431 @@
     "2": {
       "3": {
         "individual_recovery_QHN": {
-          "beta": 0.4610543191633929,
-          "log_1m_delta": 0.7213083738966534,
-          "log_f": 0.8524481328870609,
-          "log_lam": 0.748431403425414,
-          "true_share_beta_lt_1": 0.36,
-          "eb_mean_prob_beta_lt_1": 0.6789591097650447
+          "beta": 0.3272171969511075,
+          "log_1m_delta": 0.48944241189561105,
+          "log_f": 0.8314278671247444,
+          "log_lam": 0.7090424151271318,
+          "true_share_beta_lt_1": 0.36875,
+          "eb_mean_prob_beta_lt_1": 0.707517988593564
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": -0.00014320576600920047,
-          "bootstrap_share_QHN_wins": 0.237
+          "QHN_minus_EXP_per_day": -0.00016345068656490474,
+          "bootstrap_share_QHN_wins": 0.146
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.0009280041807009884,
-          "bootstrap_share_QHN_wins": 0.007
+          "QHN_minus_EXP_per_day": 7.36625689782959e-05,
+          "bootstrap_share_QHN_wins": 0.714
         }
       },
       "6": {
         "individual_recovery_QHN": {
-          "beta": 0.4577235206788878,
-          "log_1m_delta": 0.6958560178603479,
-          "log_f": 0.911335798215765,
-          "log_lam": 0.8481076227707198,
-          "true_share_beta_lt_1": 0.37,
-          "eb_mean_prob_beta_lt_1": 0.6429474196245413
+          "beta": 0.4806048245312359,
+          "log_1m_delta": 0.6982466510992411,
+          "log_f": 0.9077963537202539,
+          "log_lam": 0.8127745989100617,
+          "true_share_beta_lt_1": 0.3725,
+          "eb_mean_prob_beta_lt_1": 0.6055499766812287
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": -0.00014165576104761642,
-          "bootstrap_share_QHN_wins": 0.23
+          "QHN_minus_EXP_per_day": 0.00013917259067671076,
+          "bootstrap_share_QHN_wins": 0.787
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.00027731379140149545,
-          "bootstrap_share_QHN_wins": 0.001
+          "QHN_minus_EXP_per_day": -0.00017484902882132725,
+          "bootstrap_share_QHN_wins": 0.006
         }
       },
       "12": {
         "individual_recovery_QHN": {
-          "beta": 0.5221126998338917,
-          "log_1m_delta": 0.8295409957600348,
-          "log_f": 0.9579679010800889,
-          "log_lam": 0.9374657023068795,
-          "true_share_beta_lt_1": 0.3975,
-          "eb_mean_prob_beta_lt_1": 0.6338436077235587
+          "beta": 0.36602766507460777,
+          "log_1m_delta": 0.6369234672717873,
+          "log_f": 0.9584555367584143,
+          "log_lam": 0.8927157130304236,
+          "true_share_beta_lt_1": 0.3625,
+          "eb_mean_prob_beta_lt_1": 0.632819971580304
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 1.1181593835646552e-05,
-          "bootstrap_share_QHN_wins": 0.511
+          "QHN_minus_EXP_per_day": -0.00012442590463167345,
+          "bootstrap_share_QHN_wins": 0.039
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.00016150605527839708,
-          "bootstrap_share_QHN_wins": 0.0
+          "QHN_minus_EXP_per_day": 1.6485280492600698e-06,
+          "bootstrap_share_QHN_wins": 0.508
         }
       },
       "24": {
         "individual_recovery_QHN": {
-          "beta": 0.5988441442327581,
-          "log_1m_delta": 0.8772379084156381,
-          "log_f": 0.9814206302805962,
-          "log_lam": 0.9736408523696481,
-          "true_share_beta_lt_1": 0.3575,
-          "eb_mean_prob_beta_lt_1": 0.5492476017236531
+          "beta": 0.613714053090222,
+          "log_1m_delta": 0.9270966522008002,
+          "log_f": 0.9867948027713973,
+          "log_lam": 0.9618405194873954,
+          "true_share_beta_lt_1": 0.36125,
+          "eb_mean_prob_beta_lt_1": 0.5298146570881577
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 4.811553298134091e-05,
-          "bootstrap_share_QHN_wins": 0.764
+          "QHN_minus_EXP_per_day": 0.00036813468046185054,
+          "bootstrap_share_QHN_wins": 1.0
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.00022823011365136756,
-          "bootstrap_share_QHN_wins": 0.0
+          "QHN_minus_EXP_per_day": -8.331707659249782e-05,
+          "bootstrap_share_QHN_wins": 0.003
         }
       },
       "48": {
         "individual_recovery_QHN": {
-          "beta": 0.5805064236992082,
-          "log_1m_delta": 0.8973095576819303,
-          "log_f": 0.9935013021229108,
-          "log_lam": 0.9723861018099671,
-          "true_share_beta_lt_1": 0.38875,
-          "eb_mean_prob_beta_lt_1": 0.39490831688735867
+          "beta": 0.6250300510089559,
+          "log_1m_delta": 0.8725746942009323,
+          "log_f": 0.9898223034720165,
+          "log_lam": 0.9760980017035099,
+          "true_share_beta_lt_1": 0.375,
+          "eb_mean_prob_beta_lt_1": 0.5098414474934118
         },
         "QHN_generated": {
-          "QHN_minus_EXP_per_day": 0.0001436981021313728,
-          "bootstrap_share_QHN_wins": 0.981
+          "QHN_minus_EXP_per_day": 0.00029813106588766895,
+          "bootstrap_share_QHN_wins": 1.0
         },
         "EXP_generated": {
-          "QHN_minus_EXP_per_day": -0.00010977262941631759,
-          "bootstrap_share_QHN_wins": 0.0
+          "QHN_minus_EXP_per_day": -6.651033476797453e-05,
+          "bootstrap_share_QHN_wins": 0.001
         }
       }
+    }
+  },
+  "designs": {
+    "3": {
+      "individual_recovery_QHN": {
+        "beta": 0.26627610208536756,
+        "log_1m_delta": 0.5145603792510334,
+        "log_f": 0.8213327774052738,
+        "log_lam": 0.6920928107283397,
+        "true_share_beta_lt_1": 0.3866666666666667,
+        "eb_mean_prob_beta_lt_1": 0.7248904331378855
+      },
+      "QHN_generated": {
+        "QHN_minus_EXP_per_day": -0.00012489909223178857,
+        "bootstrap_share_QHN_wins": 0.2343333333333333
+      },
+      "EXP_generated": {
+        "QHN_minus_EXP_per_day": 6.10206524522479e-05,
+        "bootstrap_share_QHN_wins": 0.6426666666666666
+      },
+      "n_replicates": 3
+    },
+    "6": {
+      "individual_recovery_QHN": {
+        "beta": 0.42395320699389777,
+        "log_1m_delta": 0.6556253929768883,
+        "log_f": 0.9022803060613444,
+        "log_lam": 0.8370554167278493,
+        "true_share_beta_lt_1": 0.38083333333333336,
+        "eb_mean_prob_beta_lt_1": 0.6445931757773923
+      },
+      "QHN_generated": {
+        "QHN_minus_EXP_per_day": -0.00014985865419760806,
+        "bootstrap_share_QHN_wins": 0.272
+      },
+      "EXP_generated": {
+        "QHN_minus_EXP_per_day": -0.00013549948208331066,
+        "bootstrap_share_QHN_wins": 0.18533333333333335
+      },
+      "n_replicates": 3
+    },
+    "12": {
+      "individual_recovery_QHN": {
+        "beta": 0.3655959918236278,
+        "log_1m_delta": 0.7071091360008607,
+        "log_f": 0.9584617962043246,
+        "log_lam": 0.9003689161382922,
+        "true_share_beta_lt_1": 0.36874999999999997,
+        "eb_mean_prob_beta_lt_1": 0.6063465127212017
+      },
+      "QHN_generated": {
+        "QHN_minus_EXP_per_day": 1.9582613887205623e-05,
+        "bootstrap_share_QHN_wins": 0.5519999999999999
+      },
+      "EXP_generated": {
+        "QHN_minus_EXP_per_day": -5.935626277412208e-05,
+        "bootstrap_share_QHN_wins": 0.25133333333333335
+      },
+      "n_replicates": 3
+    },
+    "24": {
+      "individual_recovery_QHN": {
+        "beta": 0.5638093586701997,
+        "log_1m_delta": 0.8716274834219945,
+        "log_f": 0.9825148190944683,
+        "log_lam": 0.9678383647432018,
+        "true_share_beta_lt_1": 0.38083333333333336,
+        "eb_mean_prob_beta_lt_1": 0.5594266345442509
+      },
+      "QHN_generated": {
+        "QHN_minus_EXP_per_day": 0.00021410902578165785,
+        "bootstrap_share_QHN_wins": 0.9106666666666667
+      },
+      "EXP_generated": {
+        "QHN_minus_EXP_per_day": -0.00010060285316912966,
+        "bootstrap_share_QHN_wins": 0.008333333333333333
+      },
+      "n_replicates": 3
+    },
+    "48": {
+      "individual_recovery_QHN": {
+        "beta": 0.6151062678640732,
+        "log_1m_delta": 0.8986547521170344,
+        "log_f": 0.9900481056214835,
+        "log_lam": 0.9704923269265935,
+        "true_share_beta_lt_1": 0.37625000000000003,
+        "eb_mean_prob_beta_lt_1": 0.5113041635679288
+      },
+      "QHN_generated": {
+        "QHN_minus_EXP_per_day": 0.00024062649278764142,
+        "bootstrap_share_QHN_wins": 0.9996666666666667
+      },
+      "EXP_generated": {
+        "QHN_minus_EXP_per_day": -0.00012773647954759105,
+        "bootstrap_share_QHN_wins": 0.0003333333333333333
+      },
+      "n_replicates": 3
     }
   },
   "designs_min_max": {
     "3": {
       "individual_recovery_QHN": {
         "beta": [
-          0.2779130295889402,
-          0.4610543191633929
+          0.18551655274331272,
+          0.3272171969511075
         ],
         "log_1m_delta": [
-          0.5139708104438252,
-          0.7213083738966534
+          0.3773749688581749,
+          0.6768637569993141
         ],
         "log_f": [
-          0.7999398450507706,
-          0.8524481328870609
+          0.8011801839613357,
+          0.8314278671247444
         ],
         "log_lam": [
-          0.6754956640369126,
-          0.748431403425414
+          0.6717431803834762,
+          0.7090424151271318
         ],
         "true_share_beta_lt_1": [
-          0.36,
-          0.38375
+          0.36875,
+          0.40125
         ],
         "eb_mean_prob_beta_lt_1": [
-          0.667303444451996,
-          0.7546998683340098
+          0.707517988593564,
+          0.7394746401093687
         ]
       },
       "QHN_generated": {
         "QHN_minus_EXP_per_day": [
-          -0.0006960292481522776,
-          -0.00012771568366885114
+          -0.00016345068656490474,
+          -5.67246649489615e-05
         ],
         "bootstrap_share_QHN_wins": [
-          0.0,
-          0.273
+          0.137,
+          0.42
         ]
       },
       "EXP_generated": {
         "QHN_minus_EXP_per_day": [
-          -0.0009280041807009884,
-          3.205419500127298e-05
+          -8.503491001710949e-05,
+          0.0001944342983955573
         ],
         "bootstrap_share_QHN_wins": [
-          0.007,
-          0.575
+          0.347,
+          0.867
         ]
       }
     },
     "6": {
       "individual_recovery_QHN": {
         "beta": [
-          0.2466315617084618,
-          0.4577235206788878
+          0.24906126355371266,
+          0.5421935328967447
         ],
         "log_1m_delta": [
-          0.42420254261624135,
-          0.6958560178603479
+          0.6318868679288436,
+          0.6982466510992411
         ],
         "log_f": [
-          0.9031664052418306,
-          0.9171455351632495
+          0.8785073058893623,
+          0.9205372585744166
         ],
         "log_lam": [
-          0.8294175756083393,
-          0.8630071886138029
+          0.8127745989100617,
+          0.856414653640746
         ],
         "true_share_beta_lt_1": [
-          0.36125,
-          0.42375
+          0.3725,
+          0.38625
         ],
         "eb_mean_prob_beta_lt_1": [
-          0.6429474196245413,
-          0.689208678459067
+          0.6055499766812287,
+          0.7072586523508626
         ]
       },
       "QHN_generated": {
         "QHN_minus_EXP_per_day": [
-          -0.0002374962185289655,
-          -0.00013381359495731506
+          -0.0003852745789086737,
+          0.00013917259067671076
         ],
         "bootstrap_share_QHN_wins": [
-          0.043,
-          0.23
+          0.002,
+          0.787
         ]
       },
       "EXP_generated": {
         "QHN_minus_EXP_per_day": [
-          -0.00027731379140149545,
-          -1.809481993529266e-05
+          -0.00026537106183311375,
+          3.372164440450901e-05
         ],
         "bootstrap_share_QHN_wins": [
-          0.001,
-          0.35
+          0.003,
+          0.547
         ]
       }
     },
     "12": {
       "individual_recovery_QHN": {
         "beta": [
-          0.5221126998338917,
-          0.574955662820468
+          0.35989042356634443,
+          0.3708698868299313
         ],
         "log_1m_delta": [
-          0.6092602927153375,
-          0.8295409957600348
+          0.6369234672717873,
+          0.788035164606141
         ],
         "log_f": [
-          0.9542036809971431,
-          0.9606217613557071
+          0.9568571111716825,
+          0.9600727406828768
         ],
         "log_lam": [
-          0.9005575234545753,
-          0.9374657023068795
+          0.8703959871744243,
+          0.9379950482100284
         ],
         "true_share_beta_lt_1": [
-          0.36625,
-          0.3975
+          0.3625,
+          0.37375
         ],
         "eb_mean_prob_beta_lt_1": [
-          0.5600991250837386,
-          0.642612671816033
+          0.5649911449519825,
+          0.632819971580304
         ]
       },
       "QHN_generated": {
         "QHN_minus_EXP_per_day": [
-          1.1181593835646552e-05,
-          0.00011420973899896958
+          -0.00012442590463167345,
+          0.00011316304127781416
         ],
         "bootstrap_share_QHN_wins": [
-          0.511,
-          0.883
+          0.039,
+          0.857
         ]
       },
       "EXP_generated": {
         "QHN_minus_EXP_per_day": [
-          -0.0001781379177399336,
-          -2.642259053445897e-05
+          -0.00011472201039836995,
+          1.6485280492600698e-06
         ],
         "bootstrap_share_QHN_wins": [
-          0.0,
-          0.323
+          0.01,
+          0.508
         ]
       }
     },
     "24": {
       "individual_recovery_QHN": {
         "beta": [
-          0.36465368170754586,
-          0.5988441442327581
+          0.5109008927515191,
+          0.613714053090222
         ],
         "log_1m_delta": [
-          0.8772379084156381,
-          0.8867494310181855
+          0.7869371798877541,
+          0.9270966522008002
         ],
         "log_f": [
-          0.9766642686487839,
-          0.9854759104363704
+          0.9739639671847432,
+          0.9867948027713973
         ],
         "log_lam": [
-          0.97289669056677,
-          0.97467891529208
+          0.9618405194873954,
+          0.9731627535722215
         ],
         "true_share_beta_lt_1": [
-          0.34625,
-          0.3575
+          0.36125,
+          0.395
         ],
         "eb_mean_prob_beta_lt_1": [
-          0.5386750704745148,
-          0.5717120758759623
+          0.5298146570881577,
+          0.6068207834360008
         ]
       },
       "QHN_generated": {
         "QHN_minus_EXP_per_day": [
-          4.811553298134091e-05,
-          0.00010615384842821264
+          6.563777184003014e-05,
+          0.00036813468046185054
         ],
         "bootstrap_share_QHN_wins": [
-          0.764,
-          0.924
+          0.734,
+          1.0
         ]
       },
       "EXP_generated": {
         "QHN_minus_EXP_per_day": [
-          -0.00022823011365136756,
-          -7.138458814043146e-05
+          -0.000120395060258986,
+          -8.331707659249782e-05
         ],
         "bootstrap_share_QHN_wins": [
-          0.0,
-          0.004
+          0.002,
+          0.02
         ]
       }
     },
     "48": {
       "individual_recovery_QHN": {
         "beta": [
-          0.48577283847883707,
-          0.5805064236992082
+          0.6074293919792386,
+          0.6250300510089559
         ],
         "log_1m_delta": [
-          0.8746435185140469,
-          0.9512137066108385
+          0.8725746942009323,
+          0.9290548025205565
         ],
         "log_f": [
-          0.9881031316541422,
-          0.9935013021229108
+          0.9895635016026331,
+          0.9907585117898011
         ],
         "log_lam": [
-          0.9614557813557189,
-          0.9774280837220202
+          0.9616257949196935,
+          0.9760980017035099
         ],
         "true_share_beta_lt_1": [
-          0.35875,
-          0.38875
+          0.37125,
+          0.3825
         ],
         "eb_mean_prob_beta_lt_1": [
-          0.39490831688735867,
-          0.48035040890087644
+          0.5098414474934118,
+          0.5133750879140346
         ]
       },
       "QHN_generated": {
         "QHN_minus_EXP_per_day": [
-          0.0001436981021313728,
-          0.0002905022993972917
+          0.00018380261937961685,
+          0.00029813106588766895
         ],
         "bootstrap_share_QHN_wins": [
-          0.981,
+          0.999,
           1.0
         ]
       },
       "EXP_generated": {
         "QHN_minus_EXP_per_day": [
-          -0.00013204829888369238,
-          -0.00010977262941631759
+          -0.00018058735114124543,
+          -6.651033476797453e-05
         ],
         "bootstrap_share_QHN_wins": [
           0.0,
-          0.0
+          0.001
         ]
       }
     }

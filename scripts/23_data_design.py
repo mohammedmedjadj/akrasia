@@ -58,14 +58,13 @@ if __name__ == "__main__":
     out.setdefault("module", MODULE)
     out.setdefault("n_students", N_STUDENTS)
     runs = out.setdefault("runs", {})
-    if "designs" in out and "0" not in runs:            # first run (rep 0) stored before replicates existed
-        runs["0"] = out["designs"]
     for rep in REPS:
         rr = runs.setdefault(str(rep), {})
-        rng = np.random.default_rng([base_seed, rep]) if rep > 0 else np.random.default_rng(base_seed)
         for nw in DESIGNS:
             if str(nw) in rr:
                 continue
+            # one independent stream per (replicate, design): results do not depend on resume history
+            rng = np.random.default_rng([base_seed, rep, nw])
             res = {}
             for gen in ("QHN", "EXP"):
                 tab, gr = tabs[gen]

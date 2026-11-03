@@ -253,3 +253,10 @@ Format: `D-NNN (date) — decision. Reason.`
   which changed the LightGBM AUC in the 4th decimal (0.8196 vs 0.8192) — columns are now sorted;
   (ii) the PPC summary iterated models in pivot order — now sorted. Experiment 3 and the PPC were
   re-run; reported numbers (3 decimals) are unchanged.
+- **D-055 (2026-11-03) — Data-design seeding fixed** (found by the clean-clone run): replicate 0 used a
+  single random stream across designs, so a resumed run gave different numbers. Each (replicate, design)
+  now has its own stream (`default_rng([seed, rep, n_windows])`); a test run confirms resume-invariance.
+  Re-run results (mean of 3 replicates): individual β r = 0.27 / 0.42 / 0.37 / 0.56 / 0.62 for
+  3 / 6 / 12 / 24 / 48 windows (never ≥ 0.7); detection of a present-biased population 0.23 / 0.27 /
+  0.55 / 0.91 / 1.00; false alarms 0.64 / 0.19 / 0.25 / 0.01 / 0.00 — so population-level comparisons
+  are unreliable below ≈ 24 windows per student.

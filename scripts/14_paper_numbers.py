@@ -257,6 +257,7 @@ if __name__ == "__main__":
         if six:
             put("ddBetaSix", six["individual_recovery_QHN"]["beta"])
             put("ddPowerSix", pct(six["QHN_generated"]["bootstrap_share_QHN_wins"]))
+            put("ddFalseSix", pct(six["EXP_generated"]["bootstrap_share_QHN_wins"]))
         ok = [int(k) for k, v in ds if v["individual_recovery_QHN"]["beta"] >= 0.7]
         put("ddWindowsNeeded", str(min(ok)) if ok else f"more than {mx[0]}")
 
