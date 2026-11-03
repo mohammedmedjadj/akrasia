@@ -56,12 +56,16 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] CogSci-style short paper `paper/cogsci/main.tex` (+ `paper/akrasia_cogsci_overleaf.zip`).
 
 ## Quality gate (§13)
-- `pytest`: 42 passed (incl. `tests/test_paper_macros.py`: all 180 paper macros come from `results/`).
-- Clean-clone smoke test (2026-11-01): `make data features exp1 resources zm_data test` in a fresh clone
-  reproduces the committed outputs byte for byte (after sorting JSON keys in the resource-type summary).
-  The full `make all` (≈ 3–4 h: fits, ablations, Exp 5, robustness) has NOT been re-run end-to-end.
-- Review passes: `docs/review_log.md` (Review 1 for v1, Review 2 for v2).
-- Paper not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` (built by `make paper`).
+- `pytest`: 44 passed (incl. paper-macro tests for the main paper and the CogSci paper).
+- **Full `make all` from a clean clone (2026-11-02/03): done.** Every committed result was reproduced
+  byte for byte (data, trajectories, Exp 1, recovery, fits + ablations + URG, Exp 2–5, validation,
+  PPC, population recovery, grid/c robustness, submission-aware robustness, data design, paper
+  numbers). It uncovered three determinism bugs, fixed in D-054/D-055. `make all` must run
+  sequentially (fit peak ≈ 8 GB, D-053); total ≈ 5–6 h of CPU on the 4-vCPU VM, so run it in
+  chunks of targets in the background (each chunk < 2 h).
+- Review passes: `docs/review_log.md` (Reviews 1–3).
+- Papers not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` and
+  `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
 1. **Identifiability is the bottleneck** — the data-design study shows that more windows of the same

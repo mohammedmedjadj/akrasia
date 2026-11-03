@@ -5,7 +5,7 @@ PY := uv run python
 .PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
         simulate ppc poprec exp5 robustness subtrunc datadesign numpyro paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -70,8 +70,8 @@ subtrunc:        ## submission-aware robustness (prereg A7)
 datadesign:      ## how much data per student would identify present bias (simulation, 3 replicates)
 	$(PY) scripts/23_data_design.py
 
-numpyro:         ## parametric hierarchical model (slow; subset of modules, see DECISIONS D-042)
-	NP_MODULES=GGG,AAA NP_N_UNITS=200 NP_WARMUP=200 NP_SAMPLES=200 $(PY) scripts/22_numpyro.py
+numpyro:         ## parametric hierarchical model (EXP on GGG and AAA, ≈ 30 min; DECISIONS D-042, D-048)
+	NP_MODULES=GGG,AAA NP_MODELS=EXP NP_N_UNITS=200 NP_WARMUP=200 NP_SAMPLES=200 $(PY) scripts/22_numpyro.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
