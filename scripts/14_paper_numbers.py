@@ -231,9 +231,21 @@ if __name__ == "__main__":
         put("cShareHigh", pct(q["share_eb_beta_lt_0.9"][-1]))
     nh = load("numpyro_hier.json")
     if nh and nh["fits"]:
+        allfits = [v for r in nh.get("replicates", {"x": nh["fits"]}).values() for v in r.values()]
         put("npFits", str(len(nh["fits"])))
-        put("npMinEss", f"{min(v['ess_mu_min'] for v in nh['fits'].values()):.0f}")
-        put("npMaxDiv", str(max(v['divergences'] or 0 for v in nh['fits'].values())))
+        put("npUnits", str(nh["n_units"]))
+        put("npReps", str(min(len(r) for r in nh.get("replicates", {"x": {"0": 0}}).values())))
+        put("npMinEss", f"{min(v['ess_mu_min'] for v in allfits):.0f}")
+        put("npMaxDiv", str(max(v['divergences'] or 0 for v in allfits)))
+        put("npRepRange", "; ".join(
+            f"{k.split('_')[0]} {min(m):.2f}--{max(m):.2f}"
+            for k, m in ((k, [v["posterior"]["median_delta"]["mean"] for v in r.values()])
+                         for k, r in nh.get("replicates", {}).items())) or "not run")
+
+        def _pos(k, r):
+            m, eb = [v["posterior"]["median_delta"]["mean"] for v in r.values()], nh["fits"][k]["eb_npmle"]["median_delta"]
+            return f"{'below' if eb < min(m) else 'above' if eb > max(m) else 'within'} it in {k.split('_')[0]}"
+        put("npEbPos", "; ".join(_pos(k, r) for k, r in nh.get("replicates", {}).items()) or "not run")
         put("npMedDelta", "; ".join(
             f"{k.replace('_', ' ')}: {v['posterior']['median_delta']['mean']:.2f} "
             f"[{v['posterior']['median_delta']['ci95'][0]:.2f}, {v['posterior']['median_delta']['ci95'][1]:.2f}] "

@@ -41,8 +41,10 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       under-predict its height (last 3 days ≈ 0.71 vs 0.85) and miss the deadline-day dip; URG fails.
 - [x] c sensitivity (`results/c_sensitivity.json`): held-out fit barely changes, but the share of
       present-biased students depends on the fixed c (another sign of non-identifiability).
-- [~] NumPyro parametric hierarchical model (`results/numpyro_hier.json`): EXP on GGG and AAA only
-      (AAA agrees with EB; GGG mixes poorly). QHN was too slow on the VM (stopped) — backlog.
+- [~] NumPyro parametric hierarchical model (`results/numpyro_hier.json`): EXP on GGG and AAA only,
+      3 independent 200-student subsamples each (D-056). Estimates move with the subsample (GGG median δ
+      0.38–0.57, AAA 0.78–0.86); EB lies within the AAA range, below the GGG one. QHN was too slow on the
+      VM (stopped) — backlog.
 - [x] Paper rewritten for v2 (identifiability-centred), numbers generated, v1 in an appendix.
 
 ### Session 3 (2026-11-02) — done
@@ -60,7 +62,8 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - **Full `make all` from a clean clone (2026-11-02/03): done.** Every committed result was reproduced
   byte for byte (data, trajectories, Exp 1, recovery, fits + ablations + URG, Exp 2–5, validation,
   PPC, population recovery, grid/c robustness, submission-aware robustness, data design, paper
-  numbers). It uncovered three determinism bugs, fixed in D-054/D-055. `make all` must run
+  numbers). It uncovered four determinism problems, fixed in D-054–D-056 (the last one: the NumPyro check
+  was not in `make all` and its subsample depended on resume history; it now runs 3 seeded subsamples). `make all` must run
   sequentially (fit peak ≈ 8 GB, D-053); total ≈ 5–6 h of CPU on the 4-vCPU VM, so run it in
   chunks of targets in the background (each chunk < 2 h).
 - Review passes: `docs/review_log.md` (Reviews 1–3).

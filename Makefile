@@ -70,8 +70,8 @@ subtrunc:        ## submission-aware robustness (prereg A7)
 datadesign:      ## how much data per student would identify present bias (simulation, 3 replicates)
 	$(PY) scripts/23_data_design.py
 
-numpyro:         ## parametric hierarchical model (EXP on GGG and AAA, ≈ 30 min; DECISIONS D-042, D-048)
-	NP_MODULES=GGG,AAA NP_MODELS=EXP NP_N_UNITS=200 NP_WARMUP=200 NP_SAMPLES=200 $(PY) scripts/22_numpyro.py
+numpyro:         ## parametric hierarchical model (EXP on GGG and AAA, 3 subsamples, ≈ 10 min; DECISIONS D-042, D-048)
+	NP_MODULES=GGG,AAA NP_MODELS=EXP NP_REPS=3 NP_N_UNITS=200 NP_WARMUP=200 NP_SAMPLES=200 $(PY) scripts/22_numpyro.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py

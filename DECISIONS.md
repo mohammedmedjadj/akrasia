@@ -260,3 +260,11 @@ Format: `D-NNN (date) — decision. Reason.`
   3 / 6 / 12 / 24 / 48 windows (never ≥ 0.7); detection of a present-biased population 0.23 / 0.27 /
   0.55 / 0.91 / 1.00; false alarms 0.64 / 0.19 / 0.25 / 0.01 / 0.00 — so population-level comparisons
   are unreliable below ≈ 24 windows per student.
+- **D-056 (2026-11-03) — NumPyro check: in `make all`, seeded per fit, 3 subsamples.** The clean-clone run
+  showed that `results/numpyro_hier.json` was not produced by `make all` (paper macros undefined, test
+  failed) and that the 200-student subsample of a fit depended on which fits had run before (one random
+  stream for the whole loop, resumed runs). Now: `make numpyro` is part of `make all` (EXP on GGG and AAA,
+  ≈ 10 min); each (module, model, subsample) has its own seed; each fit is repeated on 3 independent
+  subsamples. Result: the posterior mean of the population median δ moves across subsamples (GGG
+  0.38–0.57, AAA 0.78–0.86), about as much as a single fit's 95 % interval, so the paper reports the range
+  and treats NumPyro as indicative only. Earlier single-subsample values (GGG 0.47, AAA 0.85) are superseded.

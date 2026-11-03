@@ -316,10 +316,12 @@ value is best in \cBestMain{} of \cCells{} module-model cells and held-out log-l
 \cSpread{} millinats per day; but the share of DDD students with an estimated $\beta < 0.9$ moves from \cShareLow{}
 ($c = 0.001$) to \cShareHigh{} ($c = 0.01$), another sign that present bias is not identified. A parametric hierarchical Bayesian model (NumPyro, multivariate-normal population
 on the transformed parameters, NUTS, one chain) was fitted on student subsamples of \npFits{} module-model pairs as
-a check of the non-parametric population distributions. Mixing was poor (minimum effective sample size of the
-population means \npMinEss, up to \npMaxDiv{} divergent transitions), so these numbers are indicative only.
-Population median daily $\delta$ (posterior mean [95\,\% interval], EB in parentheses): \npMedDelta. Share of
-$\beta<1$ (QHN): \npShareBeta.
+a check of the non-parametric population distributions, each on \npReps{} independent random subsamples of
+\npUnits{} students (single-chain diagnostics: minimum effective sample size of the population means \npMinEss,
+at most \npMaxDiv{} divergent transitions). Population median daily $\delta$ on the first subsample (posterior
+mean [95\,\% interval], EB on all students in parentheses): \npMedDelta. Across subsamples the posterior mean
+ranged over \npRepRange{}, a spread comparable to a single fit's interval, so these numbers are indicative only;
+the EB value lies \npEbPos. Share of $\beta<1$ (QHN): \npShareBeta.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
