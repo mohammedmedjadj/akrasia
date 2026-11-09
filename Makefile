@@ -3,9 +3,9 @@
 PY := uv run python
 
 .PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
-        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b drift paper readme app test clean
+        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b drift paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -105,6 +105,13 @@ v3b:             ## v3 + background activity (A10): recovery, fit, comparison
 	$(PY) scripts/32_recovery_v3.py --config configs/models_v3b.yaml --tag v3b
 	$(PY) scripts/33_fit_v3.py --config configs/models_v3b.yaml --tag v3b
 	$(PY) scripts/34_compare_v3.py --config configs/models_v3b.yaml --tag v3b
+
+presentbias:     ## present bias under v3b (A11, A12): fitted-regime recovery, free-cost controls, decision rule
+	$(PY) scripts/37_recovery_v3b_fitted.py
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bc.yaml --tag v3bc
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bc_qhn.yaml --tag v3bcq
+	$(PY) scripts/38_present_bias_v3b.py
+	$(PY) scripts/39_present_bias_nested.py
 
 drift:           ## behaviour drift over a presentation (descriptive)
 	$(PY) scripts/36_drift.py
