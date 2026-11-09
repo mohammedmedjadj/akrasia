@@ -635,6 +635,12 @@ if __name__ == "__main__":
         put("lbGain", milli(lb["joint_gain_vs_v3b"]["diff_ll_per_day"], 2))
         put("lbSign", "keeps" if lb["qhn_minus_expc_positive"] else "loses")
         put("lbMeanBeta", lb["mean_beta"])
+        if "diagnostic" in lb:
+            dg = lb["diagnostic"]
+            put("lbEffGain", milli(dg["effort_gain"]["diff_ll_per_day"], 2))
+            put("lbSubGain", milli(dg["submission_gain_per_day"], 1))
+            put("lbBetaOld", dg["posterior_means"]["beta"]["v3b"])
+            put("lbBetaNew", dg["posterior_means"]["beta"]["lowbeta"])
     hm, hs = load("hb_main.json"), load("hb_supp.json")
     if hm and hs and "predicted_effects" in hm and "predicted_effects" in hs:
         closer = sum(abs(h["predicted_effects"]["QHN"][k] - h["observed_effects"][k]["diff"])
