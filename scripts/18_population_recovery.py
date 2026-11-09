@@ -22,11 +22,13 @@ import polars as pl
 from akrasia.compare import units_for_module
 from akrasia.config import load_config, path
 from akrasia.data import save_json
-from akrasia.fit import grid_mle  # noqa: F401
+from akrasia.fit import (
+    grid_mle,  # noqa: F401
+    loglik,
+)
 from akrasia.hierarchical import npmle, posterior_predictive_ll
-from akrasia.policy_tables import grid, table
+from akrasia.policy_tables import table
 from akrasia.recovery import counts_for, simulate_agents
-from akrasia.fit import loglik
 from akrasia.weekday import weekday_bias
 
 MODULES = ["DDD", "BBB"]

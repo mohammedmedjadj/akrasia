@@ -5,6 +5,7 @@ parametric models on the same units and windows.
 Outputs: results/exp5_summary.json, results/exp5_discount_curves.csv, figures/fig5_learned_discount.{pdf,png}.
 """
 import json
+import os
 import time
 
 import numpy as np
@@ -19,7 +20,6 @@ from akrasia.data import save_json
 from akrasia.fit import count_matrix
 from akrasia.weekday import weekday_bias
 
-import os
 N_UNITS = int(os.environ.get("EXP5_N_UNITS", 400))
 MODULES = os.environ.get("EXP5_MODULES")
 

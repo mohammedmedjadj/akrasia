@@ -11,8 +11,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from akrasia import demo  # noqa: E402
-from akrasia.config import load_config  # noqa: E402
+from akrasia import demo
+from akrasia.config import load_config
 
 st.set_page_config(page_title="Which procrastinator are you?", layout="centered")
 st.title("Which procrastinator are you?")

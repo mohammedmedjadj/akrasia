@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from akrasia.agents import ACTIONS, COST_SHAPE, log_policy, reward_saturating
+from akrasia.agents import COST_SHAPE, log_policy, reward_saturating
 
 
 def even_segments(H: int, n_deadlines: int) -> list[int]:

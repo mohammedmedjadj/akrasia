@@ -8,7 +8,15 @@ from __future__ import annotations
 
 import numpy as np
 
-from akrasia.agents import DISC_NAME, _log_softmax, bias_logits, log_policy, naive_q, reward_saturating, urgency
+from akrasia.agents import (
+    DISC_NAME,
+    _log_softmax,
+    bias_logits,
+    log_policy,
+    naive_q,
+    reward_saturating,
+    urgency,
+)
 
 PARAMS = ("disc", "c", "f", "delta", "lam")
 

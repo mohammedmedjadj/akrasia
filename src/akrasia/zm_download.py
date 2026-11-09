@@ -52,7 +52,6 @@ def download_all(dest: Path, max_bytes: int = 200_000_000, skip_ext: tuple = (".
         with requests.get(f["download"], timeout=300, stream=True) as r:
             r.raise_for_status()
             with open(target, "wb") as fh:
-                for chunk in r.iter_content(1 << 20):
-                    fh.write(chunk)
+                fh.writelines(r.iter_content(1 << 20))
         done.append(f)
     return done

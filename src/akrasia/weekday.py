@@ -34,6 +34,6 @@ def weekday_bias(traj: pl.DataFrame, T: int, min_tau: int = 7, split_col: str | 
         np.add.at(tot, tau[keep] % 7, 1)
     p = (act + 0.5) / (tot + 1.0)
     pbar = (act.sum() + 0.5) / (tot.sum() + 1.0)
-    logit = lambda x: np.log(x / (1 - x))  # noqa: E731
+    logit = lambda x: np.log(x / (1 - x))
     b7 = logit(p) - logit(pbar)
     return b7[np.arange(T) % 7]

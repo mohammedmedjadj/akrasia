@@ -6,10 +6,10 @@ import sys
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
-from akrasia import selfexp  # noqa: E402
-from akrasia.config import load_config, path  # noqa: E402
+from akrasia import selfexp
+from akrasia.config import load_config, path
 
 if __name__ == "__main__":
     p = sys.argv[1] if len(sys.argv) > 1 else path("data/self/worklog.csv")

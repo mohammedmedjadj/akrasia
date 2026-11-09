@@ -2,9 +2,7 @@
 c ∈ {0.001, 0.003 (main), 0.01} on two modules (EB, weekday bias) and compare population held-out
 log-likelihood and population parameter summaries. Output: results/c_sensitivity.json."""
 import copy
-import json
 
-import numpy as np
 import polars as pl
 
 from akrasia.compare import fit_module, units_for_module

@@ -5,7 +5,6 @@ log-likelihood over continuous transformed parameters (L-BFGS-B, numerical gradi
 range). Reports the log-likelihood gain per day and how far the refined parameters move. A small
 gain means the grid is fine enough for the analyses. Output: results/grid_refinement.json.
 """
-import json
 
 import numpy as np
 import polars as pl
@@ -16,7 +15,6 @@ from akrasia.compare import units_for_module
 from akrasia.config import load_config, path
 from akrasia.data import save_json
 from akrasia.fit import trajectory_states
-from akrasia.policy_tables import grid
 from akrasia.weekday import weekday_bias
 
 MODULE, N_UNITS = "DDD", 150

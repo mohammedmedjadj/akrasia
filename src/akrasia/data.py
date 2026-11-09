@@ -64,7 +64,7 @@ def data_counts() -> dict:
         f = raw_dir / f"{name}.csv"
         n = con.execute(f"SELECT count(*) FROM {csv(name)}").fetchone()[0]
         out["tables"][name] = {"bytes": f.stat().st_size, "rows": int(n)}
-    q = lambda s: con.execute(s).fetchone()  # noqa: E731
+    q = lambda s: con.execute(s).fetchone()
     info = csv("studentInfo")
     out["registrations_student_presentation"] = int(q(f"SELECT count(*) FROM {info}")[0])
     out["unique_students"] = int(q(f"SELECT count(DISTINCT id_student) FROM {info}")[0])

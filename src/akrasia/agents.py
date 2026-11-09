@@ -76,6 +76,7 @@ def naive_q(model: str, disc, c, R: np.ndarray, T: int, f=0.0, delta=1.0) -> np.
     if model == "EXP":
         # time-consistent: Q_τ = −c e² + δ F_{τ−1}(E+e), Q_0 = −c e² + R(E+e)
         cont = np.broadcast_to(R[nxt], (n, e_max + 1, N_ACTIONS))
+        F = None                                                  # value of the previous day (τ − 1)
         for tau in range(T):
             q = -cost + (cont if tau == 0 else disc[:, None, None] * F[:, nxt])
             Q[:, tau] = q

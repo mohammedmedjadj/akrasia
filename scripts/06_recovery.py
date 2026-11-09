@@ -10,10 +10,10 @@ import polars as pl
 
 from akrasia import plots
 from akrasia.agents import MODELS
+from akrasia.compare import units_for_module
 from akrasia.config import load_config, path
 from akrasia.data import save_json
 from akrasia.policy_tables import PARAMS, param_name, table
-from akrasia.compare import units_for_module
 from akrasia.recovery import in_region, model_recovery, parameter_recovery, transform
 from akrasia.weekday import weekday_bias
 

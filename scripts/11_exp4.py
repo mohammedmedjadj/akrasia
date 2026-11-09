@@ -23,7 +23,12 @@ from akrasia.agents import MODELS
 from akrasia.config import load_config, path
 from akrasia.data import save_json
 from akrasia.policy_tables import grid
-from akrasia.simulate import even_segments, qhs_expected_value, run_schedule, segments_from_positions
+from akrasia.simulate import (
+    even_segments,
+    qhs_expected_value,
+    run_schedule,
+    segments_from_positions,
+)
 
 N_PER_MODULE = 1500        # agents sampled per module × model
 
@@ -102,7 +107,7 @@ if __name__ == "__main__":
     h4b["verdict"] = "supported" if (h4b["benefit_S1_ci95"][1] < 0.02 and h4b["benefit_S2_ci95"][1] < 0.02) else "not supported"
     qs = sims.filter(pl.col("model") == "QHS")
     edges = np.quantile(np.concatenate([q["disc"].to_numpy(), qs["disc"].to_numpy()]), np.linspace(0, 1, 6))
-    qbin = lambda x: np.clip(np.searchsorted(edges, x, side="right") - 1, 0, 4)  # noqa: E731
+    qbin = lambda x: np.clip(np.searchsorted(edges, x, side="right") - 1, 0, 4)
     h4c = {"quintile_edges_beta": edges.tolist(), "by_quintile": []}
     bq, bs = qbin(q["disc"].to_numpy()), qbin(qs["disc"].to_numpy())
     for sc in ("benefit_S1", "benefit_S2"):

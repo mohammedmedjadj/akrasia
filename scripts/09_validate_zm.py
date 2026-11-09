@@ -15,7 +15,13 @@ import polars as pl
 from akrasia import plots
 from akrasia.config import load_config, path
 from akrasia.data import save_json
-from akrasia.validate_zm import ZM_DIR, fit_zm, reproduce_sample, spearman_boot, zm_recovery
+from akrasia.validate_zm import (
+    ZM_DIR,
+    fit_zm,
+    reproduce_sample,
+    spearman_boot,
+    zm_recovery,
+)
 
 N_BOOT = 10_000
 TARGET_R = 0.7
@@ -69,7 +75,7 @@ if __name__ == "__main__":
         hv3a["p_holm"], hv3b["p_holm"] = adj
     out["HV3a_QHN_beta_vs_MUCD"] = hv3a
     out["HV3b_HYP_logk_vs_MUCD"] = hv3b
-    tr = lambda c: c  # noqa: E731
+    tr = lambda c: c
     out["secondary_mle"] = {
         "QHN_beta_vs_lnk": test("QHN", "disc", "lnk_lab", "less"),
         "HYP_logk_vs_lnk_region": None,

@@ -7,7 +7,6 @@ results/resource_types_summary.json, figures/fig1c_resource_types.{pdf,png}.
 """
 import json
 
-import numpy as np
 import polars as pl
 
 from akrasia import plots

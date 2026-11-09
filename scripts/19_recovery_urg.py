@@ -12,7 +12,12 @@ from akrasia.data import save_json
 from akrasia.fit import loglik
 from akrasia.hierarchical import npmle, posterior_predictive_ll
 from akrasia.policy_tables import table
-from akrasia.recovery import counts_for, parameter_recovery, sample_interior, simulate_agents
+from akrasia.recovery import (
+    counts_for,
+    parameter_recovery,
+    sample_interior,
+    simulate_agents,
+)
 from akrasia.weekday import weekday_bias
 
 if __name__ == "__main__":

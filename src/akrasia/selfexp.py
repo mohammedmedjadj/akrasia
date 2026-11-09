@@ -9,7 +9,7 @@ Results stay private (written under data/self/private/, gitignored).
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import timedelta
 
 import numpy as np
 import polars as pl

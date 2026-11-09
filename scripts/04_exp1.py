@@ -47,7 +47,7 @@ if __name__ == "__main__":
                  .with_columns(share=pl.col("len") / pl.col("len").sum().over("code_module"))
                  .sort("code_module", "cluster"))
     save_json({
-        "n_pairs_clustered": int(len(X)),
+        "n_pairs_clustered": len(X),
         "n_pairs_zero_effort_excluded": int(traj.height - len(X)),
         "n_points_relative_time": 20,
         "silhouette_by_k": scores,

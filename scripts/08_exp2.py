@@ -15,7 +15,11 @@ import polars as pl
 
 from akrasia import plots
 from akrasia.agents import MODELS
-from akrasia.compare import bootstrap_shares, multinomial_baseline, multinomial_baseline_eb
+from akrasia.compare import (
+    bootstrap_shares,
+    multinomial_baseline,
+    multinomial_baseline_eb,
+)
 from akrasia.config import load_config, path
 from akrasia.data import save_json
 from akrasia.policy_tables import grid
@@ -64,7 +68,7 @@ if __name__ == "__main__":
     base_eb = multinomial_baseline_eb(traj).select(KEYS + [pl.col("ll_test").alias("BASE_EB")])
     df = df.join(base, on=KEYS).join(base_eb, on=KEYS)
     days = df["days_test"].to_numpy()
-    col = lambda c: df[c].to_numpy()  # noqa: E731
+    col = lambda c: df[c].to_numpy()
 
     pop = {c: float(col(c).sum() / days.sum()) for c in df.columns if c not in KEYS + ["days_test"]}
     tests = {
@@ -82,7 +86,7 @@ if __name__ == "__main__":
         tests["H6_weekday_bias"] = {m: paired(col(m), col(f"{m}_nobias"), days, rng) for m in MODELS}
     if d1.exists():
         tests["H7_free_delta"] = {m: paired(col(m), col(f"{m}_delta1"), days, rng) for m in ("QHN", "QHS")}
-    verdict = lambda r: "supported" if r["ci95"][0] > 0 else ("contradicted" if r["ci95"][1] < 0 else "inconclusive")  # noqa: E731
+    verdict = lambda r: "supported" if r["ci95"][0] > 0 else ("contradicted" if r["ci95"][1] < 0 else "inconclusive")
     verdicts = {"H5": verdict(tests["H5_QHN_minus_EXP"])}
     if nb.exists():
         verdicts["H6"] = "supported" if all(r["ci95"][0] > 0 for r in tests["H6_weekday_bias"].values()) else "not supported"

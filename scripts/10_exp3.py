@@ -10,7 +10,7 @@ import polars as pl
 
 from akrasia import predict
 from akrasia.config import load_config, path
-from akrasia.data import csv, connect, save_json
+from akrasia.data import connect, csv, save_json
 
 if __name__ == "__main__":
     cfg_m, cfg = load_config("models"), load_config("predict")
@@ -46,7 +46,7 @@ if __name__ == "__main__":
         res[name] = {"auc_folds": a, "auc_mean": float(np.mean(a)), "auc_sd": float(np.std(a, ddof=1))}
         print(name, round(np.mean(a), 3), round(np.std(a, ddof=1), 3), flush=True)
     out = {"model_for_parameters": model, "parameter_features": eb_cols, "model_version": cfg_m.get("version", "v1"), "cutoff_day": cutoff, "n_units": df.height,
-           "positive_rate": float(yv.mean()), "n_groups": int(len(set(groups))), "cv": "GroupKFold(5) by presentation",
+           "positive_rate": float(yv.mean()), "n_groups": len(set(groups)), "cv": "GroupKFold(5) by presentation",
            "raw_features": raw_cols, "results": res,
            "headline_ratio_auc_params_over_blackbox": res["params_logistic"]["auc_mean"] / res["raw_lightgbm"]["auc_mean"],
            "headline_ratio_above_chance": (res["params_logistic"]["auc_mean"] - 0.5) / (res["raw_lightgbm"]["auc_mean"] - 0.5)}
