@@ -108,11 +108,12 @@ if __name__ == "__main__":
         q = [p_ for p_ in idn["points"] if p_["model"] == "QHN"]
         noisy = [p_["windows_for_se_beta_0.1"] for p_ in q if p_["lam"] == 10.0 and p_["f"] == 0.27]
         precise = [p_["windows_for_se_beta_0.1"] for p_ in q if p_["lam"] == 100.0 and p_["f"] == 0.03]
+        median_windows = int(pl.read_parquet(path('data/processed/trajectories.parquet')).group_by(
+            'code_module', 'code_presentation', 'id_student').len()['len'].median())
         L.append(f"- **Why present bias is not identified:** {pc(min(nv))}–{pc(max(nv))} of each fitted population would never "
                  f"find working worth its start cost without choice noise; at that precision and start cost the Cramér–Rao "
                  f"bound needs {min(noisy):,.0f}–{max(noisy):,.0f} windows per student to estimate β to ±0.1 "
-                 f"({min(precise):.0f}–{max(precise):.0f} for precise, low-cost agents; OULAD median: "
-                 f"{int(pl.read_parquet(path('data/processed/trajectories.parquet')).group_by('code_module', 'code_presentation', 'id_student').len()['len'].median())}).")
+                 f"({min(precise):.0f}–{max(precise):.0f} for precise, low-cost agents; OULAD median: {median_windows}).")
     vt, gc = j("v3_summary.json"), j("v3_grid_control.json")
     if se_ and vt and gc:
         L.append(f"- **Effort and submission jointly (exploratory, prereg A9):** agents drawn from the effort-only fits, given a "
@@ -150,6 +151,36 @@ if __name__ == "__main__":
         L.append(f"- **Procrastination grows over a course:** from a student's first to last assessment window the share of active "
                  f"days falls from {dr['first_vs_last']['act'][0]:.2f} to {dr['first_vs_last']['act'][1]:.2f} and the rush ratio "
                  f"rises from {dr['first_vs_last']['rush'][0]:.1f} to {dr['first_vs_last']['rush'][1]:.1f}.")
+    # ---- headline summary (session 5): the argument of the paper in five points ----
+    S = []
+    pc2, hbm, hbs, hbb = j("present_bias_controls.json"), j("hb_main.json"), j("hb_supp.json"), j("hb_bootstrap.json")
+    if ds_:
+        a = dict(zip(ds_["aligned_on_submission"]["days"], ds_["aligned_on_submission"]["mean_effort"]))
+        S.append(f"1. **The last-minute rush is a rush to the submission.** Effort peaks on the day work is handed in "
+                 f"({a[0]:.2f} vs {a[1]:.2f} the day after), not on the deadline"
+                 + (f"; the same holds in a randomized experiment ("
+                    f"{dict(zip(hbm['aligned_on_task_submission_NoDeadlines']['days'], hbm['aligned_on_task_submission_NoDeadlines']['mean_pages']))[0]:.1f} "
+                    f"pages on the hand-in day)" if hbm else "") + ".")
+    if mc and idn:
+        S.append(f"2. **From daily effort alone, individual present bias is not identifiable**: the fitted agents act in a "
+                 f"noise-dominated regime and a Cramér–Rao bound needs {min(noisy):,.0f}–{max(noisy):,.0f} windows per student "
+                 f"(OULAD median: {median_windows}).")
+    if rf and "summary" in rf:
+        jb = rf["summary"]["joint_beta_r"].values()
+        S.append(f"3. **Modelling the decision to submit changes this**: agents that choose effort *and* hand-in day, with "
+                 f"background study, recover individual β in simulation (r = {min(jb):.2f}–{max(jb):.2f} across modules).")
+    if pc2 and pn:
+        a2 = pc2["A13_2"]
+        S.append(f"4. **Decreasing impatience beats exponential discounting** once the cost scale is free (hyperbolic "
+                 f"{1000 * a2['HYPc_minus_EXPc_joint']['diff_ll_per_day']:+.1f}, β-δ {1000 * pn['QHNc_minus_EXPc_joint']['diff_ll_per_day']:+.1f} "
+                 f"millinats/day), with no false alarm in recovery — present bias in the broad sense, not one functional form "
+                 f"(exploratory; checks pre-registered).")
+    if hbm and hbs and hbb:
+        S.append(f"5. **External randomized test (Hyndman & Bisin 2026 data):** agents fitted to the single-deadline group predict "
+                 f"the imposed-deadline group; the present-biased population predicts the observed effects better (more missed "
+                 f"deadlines, no gain in work), but the calibrated test is only suggestive (pooled p = {hbb['pooled']['p_value']:.3f}, post hoc).")
+    if S:
+        L = ["### The argument in five points", *S, "", "### Details (all generated from `results/`)", *L]
     txt = path("README.md").read_text()
     new = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
                  "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.DOTALL)

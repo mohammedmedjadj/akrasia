@@ -21,6 +21,14 @@ Experiments 1–3 and the validation are measurements on real data; **Experiment
 is not evidence that any intervention works on people.**
 
 <!-- RESULTS:START -->
+### The argument in five points
+1. **The last-minute rush is a rush to the submission.** Effort peaks on the day work is handed in (1.59 vs 0.63 the day after), not on the deadline; the same holds in a randomized experiment (13.4 pages on the hand-in day).
+2. **From daily effort alone, individual present bias is not identifiable**: the fitted agents act in a noise-dominated regime and a Cramér–Rao bound needs 271–1,020 windows per student (OULAD median: 6).
+3. **Modelling the decision to submit changes this**: agents that choose effort *and* hand-in day, with background study, recover individual β in simulation (r = 0.65–0.83 across modules).
+4. **Decreasing impatience beats exponential discounting** once the cost scale is free (hyperbolic +55.4, β-δ +50.3 millinats/day), with no false alarm in recovery — present bias in the broad sense, not one functional form (exploratory; checks pre-registered).
+5. **External randomized test (Hyndman & Bisin 2026 data):** agents fitted to the single-deadline group predict the imposed-deadline group; the present-biased population predicts the observed effects better (more missed deadlines, no gain in work), but the calibrated test is only suggestive (pooled p = 0.047, post hoc).
+
+### Details (all generated from `results/`)
 - **Data:** 149,028 (student, assessment-window) trajectories from 27,769 student-course registrations (25,039 students), 125 assessment windows.
 - **Experiment 1 — the last-minute rush:** 16.8 % of a window's study effort happens in its last 3 days (uniform effort would give 12.1 %); two profiles, steady (64 %) and late rush (36 %); a weekly rhythm; near deadlines the share of quiz clicks is ×1.32.
 - **Identifiability (simulation):** start cost and noise are recoverable, individual discount parameters are not (EB r: EXP 0.55, HYP 0.67, QHN 0.37, QHS 0.34); per-student model recovery is at chance (26 %); population-level comparison recovers HYP/QHN/QHS but not EXP vs HYP, and present bias vs exponential discounting is not reliably separable even at the population level (`results/population_recovery.json`).
