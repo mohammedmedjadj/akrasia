@@ -700,7 +700,9 @@ if __name__ == "__main__":
                      "hyperbolic, both with free cost (A13.2)": r"\quad hyperbolic, cost free (A13.2)",
                      "beta axis extended to 0.05 (A16)": r"\quad $\beta$ down to 0.05 (A16)",
                      "both with free cost and submission precision (A17)": r"\quad cost and $\lambda_s$ free (A17)",
-                     "hyperbolic, free cost and submission precision (A17.4)": r"\quad hyperbolic, cost and $\lambda_s$ free (A17.4)"}
+                     "hyperbolic, free cost and submission precision (A17.4)": r"\quad hyperbolic, cost and $\lambda_s$ free (A17.4)",
+                     "beta-delta with delta = 1, free cost and submission precision (A17.8)":
+                         r"\quad $\delta=1$, cost and $\lambda_s$ free (A17.8)"}
             for r in pr["rows"]:
                 lab = short.get(r["label"], r["label"])
                 tl.append(f"{lab} & {r['cost'].replace('exp. ', 'exp.~')} & {r['submission_precision']} & "
@@ -739,6 +741,18 @@ if __name__ == "__main__":
         put("vAseventeenFourA", verdict(a["prediction_HYPcs_beats_EXPcs"]))
         put("fhForm", {"beta-delta": r"the $\beta$-$\delta$ form", "hyperbolic": "the hyperbolic form",
                        "undetermined": "neither form"}[a["form"]])
+    if fc and "A17_8" in fc:
+        a = fc["A17_8"]
+        for key, tag in (("QHN1cs_minus_EXPcs", "Exp"), ("QHN1cs_minus_HYPcs", "Hyp")):
+            for part, ptag in (("joint", ""), ("effort", "Eff")):
+                put(f"fq{tag}{ptag}", milli(a[f"{key}_{part}"]["diff_ll_per_day"]))
+                put(f"fq{tag}{ptag}CI", "[" + ", ".join(milli(x) for x in a[f"{key}_{part}"]["ci95"]) + "]")
+        put("fqHypPos", sum(v["ci95"][0] > 0 for v in a["modules_QHN1cs_minus_HYPcs_joint"].values()), "{:d}")
+        put("vAseventeenEightA", verdict(a["prediction_QHN1cs_beats_EXPcs"]))
+        put("fqForm", {"beta-delta": r"the $\beta$-$\delta$ form", "hyperbolic": "the hyperbolic form",
+                       "undetermined": "neither form"}[a["form"]])
+        put("vAseventeenEightB", {"beta-delta": r"$\beta$-$\delta$", "hyperbolic": "hyperbolic",
+                                  "undetermined": "undetermined"}[a["form"]])
     if fc and "A17_5" in fc:
         c = fc["A17_5"]
         for coh, tag in (("2013", "Three"), ("2014", "Four")):

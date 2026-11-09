@@ -110,7 +110,9 @@ if __name__ == "__main__":
             ("hyperbolic, both with free cost (A13.2)", ("v3bch", "HYP"), ("v3bc", "EXP"), "free", "fixed"),
             ("beta axis extended to 0.05 (A16)", ("v3b_lowbeta", "QHN"), ("v3bc", "EXP"), "exp. only", "fixed"),
             ("both with free cost and submission precision (A17)", ("v3bcsq", "QHN"), ("v3bcs", "EXP"), "free", "free"),
-            ("hyperbolic, free cost and submission precision (A17.4)", ("v3bcsh", "HYP"), ("v3bcs", "EXP"), "free", "free")]
+            ("hyperbolic, free cost and submission precision (A17.4)", ("v3bcsh", "HYP"), ("v3bcs", "EXP"), "free", "free"),
+            ("beta-delta with delta = 1, free cost and submission precision (A17.8)", ("v3bcsq1", "QHN"), ("v3bcs", "EXP"),
+             "free", "free")]
     rows = [r for r in rows if path(f"results/fits_{r[1][0]}.parquet").exists() and path(f"results/fits_{r[2][0]}.parquet").exists()]
     fits = {}
     for r in rows:

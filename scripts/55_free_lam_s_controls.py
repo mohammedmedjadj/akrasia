@@ -1,10 +1,13 @@
-"""Step 55: hyperbolic control and cross-cohort replication with a free submission precision (prereg A17.4–5).
+"""Step 55: hyperbolic control, cross-cohort replication and equal-parameter form test with a free submission
+precision (prereg A17.4, A17.5, A17.8).
 
 A17.4: held-out joint (and effort-only) log-likelihood of QHNcs, EXPcs and HYPcs (naive hyperbolic joint agent,
 c and λ_s free, h = 0; results/fits_v3bcsh.parquet), paired bootstrap over students.
 A17.5: QHNcs and EXPcs refitted from scratch on the 2013 and on the 2014 presentations separately
 (results/fits_v3bcsq_<cohort>.parquet, fits_v3bcs_<cohort>.parquet); QHNcs − EXPcs per cohort (pooled over
-modules) and per module-cohort. Each part runs when its fits exist.
+modules) and per module-cohort.
+A17.8: β-δ with δ = 1 (results/fits_v3bcsq1.parquet; six free parameters like HYPcs and EXPcs) vs EXPcs and HYPcs.
+Each part runs when its fits exist.
 Output: results/free_lam_s_controls.json.
 """
 import json
@@ -55,6 +58,25 @@ if __name__ == "__main__":
         d = a["QHNcs_minus_HYPcs_joint"]
         a["form"] = ("beta-delta" if d["ci95"][0] > 0 else "hyperbolic" if d["ci95"][1] < 0 else "undetermined")
         out["A17_4"] = a
+        print({k: v for k, v in a.items() if not k.startswith("modules")}, flush=True)
+    if path("results/fits_v3bcsq1.parquet").exists() and path("results/fits_v3bcsh.parquet").exists():   # A17.8
+        q1, e, h = load("v3bcsq1", "QHN"), load("v3bcs", "EXP"), load("v3bcsh", "HYP")
+        j = q1.join(e.drop("days_test"), on=KEYS).join(h.drop("days_test"), on=KEYS)
+        days = j["days_test"].to_numpy()
+        col = lambda c: j[c].to_numpy()
+        a = {}
+        for name, (x, y) in {"QHN1cs_minus_EXPcs": ("v3bcsq1", "v3bcs"), "QHN1cs_minus_HYPcs": ("v3bcsq1", "v3bcsh")}.items():
+            for part in ("joint", "effort"):
+                a[f"{name}_{part}"] = paired(col(f"eb_ll_test_{part}_{x}"), col(f"eb_ll_test_{part}_{y}"), days, rng)
+        a["modules_QHN1cs_minus_HYPcs_joint"] = {}
+        for mod in sorted(j["code_module"].unique().to_list()):
+            m = (j["code_module"] == mod).to_numpy()
+            a["modules_QHN1cs_minus_HYPcs_joint"][mod] = paired(col("eb_ll_test_joint_v3bcsq1")[m],
+                                                                col("eb_ll_test_joint_v3bcsh")[m], days[m], rng)
+        a["prediction_QHN1cs_beats_EXPcs"] = a["QHN1cs_minus_EXPcs_joint"]["ci95"][0] > 0
+        d = a["QHN1cs_minus_HYPcs_joint"]
+        a["form"] = ("beta-delta" if d["ci95"][0] > 0 else "hyperbolic" if d["ci95"][1] < 0 else "undetermined")
+        out["A17_8"] = a
         print({k: v for k, v in a.items() if not k.startswith("modules")}, flush=True)
     cohorts = ("2013", "2014")
     if all(path(f"results/fits_{t}_{c}.parquet").exists() for t in ("v3bcsq", "v3bcs") for c in cohorts):
