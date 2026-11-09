@@ -15,19 +15,18 @@
 \maketitle
 
 \begin{abstract}
-Procrastination is usually modelled as intertemporal choice. We fit five computational agents --- exponential,
-hyperbolic, naive and sophisticated quasi-hyperbolic ($\beta$-$\delta$) discounters and an undiscounted ``urgency''
-agent --- to the daily study activity of \nUnits{} student-course registrations of the Open University Learning
-Analytics Dataset (\nPairs{} assessment windows) with a hierarchical (empirical-Bayes) estimator. Students show a
-last-minute rush (\lastThreeShare{} of window effort in the last three days vs.\ \lastThreeUniform{} if uniform), and
-forward-looking discounting is needed to reproduce it (urgency agent: \urgDiff{} millinats per day). Individual
-present bias, however, is not identifiable from such logs: the fitted populations sit in a regime where activity is
-a noisy response to small value differences, a Cramér--Rao bound requires hundreds of assessments per student to
-estimate $\beta$, and estimates are less stable across assessments than the model implies. The agents capture
-\ceShare{} of the predictable structure of daily activity, and they ignore what organises it: effort peaks on the
-day students submit, not on the deadline. A first agent that also chooses when to submit reproduces submission
-timing better but predicts daily effort worse: one value function does not explain both. Simulated
-interim deadlines help only precise, present-biased agents.
+Procrastination is usually modelled as intertemporal choice. We fit discounting agents (exponential, hyperbolic,
+naive and sophisticated $\beta$-$\delta$) and an undiscounted ``urgency'' agent to the daily study activity of
+\nUnits{} course registrations in the Open University Learning Analytics Dataset (\nPairs{} assessment windows)
+with an empirical-Bayes hierarchical estimator. Students show a last-minute rush (\lastThreeShare{} of window effort
+in the last three days vs.\ \lastThreeUniform{} if uniform) that only forward-looking discounting reproduces. From
+effort logs alone, individual present bias is not identifiable: the fitted populations sit in a regime where
+activity is a noisy response to small value differences, a Cramér--Rao bound requires hundreds of assessments per
+student, and estimates drift across a course. The agents capture \ceShare{} of the predictable structure of daily
+activity and ignore what organises it: effort peaks on the day students submit, not on the deadline. Agents that
+also choose when to submit, with background study estimated from post-submission days, move into a planning regime
+where individual $\beta$ becomes nearly recoverable in simulation, and a population-level present-bias signal
+survives a cost-scale control. These exploratory results define a confirmatory test on new data.
 \end{abstract}
 
 \section{Introduction}
@@ -459,12 +458,15 @@ preliminary Cramér--Rao analysis observing submission lowers the number of wind
 $\pm0.1$ from \idNoStopMin--\idNoStopMax{} to \idStopMin--\idStopMax{} where agents keep the task open; but in a recovery
 simulation with parameters drawn uniformly over the grid, where most agents (\rvGtSeven) submit more than a week
 early, observing submission raised the recovery of $\delta$ only from \rvEffDelta{} to \rvJointDelta{} and did not
-recover $\beta$ ($r=\rvBeta$). And the joint agent buys its account of submission with a much worse account of daily
-effort. Present bias would act on both sides of this choice \citep{odonoghue1999doing} --- postponing effort, whose cost
-is immediate, and hastening the end of an immediately felt open task --- but the data suggest that daily clicks and
-the decision to hand in are not governed by one value function. Candidate explanations to test next: clicks that are
-not work on the assessment at hand (general study, other modules), a hidden ``done'' state reached at a variable
-effort, or effort and submission driven by different time scales.
+recover $\beta$ ($r=\rvBeta$). The first joint agent bought its account of submission with a much worse account of daily
+effort; treating part of the activity as background study (estimated on post-submission days) removes \vbShareResolved{} of
+that loss. In the regime where these joint fits place the population, observing submission does what effort alone could
+not: individual $\beta$ becomes nearly recoverable ($r=$ \rfBetaJoint{} vs.\ \rfBetaEffort), and a population-level
+present-bias signal survives a cost-scale control with no false alarms in recovery (Section~\ref{sec:v3}). Present bias
+acts on both sides of the joint choice \citep{odonoghue1999doing} --- it postpones effort, whose cost is immediate ---
+which may be why the submission decision carries the identifying information. Because these analyses were designed
+after seeing the data, are conditional on a model that still misfits, and were checked in one module, they set up a
+confirmatory test on new data rather than settle the question.
 
 Finally, a flexible predictor shows that the agents capture about \ceShare{} of the predictable structure in daily
 activity: they are a coarse description, useful for the questions they can answer (the size of the rush, the
