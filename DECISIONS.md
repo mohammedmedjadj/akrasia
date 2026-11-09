@@ -287,3 +287,9 @@ Format: `D-NNN (date) — decision. Reason.`
   precision λ_s): a single softmax over the 8 joint actions makes submission a coin flip every day at the
   fitted precision. Not fitted to real data; recovery and pre-registration (A9) come first
   (`docs/model_v3_submission.md`).
+- **D-059 (2026-11-09) — First fit of the v3 candidate (A9).** Grids in `configs/models_v3.yaml`
+  (EXP 12,480 θ, QHN 6,912 θ; coarser than v2 because of h and λ_s; tables 1.5 GB per module for EXP);
+  naive "max" planning; late or missing submissions censored at the deadline day; observed days identical
+  to the A7 fit so effort predictions are compared on the same days (asserted in `scripts/34`). A grid
+  control (`scripts/35`: v2 EXP on v3's coarser grid) separates the grid effect (−9 millinats/day) from the
+  effect of explaining submission (−81). Fitted h = 0 and λ_s at the grid's top edge: grids to be widened.

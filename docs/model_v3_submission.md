@@ -1,7 +1,7 @@
 # Model v3 design: agents that choose when to submit
 
-Status: **design + exploratory simulation only** (2026-11-09). Nothing here has been fitted to real
-data. Code: `src/akrasia/stopping.py`, tests `tests/test_stopping.py`, exploration
+Status (2026-11-09): designed, recovery-tested and **fitted once** (prereg A9; `scripts/32`–`35`,
+`results/recovery_v3.json`, `results/v3_summary.json`, `results/v3_grid_control.json`, Figure 11). Code: `src/akrasia/stopping.py`, tests `tests/test_stopping.py`, exploration
 `scripts/30_submission_explore.py` → `results/submission_explore.json`.
 
 ## Why
@@ -70,10 +70,30 @@ and the comparison is not meaningful. Exploratory; to be redone with h and λ_s 
 5. **Recovery first** (rule 6): Fisher information of the joint model (`fisher_stop` in
    `src/akrasia/identification.py`), parameter and population-level recovery, before any real fit.
 
+## First fit (A9) — results
+
+- **Recovery** (uniform interior prior, 6 windows, DDD): EXP δ 0.54 (0.49 from effort only), f 0.58,
+  λ 0.73, h 0.25, λ_s ≈ 0; QHN β 0.07. Under this prior ~86–90 % of simulated windows are submitted more
+  than a week early, so the prior mostly covers an unrealistic regime.
+- **Regime:** the joint fit moves the populations into the planning regime (share "never worth working"
+  from 40–69 % to 0 in 6 of 7 modules; median λ 22–58, f 0.02–0.14; median daily δ 0.90).
+- **Timing:** simulated on-time submission timing is much closer to the data (median total-variation
+  distance 0.33 vs 0.88 for v2 populations), but agents still submit > 1 week early too often and too
+  rarely 1–3 days early (prediction TV < 0.3: not supported).
+- **Effort:** held-out effort log-likelihood is 91 millinats/day worse than v2 on the same days; the
+  coarser grid explains 9, explaining submission as well costs 81.
+- **Degenerate estimates:** fitted holding cost h = 0 in all modules and λ_s at the top of its grid in
+  5 of 7: submission is near-deterministic given values, and nothing in the current value function makes
+  an open task costly.
+
+Reading: one value function does not explain both daily clicks and the decision to hand in.
+
 ## Next steps
 
-1. Fisher information and parameter recovery of the joint model in the planning regime.
-2. Pre-register A9 (hypotheses: joint fit moves λ up and f down; β recovery improves; QHN vs EXP at the
-   population level becomes separable in recovery).
-3. Fit EXP and QHN jointly to effort and submission (censoring late submissions), compare held-out
-   effort log-likelihood with v2 and the predictive ceiling.
+1. Diagnose the effort–submission tension: (a) a hidden "done" state (the student considers the work
+   finished at a variable effort level, then submits soon after); (b) clicks that are not work on the
+   assessment (general study, other modules) — model a baseline activity process separate from
+   assessment work; (c) separate time scales (effort precision vs submission precision already
+   separate; add a per-window readiness threshold).
+2. Extend λ_s beyond 3,000 and allow h > 0.03 (both at grid edges); recover again in the fitted regime.
+3. Recovery of β in the fitted (planning) regime, not under a uniform prior.
