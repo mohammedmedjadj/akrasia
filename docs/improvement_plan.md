@@ -1,0 +1,65 @@
+# Improvement plan (session 4, 2026-11-09)
+
+Goal set by Mohammed: denser, more complete, more correct, deeper technical content before any
+publication (publication gate, D-037). This file is the brainstorm, the priorities and the
+organisation of the work. Status is kept in `PROGRESS.md`; decisions in `DECISIONS.md`.
+
+## 1. Audit first: what could be wrong?
+
+| Area | Question | How checked | Status |
+|---|---|---|---|
+| Experiment 4 | Simulated interim deadlines *lowered* completion of present-biased agents (H4a not supported), against O'Donoghue & Rabin's intuition. Bug or mechanism? | Sweep over (β, λ, f) with the simulator: with low choice noise, interim deadlines raise the reward of present-biased agents as theory predicts; with noise, splitting a concave reward into separate deadlines penalises every agent (also β = 1). The fitted population is noisy, so the average effect is negative. | Mechanism, not a bug → decomposition analysis (§3.1) |
+| Deadline-day dip | Agents put the rush peak on the deadline day; students work less on the deadline day than the day before. | Current OU policy: TMA cut-off at 12:00 noon UK time with a grace period to 23:59 (policy effective July 2025; the 2013–2014 rule is not verified). 48 % of submissions are made before the deadline day. A half-day or post-submission day is not a choice the agents model. | Module-level deadline-day term (§3.4, prereg A8) |
+| Stakes | Every window gets the same normalised reward, but assessment weights range from 0 % to 35 % (all of GGG's TMAs and CMAs weigh 0 %). | Descriptive analysis of effort vs weight within module. | §3.5 |
+| Effect sizes | Model differences are a few millinats/day. Is that small or large relative to what is predictable at all? | Flexible predictive ceiling (§3.6). | |
+| Reliability | Are fitted parameters stable traits? Recovery says individual β is not identifiable, but this was never checked on real data. | Split-half (odd vs even windows) reliability on real data vs model-implied reliability (§3.2). | |
+| Theory | *Why* is β not identifiable? Heidhues & Strack (2021) prove that present bias is not identified from timing alone without restrictions on costs. | Fisher information geometry (§3.3). | |
+
+## 2. Brainstorm: ways to make the work deeper (all ideas, not all for now)
+
+**Identification and measurement**
+- Fisher-information geometry of (β, δ, f, λ); minimum detectable β with n windows (analytic
+  counterpart of the data-design simulation).
+- Split-half and test–retest reliability of parameters (psychometric standard for "trait" claims).
+- Choice data that would identify present bias: commitment (self-set deadlines), preference
+  reversals, submission timing as a stopping decision (Heidhues & Strack's setting), varying stakes.
+- Finer effort scale (more than 4 levels) or per-student effort normalisation.
+
+**Model structure**
+- Deadline-day availability (noon cut-off / post-submission).
+- Stakes: reward scaled by assessment weight; weight-0 assessments as a natural control.
+- Soft deadlines (29 % late submissions): reward decays after the deadline instead of a hard stop.
+- Latent engagement states (hidden Markov model with deadline-dependent transitions) as a
+  descriptive competitor; learning/fatigue across windows (parameter drift within a presentation).
+- Mixture of agent types within a module (latent classes) instead of one model per module.
+- Exam windows (final exam) and between-module carry-over.
+
+**Benchmarks and validation**
+- Predictive ceiling: flexible model of daily effort (gradient boosting on day-level features).
+- Posterior predictive checks of more statistics (run lengths, start day, weekly pattern by τ).
+- External validity: Zhang & Ma environment remains non-identifiable; Chebolu & Dayan modelled the
+  same task with RL — compare once their code is public.
+
+**Interventions (simulation)**
+- Mechanism of the interim-deadline effect: commitment benefit vs noise × concavity penalty.
+- Deadline schedules that are robust to noise (e.g. milestones without splitting the reward).
+
+## 3. Plan for this session (priority order)
+
+1. **Exp 4 mechanism** (simulation, exploratory): phase diagram of the S2 − S0 change in mean reward
+   and completion over β × λ at the population median f; decomposition into a commitment effect and
+   a split penalty (β = 1 agents isolate the penalty). → `scripts/25_exp4_mechanism.py`.
+2. **Split-half reliability** (real data + model-implied benchmark). → `scripts/26_reliability.py`.
+3. **Identification geometry** (simulation/analytic). → `scripts/27_identification.py`.
+4. **Deadline-day term** (new fit variant `dday`, prereg A8) and **stakes** descriptive analysis.
+   → `scripts/28_deadline_stakes.py`, `scripts/07_fit.py --variant dday`.
+5. **Predictive ceiling** → `scripts/29_ceiling.py`.
+6. Paper: new subsections with generated numbers, figures, limitations; review pass; README.
+
+## 4. Organisation
+
+- One script per analysis, resumable, writing `results/<name>.json` and a figure; paper numbers
+  only through `scripts/14_paper_numbers.py`.
+- Pre-registration (A8) committed before any of the real-data analyses above is run.
+- Background jobs ≤ 2 h, never two memory-heavy fits at the same time (D-053).
+- Commit and push after each completed item.

@@ -226,3 +226,38 @@ confirmatory test. We will report whether the v2 conclusions hold: (i) URG worse
 discounting agent; (ii) the ranking EXP ≈ QHN ≈ QHS > HYP; (iii) whether the observed deadline-day dip
 shrinks once post-submission days are removed. No new hypothesis about present bias is tested
 (not identifiable, A5).
+
+### A8 — 2026-11-09, session-4 analyses (written before running them on real data)
+
+Context: an audit run of the Experiment 4 simulator (no real-data fit involved) showed that interim
+deadlines raise the reward of low-noise present-biased agents and lower it for noisy agents. The
+analyses below are **exploratory** unless marked confirmatory; predictions are written now so that
+they can be checked.
+
+1. **Exp 4 mechanism (simulation).** Sweep β × λ (QHN, δ = 1, f at the population median).
+   Prediction: the S2 − S0 change in mean reward is positive for β < 1 at high λ, and negative at low
+   λ for every β including β = 1 (a split penalty that does not depend on present bias).
+2. **Split-half reliability (real data).** EB posterior means computed separately from odd and even
+   windows (population distribution from all windows of the module), Pearson r across students with
+   ≥ 4 windows, per module and model (EXP, QHN). Predictions: reliability of log f and log λ ≥ 0.5;
+   reliability of the discount parameter (δ for EXP, β for QHN) lower than that of f and λ in every
+   module; observed reliabilities close to the model-implied reliabilities obtained by simulating
+   students from the fitted population with the same window structure (|difference| < 0.15). A
+   larger gap would indicate misspecification (e.g. parameters that drift between windows).
+3. **Identification geometry (simulation/analytic).** Expected Fisher information of (β, δ, f, λ)
+   for QHN at representative population values. Prediction: the β direction has the smallest
+   information and is strongly correlated with δ and/or f (|r| > 0.7 in the inverse information).
+4. **Deadline-day term (new fit variant "dday").** A module-level logit term d added to working on
+   the deadline day (τ = 0), on top of the weekday bias, chosen per module by maximising the EB
+   marginal likelihood of the fit windows under EXP on a grid of d values, then held fixed for all
+   five agents (like κ and the weekday bias). Predictions: (i) the chosen d is negative in every
+   module; (ii) held-out EB log-likelihood improves for every agent; (iii) the v2 conclusions hold:
+   URG worse than the best discounting agent, HYP worse than EXP, QHN − EXP not interpreted.
+5. **Stakes (descriptive).** Within modules whose assessments differ in weight, Spearman correlation
+   between assessment weight and total window effort across windows, averaged per window over
+   students. Prediction: positive. Weight-0 assessments (all of GGG; some BBB TMAs) still show a
+   last-minute rush (share of effort in the last 3 days above the uniform share).
+6. **Predictive ceiling.** A gradient-boosting model of the daily effort level (features: τ, weekday
+   class, cumulative effort relative to κ, student summaries from the fit windows only) evaluated on
+   the test windows, log-likelihood per day. Expectation (not a test): it beats the best agent by
+   more than the best agent beats the pooled constant baseline.
