@@ -104,6 +104,10 @@ days of the fit windows) into the observed effort with per-student weight ω.
 ## Next steps
 
 0. (Done: v3b background activity removes 65 % of the effort loss.)
+0b. (Done, exploratory: present bias at the population level under v3b — A11 control EXPc closes 77 % of
+    the QHN advantage, QHN remains better by 18.8 millinats/day; population-level recovery in DDD has no
+    false alarms; individual β r = 0.70 in the fitted regime. A12 nested check: see
+    `results/present_bias_nested.json`.)
 1. Diagnose the remaining effort–submission tension: (a) a hidden "done" state (the student considers the work
    finished at a variable effort level, then submits soon after); (b) clicks that are not work on the
    assessment (general study, other modules) — model a baseline activity process separate from

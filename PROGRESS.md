@@ -81,6 +81,11 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] v3b (prereg A10): background activity estimated on post-submission days; recovers 65 % of the v3
       effort loss (+59 millinats/day), ω ≈ 0.5 (half of daily activity is background), timing TV 0.43
       (`results/v3b_summary.json`, Figure 12).
+- [x] Present bias under v3b (exploratory, A11–A12; `results/present_bias_v3b.json`,
+      `results/recovery_v3b_fitted.json`): a free-cost EXP control closes 77 % of the QHN advantage, the rest
+      (18.8 millinats/day, CI excludes 0) survives, population-level recovery has no false alarms, and
+      individual β is recovered at r = 0.70 from effort + submission (0.41 from effort alone). To be confirmed
+      on new data.
 - [x] Drift (`results/drift.json`, Figure 13): active-day share 0.41 → 0.22 and rush ratio 1.6 → 2.5 from
       the first to the last window of a student — procrastination grows over a course.
 - [x] Paper: new subsections (submission rush, stakes, why β is not identified, Exp 4 mechanism, ceiling),
