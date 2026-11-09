@@ -629,6 +629,12 @@ if __name__ == "__main__":
         put("lbGain", milli(lb["joint_gain_vs_v3b"]["diff_ll_per_day"], 2))
         put("lbSign", "keeps" if lb["qhn_minus_expc_positive"] else "loses")
         put("lbMeanBeta", lb["mean_beta"])
+    hm, hs = load("hb_main.json"), load("hb_supp.json")
+    if hm and hs and "predicted_effects" in hm and "predicted_effects" in hs:
+        closer = sum(abs(h["predicted_effects"]["QHN"][k] - h["observed_effects"][k]["diff"])
+                     < abs(h["predicted_effects"]["EXP"][k] - h["observed_effects"][k]["diff"])
+                     for h in (hm, hs) for k in ("pages_completed", "late_days"))
+        put("hbCloser", "on both outcomes in both studies" if closer == 4 else f"in {closer} of 4 outcome-study comparisons")
     hbb = load("hb_bootstrap.json")
     if hbb and "pooled" in hbb:
         for study, tag in (("main", "Main"), ("supp", "Supp")):

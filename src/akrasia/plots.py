@@ -542,3 +542,27 @@ def fig15_exp4_v3b(res: dict, root) -> None:
     a2.set_ylabel("Δ mean reward (% of maximum)")
     fig.tight_layout()
     save(fig, "fig15_exp4_v3b", root)
+
+
+def fig16_external(res: dict, root) -> None:
+    """Randomized deadline experiment: observed effect of imposed deadlines (95 % CI) vs effects predicted by
+    the exponential and β-δ populations fitted on NoDeadlines participants (two studies, two outcomes)."""
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.0))
+    outcomes = (("pages_completed", "pages completed"), ("late_days", "days of delay (sum over tasks)"))
+    studies = [s for s in ("main", "supp") if s in res]
+    for ax, (k, lab) in zip(axes, outcomes):
+        for i, s in enumerate(studies):
+            o = res[s]["observed_effects"][k]
+            ax.errorbar([i], [o["diff"]], yerr=[[o["diff"] - o["ci95"][0]], [o["ci95"][1] - o["diff"]]], fmt="o",
+                        color="black", ms=6, capsize=3, label="observed" if i == 0 else None)
+            ax.plot([i + 0.18], [res[s]["predicted_effects"]["EXP"][k]], "s", color="0.6", mfc="none", ms=7,
+                    label="exponential (predicted)" if i == 0 else None)
+            ax.plot([i - 0.18], [res[s]["predicted_effects"]["QHN"][k]], "^", color="0.3", ms=7,
+                    label="β-δ (predicted)" if i == 0 else None)
+        ax.axhline(0, color="0.6", lw=0.6, ls=":")
+        ax.set_xticks(range(len(studies)), ["Main (2025)" if s == "main" else "Supplemental (2024)" for s in studies])
+        ax.set_xlim(-0.6, len(studies) - 0.4)
+        ax.set_ylabel(f"Δ {lab}\n(imposed deadlines − none)")
+    axes[0].legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "fig16_external", root)
