@@ -484,6 +484,50 @@ if __name__ == "__main__":
         put("pnJoint", milli(pn["QHNc_minus_EXPc_joint"]["diff_ll_per_day"]))
         put("pnJointCI", "[" + ", ".join(milli(x) for x in pn["QHNc_minus_EXPc_joint"]["ci95"]) + "]")
         put("pnEffort", milli(pn["QHNc_minus_EXPc_effort"]["diff_ll_per_day"]))
+    # ---- verdicts of the session-4 pre-registered predictions (appendix table) ----
+    def verdict(ok):
+        return "supported" if ok else "not supported"
+    if mc:
+        mz, mp = mc["maps"]["zero"], mc["maps"]["population_median"]
+        # A8.1 at the population median f (as pre-registered): (a) gain for β < 1 at high λ; (b) loss at the lowest λ for every β
+        put("vAeightOneA", verdict(mp["share_cells_reward_up_beta_lt_1"] > 0)
+            + (" (supported without start cost)" if mz["share_cells_reward_up_beta_lt_1"] > 0 else ""))
+        put("vAeightOneB", verdict(all(row[0] < 0 for row in mp["delta_mean_reward"])))
+    if rl and "summary" in rl:
+        sm = rl["summary"]
+        put("vAeightTwoA", verdict(sm["QHN_log_f"]["observed_weighted_mean_r"] >= 0.5 and sm["QHN_log_lam"]["observed_weighted_mean_r"] >= 0.5))
+        disc_lower = all(rl["modules"][m]["QHN"]["observed"]["beta"]["split_half_r"]
+                         < min(rl["modules"][m]["QHN"]["observed"]["log_f"]["split_half_r"],
+                               rl["modules"][m]["QHN"]["observed"]["log_lam"]["split_half_r"]) for m in rl["modules"])
+        put("vAeightTwoB", verdict(disc_lower))
+        put("vAeightTwoC", verdict(all(abs(v["observed_weighted_mean_r"] - v["model_implied_weighted_mean_r"]) < 0.15 for v in sm.values())))
+    if idn:
+        put("vAeightThree", f"supported at {pct(idn['summary']['qhn_share_points_max_abs_corr_beta_gt_0.7'])} of parameter points")
+    ddy = load("dday_summary.json")
+    if ddy:
+        put("vAeightFourA", verdict(ddy["prereg_A8_4"]["d_negative_every_module"]))
+        put("vAeightFourB", verdict(ddy["prereg_A8_4"]["every_agent_improves"]))
+        put("vAeightFourC", verdict(ddy["conclusions_hold"]))
+    if ds_:
+        pw = ds_["stakes"]["pooled_within_module"]
+        put("vAeightFiveA", verdict(pw["partial_within_module_mean_level_given_H"] > 0.1))
+        put("vAeightFiveB", verdict(ds_["stakes"]["weight0_windows"]["share_windows_rush_ratio_gt_1"] == 1.0))
+    if ce:
+        put("vAeightSix", verdict(ce["ceiling_A_minus_agent_millinats"] / 1000 > ce["heldout_ll_per_day_same_units"]["agent_" + ce["best_agent"]]
+                                   - ce["heldout_ll_per_day_same_units"]["pooled_baseline"]))
+    if vt and "prereg_A9" in vt:
+        put("vAnineOne", verdict(vt["prereg_A9"]["1_regime_lower_in_5_of_7"]))
+        put("vAnineTwo", verdict(vt["prereg_A9"]["2_tv_below_0.3"]))
+    if vb and "prereg_A10" in vb:
+        put("vAtenOne", verdict(vb["prereg_A10"]["1_effort_gain_ge_40_millinats"]))
+        put("vAtenTwo", verdict(vb["prereg_A10"]["2_tv_le_0.40"]))
+        put("vAtenThree", verdict(vb["prereg_A10"]["3_omega_ge_half_majority_in_5_of_7"]))
+    if pbv:
+        put("vAelevenRule", verdict(pbv["decision_A11"]["present_bias_supported_population_level_v3b"]))
+        put("vAelevenHalf", verdict(pbv["decision_A11"]["EXPc_closes_half_of_gap"]))
+    if pn:
+        put("vAtwelveOne", verdict(pn["prereg_A12"]["mean_beta_lt_0.9_in_5_of_7"]))
+        put("vAtwelveTwo", verdict(pn["prereg_A12"]["QHNc_beats_EXPc_joint"]))
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")

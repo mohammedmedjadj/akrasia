@@ -554,6 +554,40 @@ mean [95\,\% interval], EB on all students in parentheses): \npMedDelta. Across 
 ranged over \npRepRange{}, a spread comparable to a single fit's interval, so these numbers are indicative only;
 the EB value lies \npEbPos. Share of $\beta<1$ (QHN): \npShareBeta.
 
+\section{Pre-registered predictions of the exploratory analyses (A8--A12)}\label{app:prereg}
+All predictions were committed before the corresponding analysis (A11 after seeing the advantage it controls for);
+verdicts are generated from \texttt{results/}.
+
+\begin{center}\small
+\begin{tabular}{p{0.07\linewidth}p{0.6\linewidth}p{0.25\linewidth}}
+\toprule
+ & Prediction & Verdict \\
+\midrule
+A8.1 & Interim deadlines raise the reward of present-biased agents at high $\lambda$ (fitted start cost) & \vAeightOneA \\
+     & \ldots{} and lower it at low $\lambda$ for every $\beta$, including $\beta=1$ & \vAeightOneB \\
+A8.2 & Split-half reliability of log $f$ and log $\lambda$ at least 0.5 & \vAeightTwoA \\
+     & Discount parameters less reliable than $f$ and $\lambda$ in every module & \vAeightTwoB \\
+     & Observed within 0.15 of model-implied reliability & \vAeightTwoC \\
+A8.3 & $\beta$ strongly correlated ($|r|>0.7$) with $\delta$, $f$ or $\lambda$ in the inverse information & \vAeightThree \\
+A8.4 & Deadline-day term negative in every module & \vAeightFourA \\
+     & Deadline-day term improves every agent & \vAeightFourB \\
+     & v2 conclusions hold with the term & \vAeightFourC \\
+A8.5 & Assessment weight positively related to effort (within module) & \vAeightFiveA \\
+     & Weight-0 assessments still show a rush & \vAeightFiveB \\
+A8.6 & Predictive ceiling beats the best agent by more than the agent beats the pooled baseline & \vAeightSix \\
+A9.1 & Joint fit lowers the ``never worth working'' mass in at least 5 of 7 modules & \vAnineOne \\
+A9.2 & Simulated submission timing within total-variation distance 0.3 & \vAnineTwo \\
+A10.1 & Background activity improves effort prediction by at least 40 millinats/day & \vAtenOne \\
+A10.2 & Submission timing distance at most 0.40 & \vAtenTwo \\
+A10.3 & Most population mass at $\omega\ge0.5$ in at least 5 of 7 modules & \vAtenThree \\
+A11 & Decision rule: present bias at the population level under v3b & \vAelevenRule \\
+    & Free-cost control closes at least half of the gap & \vAelevenHalf \\
+A12 & With $c$ free for both agents, mean $\beta<0.9$ in at least 5 of 7 modules & \vAtwelveOne \\
+    & \ldots{} and the $\beta$-$\delta$ agent beats the free-cost exponential agent & \vAtwelveTwo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
