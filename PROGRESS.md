@@ -101,21 +101,23 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
   sequentially (fit peak ≈ 8 GB, D-053); total ≈ 5–6 h of CPU on the 4-vCPU VM, so run it in
   chunks of targets in the background (each chunk < 2 h).
 - Review passes: `docs/review_log.md` (Reviews 1–4).
-- Session 4 added `make` targets (mechanism, identification, stakes, submission, ceiling, dday,
-  reliability) to `make all`; they have not yet been re-run from a clean clone.
+- Session 4 added `make` targets (mechanism, identification, stakes, submission, ceiling, dday, reliability,
+  v3, v3b, presentbias, drift). Clean-clone check (2026-11-09): mechanism … dday reproduced byte for byte;
+  the rest is being re-run (an OOM kill interrupted the first attempt when two fits overlapped — never run
+  two fits at once, D-053).
 - Papers not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` and
   `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
-1. **Resolve the remaining effort–submission tension** (v3b removed 65 % of it; `docs/model_v3_submission.md`):
-   hidden "done" state; background clicks should not count as progress; widen the h and λ_s grids;
-   drift of parameters within a presentation; recovery of β in the fitted (planning) regime.
-   Pre-register each change (A11, …) before fitting.
-2. Why is λ less stable across windows than the model implies (reliability)? Test parameter drift
-   (first vs second half of a presentation) and window-specific engagement.
-3. Choices that separate present bias from impatience (commitment, self-set deadlines → Korpus protocol).
-4. NumPyro for QHN and all modules (needs a faster likelihood: GPU, a coarser grid, or SVI).
-5. Clean-clone `make all` including the session-4 targets (≈ +2 h).
+1. **Confirm the v3b present-bias signal** (exploratory so far, A11–A12): population-level recovery in all
+   modules (only DDD so far) and with more replicates; then a confirmatory test on data not used to build
+   the model (e.g. hold out whole presentations — pre-register which — or another learning-analytics dataset).
+2. **Remaining effort–submission tension** (v3b removed 65 %): hidden "done" state; background clicks
+   should not count as progress; drift of parameters within a presentation; widen the h and λ_s grids.
+3. Re-run Experiment 4 (interim deadlines) with the v3b populations (planning regime: the mechanism map
+   predicts a different answer than with the noisy v2 populations).
+4. Choices that separate present bias from impatience (commitment, self-set deadlines → Korpus protocol).
+5. NumPyro for QHN and all modules (needs a faster likelihood: GPU, a coarser grid, or SVI).
 6. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`).
 
 ## Open questions for Mohammed (his decisions)
