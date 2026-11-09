@@ -332,3 +332,11 @@ Format: `D-NNN (date) — decision. Reason.`
   Cannot Reveal About Procrastination: Effort, Submission and Present Bias in 27,769 Course Enrolments". The
   paper is restructured around one argument (effort alone does not identify present bias; the decision to
   submit does, under functional-form assumptions; tests as severe as the data allow).
+- **D-068 (2026-11-09) — A17: free submission precision; memory-lean EB helpers.** With h = 0 the submission
+  logit of the β-δ joint agent is λ_s·β·(δ^τ R − δ G), so β and λ_s are confounded in the submission decisions;
+  since λ_s was fixed (3,000) in v3b and EXPc, A17 (prereg, written before fitting) refits both agents with λ_s
+  free on {30, 100, 300, 1,000, 3,000} and c free, h = 0 (EXPcs 24,000 θ; QHNcs 25,200 θ), and A17.2 re-runs the
+  fitted-regime recovery of β with λ_s free. The first run was killed by the memory limit (14 GB on FFF);
+  `posterior` and `posterior_predictive_ll` now work in blocks of 1,000 units, `npmle` exponentiates in place and
+  step 33 frees each table as soon as it is used. Results are identical (checked to 0.0 absolute difference on
+  random inputs; per-row operations), so cached modules of the interrupted run were kept.

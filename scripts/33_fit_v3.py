@@ -64,13 +64,15 @@ if __name__ == "__main__":
             joint, marg, gr = table_stop(m, kappa, cfg3, bias=bias, background=bg)
             llf = loglik(mats["fit"][0], joint)
             llt = loglik(mats["test"][0], joint)
+            del joint                                   # free each table as soon as it is used (memory)
             llt_e = loglik(mats["test"][1], marg)
-            del joint, marg
+            del marg
             pi_fit, _ = npmle(llf)
             ppj = posterior_predictive_ll(llf, llt, pi_fit)
             ppe = posterior_predictive_ll(llf, llt_e, pi_fit)
-            llfull = llf + llt
-            del llf, llt, llt_e
+            del llt_e
+            llfull = np.add(llf, llt, out=llf)          # in place: llf is not used afterwards
+            del llf, llt
             pi, _ = npmle(llfull)
             post = posterior(llfull, pi)
             pri[f"{mod}_{m}"] = pi.astype(np.float32)

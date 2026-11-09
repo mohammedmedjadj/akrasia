@@ -23,7 +23,8 @@ def npmle(ll: np.ndarray, n_iter: int = 300, tol: float = 1e-6) -> tuple[np.ndar
     """
     n, k = ll.shape
     mx = ll.max(axis=1, keepdims=True)
-    L = np.exp(ll - mx)
+    L = ll - mx                                   # one [n, k] copy, exponentiated in place (memory)
+    np.exp(L, out=L)
     pi = np.full(k, 1.0 / k)
     hist = []
     for _ in range(n_iter):
@@ -37,15 +38,26 @@ def npmle(ll: np.ndarray, n_iter: int = 300, tol: float = 1e-6) -> tuple[np.ndar
     return pi / pi.sum(), hist
 
 
+ROWS = 1000   # units per block: the row-wise operations below are exact by block and bound the temporaries
+
+
 def posterior(ll: np.ndarray, pi: np.ndarray) -> np.ndarray:
-    a = ll + np.log(np.maximum(pi, 1e-300))[None, :]
-    return np.exp(a - logsumexp(a, axis=1, keepdims=True))
+    lp = np.log(np.maximum(pi, 1e-300))[None, :]
+    out = np.empty(ll.shape, dtype=np.float64)
+    for i in range(0, ll.shape[0], ROWS):
+        a = ll[i:i + ROWS] + lp
+        out[i:i + ROWS] = np.exp(a - logsumexp(a, axis=1, keepdims=True))
+    return out
 
 
 def posterior_predictive_ll(ll_fit: np.ndarray, ll_test: np.ndarray, pi: np.ndarray) -> np.ndarray:
-    a = ll_fit + np.log(np.maximum(pi, 1e-300))[None, :]
-    log_post = a - logsumexp(a, axis=1, keepdims=True)
-    return logsumexp(log_post + ll_test, axis=1)
+    lp = np.log(np.maximum(pi, 1e-300))[None, :]
+    out = np.empty(ll_fit.shape[0], dtype=np.float64)
+    for i in range(0, ll_fit.shape[0], ROWS):
+        a = ll_fit[i:i + ROWS] + lp
+        log_post = a - logsumexp(a, axis=1, keepdims=True)
+        out[i:i + ROWS] = logsumexp(log_post + ll_test[i:i + ROWS], axis=1)
+    return out
 
 
 def expected_effort_by_tau(counts_state, table: np.ndarray, weights: np.ndarray, T: int, n_e: int) -> np.ndarray:
