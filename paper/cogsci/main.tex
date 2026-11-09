@@ -26,8 +26,9 @@ its last three days (\lastThreeUniform{} if uniform). Agents that discount the f
 predict held-out days better than a pooled baseline, whereas the urgency agent does not. But simulation-based
 recovery shows that individual discount parameters, and the difference between present bias and steep
 exponential discounting, are not identifiable from such logs; a data-design analysis estimates how much
-behaviour per student would be required. Effort peaks on the day students submit, and an agent that also
-chooses when to submit fits submission timing but not daily effort. We argue that large behavioural datasets
+behaviour per student would be required. Effort peaks on the day students submit; agents that also choose when
+to submit, with background study, make individual present bias nearly recoverable and show an exploratory
+population-level present-bias signal. We argue that large behavioural datasets
 need identifiability analyses before their parameters are read psychologically.
 \end{abstract}
 
@@ -103,7 +104,11 @@ with a small start cost). A flexible predictor given the same information shows 
 \ceShare{} of the achievable gain over a pooled baseline. And effort peaks on the day students submit, not on the
 deadline (Fig.~\ref{fig:submission}). A first agent that also chooses when to submit reproduces submission timing
 much better (total-variation distance \vtTv{} vs.\ \vtTvVtwo) but predicts daily effort \vtSubEff{} millinats/day
-worse: one value function does not explain both.
+worse. Treating part of activity as background study (estimated on post-submission days) removes \vbShareResolved{} of
+that loss, and in the resulting planning regime individual $\beta$ is recovered at $r=$ \rfBetaJoint{} in simulation
+(\rfBetaEffort{} from effort alone). A present-bias signal then survives a control with a free effort cost
+(\pbQhnExpc{} millinats/day, CI \pbQhnExpcCI; no false alarms in population-level recovery) --- exploratory, to be
+confirmed on new data.
 
 \begin{figure}[t]\centering
 \includegraphics[width=.9\linewidth]{fig10_submission_aligned.pdf}
