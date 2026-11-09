@@ -1,0 +1,20 @@
+# External test on the Hyndman & Bisin (2026) randomized deadline experiment (prereg A14).
+# Grids fixed before any fit. Money in $, pages as effort units.
+seed: 20261109
+max_pages_state: 27
+grids:
+  EXP:          # EXPc: δ × c × f × λ = 6 × 5 × 5 × 6 = 900 θ
+    disc:  [0.8, 0.9, 0.95, 0.98, 0.995, 1.0]
+    c:     [0.003, 0.01, 0.03, 0.1, 0.3]
+    f:     [0.0, 0.3, 1.0, 3.0, 10.0]
+    lam:   {geom: [0.1, 10.0, 6]}
+  QHN:          # β × δ × c × f × λ = 6 × 3 × 5 × 5 × 6 = 2,700 θ
+    disc:  [0.2, 0.4, 0.6, 0.8, 0.9, 1.0]
+    delta: [0.95, 0.99, 1.0]
+    c:     [0.003, 0.01, 0.03, 0.1, 0.3]
+    f:     [0.0, 0.3, 1.0, 3.0, 10.0]
+    lam:   {geom: [0.1, 10.0, 6]}
+recovery:
+  replications: 20          # per generating model
+  threshold: 0.8            # share of replications in which the generating model must win
+bootstrap: 2000
