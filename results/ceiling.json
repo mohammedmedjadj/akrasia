@@ -1,0 +1,38 @@
+{
+  "n_days": 2096480,
+  "n_units": 26646,
+  "params": {
+    "objective": "multiclass",
+    "num_class": 4,
+    "learning_rate": 0.1,
+    "num_leaves": 63,
+    "min_data_in_leaf": 200,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "seed": 20261101,
+    "verbose": -1,
+    "num_threads": 2
+  },
+  "n_rounds": 300,
+  "results": {
+    "A_state_person": {
+      "heldout_ll_per_day": -0.7018870862001523
+    },
+    "B_plus_lags": {
+      "heldout_ll_per_day": -0.6931032439577145
+    }
+  },
+  "best_agent": "EXP",
+  "n_units_compared": 26646,
+  "n_days_compared": 2096480,
+  "heldout_ll_per_day_same_units": {
+    "agent_EXP": -0.7442294383025349,
+    "pooled_baseline": -0.7569759155409185,
+    "ceiling_A_state_person": -0.7018870862001524,
+    "ceiling_B_plus_lags": -0.6931032439577145
+  },
+  "share_of_ceiling_A_gain_captured_by_agent": 0.2313804339449114,
+  "ceiling_A_minus_agent_millinats": 42.34235210238246,
+  "lag_gain_millinats": 8.783842242437888
+}
