@@ -86,7 +86,7 @@ if __name__ == "__main__":
     rp, rm = load("recovery_params.json"), load("recovery_models.json")
     for m in MODELS:
         p = rp["models"][m]["params"]
-        disc = [k for k in p if k not in ("f", "lam", "qh_delta")][0]
+        disc = next(k for k in p if k not in ("f", "lam", "qh_delta"))
         put(f"recEB{m}", p[disc]["pearson_r_eb_posterior_mean"])
         put(f"recMLE{m}", p[disc]["pearson_r_sampling_scale"])
         put(f"recF{m}", p["f"]["pearson_r_eb_posterior_mean"])
@@ -287,6 +287,88 @@ if __name__ == "__main__":
         put("stDipTruncOne", d["tau1"]["pre_submission_days"])
         put("stHold", "hold" if all(st["conclusions_hold"][k] for k in ("URG_worse", "HYP_worse_than_EXP")) else "do not all hold")
     tcs = load("trajectory_counts.json")
+
+    # ---------------- session 4 (prereg A8) ----------------
+    mc = load("exp4_mechanism.json")
+    if mc:
+        mz, mp = mc["maps"]["zero"], mc["maps"]["population_median"]
+        put("mcMaxCommit", pct(mz["max_commitment_effect"]))
+        put("mcPenaltyPop", pct(-mp["split_penalty_range"][0]))
+        put("mcPenaltyZero", pct(-mz["split_penalty_range"][0], 1))
+        put("mcFpop", mc["f_values"]["population_median"])
+        q = mc["fitted_population"]["QHN"]
+        put("mcLamPop", q["median_lam"], "{:.1f}")
+        put("mcShareUpQHN", pct(q["share_reward_up"]))
+        put("mcShareUpLow", pct(q["by_lam_tercile"][0]["share_up"]))
+        put("mcShareUpHigh", pct(q["by_lam_tercile"][2]["share_up"]))
+        nv = list(mc["share_never_worth_working"]["EXP"].values())
+        put("mcNeverMin", pct(min(nv)))
+        put("mcNeverMax", pct(max(nv)))
+    idn = load("identification.json")
+    if idn:
+        q = [p_ for p_ in idn["points"] if p_["model"] == "QHN"]
+        sel = lambda f, lam: [p_["windows_for_se_beta_0.1"] for p_ in q if p_["f"] == f and p_["lam"] == lam]
+        put("idPreciseMin", sel(0.03, 100.0) and min(sel(0.03, 100.0)), "{:.0f}")
+        put("idPreciseMax", sel(0.03, 100.0) and max(sel(0.03, 100.0)), "{:.0f}")
+        put("idNoisyMin", intc(round(min(sel(0.27, 10.0)))))
+        put("idNoisyMax", intc(round(max(sel(0.27, 10.0)))))
+        put("idShareMoreSix", pct(idn["summary"]["qhn_share_points_needing_more_than_6_windows"]))
+        put("idCorrBetaDelta", idn["summary"]["qhn_median_abs_corr_beta_delta"])
+        put("idShareCorrHigh", pct(idn["summary"]["qhn_share_points_max_abs_corr_beta_gt_0.7"]))
+    ds_ = load("deadline_stakes.json")
+    if ds_:
+        a = ds_["aligned_on_submission"]
+        me = dict(zip(a["days"], a["mean_effort"]))
+        put("sbSubPeak", me[0])
+        put("sbSubBefore", me[-1])
+        put("sbSubAfter", me[1])
+        dd_ = dict(zip(ds_["aligned_on_deadline_same_pairs"]["days"], ds_["aligned_on_deadline_same_pairs"]["mean_effort"]))
+        put("sbDeadZero", dd_[0])
+        put("sbDeadOne", dd_[-1])
+        put("sbSubN", intc(a["n_pairs"]))
+        tm = {r["timing"]: r for r in ds_["dip_by_submission_timing"]}
+        put("sbEarlyZero", tm["before deadline day"]["e0"])
+        put("sbEarlyOne", tm["before deadline day"]["e1"])
+        put("sbOnZero", tm["on deadline day"]["e0"])
+        put("sbOnOne", tm["on deadline day"]["e1"])
+        sh = ds_["share_submissions_by_timing"]
+        put("sbShareEarly", pct(sh["before deadline day"] / (1 - sh["not submitted"])))   # of submitted pairs
+        pw = ds_["stakes"]["pooled_within_module"]
+        put("sbWeightH", pw["spearman_within_module_weight_H"])
+        put("sbRawLevel", pw["spearman_within_module_mean_level"])
+        put("sbRawRush", pw["spearman_within_module_rush_ratio"])
+        put("sbPartLevel", pw["partial_within_module_mean_level_given_H"])
+        put("sbPartRush", pw["partial_within_module_rush_ratio_given_H"])
+        put("sbStakesN", pw["n_windows"], "{:d}")
+        put("sbZeroN", ds_["stakes"]["weight0_windows"]["n"], "{:d}")
+        put("sbZeroRush", ds_["stakes"]["weight0_windows"]["mean_rush_ratio"], "{:.1f}")
+        put("sbPosRush", ds_["stakes"]["weighted_windows"]["mean_rush_ratio"], "{:.1f}")
+    rl = load("reliability.json")
+    if rl and "summary" in rl:
+        sm = rl["summary"]
+        for key, mac in (("QHN_beta", "Beta"), ("QHN_log_1m_delta", "DeltaQ"), ("EXP_log_1m_delta", "DeltaE"),
+                         ("QHN_log_f", "F"), ("QHN_log_lam", "Lam")):
+            put(f"rel{mac}Obs", sm[key]["observed_weighted_mean_r"])
+            put(f"rel{mac}Sim", sm[key]["model_implied_weighted_mean_r"])
+        put("relMinWindows", rl["min_windows"], "{:d}")
+        put("relN", intc(sum(v["n_units"] for v in rl["modules"].values())))
+    ce = load("ceiling.json")
+    if ce:
+        pc_ = ce["heldout_ll_per_day_same_units"]
+        put("ceA", pc_["ceiling_A_state_person"], "{:.4f}")
+        put("ceB", pc_["ceiling_B_plus_lags"], "{:.4f}")
+        put("ceAgent", pc_["agent_" + ce["best_agent"]], "{:.4f}")
+        put("ceBase", pc_["pooled_baseline"], "{:.4f}")
+        put("ceAgentName", ce["best_agent"])
+        put("ceGapA", ce["ceiling_A_minus_agent_millinats"], "{:.1f}")
+        put("ceLagGain", ce["lag_gain_millinats"], "{:.1f}")
+        put("ceShare", ce["share_of_ceiling_A_gain_captured_by_agent"] is not None and pct(ce["share_of_ceiling_A_gain_captured_by_agent"]))
+    dy = load("dday_summary.json")
+    if dy:
+        put("dyNZero", dy["n_modules_d_zero"], "{:d}")
+        put("dyTerms", dy["terms_text"])
+        put("dyGain", milli(dy["gain_best_agent_ll_per_day"], 2))
+        put("dyHold", "hold" if dy["conclusions_hold"] else "do not all hold")
 
     # ---------------- v1 (appendix) ----------------
     v1 = json.loads(path("results/v1/exp2_summary.json").read_text())

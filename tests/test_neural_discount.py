@@ -3,8 +3,8 @@ import pytest
 
 jax = pytest.importorskip("jax")
 
-from akrasia import neural_discount as nd  # noqa: E402
-from akrasia.agents import log_policy, reward_saturating  # noqa: E402
+from akrasia import neural_discount as nd
+from akrasia.agents import log_policy, reward_saturating
 
 
 def test_learned_planner_matches_qhn_when_curve_is_beta():

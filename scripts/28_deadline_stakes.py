@@ -10,12 +10,13 @@
     and rush ratio (share of window effort in the last 3 days / uniform share 3/H) over students;
     within-module Spearman correlation with the assessment weight (modules whose weights vary);
     rush in weight-0 assessments.
-Output: results/deadline_stakes.json.
+Output: results/deadline_stakes.json, results/stakes_windows.csv, figures/fig10_submission_aligned.{pdf,png}.
 """
 import numpy as np
 import polars as pl
 from scipy import stats
 
+from akrasia import plots
 from akrasia.config import path
 from akrasia.data import save_json
 
@@ -112,6 +113,7 @@ if __name__ == "__main__":
     }
     w.write_csv(path("results/stakes_windows.csv"))
     save_json(out, "results/deadline_stakes.json")
+    plots.fig10_submission_aligned(out, path("figures"))
     print(dip_mod, dip_time, sep="\n")
     print(out["aligned_on_submission"], out["aligned_on_deadline_same_pairs"], within0, sep="\n")
     print(pooled, out["stakes"]["weight0_windows"], out["stakes"]["weighted_windows"], sep="\n")

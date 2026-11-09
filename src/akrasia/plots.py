@@ -439,3 +439,17 @@ def fig9_reliability(res: dict, root) -> None:
     ax.set_ylabel("observed split-half r (real students)")
     ax.legend(frameon=False, fontsize=7)
     save(fig, "fig9_reliability", root)
+
+
+def fig10_submission_aligned(res: dict, root) -> None:
+    """Mean effort of on-time TMA submissions aligned on the submission day vs on the deadline."""
+    a, d = res["aligned_on_submission"], res["aligned_on_deadline_same_pairs"]
+    fig, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(a["days"], a["mean_effort"], color="0.0", marker="o", ms=3.5, lw=1.4, label="aligned on the submission day")
+    ax.plot(d["days"], d["mean_effort"], color="0.45", ls="--", marker="s", ms=3.5, lw=1.2,
+            label="same students, aligned on the deadline")
+    ax.axvline(0, color="0.6", lw=0.7, ls=":")
+    ax.set_xlabel("days relative to the submission day (solid) or the deadline (dashed)")
+    ax.set_ylabel("mean daily effort level (0–3)")
+    ax.legend(frameon=False, fontsize=7, loc="upper left")
+    save(fig, "fig10_submission_aligned", root)

@@ -1,5 +1,3 @@
-import numpy as np
-
 from akrasia import demo
 from akrasia.config import load_config, path
 
