@@ -422,3 +422,20 @@ def fig8_identification(res: dict, root) -> None:
     ax.set_ylabel("windows needed for SE(β) ≤ 0.1\n(Cramér–Rao bound)")
     ax.legend(frameon=False, fontsize=6, ncol=2)
     save(fig, "fig8_identification", root)
+
+
+def fig9_reliability(res: dict, root) -> None:
+    """Split-half reliability of EB parameter estimates: observed (real students) vs model-implied
+    (the same students re-simulated from the fitted population), per module and parameter."""
+    keys = [("EXP", "log_1m_delta", "EXP log(1−δ)"), ("QHN", "beta", "QHN β"), ("QHN", "log_1m_delta", "QHN log(1−δ)"),
+            ("QHN", "log_f", "QHN log f"), ("QHN", "log_lam", "QHN log λ")]
+    fig, ax = plt.subplots(figsize=(5.0, 4.0))
+    for j, (m, k, lab) in enumerate(keys):
+        o = [res["modules"][mod][m]["observed"][k]["split_half_r"] for mod in res["modules"]]
+        s = [res["modules"][mod][m]["model_implied"][k]["split_half_r"] for mod in res["modules"]]
+        ax.scatter(s, o, marker=STYLES[j][1], s=22, facecolors="none" if j % 2 else GRAYS[j], edgecolors=GRAYS[j], label=lab)
+    ax.plot([-0.2, 1], [-0.2, 1], color="0.5", lw=0.7, ls=":")
+    ax.set_xlabel("model-implied split-half r (simulated students)")
+    ax.set_ylabel("observed split-half r (real students)")
+    ax.legend(frameon=False, fontsize=7)
+    save(fig, "fig9_reliability", root)

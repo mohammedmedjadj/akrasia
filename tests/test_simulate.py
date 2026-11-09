@@ -1,6 +1,11 @@
 import numpy as np
 
-from akrasia.simulate import even_segments, qhs_expected_value, run_schedule, segments_from_positions
+from akrasia.simulate import (
+    even_segments,
+    qhs_expected_value,
+    run_schedule,
+    segments_from_positions,
+)
 
 
 def test_segments():
@@ -38,3 +43,13 @@ def test_segment_bias_alignment():
     two = segment_bias(b7, 14, [7, 7])
     # the same calendar day gets the same bias whatever the schedule
     assert np.allclose(np.concatenate([two[0][::-1], two[1][::-1]]), one[::-1])
+
+
+def test_interim_deadlines_help_precise_present_biased_agents():
+    """O'Donoghue & Rabin direction: with precise choices and no start cost, three deadlines raise
+    the reward of a strongly present-biased naive agent (Experiment 4 mechanism, prereg A8.1)."""
+    rng = np.random.default_rng(2)
+    th = {"disc": np.array([0.1]), "f": np.array([0.0]), "lam": np.array([3000.0])}
+    r0 = run_schedule("QHN", th, 20.0, 35, even_segments(35, 1), 200, rng, 0.003)
+    r2 = run_schedule("QHN", th, 20.0, 35, even_segments(35, 3), 200, rng, 0.003)
+    assert r2["mean_reward"][0] > r0["mean_reward"][0] + 0.05
