@@ -57,6 +57,27 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       ≈ 24 windows (OULAD median: 6).
 - [x] CogSci-style short paper `paper/cogsci/main.tex` (+ `paper/akrasia_cogsci_overleaf.zip`).
 
+### Session 4 (2026-11-09) — audit and deepening (plan: `docs/improvement_plan.md`, prereg A8)
+- [x] Exp 4 mechanism (`results/exp4_mechanism.json`, Figure 7): interim deadlines help only precise,
+      low-start-cost present-biased agents; splitting a concave reward penalises noisy agents. Not a bug.
+- [x] Choice regime: 40–69 % of each fitted population would never find working worth its start cost
+      without choice noise; ≤ 1.9 % lies where β is identifiable.
+- [x] Identification geometry (`results/identification.json`, Figure 8, `src/akrasia/identification.py`):
+      Cramér–Rao bound for β — 5–9 windows for precise agents, 271–1,020 at the fitted regime.
+- [x] Submission-aligned effort (`results/deadline_stakes.json`, Figure 10): effort peaks on the
+      submission day; the deadline-day dip is a composition effect (no dip among pairs not submitted early).
+      Stakes (assessment weight) have no effect once window length is controlled.
+- [x] Predictive ceiling (`results/ceiling.json`): LightGBM with the same information beats the best agent
+      by 42 millinats/day; the agent captures 23 % of the achievable gain.
+- [x] Deadline-day term variant (`results/dday_summary.json`): null (term 0 in 4/7 modules, no gain).
+- [~] Split-half reliability (`results/reliability.json`, Figure 9): running/see results.
+- [x] Model v3 design (`docs/model_v3_submission.md`, `src/akrasia/stopping.py`): agents that choose when
+      to submit; v2 fitted populations would submit > 1 week early in ≥ 95 % of windows vs 6 % observed
+      (`results/submission_explore.json`); preliminary Cramér–Rao: submission data cut the windows needed
+      for β from ~1,400 to 41–119 where agents keep the task open.
+- [x] Paper: new subsections (submission rush, stakes, why β is not identified, Exp 4 mechanism, ceiling),
+      new Discussion and Limitations, Review 4 in `docs/review_log.md`.
+
 ## Quality gate (§13)
 - `pytest`: 44 passed (incl. paper-macro tests for the main paper and the CogSci paper).
 - **Full `make all` from a clean clone (2026-11-02/03): done.** Every committed result was reproduced
@@ -66,21 +87,23 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
   was not in `make all` and its subsample depended on resume history; it now runs 3 seeded subsamples). `make all` must run
   sequentially (fit peak ≈ 8 GB, D-053); total ≈ 5–6 h of CPU on the 4-vCPU VM, so run it in
   chunks of targets in the background (each chunk < 2 h).
-- Review passes: `docs/review_log.md` (Reviews 1–3).
+- Review passes: `docs/review_log.md` (Reviews 1–4).
+- Session 4 added `make` targets (mechanism, identification, stakes, submission, ceiling, dday,
+  reliability) to `make all`; they have not yet been re-run from a clean clone.
 - Papers not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` and
   `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
-1. **Identifiability is the bottleneck** — the data-design study shows that more windows of the same
-   kind do not identify individual β. What could: (a) choices that separate present bias from
-   impatience (commitment options, self-set deadlines → Korpus protocol); (b) submission time as an
-   observed stopping choice (a structural model of "finish now vs later"); (c) a finer effort scale
-   (needs a larger action set in the agents). Re-run recovery before any fit (rule 6), pre-register.
-2. Deadline-day dip and late submissions (29 % of submissions are late): model the deadline as soft.
-3. Test the β-δ vs exponential distinction where it should be identifiable: designs with
-   commitment choices or varying deadline spacing (Korpus study protocol, `docs/korpus_study_protocol.md`).
+1. **Model v3: effort + submission jointly** (`docs/model_v3_submission.md`). Settle the open choices
+   (late submissions: censor first; λ_s free or tied; grid), Fisher information and parameter recovery
+   with h and λ_s free, pre-register A9, then fit EXP and QHN; compare held-out effort log-likelihood
+   with v2 and the predictive ceiling (42 millinats/day above v2).
+2. Why is λ less stable across windows than the model implies (reliability)? Test parameter drift
+   (first vs second half of a presentation) and window-specific engagement.
+3. Choices that separate present bias from impatience (commitment, self-set deadlines → Korpus protocol).
 4. NumPyro for QHN and all modules (needs a faster likelihood: GPU, a coarser grid, or SVI).
-5. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`).
+5. Clean-clone `make all` including the session-4 targets.
+6. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`).
 
 ## Open questions for Mohammed (his decisions)
 - Self-experiment: keep the worklog private (default) or publish anonymised numbers?
