@@ -1,0 +1,58 @@
+{
+  "n_units": 26637,
+  "beta_by_module": [
+    {
+      "code_module": "AAA",
+      "mean_beta": 0.38905967112310086,
+      "share_beta_lt_0.9": 0.900976290097629
+    },
+    {
+      "code_module": "BBB",
+      "mean_beta": 0.3169895279859,
+      "share_beta_lt_0.9": 0.9462068965517242
+    },
+    {
+      "code_module": "CCC",
+      "mean_beta": 0.3767360516212597,
+      "share_beta_lt_0.9": 0.915998894722299
+    },
+    {
+      "code_module": "DDD",
+      "mean_beta": 0.2847899556982039,
+      "share_beta_lt_0.9": 0.9637218045112782
+    },
+    {
+      "code_module": "EEE",
+      "mean_beta": 0.30094520929683716,
+      "share_beta_lt_0.9": 0.976303317535545
+    },
+    {
+      "code_module": "FFF",
+      "mean_beta": 0.2657018837543539,
+      "share_beta_lt_0.9": 0.9761081893313298
+    },
+    {
+      "code_module": "GGG",
+      "mean_beta": 0.2876067920318879,
+      "share_beta_lt_0.9": 0.97625
+    }
+  ],
+  "QHNc_minus_EXPc_joint": {
+    "diff_ll_per_day": 0.0502607680659175,
+    "ci95": [
+      0.04915724091318516,
+      0.051505627202429086
+    ]
+  },
+  "QHNc_minus_EXPc_effort": {
+    "diff_ll_per_day": 0.008735183229888527,
+    "ci95": [
+      0.008311554460386865,
+      0.009124972990398463
+    ]
+  },
+  "prereg_A12": {
+    "mean_beta_lt_0.9_in_5_of_7": true,
+    "QHNc_beats_EXPc_joint": true
+  }
+}

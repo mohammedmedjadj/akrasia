@@ -465,6 +465,14 @@ if __name__ == "__main__":
         put("pbRecExpc", pct(pbv["recovery_DDD"]["EXPc_generated"]["share_resamples_QHN_wins"]))
         put("pbRecQhn", pct(pbv["recovery_DDD"]["QHN_generated"]["share_resamples_QHN_wins"]))
         put("pbVerdict", "supported" if pbv["decision_A11"]["present_bias_supported_population_level_v3b"] else "not supported")
+    pn = load("present_bias_nested.json")
+    if pn:
+        mb = [r["mean_beta"] for r in pn["beta_by_module"]]
+        put("pnBetaMin", min(mb))
+        put("pnBetaMax", max(mb))
+        put("pnJoint", milli(pn["QHNc_minus_EXPc_joint"]["diff_ll_per_day"]))
+        put("pnJointCI", "[" + ", ".join(milli(x) for x in pn["QHNc_minus_EXPc_joint"]["ci95"]) + "]")
+        put("pnEffort", milli(pn["QHNc_minus_EXPc_effort"]["diff_ll_per_day"]))
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")
