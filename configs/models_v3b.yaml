@@ -1,0 +1,29 @@
+# Model v3b: v3 (effort + submission) + background activity mixture (prereg A10, D-060).
+# λ_s fixed at 3,000 (v3 fits sat at that edge); h ∈ {0, 0.0003, 0.003}; ω ∈ {0, 0.25, 0.5, 0.75, 0.9}.
+# EXP: δ × f × λ × h × ω = 13 × 8 × 8 × 3 × 5 = 12,480 θ ; QHN: 6 × 4 × 6 × 6 × 3 × 5 = 12,960 θ
+e_max: 105
+t_max: 35
+seed: 20261109
+plan: max
+background: true
+grid:
+  EXP:
+    disc:  {kind: one_minus_geom, lo: 0.002, hi: 0.9, n: 12, include_one: true}
+    f:     {kind: geom, lo: 0.003, hi: 1.0, n: 7, include_zero: true}
+    lam:   {kind: geom, lo: 3.0, hi: 3000.0, n: 8}
+    h:     {kind: geom, lo: 0.0003, hi: 0.003, n: 2, include_zero: true}
+    lam_s: {kind: geom, lo: 3000.0, hi: 3000.0, n: 1}
+    omega: {kind: values, values: [0.0, 0.25, 0.5, 0.75, 0.9]}
+  QHN:
+    disc:  {kind: lin, lo: 0.2, hi: 1.0, n: 6}
+    delta: {kind: one_minus_geom, lo: 0.01, hi: 0.3, n: 3, include_one: true}
+    f:     {kind: geom, lo: 0.003, hi: 1.0, n: 5, include_zero: true}
+    lam:   {kind: geom, lo: 3.0, hi: 1000.0, n: 6}
+    h:     {kind: geom, lo: 0.0003, hi: 0.003, n: 2, include_zero: true}
+    lam_s: {kind: geom, lo: 3000.0, hi: 3000.0, n: 1}
+    omega: {kind: values, values: [0.0, 0.25, 0.5, 0.75, 0.9]}
+c: 0.003
+recovery:
+  module: DDD
+  n_agents: 1000
+  n_windows: 6

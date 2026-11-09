@@ -8,6 +8,7 @@ r between true and EB posterior mean per parameter (sampling scale), and the sam
 only the effort choices are used (submission decisions ignored), to measure what observing submission
 adds. Output: results/recovery_v3.json.
 """
+import argparse
 import json
 import os
 
@@ -21,7 +22,8 @@ from akrasia.config import path
 from akrasia.data import save_json
 from akrasia.fit import loglik
 from akrasia.hierarchical import npmle, posterior
-from akrasia.stopfit import count_matrices, table_stop
+from akrasia.policy_tables import axis_values
+from akrasia.stopfit import background_levels, count_matrices, table_stop
 from akrasia.stopping import log_policy_stop, simulate_stop
 from akrasia.weekday import weekday_bias
 
@@ -38,7 +40,6 @@ def tr(v, kind):
 
 
 def sample(spec, n, rng):
-    from akrasia.policy_tables import axis_values
     ax = axis_values(spec)
     if spec["kind"] == "one_minus_geom":
         ax = ax[ax < 1]
@@ -53,15 +54,21 @@ def sample(spec, n, rng):
 
 
 if __name__ == "__main__":
-    cfg3 = yaml.safe_load(path("configs/models_v3.yaml").read_text())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/models_v3.yaml")
+    ap.add_argument("--tag", default="v3")
+    args = ap.parse_args()
+    cfg3 = yaml.safe_load(path(args.config).read_text())
     rc = cfg3["recovery"]
     traj = pl.read_parquet(path("data/processed/trajectories.parquet")).filter(pl.col("code_module") == rc["module"])
     kappa = float(traj["total_effort"].median())
-    bias = weekday_bias(units_for_module(traj)[0], cfg3["t_max"])
+    tu = units_for_module(traj)[0]
+    bias = weekday_bias(tu, cfg3["t_max"])
+    bg = background_levels(tu.filter(pl.col("split") == "fit"), cfg3["t_max"]) if cfg3.get("background") else None
     H_pool = traj["H"].to_numpy()
     T, e_max = cfg3["t_max"], cfg3["e_max"]
     R = reward_saturating(np.arange(e_max + 1), kappa)
-    outp = path("results/recovery_v3.json")
+    outp = path(f"results/recovery_{args.tag}.json")
     out = json.loads(outp.read_text()) if outp.exists() else {"module": rc["module"], "models": {}}
     for m in MODELS:
         if m in out["models"]:
@@ -69,9 +76,11 @@ if __name__ == "__main__":
         rng = np.random.default_rng([cfg3["seed"], 32, sum(map(ord, m))])
         spec = cfg3["grid"][m]
         n, nw = rc["n_agents"], rc["n_windows"]
-        th = {k: sample(spec[k], n, rng) if k in spec else np.ones(n) for k in ("disc", "delta", "f", "lam", "h", "lam_s")}
+        keys = ("disc", "delta", "f", "lam", "h", "lam_s", "omega")
+        th = {k: sample(spec[k], n, rng) if k in spec else np.full(n, 0.0 if k == "omega" else 1.0) for k in keys}
         lp = log_policy_stop(m, th["disc"], cfg3["c"], th["lam"], R, T, f=th["f"], delta=th["delta"], h=th["h"],
-                             lam_s=th["lam_s"], bias=bias, plan=cfg3.get("plan", "max"))
+                             lam_s=th["lam_s"], bias=bias, plan=cfg3.get("plan", "max"),
+                             omega=th["omega"] if bg is not None else None, background=bg)
         ids, seqs, rels, subs, Hs = [], [], [], [], []
         sub_days_early = []
         for _ in range(nw):
@@ -85,7 +94,7 @@ if __name__ == "__main__":
                 Hs.append(int(H[i]))
                 sub_days_early.append(H[i] - 1 - sd[i])
         del lp
-        joint, marg, gr = table_stop(m, kappa, cfg3, bias=bias)
+        joint, marg, gr = table_stop(m, kappa, cfg3, bias=bias, background=bg)
         Nj, Nm = count_matrices(np.array(ids), seqs, rels, subs, Hs, n, T, e_max)
         res = {"n_agents": n, "n_windows": nw,
                "simulated_days_early_share": {"0": float(np.mean(np.array(sub_days_early) == 0)),
@@ -95,8 +104,8 @@ if __name__ == "__main__":
             ll = loglik(N, tab)
             post = posterior(ll, npmle(ll)[0])
             res[label] = {}
-            for k in ("disc", "delta", "f", "lam", "h", "lam_s"):
-                if k not in spec or spec[k]["n"] + spec[k].get("include_one", 0) + spec[k].get("include_zero", 0) < 2:
+            for k in keys:
+                if k not in spec or axis_values(spec[k]).size < 2:
                     continue
                 kind = spec[k]["kind"]
                 eb = post @ tr(gr[k], kind)
@@ -104,5 +113,5 @@ if __name__ == "__main__":
             del ll, post
         del joint, marg
         out["models"][m] = res
-        save_json(out, "results/recovery_v3.json")
+        save_json(out, f"results/recovery_{args.tag}.json")
         print(m, json.dumps({k: res[k] for k in ("joint", "effort_only", "simulated_days_early_share")}), flush=True)

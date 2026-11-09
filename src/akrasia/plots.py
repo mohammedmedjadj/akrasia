@@ -458,7 +458,7 @@ def fig10_submission_aligned(res: dict, root) -> None:
     save(fig, "fig10_submission_aligned", root)
 
 
-def fig11_v3_timing(res: dict, root) -> None:
+def fig11_v3_timing(res: dict, root, stem: str = "fig11_v3_timing") -> None:
     """Timing of on-time submissions: observed vs simulated from the v3 (EXP) fitted populations, per module."""
     t = res["timing"]["EXP"]
     mods = sorted(t)
@@ -470,9 +470,9 @@ def fig11_v3_timing(res: dict, root) -> None:
     for ax, mod in zip(np.atleast_1d(axes), mods):
         ax.bar(x - 0.2, [t[mod]["observed"][b] for b in bins], width=0.4, color="0.25", label="observed")
         ax.bar(x + 0.2, [t[mod]["simulated"][b] for b in bins], width=0.4, color="0.75", edgecolor="black", lw=0.4,
-               hatch="///", label="v3 simulated")
+               hatch="///", label="simulated")
         ax.set_title(f"{mod} (TV {t[mod]['tv']:.2f})", fontsize=8)
         ax.set_xticks(x, [labels[b] for b in bins], rotation=60, fontsize=6)
     np.atleast_1d(axes)[0].set_ylabel("share of on-time submissions")
     np.atleast_1d(axes)[0].legend(frameon=False, fontsize=6)
-    save(fig, "fig11_v3_timing", root)
+    save(fig, stem, root)

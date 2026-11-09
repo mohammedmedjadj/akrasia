@@ -8,8 +8,10 @@
    window lengths of the module) vs the observed timing of on-time submissions; total-variation
    distance over 4 bins (the v2 reference is results/submission_explore.json, DDD).
 4. Population medians of the parameters.
-Output: results/v3_summary.json, figures/fig11_v3_timing.{pdf,png}.
+Options --config/--tag select the variant (v3: A9; v3b: background activity, A10).
+Output: results/<tag>_summary.json, figures/fig11_v3_timing or fig12_<tag>_timing.{pdf,png}.
 """
+import argparse
 import json
 
 import numpy as np
@@ -48,9 +50,13 @@ def wmedian(x, w):
 
 
 if __name__ == "__main__":
-    cfg3 = yaml.safe_load(path("configs/models_v3.yaml").read_text())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/models_v3.yaml")
+    ap.add_argument("--tag", default="v3")
+    args = ap.parse_args()
+    cfg3 = yaml.safe_load(path(args.config).read_text())
     rng = np.random.default_rng([cfg3["seed"], 34])
-    v3 = pl.read_parquet(path("results/fits_v3.parquet")).filter((pl.col("n_windows") >= 2) & (pl.col("days_test") > 0))
+    v3 = pl.read_parquet(path(f"results/fits_{args.tag}.parquet")).filter((pl.col("n_windows") >= 2) & (pl.col("days_test") > 0))
     v2 = pl.read_parquet(path("results/fits_subtrunc.parquet")).filter((pl.col("n_windows") >= 2) & (pl.col("days_test") > 0))
     out = {"effort_heldout": {}, "regime_never_worth_working": {}, "timing": {}, "medians": {}}
     for m in ("EXP", "QHN"):
@@ -62,7 +68,14 @@ if __name__ == "__main__":
         out["effort_heldout"][m] = {"n_units": j.height, "v3": float(j["eb_ll_test_effort"].sum() / days.sum()),
                                     "v2_subtrunc": float(j["eb_ll_test"].sum() / days.sum()),
                                     "v3_minus_v2": paired(j["eb_ll_test_effort"].to_numpy(), j["eb_ll_test"].to_numpy(), days, rng)}
-    pri = np.load(path("results/priors_v3.npz"))
+    if args.tag != "v3" and path("results/fits_v3.parquet").exists():      # gain over the first v3 fit
+        base = pl.read_parquet(path("results/fits_v3.parquet")).filter(pl.col("model") == "EXP").select(
+            KEYS + [pl.col("eb_ll_test_effort").alias("v3_eff"), pl.col("eb_ll_test_joint").alias("v3_joint")])
+        jj = v3.filter(pl.col("model") == "EXP").join(base, on=KEYS)
+        dd = jj["days_test"].to_numpy()
+        out["vs_v3_EXP"] = {"effort": paired(jj["eb_ll_test_effort"].to_numpy(), jj["v3_eff"].to_numpy(), dd, rng),
+                            "joint": paired(jj["eb_ll_test_joint"].to_numpy(), jj["v3_joint"].to_numpy(), dd, rng)}
+    pri = np.load(path(f"results/priors_{args.tag}.npz"))
     traj = pl.read_parquet(path("data/processed/trajectories.parquet"))
     T, e_max, c = cfg3["t_max"], cfg3["e_max"], cfg3["c"]
     sims = {}
@@ -76,15 +89,19 @@ if __name__ == "__main__":
             e = np.arange(1, 4)
             gain = (1 - np.exp(-e / kappa))[None, :] - c * e[None, :] ** 2 - gr["f"][:, None]
             out["regime_never_worth_working"].setdefault(m, {})[mod] = float(pi[gain.max(1) <= 0].sum())
-            out["medians"].setdefault(m, {})[mod] = {k: wmedian(gr[k], pi) for k in ("disc", "delta", "f", "lam", "h", "lam_s")}
+            out["medians"].setdefault(m, {})[mod] = {k: wmedian(gr[k], pi) for k in ("disc", "delta", "f", "lam", "h", "lam_s", "omega")}
+            out.setdefault("share_omega_ge_half", {}).setdefault(m, {})[mod] = float(pi[gr["omega"] >= 0.5].sum())
             ontime = sub.filter(pl.col("submitted") & (pl.col("submission_rel_deadline") <= 0)
                                 & (-pl.col("submission_rel_deadline") <= pl.col("H") - 1))
             obs = shares(-ontime["submission_rel_deadline"].to_numpy())
             idx = rng.choice(pi.size, size=N_SIM, p=pi)
             bias = weekday_bias(units_for_module(sub)[0], T)
             R = reward_saturating(np.arange(e_max + 1), kappa)
+            bgk = f"background_{mod}"
+            bg = pri[bgk][np.arange(T) % 7] if bgk in pri.files else None
             lp = log_policy_stop(m, gr["disc"][idx], c, gr["lam"][idx], R, T, f=gr["f"][idx], delta=gr["delta"][idx],
-                                 h=gr["h"][idx], lam_s=gr["lam_s"][idx], bias=bias, plan=cfg3.get("plan", "max"))
+                                 h=gr["h"][idx], lam_s=gr["lam_s"][idx], bias=bias, plan=cfg3.get("plan", "max"),
+                                 omega=gr["omega"][idx] if bg is not None else None, background=bg)
             H = rng.choice(sub["H"].to_numpy(), size=N_SIM)
             _, sd = simulate_stop(lp, H, rng)
             sim = shares(H - 1 - sd)
@@ -98,10 +115,17 @@ if __name__ == "__main__":
     out["tv_EXP_median"] = float(np.median([v["tv"] for v in out["timing"]["EXP"].values()]))
     out["tv_EXP_DDD"] = out["timing"]["EXP"]["DDD"]["tv"]
     out["tv_v2_DDD_best"] = json.loads(path("results/submission_explore.json").read_text())["best_run"]["total_variation_vs_observed"]
-    out["prereg_A9"] = {"1_regime_lower_in_5_of_7": out["n_modules_regime_lower_than_v2_EXP"] >= 5,
-                        "2_tv_below_0.3": out["tv_EXP_median"] < 0.3}
-    save_json(out, "results/v3_summary.json")
-    plots.fig11_v3_timing(out, path("figures"))
+    if args.tag == "v3":
+        out["prereg_A9"] = {"1_regime_lower_in_5_of_7": out["n_modules_regime_lower_than_v2_EXP"] >= 5,
+                            "2_tv_below_0.3": out["tv_EXP_median"] < 0.3}
+    else:
+        out["prereg_A10"] = {
+            "1_effort_gain_ge_40_millinats": out["vs_v3_EXP"]["effort"]["diff_ll_per_day"] >= 0.040,
+            "2_tv_le_0.40": out["tv_EXP_median"] <= 0.40,
+            "3_omega_ge_half_majority_in_5_of_7": sum(v > 0.5 for v in out["share_omega_ge_half"]["EXP"].values()) >= 5}
+    save_json(out, f"results/{args.tag}_summary.json")
+    plots.fig11_v3_timing(out, path("figures"), stem="fig11_v3_timing" if args.tag == "v3" else f"fig12_{args.tag}_timing")
     print(json.dumps({k: out[k] for k in ("effort_heldout", "regime_never_worth_working", "n_modules_regime_lower_than_v2_EXP",
-                                          "tv_EXP_median", "tv_v2_DDD_best", "prereg_A9")}, indent=1))
+                                          "tv_EXP_median", "tv_v2_DDD_best", "vs_v3_EXP", "share_omega_ge_half",
+                                          "prereg_A9", "prereg_A10") if k in out}, indent=1))
     print({mod: {k: round(v, 3) for k, v in d.items()} for mod, d in out["medians"]["EXP"].items()})

@@ -14,6 +14,8 @@ PARAMS = ("disc", "c", "f", "delta", "lam")
 
 
 def axis_values(spec: dict) -> np.ndarray:
+    if spec["kind"] == "values":                       # explicit list of grid values
+        return np.asarray(spec["values"], dtype=np.float64)
     kind, lo, hi, n = spec["kind"], spec["lo"], spec["hi"], spec["n"]
     if kind == "lin":
         v = np.linspace(lo, hi, n)

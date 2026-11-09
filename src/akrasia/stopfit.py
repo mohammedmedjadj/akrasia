@@ -16,12 +16,13 @@ from akrasia.agents import reward_saturating
 from akrasia.policy_tables import axis_values
 from akrasia.stopping import N_ACT, log_policy_stop
 
-KEYS = ("disc", "delta", "f", "lam", "h", "lam_s")
+KEYS = ("disc", "delta", "f", "lam", "h", "lam_s", "omega")
+DEFAULTS = {"delta": 1.0, "omega": 0.0}
 
 
 def grid_stop(model: str, cfg3: dict) -> dict:
     g = cfg3["grid"][model]
-    axes = [axis_values(g[k]) if k in g else np.array([1.0]) for k in KEYS]
+    axes = [axis_values(g[k]) if k in g else np.array([DEFAULTS.get(k, 1.0)]) for k in KEYS]
     mesh = np.meshgrid(*axes, indexing="ij")
     out = {k: m.ravel() for k, m in zip(KEYS, mesh)}
     out["c"] = np.full(out["disc"].size, cfg3["c"])
@@ -29,7 +30,23 @@ def grid_stop(model: str, cfg3: dict) -> dict:
     return out
 
 
-def table_stop(model: str, kappa: float, cfg3: dict, bias=None, chunk: int = 800) -> tuple[np.ndarray, np.ndarray, dict]:
+def background_levels(t_fit, T: int) -> np.ndarray:
+    """[T, 4] background distribution of daily effort levels by τ mod 7, from the days after an early
+    submission in the given (fitting) windows (prereg A10); add-half smoothing."""
+    cnt = np.full((7, 4), 0.5)
+    for seq, rel, sub, H in zip(t_fit["effort"].to_list(), t_fit["submission_rel_deadline"].to_list(),
+                                t_fit["submitted"].to_list(), t_fit["H"].to_list()):
+        if not sub or rel is None or rel >= 0 or -rel > H - 1:
+            continue
+        a = np.minimum(np.asarray(seq[H + rel:], dtype=np.int64), 3)       # days after the submission day
+        tau = np.arange(a.size - 1, -1, -1)
+        np.add.at(cnt, (tau % 7, a), 1)
+    p = cnt / cnt.sum(1, keepdims=True)
+    return p[np.arange(T) % 7]
+
+
+def table_stop(model: str, kappa: float, cfg3: dict, bias=None, chunk: int = 800, background=None
+               ) -> tuple[np.ndarray, np.ndarray, dict]:
     """(joint log π [n_θ, T, E+1, 8], effort-marginal log π [n_θ, T, E+1, 4], grid), float32."""
     gr = grid_stop(model, cfg3)
     T, e_max = cfg3["t_max"], cfg3["e_max"]
@@ -40,7 +57,8 @@ def table_stop(model: str, kappa: float, cfg3: dict, bias=None, chunk: int = 800
         sl = slice(i, i + chunk)
         joint[sl] = log_policy_stop(model, gr["disc"][sl], cfg3["c"], gr["lam"][sl], R, T, f=gr["f"][sl],
                                     delta=gr["delta"][sl], h=gr["h"][sl], lam_s=gr["lam_s"][sl], bias=bias,
-                                    plan=cfg3.get("plan", "max"))
+                                    plan=cfg3.get("plan", "max"),
+                                    omega=gr["omega"][sl] if background is not None else None, background=background)
     marg = np.logaddexp(joint[..., 0::2], joint[..., 1::2]).astype(np.float32)
     return joint, marg, gr
 

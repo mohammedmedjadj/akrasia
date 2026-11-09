@@ -39,10 +39,16 @@ EFFORT_OF = np.arange(N_ACT) // 2
 SUBMIT_OF = np.arange(N_ACT) % 2
 
 
-def _two_stage(Qs, Qc, lam, lam_s, bl_tau, last: bool):
-    """log π over the 8 actions from the submit/continue values (effort softmax, then logistic submit)."""
+def _two_stage(Qs, Qc, lam, lam_s, bl_tau, last: bool, omega=None, bg_tau=None):
+    """log π over the 8 actions from the submit/continue values (effort softmax, then logistic submit).
+    With ``omega`` [n] and ``bg_tau`` [4], the observed effort level comes from a background activity
+    distribution with probability ω (prereg A10)."""
     V = np.maximum(Qs, Qc)
     log_pe = _log_softmax(lam[:, None, None] * V + bl_tau[None])
+    if omega is not None and bg_tau is not None:
+        w = omega[:, None, None]
+        with np.errstate(divide="ignore"):          # log(0) = −inf for ω = 0 or ω = 1 is intended
+            log_pe = np.logaddexp(np.log(w) + np.log(bg_tau)[None, None, :], np.log1p(-w) + log_pe)
     if last:
         log_ps1, log_ps0 = np.zeros_like(Qs), np.full_like(Qs, -np.inf)
     else:
@@ -55,14 +61,19 @@ def _two_stage(Qs, Qc, lam, lam_s, bl_tau, last: bool):
 
 
 def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delta=1.0, h=0.01, lam_s=None,
-                    bias=None, dtype=np.float32, plan: str = "max") -> np.ndarray:
+                    bias=None, dtype=np.float32, plan: str = "max", omega=None, background=None) -> np.ndarray:
     """log π(a | τ, E) as [n, T, E_max+1, 8]; at τ = 0 only submit actions are possible.
     ``lam_s``: precision of the submission decision (default: λ, i.e. the same precision).
     ``plan``: "max" — the plan assumes optimal future choices (as the v2 naive agents); "soft" — the
     continuation value is the expectation under the agent's own noisy future choices with β = 1 (a
-    naive agent that knows it is noisy but not that it is present-biased)."""
+    naive agent that knows it is noisy but not that it is present-biased).
+    ``omega`` (per agent) and ``background`` ([T, 4] level probabilities by τ): background activity
+    mixed into the observed effort level (v3b, prereg A10); the agent's plans ignore it."""
     lam_s = lam if lam_s is None else lam_s
-    disc, c, lam, f, delta, h, lam_s = _as_batch(disc, c, lam, f, delta, h, lam_s)
+    use_bg = omega is not None and background is not None
+    omega = 0.0 if omega is None else omega
+    disc, c, lam, f, delta, h, lam_s, omega = _as_batch(disc, c, lam, f, delta, h, lam_s, omega)
+    bg = np.asarray(background, dtype=np.float64) if use_bg else None
     if model == "EXP":
         beta, dl = np.ones_like(disc), disc
     elif model == "QHN":
@@ -83,14 +94,16 @@ def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delt
         if tau == 0:
             Qs = -cost + Rn
             Qc = np.full_like(Qs, -np.inf)
-            out[:, 0] = _two_stage(Qs, Qc, lam, lam_s, bt, last=True)
+            out[:, 0] = _two_stage(Qs, Qc, lam, lam_s, bt, last=True, omega=omega if use_bg else None,
+                                   bg_tau=bg[0] if use_bg else None)
             G = Qs.max(-1) if plan == "max" else (np.exp(out[:, 0, :, 1::2]) * Qs).sum(-1)
             continue
         dT = D ** tau
         cont = G[:, nxt]
         Qs = -cost + B * dT * Rn
         Qc = -cost - Hc + B * D * cont
-        out[:, tau] = _two_stage(Qs, Qc, lam, lam_s, bt, last=False)
+        out[:, tau] = _two_stage(Qs, Qc, lam, lam_s, bt, last=False, omega=omega if use_bg else None,
+                                 bg_tau=bg[tau] if use_bg else None)
         Ss, Sc = -cost + dT * Rn, -cost - Hc + D * cont          # long-run (β = 1) values
         if plan == "max":
             G = np.maximum(Ss, Sc).max(-1)

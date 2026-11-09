@@ -37,3 +37,13 @@ def test_no_empty_early_submission_without_holding_cost():
     acts, sub = simulate_stop(lp, np.full(2000, 10), rng)
     E_at_sub = np.array([a[a >= 0].sum() for a in acts])
     assert (E_at_sub > 0).mean() > 0.95
+
+
+def test_background_mixture_limits():
+    bg = np.tile(np.array([0.7, 0.1, 0.1, 0.1]), (10, 1))
+    base = log_policy_stop("EXP", [0.95], 0.003, [30.0], R, 10, f=0.05, h=0.001, dtype=np.float64)
+    w0 = log_policy_stop("EXP", [0.95], 0.003, [30.0], R, 10, f=0.05, h=0.001, dtype=np.float64, omega=[0.0], background=bg)
+    assert np.allclose(base, w0)
+    w1 = log_policy_stop("EXP", [0.95], 0.003, [30.0], R, 10, f=0.05, h=0.001, dtype=np.float64, omega=[1.0], background=bg)
+    pe = np.exp(w1[0]).reshape(10, 31, 4, 2).sum(-1)              # effort marginal
+    assert np.allclose(pe, bg[:, None, :])
