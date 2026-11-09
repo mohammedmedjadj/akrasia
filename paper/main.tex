@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs,graphicx,url,xcolor}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
@@ -169,7 +170,7 @@ from students who have already submitted.}\label{fig:submission}
 \section{Models}\label{sec:models}
 \paragraph{Effort-only agents.}
 State: days left $\tau$ ($\tau=0$ is the deadline day) and cumulative effort $E$. Action $e\in\{0,1,2,3\}$
-costs $c e^2 + f\,\mathbb{1}[e>0]$ ($c = 0.003$ fixed; $f$ is the cost of getting started); the deadline
+costs $c e^2 + f\,\mathbf{1}[e>0]$ ($c = 0.003$ fixed; $f$ is the cost of getting started); the deadline
 reward is $R(E) = 1-\exp(-E/\kappa_m)$ with $\kappa_m$ the module's median window effort. Choices follow a
 softmax with inverse temperature $\lambda$ plus a module-level weekday logit bias for working,
 $b_m(\tau \bmod 7)$, estimated from fitting windows on days $\tau \ge 7$ (amplitude up to \weekdayAmp{}
@@ -195,7 +196,7 @@ with caution.
 effort level and then whether to hand the work in; the grade is valued at the deadline whatever the submission day,
 an open task costs $h$ per day, and on the deadline day submission is forced. With $G$ the exponential value of the
 plan believed from tomorrow on ($G_0(E)=\max_e[-C(e)+R(E+e)]$, $G_\tau(E)=\max_e\max\{-C(e)+\delta^\tau R(E+e),\,-C(e)-h+\delta
-G_{\tau-1}(E+e)\}$, $C(e)=ce^2+f\,\mathbb{1}[e>0]$), today's values are
+G_{\tau-1}(E+e)\}$, $C(e)=ce^2+f\,\mathbf{1}[e>0]$), today's values are
 \begin{align*}
 Q_\tau(E,e,\text{submit}) &= -C(e) + \beta\delta^\tau R(E+e), &
 Q_\tau(E,e,\text{continue}) &= -C(e) - h + \beta\delta\, G_{\tau-1}(E+e),
@@ -419,7 +420,7 @@ estimate.
 \input{table_controls}
 \caption{The present-bias signal under successive controls (OULAD, joint agents with background study). Difference in
 held-out log-likelihood per day (millinats; positive: the present-biased agent predicts better), with paired bootstrap
-95\,\% CIs over students; the same \spProgN{} students in every row. exp.\ only'': the cost is free for the exponential
+95\,\% CIs over students; the same \spProgN{} students in every row. ``exp.\ only'': the cost is free for the exponential
 agent only. The row with free cost and submission precision for both agents is the primary comparison (A17); the
 earlier rows had the submission precision fixed.}\label{tab:controls}
 \end{table}
@@ -443,7 +444,7 @@ week early too often.}\label{fig:v3}
 OULAD offers no exogenous variation in deadlines, and all of its presentations informed our modelling choices.
 The open data of \citet{hyndman2026replication} offer both: a different population and task, and deadlines assigned
 at random. We adapted the agents to the experiment (pre-registered A14 before any comparison between conditions):
-each day a participant chooses how many pages to proofread, at cost $ca^2+f\,\mathbb{1}[a>0]$, for money paid after the
+each day a participant chooses how many pages to proofread, at cost $ca^2+f\,\mathbf{1}[a>0]$, for money paid after the
 experiment (\$\hbMainR{} per completed page, minus \$2 per task and day completed after its deadline); EXPc has $(\delta,c,f,\lambda)$,
 the naive $\beta$-$\delta$ agent adds $\beta$. Both were fitted by empirical Bayes on the NoDeadlines participants only, and the
 randomized Exogenous participants --- who faced evenly spaced deadlines --- were then predicted out of sample.
@@ -484,7 +485,7 @@ sophistication, which our naive agents do not represent.
 \begin{figure}[t]\centering
 \includegraphics[width=.95\linewidth]{fig16_external.pdf}
 \caption{Randomized deadline experiment \citep{hyndman2026replication}: effect of imposed, evenly spaced deadlines
-(Exogenous − NoDeadlines) on pages completed and on days of delay, observed (95\,\% CI) and predicted by the exponential
+(Exogenous $-$ NoDeadlines) on pages completed and on days of delay, observed (95\,\% CI) and predicted by the exponential
 and $\beta$-$\delta$ populations fitted on the NoDeadlines participants only, in the Main and Supplemental Studies.}
 \label{fig:external}
 \end{figure}

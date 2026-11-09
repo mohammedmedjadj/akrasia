@@ -3,6 +3,7 @@
 \documentclass[10pt,twocolumn]{article}
 \usepackage[margin=0.75in]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,graphicx,url}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
@@ -41,7 +42,7 @@ students do every day: can present bias be read from them, and if so from what?
 \section{Data and models}
 OULAD \citep{kuzilek2017oulad} gives daily clicks of \nRegistrations{} registrations. We build \nPairs{} windows of up
 to 35 days before assessment deadlines (\nUnits{} enrolments) and discretise daily study clicks into four levels.
-\emph{Effort-only agents} choose effort $e\in\{0,1,2,3\}$ at cost $ce^2+f\,\mathbb{1}[e>0]$ toward a saturating reward at
+\emph{Effort-only agents} choose effort $e\in\{0,1,2,3\}$ at cost $ce^2+f\,\mathbf{1}[e>0]$ toward a saturating reward at
 the deadline, with softmax choices and a weekday rhythm; naive planners discount with $\delta^s$ (EXP), $1/(1+ks)$
 (HYP) or $\beta\delta^s$ (QHN), QHS is sophisticated, and an urgency agent does not discount. \emph{Joint agents} also
 decide each day whether to hand the work in (the grade is valued at the deadline; an open task has a holding cost);
