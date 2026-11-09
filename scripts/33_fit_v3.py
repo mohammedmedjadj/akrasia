@@ -4,7 +4,9 @@ Per module and model (EXP, QHN): joint log-likelihood of effort and submission d
 observed days (A7 truncation; late/missing submissions censored at the deadline day), EB population on
 fit windows → posterior predictive held-out log-likelihood of (a) the joint choices and (b) the effort
 choices only; full-data population weights for simulation. Resumable per module.
-Outputs: results/fits_v3.parquet, results/priors_v3.npz (data/cache/fits_v3/).
+Options: --config/--tag select the variant; --models overrides the config's models; --presentations
+restricts the data to some presentations (cross-cohort replication, prereg A13.3).
+Outputs: results/fits_<tag>.parquet, results/priors_<tag>.npz (data/cache/fits_<tag>/).
 """
 import argparse
 import time
@@ -26,10 +28,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/models_v3.yaml")
     ap.add_argument("--tag", default="v3")
+    ap.add_argument("--models", default=None, help="comma-separated, overrides the config")
+    ap.add_argument("--presentations", default=None, help="comma-separated code_presentation values to keep")
     args = ap.parse_args()
     cfg3 = yaml.safe_load(path(args.config).read_text())
+    if args.models:
+        cfg3["models"] = args.models.split(",")
     T, e_max = cfg3["t_max"], cfg3["e_max"]
     traj = pl.read_parquet(path("data/processed/trajectories.parquet"))
+    if args.presentations:
+        traj = traj.filter(pl.col("code_presentation").is_in(args.presentations.split(",")))
     rel = pl.col("submission_rel_deadline")
     traj = traj.filter(~(pl.col("submitted") & (rel < 0) & (-rel > pl.col("H") - 1)))   # submitted before window (A7)
     fdir = path(f"data/cache/fits_{args.tag}")

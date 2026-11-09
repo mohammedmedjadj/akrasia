@@ -74,6 +74,10 @@ def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delt
     omega = 0.0 if omega is None else omega
     disc, c, lam, f, delta, h, lam_s, omega = _as_batch(disc, c, lam, f, delta, h, lam_s, omega)
     bg = np.asarray(background, dtype=np.float64) if use_bg else None
+    if model == "HYP":
+        if plan != "max":
+            raise ValueError("the hyperbolic stopping agent plans with max only")
+        return _hyp_stop(disc, c, lam, R, T, f, h, lam_s, bias, omega if use_bg else None, bg).astype(dtype)
     if model == "EXP":
         beta, dl = np.ones_like(disc), disc
     elif model == "QHN":
@@ -111,6 +115,39 @@ def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delt
             lp1 = _two_stage(Ss, Sc, lam, lam_s, bt, last=False)   # own future policy without present bias
             G = (np.exp(lp1[..., 1::2]) * Ss + np.exp(lp1[..., 0::2]) * Sc).sum(-1)
     return out.astype(dtype)
+
+
+def _hyp_stop(k, c, lam, R, T, f, h, lam_s, bias, omega, bg):
+    """Naive hyperbolic agent with submission choice (control A13.2). On a day with τ days left it plans
+    with weights D(s) = 1/(1 + k s), s = 0 … τ (today = 0, deadline = τ), re-planning every day:
+      V_τ(E) = max_e D(τ)[−C(e) + R(E+e)]                                   (deadline day, forced submission)
+      V_s(E) = max_e max(−D(s)C(e) + D(τ)R(E+e), −D(s)(C(e) + h) + V_{s+1}(E+e)),   0 < s < τ
+      Q(E, e, submit) = −C(e) + D(τ)R(E+e),  Q(E, e, continue) = −C(e) − h + V_1(E+e).
+    With k = 0 this is the undiscounted exponential agent (unit test)."""
+    n = k.size
+    e_max = R.size - 1
+    nxt = next_index(e_max)
+    cost = _cost(c, f)
+    Rn = np.broadcast_to(R[nxt], (n, e_max + 1, 4))
+    bl = bias_logits(bias, T)
+    Hc = h[:, None, None]
+    out = np.empty((n, T, e_max + 1, N_ACT))
+    for tau in range(T):
+        if tau == 0:
+            Qs, Qc = -cost + Rn, np.full((n, e_max + 1, 4), -np.inf)
+            out[:, 0] = _two_stage(Qs, Qc, lam, lam_s, bl[0], last=True, omega=omega, bg_tau=None if bg is None else bg[0])
+            continue
+        D = lambda s: (1.0 / (1.0 + k * s))[:, None, None]
+        Dtau = D(tau)
+        V = (Dtau * (-cost + Rn)).max(-1)                          # s = τ
+        for s_ in range(tau - 1, 0, -1):
+            Ds = D(s_)
+            V = np.maximum(-Ds * cost + Dtau * Rn, -Ds * (cost + Hc) + V[:, nxt]).max(-1)
+        Qs = -cost + Dtau * Rn
+        Qc = -cost - Hc + V[:, nxt]
+        out[:, tau] = _two_stage(Qs, Qc, lam, lam_s, bl[tau], last=False, omega=omega,
+                                 bg_tau=None if bg is None else bg[tau])
+    return out
 
 
 def simulate_stop(logpi: np.ndarray, H: np.ndarray, rng: np.random.Generator):

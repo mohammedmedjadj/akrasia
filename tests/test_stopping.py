@@ -70,3 +70,21 @@ def test_background_levels_from_post_submission_days():
     bg = background_levels(t, 14)
     assert bg.shape == (14, 4) and np.allclose(bg.sum(1), 1)
     assert bg[:4, 0].min() > bg[:4, 3].max()                         # post-submission days were all inactive
+
+
+def test_hyperbolic_k0_equals_undiscounted_exponential():
+    bg = np.tile(np.array([0.7, 0.1, 0.1, 0.1]), (10, 1))
+    kw = {"dtype": np.float64, "f": 0.05, "h": 0.002, "lam_s": 300.0}
+    a = log_policy_stop("HYP", [0.0], 0.003, [30.0], R, 10, **kw)
+    b = log_policy_stop("EXP", [1.0], 0.003, [30.0], R, 10, **kw)
+    assert np.allclose(a, b)
+    a = log_policy_stop("HYP", [0.0], 0.003, [30.0], R, 10, omega=[0.4], background=bg, **kw)
+    b = log_policy_stop("EXP", [1.0], 0.003, [30.0], R, 10, omega=[0.4], background=bg, **kw)
+    assert np.allclose(a, b)
+
+
+def test_hyperbolic_steeper_discount_postpones_effort():
+    """A larger k makes today's effort less attractive relative to the deadline reward."""
+    p = [np.exp(log_policy_stop("HYP", [k], 0.003, [100.0], R, 10, f=0.02, h=0.0, lam_s=1000.0,
+                                dtype=np.float64)[0, 8, 0]).reshape(4, 2).sum(1)[1:].sum() for k in (0.01, 1.0)]
+    assert p[1] < p[0]
