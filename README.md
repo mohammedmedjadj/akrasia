@@ -30,6 +30,10 @@ is not evidence that any intervention works on people.**
 - **Validation (Zhang & Ma 2024, n = 84 reproduced, r = 0.28):** discount parameters are not recoverable from one 110-day trajectory (EB r ≤ 0.35), so the pre-registered correlations are uninterpretable.
 - **Experiment 4 — interim deadlines (SIMULATION, not evidence about people):** completion 35.7 % / 35.3 % / 35.4 % with 1 / 2 / 3 deadlines (EXP population); H4a not supported, H4b supported, H4c not supported.
 - **Experiment 5 — learned discount curve (exploratory):** beats the hierarchical agents in 0 of 7 modules (but per-student maximum-likelihood agents in 4 of 7): no evidence for a better discount shape.
+- **A rush to the submission, not to the deadline:** effort of on-time TMAs peaks on the submission day (1.59) and falls to 0.63 the day after; the deadline-day dip comes from students who already submitted. Assessment weight has no effect on effort once window length is controlled.
+- **How much do the agents explain?** A flexible predictor with the same information beats the best agent by 42 millinats/day: the agent captures 23 % of the achievable gain over the pooled baseline.
+- **Why present bias is not identified:** 40 %–69 % of each fitted population would never find working worth its start cost without choice noise; at that precision and start cost the Cramér–Rao bound needs 271–1,020 windows per student to estimate β to ±0.1 (5–9 for precise, low-cost agents; OULAD median: 6).
+- **Next model (design):** agents drawn from the fitted populations, given a submission decision, would submit more than a week early in ≥ 95 % of windows vs 6 % observed — modelling submission jointly with effort is the next step (`docs/model_v3_submission.md`).
 <!-- RESULTS:END -->
 
 ![Figure 1 — the last-minute rush](figures/fig1_mean_effort_by_tau.png)

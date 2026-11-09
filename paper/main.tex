@@ -141,6 +141,32 @@ and determine the scope of every claim below.
 the per-student model-recovery confusion matrix (right) is close to chance.}\label{fig:recovery}
 \end{figure}
 
+\subsection{Why individual present bias is not identified}\label{sec:why}
+Two analyses explain the recovery results. First, the expected Fisher information of one assessment window
+(computed exactly by propagating the distribution of cumulative effort under the agent's own policy, and
+checked against a Monte-Carlo estimate) gives a Cramér--Rao bound on the precision of $\beta$
+(Figure~\ref{fig:fisher}). Precise agents with a small start cost ($\lambda=100$, $f=0.03$) would reveal
+$\beta$ to $\pm0.1$ with \idPreciseMin--\idPreciseMax{} windows; at the choice precision and start cost typical of
+the fitted populations ($\lambda=10$, $f=0.27$) the bound requires \idNoisyMin--\idNoisyMax{} windows. Over the
+24 parameter points examined, \idShareMoreSix{} need more than the OULAD median of six windows, and $\beta$
+trades off against the other parameters (median $|r|$ with $\delta$ in the inverse information
+\idCorrBetaDelta; $|r|>0.7$ with $\delta$, $f$ or $\lambda$ at \idShareCorrHigh{} of points).
+
+Second, the fitted populations sit in a regime where planning matters little. For \mcNeverMin--\mcNeverMax{}
+of each module's population mass (EXP), a noiseless agent would never find a day of work worth its start cost,
+even on the deadline day with nothing done. Such students' activity is a graded softmax response to small
+value differences: it constrains the choice precision and the start cost, but hardly the shape of the
+discount function. Present bias is identified only where choices are precise and cheap to start, and few
+students are estimated to be there.
+RELIABILITY_PLACEHOLDER
+\begin{figure}[t]\centering
+\includegraphics[width=.7\linewidth]{fig8_identification.pdf}
+\caption{Cramér--Rao bound: assessment windows per student needed to estimate $\beta$ with a standard error of
+0.1 (naive $\beta$-$\delta$ agent, module DDD environment), by true parameter values. Only precise agents with a
+small start cost (dashed, bottom) are identifiable with the windows a course provides (dotted line).}
+\label{fig:fisher}
+\end{figure}
+
 \subsection{How much data would be needed?}
 To turn the identifiability problem into a design question, we simulated students from the fitted DDD
 populations with more assessment windows per student (Figure~\ref{fig:design}). Recovery of individual
@@ -172,11 +198,36 @@ selects $k=\kClusters$ (silhouette \silhouetteK): ``steady'' (\shareSteady) and 
 (\shareLateRush). Near the deadline the mix of resources shifts: the share of quiz clicks is \quizRatio{}
 times its value earlier in the window and the share of forum clicks \forumRatio{} times.
 
+\paragraph{A rush to the submission, not to the deadline.} Aligned on the submission day, the effort of TMAs
+submitted on time (\sbSubN{} student-assessment pairs) peaks on that day (\sbSubPeak) and falls to \sbSubAfter{}
+the next day; aligned on the deadline, the same pairs peak the day before (\sbDeadOne) and drop on the deadline
+day (\sbDeadZero; Figure~\ref{fig:submission}). The deadline-day dip is a composition effect: students who
+submitted before the deadline day (\sbShareEarly{} of submissions) work \sbEarlyZero{} on it vs.\ \sbEarlyOne{}
+the day before, whereas those who submit on the deadline day work more on it than the day before (\sbOnZero{}
+vs.\ \sbOnOne). (A noon cut-off, the current Open University rule, would predict a dip for the latter group
+too.) Aligning on a chosen event conditions on that choice, so the peak also reflects students submitting when
+they are done; still, the event that organises effort is the student's own submission --- a stopping decision
+the agents do not model.
+
+\paragraph{Stakes do not modulate effort.} Across \sbStakesN{} windows of modules whose assessments differ in
+weight (0--35\,\% of the grade), the within-module rank correlation of weight with mean effort (\sbRawLevel) and
+with the rush ratio (\sbRawRush) vanishes once window length is controlled (partial correlations \sbPartLevel{}
+and \sbPartRush; weight and length correlate at \sbWeightH). Assessments worth 0\,\% (\sbZeroN{} windows) still
+show a rush (rush ratio \sbZeroRush{} vs.\ \sbPosRush{} for weighted ones). Stakes therefore provide no
+identifying variation for the reward scale in these data.
+
 \begin{figure}[t]\centering
 \includegraphics[width=.62\linewidth]{fig1_mean_effort_by_tau.pdf}\hfill
 \includegraphics[width=.36\linewidth]{fig1b_trajectory_clusters.pdf}
 \caption{Left: mean effort level by days to deadline, per module (95\,\% CI, student-cluster bootstrap).
 Right: centroids of the two trajectory clusters. Students accelerate before every deadline.}\label{fig:rush}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.6\linewidth]{fig10_submission_aligned.pdf}
+\caption{Effort of TMAs submitted on time, aligned on the submission day (solid) or on the deadline (dashed,
+same pairs). Effort peaks on the day of submission and drops immediately after it; the deadline-day dip comes
+from students who have already submitted.}\label{fig:submission}
 \end{figure}
 
 \subsection{Experiment 2: which agent describes the population?}
@@ -197,6 +248,15 @@ $\beta$ is 1 in \nModsMedianBetaOne{} of 7 modules, and the median daily $\delta
 \medianDeltaMin{} to \medianDeltaMax: discounting is steep and mostly time-consistent at this resolution.
 Per-student winner shares (EXP \winEXP, HYP \winHYP, QHN \winQHN, QHS \winQHS) are reported for completeness
 only.
+
+\paragraph{How much is there to explain?} A flexible gradient-boosting classifier of the daily effort level,
+given the agents' information (days left, weekday class, cumulative effort relative to $\kappa_m$) plus the
+window length and summaries of each student's fitting windows, and trained on other students (5-fold,
+grouped by student), predicts the same held-out days at \ceA{} nats per day, against \ceAgent{} for the best
+agent (\ceAgentName) and \ceBase{} for the pooled baseline. The agent thus captures \ceShare{} of the gain over
+the baseline that is achievable with this information (a gap of \ceGapA{} millinats per day); the previous two
+days' effort add another \ceLagGain{} millinats. Differences between agents (a few millinats) are small compared
+with what all of them miss.
 
 \begin{figure}[t]\centering
 \includegraphics[width=.95\linewidth]{fig2_model_comparison.pdf}
@@ -241,6 +301,26 @@ Across presentations, window length is not associated with the rush ratio ($\rho
 $p = \obsPRush$; descriptive). \textbf{These are properties of simulated agents, not evidence about
 people}, and they inherit the identification limits above.
 
+\paragraph{Mechanism (exploratory, simulation).} Sweeping $\beta$ and $\lambda$
+(Figure~\ref{fig:mechanism}) separates two opposing effects. With precise choices and no start cost, three
+deadlines raise the reward of strongly present-biased agents by up to \mcMaxCommit{} of the maximum --- the
+commitment effect expected from \citet{odonoghue1999doing} --- and leave $\beta=1$ agents unchanged. But
+splitting a concave reward into separately saturating parts penalises agents whose effort is noisy or bunched:
+at the populations' median start cost ($f=\mcFpop$) interim deadlines never help and cost up to
+\mcPenaltyPop{} of the reward, for $\beta=1$ as for $\beta<1$. The fitted agents are noisy (median
+$\lambda=\mcLamPop$): interim deadlines raise the reward of \mcShareUpQHN{} of the simulated QHN agents ---
+\mcShareUpLow{} in the lowest $\lambda$ tercile, \mcShareUpHigh{} in the highest. The H4a result therefore
+reflects the noise and cost regime of the fitted agents and the way the reward is split, not evidence that
+deadlines hurt present-biased people.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig7_exp4_mechanism.pdf}
+\caption{Simulated change in mean reward with three deadlines instead of one, by present bias $\beta$ and
+choice precision $\lambda$ (naive $\beta$-$\delta$, $\delta=1$), without start cost (left) and at the fitted
+populations' median start cost (right); dashed line: median fitted $\lambda$. Interim deadlines help only
+precise present-biased agents. Simulation only.}\label{fig:mechanism}
+\end{figure}
+
 \begin{figure}[t]\centering
 \includegraphics[width=.95\linewidth]{fig4_interim_deadlines.pdf}
 \caption{Simulated change in completion with interim deadlines by present bias (left) and by agent
@@ -264,19 +344,38 @@ from comparing a pooled curve with over-fitted individual estimates, not from a 
 
 \section{Discussion}
 Three-parameter planning agents with a cost of getting started and a weekly rhythm reproduce the weekly cycle
-and the rise before deadlines (though not its full height, nor the dip on the deadline day) and predict held-out
-days better than a pooled per-student baseline; an agent without discounting does not produce the rise. Within discounting accounts, however, click logs at this resolution identify the speed of discounting
-and the start cost of a population, not whether individual students are present-biased: the data are
-consistent with steep, mostly time-consistent daily discounting, and recovery shows that a moderate share
-of present-biased students would be hard to detect. This is an empirical counterpart to the identification
-problem raised by \citet{heidhues2021identifying}. Practical implications are therefore limited to what the
-data identify --- the size of the rush, the weekly rhythm and the start cost --- and interim-deadline
-effects remain a hypothesis for randomised studies. Neural interpretations (two systems
-\citep{mcclure2004separate} vs.\ one \citep{kable2007neural}) cannot be decided by behavioural fits.
+and the rise before deadlines (though not its full height) and predict held-out days better than a pooled
+per-student baseline; an agent without discounting does not produce the rise. Within discounting accounts,
+however, click logs at this resolution identify the speed of discounting and the start cost of a population,
+not whether individual students are present-biased --- an empirical counterpart to the identification problem
+raised by \citet{heidhues2021identifying}.
+
+The analyses of Sections~\ref{sec:why} and Experiment~4 locate the source of this limit. The fitted populations
+sit in a regime where most activity is what a noisy choice rule produces from small value differences, not the
+execution of a plan; in that regime the discount function barely shapes behaviour, so it is not identified, and
+interim deadlines do not help simulated agents. The same regime is contradicted by a behaviour the agents ignore:
+students hand in their work when they are done, and effort peaks on the day they submit
+(Figure~\ref{fig:submission}). Agents drawn from the fitted populations and given a submission decision would hand
+in their work more than a week early in at least \subSimEarlyMin{} of windows across \subNRuns{} variants of the
+decision rule, against \subObsEarly{} observed (\subObsLast{} of on-time submissions fall in the last three days or
+on the deadline day). Fitting effort and submission jointly should therefore move the population towards agents
+that plan --- the regime where present bias is identifiable. In a preliminary Cramér--Rao analysis of such an
+agent, observing submission lowers the number of windows needed to estimate $\beta$ to $\pm0.1$ from
+\idNoStopMin--\idNoStopMax{} to \idStopMin--\idStopMax{} where agents keep the task open. Present bias then acts on
+both sides of the choice \citep{odonoghue1999doing}: it postpones effort, whose cost is immediate, and hastens
+submission, which ends an immediately felt open task. This joint model is the next step (design in the
+repository, \texttt{docs/model\_v3\_submission.md}).
+
+Finally, a flexible predictor shows that the agents capture about \ceShare{} of the predictable structure in daily
+activity: they are a coarse description, useful for the questions they can answer (the size of the rush, the
+weekly rhythm, the start cost) rather than a complete account. Interim-deadline effects remain a hypothesis for
+randomised studies. Neural interpretations (two systems \citep{mcclure2004separate} vs.\ one
+\citep{kable2007neural}) cannot be decided by behavioural fits.
 
 \section{Limitations}
-Clicks are not effort, offline study is invisible, and many students submit before or after the deadline,
-which the agents ignore. Data are observational; schedules were not randomised. The population is UK distance
+Clicks are not effort, and offline study is invisible. The agents ignore submission (\sbShareEarly{} of submissions
+are made before the deadline day and many after it), which Section~\ref{sec:why} and the Discussion identify as a
+central misspecification. Data are observational; schedules were not randomised. The population is UK distance
 learners in 2013--2014. The model was revised twice after diagnostic fits (start cost; free $\delta$ and
 weekday bias); every revision was pre-registered before the corresponding fit, but confirmatory tests use the
 same data that motivated them. Recovery is studied for a uniform and a fitted parameter distribution in two

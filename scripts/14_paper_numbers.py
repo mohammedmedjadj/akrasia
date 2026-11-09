@@ -351,6 +351,13 @@ if __name__ == "__main__":
             put(f"rel{mac}Obs", sm[key]["observed_weighted_mean_r"])
             put(f"rel{mac}Sim", sm[key]["model_implied_weighted_mean_r"])
         put("relMinWindows", rl["min_windows"], "{:d}")
+        wts = {mod: v["n_units"] for mod, v in rl["modules"].items()}
+        for key, m, mac in (("beta", "QHN", "Beta"), ("log_1m_delta", "EXP", "DeltaE"), ("log_f", "QHN", "F")):
+            put(f"rel{mac}Truth", sum(wts[mod] * rl["modules"][mod][m]["model_implied"][key]["r_half_with_truth"]
+                                      for mod in wts) / sum(wts.values()))
+        gaps = {k: v["observed_weighted_mean_r"] - v["model_implied_weighted_mean_r"] for k, v in sm.items()}
+        put("relMaxGap", max(abs(v) for v in gaps.values()))
+        put("relMaxGapParam", max(gaps, key=lambda k: abs(gaps[k])).replace("_", " ").replace("log 1m delta", "log(1-delta)"))
         put("relN", intc(sum(v["n_units"] for v in rl["modules"].values())))
     ce = load("ceiling.json")
     if ce:
@@ -363,6 +370,20 @@ if __name__ == "__main__":
         put("ceGapA", ce["ceiling_A_minus_agent_millinats"], "{:.1f}")
         put("ceLagGain", ce["lag_gain_millinats"], "{:.1f}")
         put("ceShare", ce["share_of_ceiling_A_gain_captured_by_agent"] is not None and pct(ce["share_of_ceiling_A_gain_captured_by_agent"]))
+    se_ = load("submission_explore.json")
+    if se_:
+        put("subSimEarlyMin", pct(min(r["simulated"]["more_than_7_days_early"] for r in se_["runs"])))
+        put("subObsEarly", pct(se_["observed_on_time"]["more_than_7_days_early"]))
+        put("subObsLast", pct(se_["observed_on_time"]["1_3_days_early"] + se_["observed_on_time"]["on_deadline_day"]))
+        put("subNRuns", len(se_["runs"]), "{:d}")
+    if idn:
+        ws = [p_ for p_ in idn["points"] if p_["model"] == "QHN" and "with_submission" in p_
+              and p_["lam"] == 10.0 and p_["with_submission"]["expected_submission_day_index"] > 5]
+        if ws:
+            put("idStopMin", min(p_["with_submission"]["windows_for_se_beta_0.1"] for p_ in ws), "{:.0f}")
+            put("idStopMax", max(p_["with_submission"]["windows_for_se_beta_0.1"] for p_ in ws), "{:.0f}")
+            put("idNoStopMin", intc(round(min(p_["windows_for_se_beta_0.1"] for p_ in ws))))
+            put("idNoStopMax", intc(round(max(p_["windows_for_se_beta_0.1"] for p_ in ws))))
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")

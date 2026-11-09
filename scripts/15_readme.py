@@ -33,10 +33,10 @@ if __name__ == "__main__":
              f"{cl['cluster_names'][0]} ({pc(cl['cluster_share'][0])}) and {cl['cluster_names'][1]} ({pc(cl['cluster_share'][1])}); "
              f"a weekly rhythm; near deadlines the share of quiz clicks is ×{rt['ratio_near_over_far']['quiz']:.2f}.")
     rp, rm = j("recovery_params.json"), j("recovery_models.json")
-    ebr = {m: [v for k, v in rp["models"][m]["params"].items() if k not in ("f", "lam", "qh_delta")][0]["pearson_r_eb_posterior_mean"]
+    ebr = {m: next(v for k, v in rp["models"][m]["params"].items() if k not in ("f", "lam", "qh_delta"))["pearson_r_eb_posterior_mean"]
            for m in rp["models"]}
-    L.append(f"- **Identifiability (simulation):** start cost and noise are recoverable, individual discount parameters are not "
-             f"(EB r: " + ", ".join(f"{m} {v:.2f}" for m, v in ebr.items()) + f"); per-student model recovery is at chance "
+    L.append("- **Identifiability (simulation):** start cost and noise are recoverable, individual discount parameters are not "
+             "(EB r: " + ", ".join(f"{m} {v:.2f}" for m, v in ebr.items()) + f"); per-student model recovery is at chance "
              f"({pc(rm['share_correct'])}); population-level comparison recovers HYP/QHN/QHS but not EXP vs HYP, and "
              f"present bias vs exponential discounting is not reliably separable even at the population level "
              f"(`results/population_recovery.json`).")
@@ -85,9 +85,35 @@ if __name__ == "__main__":
             wm = sum(v["heldout_ll_per_day_learned"] > max(v["heldout_ll_per_day_parametric_same_units"].values()) for v in mods.values())
             L.append(f"- **Experiment 5 — learned discount curve (exploratory):** beats the hierarchical agents in {wins} of {len(mods)} "
                      f"modules (but per-student maximum-likelihood agents in {wm} of {len(mods)}): no evidence for a better discount shape.")
+    ds_, ce, mc, idn, se_ = (j("deadline_stakes.json"), j("ceiling.json"), j("exp4_mechanism.json"),
+                             j("identification.json"), j("submission_explore.json"))
+    if ds_:
+        a = dict(zip(ds_["aligned_on_submission"]["days"], ds_["aligned_on_submission"]["mean_effort"]))
+        L.append(f"- **A rush to the submission, not to the deadline:** effort of on-time TMAs peaks on the submission day "
+                 f"({a[0]:.2f}) and falls to {a[1]:.2f} the day after; the deadline-day dip comes from students who already "
+                 f"submitted. Assessment weight has no effect on effort once window length is controlled.")
+    if ce:
+        L.append(f"- **How much do the agents explain?** A flexible predictor with the same information beats the best agent by "
+                 f"{ce['ceiling_A_minus_agent_millinats']:.0f} millinats/day: the agent captures "
+                 f"{pc(ce['share_of_ceiling_A_gain_captured_by_agent'])} of the achievable gain over the pooled baseline.")
+    if mc and idn:
+        nv = list(mc["share_never_worth_working"]["EXP"].values())
+        q = [p_ for p_ in idn["points"] if p_["model"] == "QHN"]
+        noisy = [p_["windows_for_se_beta_0.1"] for p_ in q if p_["lam"] == 10.0 and p_["f"] == 0.27]
+        precise = [p_["windows_for_se_beta_0.1"] for p_ in q if p_["lam"] == 100.0 and p_["f"] == 0.03]
+        L.append(f"- **Why present bias is not identified:** {pc(min(nv))}–{pc(max(nv))} of each fitted population would never "
+                 f"find working worth its start cost without choice noise; at that precision and start cost the Cramér–Rao "
+                 f"bound needs {min(noisy):,.0f}–{max(noisy):,.0f} windows per student to estimate β to ±0.1 "
+                 f"({min(precise):.0f}–{max(precise):.0f} for precise, low-cost agents; OULAD median: "
+                 f"{int(pl.read_parquet(path('data/processed/trajectories.parquet')).group_by('code_module', 'code_presentation', 'id_student').len()['len'].median())}).")
+    if se_:
+        L.append(f"- **Next model (design):** agents drawn from the fitted populations, given a submission decision, would "
+                 f"submit more than a week early in ≥ {pc(min(r['simulated']['more_than_7_days_early'] for r in se_['runs']))} "
+                 f"of windows vs {pc(se_['observed_on_time']['more_than_7_days_early'])} observed — modelling submission jointly "
+                 f"with effort is the next step (`docs/model_v3_submission.md`).")
     txt = path("README.md").read_text()
     new = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
-                 "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.S)
+                 "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.DOTALL)
     new = re.sub(r"I built [\d,]+ virtual students", f"I built {tc['student_presentations_final']:,} virtual students", new)
     path("README.md").write_text(new)
     print("\n".join(L))
