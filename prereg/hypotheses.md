@@ -457,3 +457,12 @@ Decision rule (fixed now): the claim that decreasing impatience / present bias b
 the joint model is kept only if QHNcs − EXPcs > 0 with a paired-bootstrap 95 % CI excluding 0 on held-out joint
 log-likelihood. Otherwise the paper reports the earlier signal as an artefact of the fixed submission precision
 and withdraws the claim. The same comparison on effort-only held-out log-likelihood is reported.
+
+A17.2 (written 2026-11-09, before the A17 fits finished and before any result was seen). With h = 0 the
+submission logit of the β-δ joint agent equals that of an exponential agent with the same δ, c, f and
+submission precision β·λ_s: in the submission decisions β and λ_s are exactly confounded. The A13.1 recovery
+(β r = 0.65–0.83) was run with λ_s fixed at its true value. Re-run it in the QHNcs fitted regime (simulate from
+each module's fitted QHNcs population, refit on the QHNcs grid, 6 windows, 1,500 students × 2 replicates, joint
+vs effort-only). The A13.1 conclusion ("modelling the decision to submit makes individual β recoverable") is kept
+only if joint β recovery r ≥ 0.6 in ≥ 5 of 7 modules, as in A13.1; otherwise it is restated as conditional on a
+known submission precision.
