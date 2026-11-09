@@ -147,7 +147,8 @@ Two analyses explain the recovery results. First, the expected Fisher informatio
 checked against a Monte-Carlo estimate) gives a Cramér--Rao bound on the precision of $\beta$
 (Figure~\ref{fig:fisher}). Precise agents with a small start cost ($\lambda=100$, $f=0.03$) would reveal
 $\beta$ to $\pm0.1$ with \idPreciseMin--\idPreciseMax{} windows; at the choice precision and start cost typical of
-the fitted populations ($\lambda=10$, $f=0.27$) the bound requires \idNoisyMin--\idNoisyMax{} windows. Over the
+the fitted populations ($\lambda=10$, $f=0.27$; population medians \mcLamPop{} and \mcFpop) the bound requires
+\idNoisyMin--\idNoisyMax{} windows. Over the
 24 parameter points examined, \idShareMoreSix{} need more than the OULAD median of six windows, and $\beta$
 trades off against the other parameters (median $|r|$ with $\delta$ in the inverse information
 \idCorrBetaDelta; $|r|>0.7$ with $\delta$, $f$ or $\lambda$ at \idShareCorrHigh{} of points).
@@ -156,8 +157,8 @@ Second, the fitted populations sit in a regime where planning matters little. Fo
 of each module's population mass (EXP), a noiseless agent would never find a day of work worth its start cost,
 even on the deadline day with nothing done. Such students' activity is a graded softmax response to small
 value differences: it constrains the choice precision and the start cost, but hardly the shape of the
-discount function. Present bias is identified only where choices are precise and cheap to start, and few
-students are estimated to be there.
+discount function. Present bias is identified only where choices are precise and cheap to start
+($\lambda\ge100$, $f\le0.03$), and at most \mcPreciseMax{} of any module's fitted QHN population lies there.
 RELIABILITY_PLACEHOLDER
 \begin{figure}[t]\centering
 \includegraphics[width=.7\linewidth]{fig8_identification.pdf}

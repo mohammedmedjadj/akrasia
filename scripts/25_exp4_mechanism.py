@@ -80,7 +80,7 @@ if __name__ == "__main__":
             pop[m]["share_reward_up_beta_lt_1"] = float((pb["gain"] > 0).mean()) if pb.height else float("nan")
     out["fitted_population"] = pop
     priors = np.load(path("app/priors.npz"))
-    regime = {}
+    regime, precise = {}, {}
     for m in ("EXP", "HYP", "QHN", "QHS"):
         gr = grid(m, cfg_m)
         for mod in sorted(traj["code_module"].unique().to_list()):
@@ -90,7 +90,10 @@ if __name__ == "__main__":
             pi = priors[f"{mod}_{m}"].astype(np.float64)
             pi /= pi.sum()
             regime.setdefault(m, {})[mod] = float(pi[gain.max(1) <= 0].sum())
+            precise.setdefault(m, {})[mod] = float(pi[(gr["lam"] >= 100) & (gr["f"] <= 0.03)].sum())
     out["share_never_worth_working"] = regime
+    # mass where the Cramér–Rao analysis finds β identifiable with a few windows (λ ≥ 100, f ≤ 0.03)
+    out["share_precise_low_cost"] = precise
     save_json(out, "results/exp4_mechanism.json")
     plots.fig7_exp4_mechanism(out, path("figures"))
     for fname, mp in out["maps"].items():

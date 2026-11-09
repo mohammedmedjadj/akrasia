@@ -304,6 +304,8 @@ if __name__ == "__main__":
         nv = list(mc["share_never_worth_working"]["EXP"].values())
         put("mcNeverMin", pct(min(nv)))
         put("mcNeverMax", pct(max(nv)))
+        if "share_precise_low_cost" in mc:
+            put("mcPreciseMax", pct(max(mc["share_precise_low_cost"]["QHN"].values()), 1))
     idn = load("identification.json")
     if idn:
         q = [p_ for p_ in idn["points"] if p_["model"] == "QHN"]
