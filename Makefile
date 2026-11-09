@@ -3,9 +3,9 @@
 PY := uv run python
 
 .PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
-        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism paper readme app test clean
+        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -75,6 +75,9 @@ numpyro:         ## parametric hierarchical model (EXP on GGG and AAA, 3 subsamp
 
 mechanism:       ## why interim deadlines help or hurt simulated agents; choice regime of fitted populations (A8)
 	$(PY) scripts/25_exp4_mechanism.py
+
+identification:  ## Fisher information / Cramér–Rao bound for β (A8)
+	$(PY) scripts/27_identification.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
