@@ -283,3 +283,25 @@ Predictions (exploratory, population level):
 3. Held-out effort prediction (effort-only marginal of v3 vs v2 subtrunc fits, same days): no
    directional prediction (v3 has coarser grids).
 4. Population-level QHN vs EXP comparison is reported but not interpreted (recovery).
+
+### A10 — 2026-11-09, v3 + background activity (before implementing and fitting it)
+
+Observation motivating it (descriptive, post-submission days of TMAs submitted ≥ 3 days early): the
+distribution of daily effort levels after a student has submitted is close to that of the first week
+of the window (e.g. DDD inactive share 0.61 after vs 0.54 early; GGG 0.83 vs 0.84). Much early-window
+activity is therefore background study not tied to the current assessment, which the v2/v3 agents must
+explain by choice noise.
+
+Model "v3b": the v3 agent (effort + submission) plus a background process. Each day the observed effort
+level comes, with probability ω, from a module-level background distribution p_b(level | τ mod 7)
+estimated on the post-submission days of the FIT windows (no free parameters), and otherwise from the
+agent's effort choice; the submission decision is the agent's, given the observed level. ω is a free
+per-student parameter on a grid {0, 0.25, 0.5, 0.75, 0.9}. To keep tables of the same size, λ_s is fixed
+at 3,000 (the v3 fits sat at that edge) and h ∈ {0, 0.0003, 0.003}. EXP and QHN; same days and EB
+estimator as A9. Recovery of ω (EXP, uniform prior) is run before the real fit.
+
+Predictions (exploratory, population level):
+1. The tension of A9 shrinks: held-out effort log-likelihood of v3b is at least 40 millinats/day better
+   than v3 (EXP), on the same days.
+2. Submission timing stays as good as v3 (median total-variation distance ≤ 0.40).
+3. The fitted population mass at ω ≥ 0.5 is above one half in at least 5 of 7 modules.
