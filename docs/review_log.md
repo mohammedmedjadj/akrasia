@@ -65,3 +65,6 @@ as evidence? Findings and what was done.
 | 41 | **Unfair v3–v2 comparison?** v3 uses a coarser grid and a different likelihood. | High | Effort-only predictive log-likelihood on identical days (asserted); v2 refitted on v3's grid isolates the grid effect (−9 of −91 millinats/day). |
 | 42 | **v3 estimates at grid edges** (h = 0 everywhere, λ_s at its maximum in 5 of 7 modules). | Medium | Reported in the paper; widening the grids is the first v3 next step. Individual v3 parameters not interpreted (β recovery 0.07). |
 | 43 | **Abstract claims** ("hundreds of assessments", "help only precise, present-biased agents") must follow from generated numbers. | Medium | Checked against `results/identification.json` (271–1,020 at the fitted regime) and `results/exp4_mechanism.json`. |
+| 44 | **v3b background distribution estimated from post-submission days** — selected students (early submitters) and possibly lower activity after relief. | Medium | Estimated on fit windows only; stated as an approximation (D-060); ω read at the population level (recovery 0.35). |
+| 45 | **Drift confounded with assessment identity** (later windows are different assessments). | Medium | Rush ratio adjusts for window length; confound stated in the paper. |
+| 46 | **Derived phrases** ("two thirds") replaced by generated values (`\vbShareResolved`). | Low | Done. |

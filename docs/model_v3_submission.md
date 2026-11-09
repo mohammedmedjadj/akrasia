@@ -88,9 +88,23 @@ and the comparison is not meaningful. Exploratory; to be redone with h and λ_s 
 
 Reading: one value function does not explain both daily clicks and the decision to hand in.
 
+## v3b: background activity (A10) — results (`results/v3b_summary.json`, Figure 12)
+
+Days after an early submission look like the first week of a window, so much early activity is not aimed
+at the current assessment. v3b mixes a module-level background distribution (estimated on post-submission
+days of the fit windows) into the observed effort with per-student weight ω.
+
+- Effort prediction: +59 millinats/day over v3 (65 % of the v3 loss), still −32 vs v2 (EXP; QHN −20),
+  of which −9 is the grid.
+- ω ≥ 0.5 for most of the population in 6 of 7 modules (median ω 0.5): about half of daily activity is
+  background.
+- Planning regime kept outside GGG; submission timing slightly worse than v3 (TV 0.43 vs 0.33).
+- Recovery (uniform prior): ω r = 0.35, δ 0.35, QHN β 0.06 — population level only.
+
 ## Next steps
 
-1. Diagnose the effort–submission tension: (a) a hidden "done" state (the student considers the work
+0. (Done: v3b background activity removes 65 % of the effort loss.)
+1. Diagnose the remaining effort–submission tension: (a) a hidden "done" state (the student considers the work
    finished at a variable effort level, then submits soon after); (b) clicks that are not work on the
    assessment (general study, other modules) — model a baseline activity process separate from
    assessment work; (c) separate time scales (effort precision vs submission precision already

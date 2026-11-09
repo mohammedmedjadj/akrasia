@@ -293,3 +293,10 @@ Format: `D-NNN (date) — decision. Reason.`
   to the A7 fit so effort predictions are compared on the same days (asserted in `scripts/34`). A grid
   control (`scripts/35`: v2 EXP on v3's coarser grid) separates the grid effect (−9 millinats/day) from the
   effect of explaining submission (−81). Fitted h = 0 and λ_s at the grid's top edge: grids to be widened.
+- **D-060 (2026-11-09) — v3b: background activity (prereg A10).** Background level distribution per
+  module and weekday class (τ mod 7) estimated on the days after an early submission in the FIT windows
+  (add-half smoothing; no free parameter); per-student mixing weight ω ∈ {0, 0.25, 0.5, 0.75, 0.9}; the
+  agent's plans ignore background days and the cumulative state still counts all observed effort (an
+  approximation: background clicks are counted as progress). λ_s fixed at 3,000 and h ∈ {0, 3·10⁻⁴, 3·10⁻³}
+  to keep tables at the v3 size. The mixture is computed with logaddexp (ω = 0 and ω = 1 exact).
+  Grid values may now be listed explicitly in configs (`kind: values`).

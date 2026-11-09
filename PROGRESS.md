@@ -78,6 +78,11 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       move into the planning regime and submission timing is reproduced much better (TV 0.33 vs 0.88), but
       effort prediction drops by 81 millinats/day beyond the grid effect — one value function does not
       explain both clicks and submission (`results/v3_summary.json`, Figure 11).
+- [x] v3b (prereg A10): background activity estimated on post-submission days; recovers 65 % of the v3
+      effort loss (+59 millinats/day), ω ≈ 0.5 (half of daily activity is background), timing TV 0.43
+      (`results/v3b_summary.json`, Figure 12).
+- [x] Drift (`results/drift.json`, Figure 13): active-day share 0.41 → 0.22 and rush ratio 1.6 → 2.5 from
+      the first to the last window of a student — procrastination grows over a course.
 - [x] Paper: new subsections (submission rush, stakes, why β is not identified, Exp 4 mechanism, ceiling),
       new Discussion and Limitations, Review 4 in `docs/review_log.md`.
 
@@ -97,9 +102,10 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
   `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
-1. **Resolve the effort–submission tension** found by the v3 fit (`docs/model_v3_submission.md`, "Next
-   steps"): hidden "done" state; baseline activity not tied to the assessment; widen the h and λ_s grids;
-   recovery of β in the fitted (planning) regime. Pre-register each change (A10, …) before fitting.
+1. **Resolve the remaining effort–submission tension** (v3b removed 65 % of it; `docs/model_v3_submission.md`):
+   hidden "done" state; background clicks should not count as progress; widen the h and λ_s grids;
+   drift of parameters within a presentation; recovery of β in the fitted (planning) regime.
+   Pre-register each change (A11, …) before fitting.
 2. Why is λ less stable across windows than the model implies (reliability)? Test parameter drift
    (first vs second half of a presentation) and window-specific engagement.
 3. Choices that separate present bias from impatience (commitment, self-set deadlines → Korpus protocol).
