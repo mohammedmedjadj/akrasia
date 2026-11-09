@@ -147,6 +147,18 @@ if __name__ == "__main__":
                  f", and individual β is "
                  f"recovered at r = {rf['mean']['joint']['beta']:.2f} from effort + submission ({rf['mean']['effort_only']['beta']:.2f} "
                  f"from effort alone). A hypothesis for a confirmatory test on new data, not a finding.")
+    sp_, rl_ = j("submission_precision.json"), j("recovery_free_lam_s.json")
+    if sp_:
+        L.append(f"- **The decisive control (post hoc, prereg A17):** the β-δ advantage above partly came from a fixed auxiliary "
+                 f"parameter — with no holding cost, β and the precision of the hand-in decision enter that decision only as a "
+                 f"product. With the precision free for both agents, both fit much better (exponential "
+                 f"{1000 * sp_['EXP_free_lam_s_gain']['diff_ll_per_day']:+.0f} millinats/day) and the β-δ advantage shrinks to "
+                 f"{1000 * sp_['QHNcs_minus_EXPcs_joint']['diff_ll_per_day']:+.1f} millinats/day "
+                 f"(95 % CI {1000 * sp_['QHNcs_minus_EXPcs_joint']['ci95'][0]:+.1f} to {1000 * sp_['QHNcs_minus_EXPcs_joint']['ci95'][1]:+.1f}; "
+                 f"CI above zero in {sp_['n_modules_joint_ci_above_0']} of 7 modules), "
+                 f"{1000 * sp_['QHNcs_minus_EXPcs_effort']['diff_ll_per_day']:+.1f} on effort alone"
+                 + (f"; individual β is still recovered (r = {rl_['summary']['joint_beta_r_min']:.2f}–{rl_['summary']['joint_beta_r_max']:.2f})"
+                    if rl_ and "summary" in rl_ else "") + ".")
     if dr:
         L.append(f"- **Procrastination grows over a course:** from a student's first to last assessment window the share of active "
                  f"days falls from {dr['first_vs_last']['act'][0]:.2f} to {dr['first_vs_last']['act'][1]:.2f} and the rush ratio "
@@ -165,11 +177,32 @@ if __name__ == "__main__":
         S.append(f"2. **From daily effort alone, individual present bias is not identifiable**: the fitted agents act in a "
                  f"noise-dominated regime and a Cramér–Rao bound needs {min(noisy):,.0f}–{max(noisy):,.0f} windows per student "
                  f"(OULAD median: {median_windows}).")
-    if rf and "summary" in rf:
+    rl_, sp_, fc_ = j("recovery_free_lam_s.json"), j("submission_precision.json"), j("free_lam_s_controls.json")
+    if rl_ and "summary" in rl_:
+        sm = rl_["summary"]
+        S.append(f"3. **Modelling the decision to submit changes this**: agents that choose effort *and* hand-in day, with "
+                 f"background study, are placed by the data in a planning regime where individual β is recovered in simulation "
+                 f"(r = {sm['joint_beta_r_min']:.2f}–{sm['joint_beta_r_max']:.2f} across modules; "
+                 f"{sm['effort_beta_r_min']:.2f}–{sm['effort_beta_r_max']:.2f} from effort alone in that regime).")
+    elif rf and "summary" in rf:
         jb = rf["summary"]["joint_beta_r"].values()
         S.append(f"3. **Modelling the decision to submit changes this**: agents that choose effort *and* hand-in day, with "
                  f"background study, recover individual β in simulation (r = {min(jb):.2f}–{max(jb):.2f} across modules).")
-    if pc2 and pn:
+    if sp_ and fc_ and "A17_4" in fc_:
+        a4 = fc_["A17_4"]
+        form = ""
+        if "A17_8" in fc_:
+            f8 = fc_["A17_8"]["form"]
+            form = {"beta-delta": "; with equal numbers of parameters the β-δ form fits better than the hyperbolic one",
+                    "hyperbolic": "; with equal numbers of parameters the hyperbolic form fits better than β-δ",
+                    "undetermined": "; with equal numbers of parameters the data do not separate β-δ from hyperbolic"}[f8]
+        S.append(f"4. **Decreasing impatience beats exponential discounting — by less than first estimated.** Fixing the precision "
+                 f"of the hand-in decision had inflated the advantage. With every scale parameter free, β-δ wins by "
+                 f"{1000 * sp_['QHNcs_minus_EXPcs_joint']['diff_ll_per_day']:+.1f} millinats/day (CI above zero in "
+                 f"{sp_['n_modules_joint_ci_above_0']} of 7 modules, no false alarm in simulation) and hyperbolic by "
+                 f"{1000 * a4['HYPcs_minus_EXPcs_joint']['diff_ll_per_day']:+.1f}{form}. Exploratory: every check was pre-registered, "
+                 f"but on the data that motivated it.")
+    elif pc2 and pn:
         a2 = pc2["A13_2"]
         S.append(f"4. **Decreasing impatience beats exponential discounting** once the cost scale is free (hyperbolic "
                  f"{1000 * a2['HYPc_minus_EXPc_joint']['diff_ll_per_day']:+.1f}, β-δ {1000 * pn['QHNc_minus_EXPc_joint']['diff_ll_per_day']:+.1f} "
