@@ -562,6 +562,9 @@ OpenAlex metadata, see `docs/literature_check.md`):
   procrastination in a real-world task. PsyArXiv. https://doi.org/10.31234/osf.io/69zhd
 - Loewenstein, Y., Prelec, D., & Seung, H. S. (2026). Stochastic procrastination and optimal task
   division. openRxiv. https://doi.org/10.64898/2026.09.05.749376
+- Hyndman, K., & Bisin, A. (2026). ResearchBox 3063: Replication of Ariely and Wertenbroch (2002) —
+  data, code and materials. https://researchbox.org/3063 — DOI 10.5281/zenodo.19901824 — CC BY 4.0
+  (metadata verified via the Zenodo API, 2026-11-09). Used for the external test (prereg A14).
 - Izourane, F., Bella, B., Ardchir, S., Ounacer, S., & Azzouazi, M. (2026). Decoding online student
   behavior and procrastination using clustering and predictive analytics. *iJOE*, 22(7).
   https://doi.org/10.3991/ijoe.v22i07.61225
