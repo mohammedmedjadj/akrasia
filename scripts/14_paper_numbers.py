@@ -535,6 +535,109 @@ if __name__ == "__main__":
         put("dyGain", milli(dy["gain_best_agent_ll_per_day"], 2))
         put("dyHold", "hold" if dy["conclusions_hold"] else "do not all hold")
 
+
+    # ---------------- session 5 (prereg A13–A15) ----------------
+    if rf and "summary" in rf:
+        jb, eb_ = rf["summary"]["joint_beta_r"], rf["summary"]["effort_only_beta_r"]
+        put("raJointMin", min(jb.values()))
+        put("raJointMax", max(jb.values()))
+        put("raEffMin", min(eb_.values()))
+        put("raEffMax", max(eb_.values()))
+        put("raNok", rf["summary"]["n_modules_joint_r_ge_0.6"], "{:d}")
+    for study, tag in (("main", "Main"), ("supp", "Supp")):
+        h = load(f"hb_{study}.json")
+        if not h or "primary" not in h:
+            continue
+        put(f"hb{tag}N", sum(h["n"].values()), "{:d}")
+        put(f"hb{tag}Nnod", h["n"]["NoDeadlines"], "{:d}")
+        put(f"hb{tag}Nexo", h["n"]["Exogenous"], "{:d}")
+        put(f"hb{tag}R", h["earnings_per_page"], "{:.2f}")
+        put(f"hb{tag}RecExp", pct(h["recovery"]["EXP"]["share_generating_model_wins"]))
+        put(f"hb{tag}RecQhn", pct(h["recovery"]["QHN"]["share_generating_model_wins"]))
+        pr = h["primary"]
+        put(f"hb{tag}Diff", milli(pr["QHN_minus_EXP_per_day"]))
+        put(f"hb{tag}DiffCI", "[" + ", ".join(milli(x) for x in pr["ci95"]) + "]")
+        put(f"hb{tag}ShareBetter", pct(pr["share_participants_QHN_better"]))
+        put(f"hb{tag}BetaShare", pct(h["fit_NoDeadlines"]["QHN"]["share_beta_lt_1"]))
+        put(f"hb{tag}BetaMean", h["fit_NoDeadlines"]["QHN"]["population_mean"]["disc"])
+        oe, pe_ = h["observed_effects"], h["predicted_effects"]
+        for k, mk in (("pages_completed", "Pages"), ("late_days", "Late"), ("share_near_deadline", "Near")):
+            fmt = "{:+.1f}" if mk != "Near" else "{:+.2f}"
+            put(f"hb{tag}Obs{mk}", oe[k]["diff"], fmt)
+            put(f"hb{tag}Obs{mk}CI", "[" + ", ".join(fmt.format(x) for x in oe[k]["ci95"]) + "]")
+            put(f"hb{tag}Qhn{mk}", pe_["QHN"][k], fmt)
+            put(f"hb{tag}Exp{mk}", pe_["EXP"][k], fmt)
+        al, ae = h["aligned_on_task_submission_NoDeadlines"], h["aligned_on_end_NoDeadlines"]
+        put(f"hb{tag}SubPeak", dict(zip(al["days"], al["mean_pages"]))[0], "{:.1f}")
+        put(f"hb{tag}EndPeak", dict(zip(ae["days"], ae["mean_pages"]))[0], "{:.1f}")
+        put(f"hb{tag}Commit", pct(h["endogenous_share_any_interim_deadline"]))
+
+    ev = load("exp4_v3b.json")
+    if ev and "pooled_QHN" in ev:
+        put("evPos", ev["n_modules_QHN_benefit_positive"], "{:d}")
+        put("evRho", ev["pooled_QHN"]["spearman_beta_benefit"])
+        qb = [v["QHN"]["mean_benefit"] for v in ev["modules"].values()]
+        xb = [v["EXP"]["mean_benefit"] for v in ev["modules"].values()]
+        put("evQMin", pct(min(qb), 1))
+        put("evQMax", pct(max(qb), 1))
+        put("evXMin", pct(min(xb), 1))
+        put("evXMax", pct(max(xb), 1))
+        put("evXPos", sum(v > 0 for v in xb), "{:d}")
+        bb = ev["pooled_QHN"]["benefit_by_beta"]
+        tot = sum(r["len"] for r in bb)
+        low = [r for r in bb if r["b"] <= 0.2]
+        put("evLowShare", pct(sum(r["len"] for r in low) / tot))
+
+    pc2 = load("present_bias_controls.json")
+    if pc2:
+        a = pc2["A13_2"]
+        put("hcHypExp", milli(a["HYPc_minus_EXPc_joint"]["diff_ll_per_day"]))
+        put("hcHypExpCI", "[" + ", ".join(milli(x) for x in a["HYPc_minus_EXPc_joint"]["ci95"]) + "]")
+        put("hcQhnHyp", milli(a["QHN_minus_HYPc_joint"]["diff_ll_per_day"]))
+        put("hcQhnHypCI", "[" + ", ".join(milli(x) for x in a["QHN_minus_HYPc_joint"]["ci95"]) + "]")
+        put("hcQhnHypEff", milli(a["QHN_minus_HYPc_effort"]["diff_ll_per_day"]))
+        put("hcVerdict", "supported" if a["prediction_HYPc_beats_EXPc"] else "not supported")
+        put("hcClaim", "the quasi-hyperbolic form specifically" if a["QHN_minus_HYPc_joint"]["ci95"][0] > 0
+            else "decreasing impatience in general rather than the quasi-hyperbolic form specifically")
+        c = pc2["A13_3"]
+        for coh, tag in (("2013", "Three"), ("2014", "Four")):
+            put(f"cc{tag}", milli(c["cohorts"][coh]["pooled"]["diff_ll_per_day"]))
+            put(f"cc{tag}CI", "[" + ", ".join(milli(x) for x in c["cohorts"][coh]["pooled"]["ci95"]) + "]")
+        put("ccN", c["n_module_cohorts"], "{:d}")
+        put("ccPos", c["n_module_cohorts_positive"], "{:d}")
+        put("ccCIpos", c["n_module_cohorts_ci_above_0"], "{:d}")
+        put("ccVerdictA", "supported" if c["prediction_both_cohorts_ci_above_0"] else "not supported")
+        put("ccVerdictB", "supported" if c["prediction_ge_10_of_13_positive"] else "not supported")
+    pv = load("exp3_v3b.json")
+    if pv:
+        r_ = pv["results"]
+        put("pvAucZero", r_["M0_v2_params"]["auc_mean"], "{:.3f}")
+        put("pvAucOne", r_["M1_v2_plus_v3b"]["auc_mean"], "{:.3f}")
+        put("pvAucTwo", r_["M2_v3b_params"]["auc_mean"], "{:.3f}")
+        put("pvRaw", r_["raw_lightgbm"]["auc_mean"], "{:.3f}")
+        put("pvRawPlus", r_["raw_plus_v3b_lightgbm"]["auc_mean"], "{:.3f}")
+        put("pvGain", pv["auc_gain_M1_minus_M0"]["mean"], "{:+.3f}")
+        cb = pv["standardised_coefficients_M1"]["v3_beta"]
+        put("pvBeta", cb["coef"], "{:+.2f}")
+        put("pvBetaCI", "[" + ", ".join(f"{x:+.2f}" for x in cb["ci95"]) + "]")
+        put("pvN", intc(pv["n_units"]))
+        put("pvVerdictA", "supported" if pv["prereg_A13_4"]["auc_gain_gt_0.005"] else "not supported")
+        put("pvVerdictB", "supported" if pv["prereg_A13_4"]["beta_coefficient_negative"] else "not supported")
+    lb = load("lowbeta_check.json")
+    if lb:
+        put("lbMassLow", pct(lb["mass_beta_le_0.1"]))
+        put("lbGain", milli(lb["joint_gain_vs_v3b"]["diff_ll_per_day"], 2))
+        put("lbSign", "keeps" if lb["qhn_minus_expc_positive"] else "loses")
+        put("lbMeanBeta", lb["mean_beta"])
+    hbb = load("hb_bootstrap.json")
+    if hbb and "pooled" in hbb:
+        for study, tag in (("main", "Main"), ("supp", "Supp")):
+            b = hbb["studies"][study]
+            put(f"hb{tag}P", b["p_value"], "{:.3f}")
+            put(f"hb{tag}Power", pct(b["power_at_0.05"]))
+        put("hbPooledP", hbb["pooled"]["p_value"], "{:.3f}")
+        put("hbNrep", hbb["n_replications"], "{:d}")
+
     # ---------------- v1 (appendix) ----------------
     v1 = json.loads(path("results/v1/exp2_summary.json").read_text())
     for m in MODELS:
