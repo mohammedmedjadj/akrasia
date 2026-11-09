@@ -3,9 +3,9 @@
 PY := uv run python
 
 .PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
-        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro paper readme app test clean
+        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -72,6 +72,9 @@ datadesign:      ## how much data per student would identify present bias (simul
 
 numpyro:         ## parametric hierarchical model (EXP on GGG and AAA, 3 subsamples, ≈ 10 min; DECISIONS D-042, D-048)
 	NP_MODULES=GGG,AAA NP_MODELS=EXP NP_REPS=3 NP_N_UNITS=200 NP_WARMUP=200 NP_SAMPLES=200 $(PY) scripts/22_numpyro.py
+
+mechanism:       ## why interim deadlines help or hurt simulated agents; choice regime of fitted populations (A8)
+	$(PY) scripts/25_exp4_mechanism.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py

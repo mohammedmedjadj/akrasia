@@ -4,9 +4,9 @@ from __future__ import annotations
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import polars as pl  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import polars as pl
 
 STYLES = [("-", "o"), ("--", "s"), (":", "^"), ("-.", "D"), ("-", "v"), ("--", "x"), (":", "P")]
 GRAYS = ["0.0", "0.25", "0.45", "0.6", "0.15", "0.35", "0.5"]
@@ -373,3 +373,30 @@ def fig6_data_design(out: dict, root) -> None:
     a2.legend(frameon=False, fontsize=7)
     fig.tight_layout()
     save(fig, "fig6_data_design", root)
+
+
+def fig7_exp4_mechanism(res: dict, root) -> None:
+    """SIMULATION. Change in mean reward with three deadlines instead of one (S2 − S0) over present
+    bias β and choice precision λ, for f = 0 and the population median f; contour at 0."""
+    betas, lams = np.array(res["betas"]), np.array(res["lams"])
+    keys = list(res["maps"])
+    fig, axes = plt.subplots(1, len(keys), figsize=(4.0 * len(keys), 3.3), sharey=True)
+    vmax = max(np.abs(np.array(res["maps"][k]["delta_mean_reward"])).max() for k in keys)
+    for ax, k in zip(np.atleast_1d(axes), keys):
+        d = np.array(res["maps"][k]["delta_mean_reward"])
+        im = ax.pcolormesh(np.log10(lams), betas, d, cmap="RdGy_r", vmin=-vmax, vmax=vmax, shading="nearest")
+        # labelled contours keep the sign readable in grayscale (negative levels dashed)
+        lv = [x for x in (-0.1, -0.05, -0.02, 0.0, 0.02, 0.05, 0.1) if d.min() < x < d.max()]
+        if lv:
+            cs = ax.contour(np.log10(lams), betas, d, levels=lv, colors="black",
+                            linewidths=[1.4 if x == 0 else 0.7 for x in lv],
+                            linestyles=["--" if x < 0 else "-" for x in lv])
+            ax.clabel(cs, fmt=lambda x: f"{x:+.2f}" if x else "0", fontsize=6)
+        f = res["f_values"][k]
+        ax.set_title(f"start cost f = {f:.2g}", fontsize=9)
+        ax.set_xlabel("choice precision log$_{10}$ λ")
+        ax.axvline(np.log10(res["fitted_population"]["QHN"]["median_lam"]), color="0.3", ls="--", lw=0.8)
+    np.atleast_1d(axes)[0].set_ylabel("present bias β (1 = none)")
+    cb = fig.colorbar(im, ax=axes, shrink=0.9)
+    cb.set_label("Δ mean reward, 3 deadlines − 1 (simulated)")
+    save(fig, "fig7_exp4_mechanism", root)
