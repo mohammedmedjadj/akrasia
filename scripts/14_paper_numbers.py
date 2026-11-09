@@ -446,6 +446,25 @@ if __name__ == "__main__":
     rvb = load("recovery_v3b.json")
     if rvb and "EXP" in rvb["models"]:
         put("rvbOmega", rvb["models"]["EXP"]["joint"]["omega"])
+    rf = load("recovery_v3b_fitted.json")
+    if rf:
+        put("rfBetaJoint", rf["mean"]["joint"]["beta"])
+        put("rfBetaEffort", rf["mean"]["effort_only"]["beta"])
+        put("rfOmegaJoint", rf["mean"]["joint"]["omega"])
+        put("rfTrueShare", pct(rf["mean"]["joint"]["true_share_beta_lt_1"]))
+        put("rfRecShare", pct(rf["mean"]["joint"]["recovered_share_beta_lt_1"]))
+        put("rfReps", len(rf["replicates"]), "{:d}")
+    pbv = load("present_bias_v3b.json")
+    if pbv:
+        r_ = pbv["real"]
+        put("pbQhnExp", milli(r_["QHN_minus_EXP_joint"]["diff_ll_per_day"]))
+        put("pbQhnExpc", milli(r_["QHN_minus_EXPc_joint"]["diff_ll_per_day"]))
+        put("pbQhnExpcCI", "[" + ", ".join(milli(x) for x in r_["QHN_minus_EXPc_joint"]["ci95"]) + "]")
+        put("pbQhnExpcEff", milli(r_["QHN_minus_EXPc_effort"]["diff_ll_per_day"]))
+        put("pbGapClosed", pct(r_["share_of_QHN_EXP_gap_closed_by_EXPc"]))
+        put("pbRecExpc", pct(pbv["recovery_DDD"]["EXPc_generated"]["share_resamples_QHN_wins"]))
+        put("pbRecQhn", pct(pbv["recovery_DDD"]["QHN_generated"]["share_resamples_QHN_wins"]))
+        put("pbVerdict", "supported" if pbv["decision_A11"]["present_bias_supported_population_level_v3b"] else "not supported")
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")
