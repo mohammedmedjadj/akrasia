@@ -611,6 +611,9 @@ if __name__ == "__main__":
         put("ccCIpos", c["n_module_cohorts_ci_above_0"], "{:d}")
         put("ccVerdictA", "supported" if c["prediction_both_cohorts_ci_above_0"] else "not supported")
         put("ccVerdictB", "supported" if c["prediction_ge_10_of_13_positive"] else "not supported")
+        put("ccClaimShort", (f"replicates when 2013 and 2014 are refitted separately ({c['n_module_cohorts_positive']} of "
+                             f"{c['n_module_cohorts']} module-cohorts positive)") if c["prediction_both_cohorts_ci_above_0"]
+            else "does not replicate in both cohorts")
     pv = load("exp3_v3b.json")
     if pv:
         r_ = pv["results"]

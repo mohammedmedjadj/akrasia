@@ -52,5 +52,157 @@
     },
     "prediction_HYPc_beats_EXPc": true,
     "claim": "decreasing impatience (HYPc >= QHN)"
+  },
+  "A13_3": {
+    "cohorts": {
+      "2013": {
+        "pooled": {
+          "diff_ll_per_day": 0.02385594638524592,
+          "ci95": [
+            0.022049011880676265,
+            0.0257053845400333
+          ],
+          "share_students_first_better": 0.6397374179431072,
+          "n_units": 11425
+        },
+        "modules": {
+          "AAA": {
+            "diff_ll_per_day": 0.015942643007791128,
+            "ci95": [
+              0.0056400300526350195,
+              0.025878407873811623
+            ],
+            "share_students_first_better": 0.6273972602739726,
+            "n_units": 365
+          },
+          "BBB": {
+            "diff_ll_per_day": 0.007831659347443377,
+            "ci95": [
+              0.004796827636355261,
+              0.010972559636257703
+            ],
+            "share_students_first_better": 0.5609905227759096,
+            "n_units": 3271
+          },
+          "DDD": {
+            "diff_ll_per_day": 0.029383355482632448,
+            "ci95": [
+              0.025709451909771332,
+              0.03297336651110553
+            ],
+            "share_students_first_better": 0.72015065913371,
+            "n_units": 2655
+          },
+          "EEE": {
+            "diff_ll_per_day": 0.0355160000778657,
+            "ci95": [
+              0.03003449663641388,
+              0.04087996850804308
+            ],
+            "share_students_first_better": 0.6905027932960894,
+            "n_units": 895
+          },
+          "FFF": {
+            "diff_ll_per_day": 0.042487436668767586,
+            "ci95": [
+              0.03918211746558524,
+              0.04627765289038457
+            ],
+            "share_students_first_better": 0.6894689468946895,
+            "n_units": 3333
+          },
+          "GGG": {
+            "diff_ll_per_day": -0.0040508012889473085,
+            "ci95": [
+              -0.011298807679954621,
+              0.0032721897888131814
+            ],
+            "share_students_first_better": 0.4602649006622517,
+            "n_units": 906
+          }
+        }
+      },
+      "2014": {
+        "pooled": {
+          "diff_ll_per_day": 0.015175854279688126,
+          "ci95": [
+            0.013298075738264322,
+            0.017089702283586063
+          ],
+          "share_students_first_better": 0.5995924270312911,
+          "n_units": 15212
+        },
+        "modules": {
+          "AAA": {
+            "diff_ll_per_day": 0.015156899279960202,
+            "ci95": [
+              0.003524455265520715,
+              0.02675870272767164
+            ],
+            "share_students_first_better": 0.6135693215339233,
+            "n_units": 339
+          },
+          "BBB": {
+            "diff_ll_per_day": 0.002554862657449838,
+            "ci95": [
+              -0.0009674268731330999,
+              0.005903958380232536
+            ],
+            "share_students_first_better": 0.49635036496350365,
+            "n_units": 3014
+          },
+          "CCC": {
+            "diff_ll_per_day": 0.018633932552904284,
+            "ci95": [
+              0.01332449725187782,
+              0.024050832101340836
+            ],
+            "share_students_first_better": 0.6449169822312846,
+            "n_units": 3433
+          },
+          "DDD": {
+            "diff_ll_per_day": 0.006513254842979186,
+            "ci95": [
+              0.001577669623265321,
+              0.011304997037301525
+            ],
+            "share_students_first_better": 0.6331804918716132,
+            "n_units": 2399
+          },
+          "EEE": {
+            "diff_ll_per_day": 0.031117797348809047,
+            "ci95": [
+              0.02730331497373503,
+              0.03498353940800938
+            ],
+            "share_students_first_better": 0.6617458279845956,
+            "n_units": 1558
+          },
+          "FFF": {
+            "diff_ll_per_day": 0.033037313313391506,
+            "ci95": [
+              0.029500374637047237,
+              0.03636958767696923
+            ],
+            "share_students_first_better": 0.6671048307591193,
+            "n_units": 3043
+          },
+          "GGG": {
+            "diff_ll_per_day": -0.007570062913510995,
+            "ci95": [
+              -0.014837133603183679,
+              -0.00043230414118919494
+            ],
+            "share_students_first_better": 0.43688639551192143,
+            "n_units": 1426
+          }
+        }
+      }
+    },
+    "n_module_cohorts": 13,
+    "n_module_cohorts_positive": 11,
+    "n_module_cohorts_ci_above_0": 10,
+    "prediction_both_cohorts_ci_above_0": true,
+    "prediction_ge_10_of_13_positive": true
   }
 }
