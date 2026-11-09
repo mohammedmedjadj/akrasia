@@ -602,8 +602,11 @@ revision and analysis was pre-registered before it was run, but the confirmatory
 the cross-cohort replication is internal, and the present-bias analyses of Section~\ref{sec:joint} were designed after
 seeing the joint fits. The external experiment is small (power about \hbMainPower{} for the calibrated test), uses a
 different task, and its model is a simplification (pages as effort, money for errors approximated by money per page). In the
-joint model, estimates sit at grid edges ($\beta$ at its lowest value, $\lambda_s$ at its highest, $h$ at zero), the agents
-are naive, and background clicks count toward progress. Simulations are not interventions.
+joint model, a third of the fitted $\beta$ mass sits at the lowest grid value, the holding cost is fixed at its fitted value
+of zero, the agents are naive, and background clicks count toward progress. The size of the present-bias advantage
+depended strongly on an auxiliary parameter (the submission precision, Table~\ref{tab:controls}); we interpret only the
+comparison in which every scale parameter is free, but other auxiliary assumptions (reward shape, cost function, the
+background process) could matter in the same way. Simulations are not interventions.
 
 \section{Ethics}
 OULAD is open and anonymised (CC BY 4.0), as are the \citet{hyndman2026replication} data (CC BY 4.0). The Zhang \& Ma data
@@ -662,8 +665,8 @@ the EB value lies \npEbPos. Share of $\beta<1$ (QHN): \npShareBeta.
 \caption{Learned discount curves (thin: modules; thick: mean) vs.\ median fitted parametric curves (effort-only agents).}\label{fig:exp5}
 \end{figure}
 
-\section{Pre-registered predictions of the exploratory analyses (A8--A16)}\label{app:prereg}
-All predictions were committed before the corresponding analysis (A11, A15 and A16 after seeing the results they
+\section{Pre-registered predictions of the exploratory analyses (A8--A17)}\label{app:prereg}
+All predictions were committed before the corresponding analysis (A11, A15, A16 and A17 after seeing the results they
 follow up, and labelled post hoc); verdicts are generated from \texttt{results/}. Earlier hypotheses (H2--H7, HV1--HV3,
 A4--A7) are reported in the main text.
 
@@ -706,6 +709,9 @@ A14.1 & Randomized experiment: $\beta$-$\delta$ predicts the imposed-deadline gr
 A14.2 & \ldots{} its predicted effect on pages completed is closer to the observed one & \vAfourteenTwo \\
 A15 & (post hoc) calibrated parametric-bootstrap test of A14.1 & \vAfifteen \\
 A16 & (post hoc) $\beta$ grid extended downwards: no directional prediction & reported in Section~\ref{sec:joint} \\
+A17 & (post hoc) With $c$ and $\lambda_s$ free for both agents, $\beta$-$\delta$ still beats exponential (CI above 0) & \vAseventeen \\
+A17.2 & \ldots{} individual $\beta$ recovered at $r\ge0.6$ in at least 5 of 7 modules & \vAseventeenTwo \\
+A17.3 & \ldots{} exponential-generated data attributed to $\beta$-$\delta$ in at most 10\,\% of resamples, every module & \vAseventeenThree \\
 \bottomrule
 \end{tabular}
 \end{center}

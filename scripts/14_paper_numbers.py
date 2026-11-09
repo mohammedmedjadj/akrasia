@@ -750,8 +750,37 @@ if __name__ == "__main__":
         put("vAseventeenFiveA", verdict(c["prediction_both_cohorts_ci_above_0"]))
         put("vAseventeenFiveB", verdict(c["prediction_ge_10_of_13_positive"]))
     if sp:
-        put("vAseventeen", f"QHNcs $-$ EXPcs {milli(sp['QHNcs_minus_EXPcs_joint']['diff_ll_per_day'])} millinats/day: claim "
+        put("vAseventeen", f"{'supported' if sp['prereg_A17']['claim_kept'] else 'not supported'} "
+                           f"({milli(sp['QHNcs_minus_EXPcs_joint']['diff_ll_per_day'])} millinats/day): claim "
                            f"{'kept' if sp['prereg_A17']['claim_kept'] else 'withdrawn'}")
+    fv = load("exp3_free_lam_s.json")                    # A17.6
+    if fv and "prereg_A17_6" in fv:
+        r_ = fv["results"]
+        put("fvAucZero", r_["M0_v2_params"]["auc_mean"], "{:.3f}")
+        put("fvAucOne", r_["M1_v2_plus_v3b"]["auc_mean"], "{:.3f}")
+        put("fvAucTwo", r_["M2_v3b_params"]["auc_mean"], "{:.3f}")
+        put("fvRaw", r_["raw_lightgbm"]["auc_mean"], "{:.3f}")
+        put("fvRawPlus", r_["raw_plus_v3b_lightgbm"]["auc_mean"], "{:.3f}")
+        put("fvGain", fv["auc_gain_M1_minus_M0"]["mean"], "{:+.3f}")
+        sc = fv["standardised_coefficients_M1"]
+        for key, tag in (("v3_beta", "Beta"), ("v3_log_lam_s", "LamS")):
+            put(f"fv{tag}", sc[key]["coef"], "{:+.2f}")
+            put(f"fv{tag}CI", "[" + ", ".join(f"{x:+.2f}" for x in sc[key]["ci95"]) + "]")
+        put("vAseventeenSixA", verdict(fv["prereg_A17_6"]["auc_gain_gt_0.005"]))
+        put("vAseventeenSixB", verdict(fv["prereg_A17_6"]["beta_coefficient_negative"]))
+    fe = load("exp4_free_lam_s.json")                    # A17.7 (simulation)
+    if fe and "prereg_A17_7" in fe:
+        qb = [v["QHN"]["mean_benefit"] for v in fe["modules"].values()]
+        xb = [v["EXP"]["mean_benefit"] for v in fe["modules"].values()]
+        put("feQMin", pct(min(qb), 1))
+        put("feQMax", pct(max(qb), 1))
+        put("feXMin", pct(min(xb), 1))
+        put("feXMax", pct(max(xb), 1))
+        put("fePos", fe["n_modules_QHN_benefit_positive"], "{:d}")
+        put("feXPos", sum(v > 0 for v in xb), "{:d}")
+        put("feRho", fe["pooled_QHN"]["spearman_beta_benefit"])
+        put("vAseventeenSevenA", verdict(fe["prereg_A17_7"]["benefit_in_5_of_7"]))
+        put("vAseventeenSevenB", verdict(fe["prereg_A17_7"]["spearman_beta_benefit_negative"]))
 
     # ---------------- v1 (appendix) ----------------
     v1 = json.loads(path("results/v1/exp2_summary.json").read_text())
