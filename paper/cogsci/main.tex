@@ -26,8 +26,9 @@ its last three days (\lastThreeUniform{} if uniform). Agents that discount the f
 predict held-out days better than a pooled baseline, whereas the urgency agent does not. But simulation-based
 recovery shows that individual discount parameters, and the difference between present bias and steep
 exponential discounting, are not identifiable from such logs; a data-design analysis estimates how much
-behaviour per student would be required. We argue that large behavioural datasets need identifiability
-analyses before their parameters are read psychologically.
+behaviour per student would be required. Effort peaks on the day students submit, and an agent that also
+chooses when to submit fits submission timing but not daily effort. We argue that large behavioural datasets
+need identifiability analyses before their parameters are read psychologically.
 \end{abstract}
 
 \section{Introduction}
@@ -93,6 +94,21 @@ threshold up to \ddMaxWindows{} windows.
 \includegraphics[width=\linewidth]{fig6_data_design.pdf}
 \caption{Data design (simulation from the fitted DDD population). Left: individual recovery. Right:
 population-level detection of present bias (power) and false alarms.}\label{fig:design}
+\end{figure}
+
+\paragraph{Why, and what the agents miss.} The fitted populations sit in a regime where \mcNeverMin--\mcNeverMax{}
+of the mass would never find a day of work worth its start cost without choice noise; there the Cramér--Rao bound
+for $\beta$ needs \idNoisyMin--\idNoisyMax{} windows per student (\idPreciseMin--\idPreciseMax{} for precise agents
+with a small start cost). A flexible predictor given the same information shows that the agents capture only
+\ceShare{} of the achievable gain over a pooled baseline. And effort peaks on the day students submit, not on the
+deadline (Fig.~\ref{fig:submission}). A first agent that also chooses when to submit reproduces submission timing
+much better (total-variation distance \vtTv{} vs.\ \vtTvVtwo) but predicts daily effort \vtSubEff{} millinats/day
+worse: one value function does not explain both.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.9\linewidth]{fig10_submission_aligned.pdf}
+\caption{Effort of on-time TMA submissions aligned on the submission day (solid) or the deadline (dashed).}
+\label{fig:submission}
 \end{figure}
 
 \paragraph{Prediction.} Three empirical-Bayes parameters predict failure or withdrawal (before day 100)
