@@ -1,0 +1,100 @@
+# Post hoc grid-edge check (prereg A16): v3b QHN with the beta axis extended downwards.
+# QHN: 8 x 4 x 6 x 6 x 3 x 5 = 17,280 theta
+e_max: 105
+t_max: 35
+seed: 20261109
+plan: max
+background: true
+grid:
+  EXP:
+    disc:
+      kind: one_minus_geom
+      lo: 0.002
+      hi: 0.9
+      n: 12
+      include_one: true
+    f:
+      kind: geom
+      lo: 0.003
+      hi: 1.0
+      n: 7
+      include_zero: true
+    lam:
+      kind: geom
+      lo: 3.0
+      hi: 3000.0
+      n: 8
+    h:
+      kind: geom
+      lo: 0.0003
+      hi: 0.003
+      n: 2
+      include_zero: true
+    lam_s:
+      kind: geom
+      lo: 3000.0
+      hi: 3000.0
+      n: 1
+    omega:
+      kind: values
+      values:
+      - 0.0
+      - 0.25
+      - 0.5
+      - 0.75
+      - 0.9
+  QHN:
+    disc:
+      kind: values
+      values:
+      - 0.05
+      - 0.1
+      - 0.2
+      - 0.36
+      - 0.52
+      - 0.68
+      - 0.84
+      - 1.0
+    delta:
+      kind: one_minus_geom
+      lo: 0.01
+      hi: 0.3
+      n: 3
+      include_one: true
+    f:
+      kind: geom
+      lo: 0.003
+      hi: 1.0
+      n: 5
+      include_zero: true
+    lam:
+      kind: geom
+      lo: 3.0
+      hi: 1000.0
+      n: 6
+    h:
+      kind: geom
+      lo: 0.0003
+      hi: 0.003
+      n: 2
+      include_zero: true
+    lam_s:
+      kind: geom
+      lo: 3000.0
+      hi: 3000.0
+      n: 1
+    omega:
+      kind: values
+      values:
+      - 0.0
+      - 0.25
+      - 0.5
+      - 0.75
+      - 0.9
+c: 0.003
+recovery:
+  module: DDD
+  n_agents: 1000
+  n_windows: 6
+models:
+- QHN

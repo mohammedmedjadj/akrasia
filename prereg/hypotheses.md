@@ -429,3 +429,12 @@ replications with a statistic at least as large as the observed one; pooled test
 statistics against the sum of independent null draws. Reported as post hoc; significance level 0.05.
 Power: the same procedure with synthetic experiments generated from the QHN-fitted population (300
 replications) gives the share of replications with p < 0.05 against the null distribution.
+
+### A16 — 2026-11-09, POST HOC grid-edge check (after seeing that most fitted β mass sits at the grid's lowest value)
+
+The v3b β-δ populations put most of their mass at β = 0.2, the lowest grid value (e.g. 5,600 of 7,000
+simulated agents in step 47). Check: refit QHN (v3b) with the β axis extended downwards
+({0.05, 0.1, 0.2, 0.36, 0.52, 0.68, 0.84, 1.0}; other axes unchanged; `configs/models_v3b_lowbeta.yaml`).
+Reported: where the population mass moves, the change in held-out joint log-likelihood, and whether the
+QHN − EXPc difference keeps its sign. No directional prediction; quantitative statements about β in the
+paper are limited to what survives this check.
