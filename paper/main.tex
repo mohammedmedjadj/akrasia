@@ -380,7 +380,10 @@ decision rule, against \subObsEarly{} observed (\subObsLast{} of on-time submiss
 on the deadline day). Fitting effort and submission jointly should therefore move the population towards agents
 that plan --- the regime where present bias is identifiable. In a preliminary Cramér--Rao analysis of such an
 agent, observing submission lowers the number of windows needed to estimate $\beta$ to $\pm0.1$ from
-\idNoStopMin--\idNoStopMax{} to \idStopMin--\idStopMax{} where agents keep the task open. Present bias then acts on
+\idNoStopMin--\idNoStopMax{} to \idStopMin--\idStopMax{} where agents keep the task open; but in a recovery
+simulation with parameters drawn uniformly over the grid, where most agents (\rvGtSeven) submit more than a week
+early, observing submission raised the recovery of $\delta$ only from \rvEffDelta{} to \rvJointDelta{} and did not
+recover $\beta$ ($r=\rvBeta$). Present bias then acts on
 both sides of the choice \citep{odonoghue1999doing}: it postpones effort, whose cost is immediate, and hastens
 submission, which ends an immediately felt open task. This joint model is the next step (design in the
 repository, \texttt{docs/model\_v3\_submission.md}).

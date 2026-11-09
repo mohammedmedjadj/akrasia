@@ -456,3 +456,23 @@ def fig10_submission_aligned(res: dict, root) -> None:
     ax.set_ylabel("mean daily effort level (0–3)")
     ax.legend(frameon=False, fontsize=7, loc="upper left")
     save(fig, "fig10_submission_aligned", root)
+
+
+def fig11_v3_timing(res: dict, root) -> None:
+    """Timing of on-time submissions: observed vs simulated from the v3 (EXP) fitted populations, per module."""
+    t = res["timing"]["EXP"]
+    mods = sorted(t)
+    bins = list(next(iter(t.values()))["observed"])
+    labels = {"more_than_7_days_early": "> 7 days early", "4_7_days_early": "4–7", "1_3_days_early": "1–3",
+              "on_deadline_day": "deadline day"}
+    fig, axes = plt.subplots(1, len(mods), figsize=(1.45 * len(mods) + 1, 2.8), sharey=True)
+    x = np.arange(len(bins))
+    for ax, mod in zip(np.atleast_1d(axes), mods):
+        ax.bar(x - 0.2, [t[mod]["observed"][b] for b in bins], width=0.4, color="0.25", label="observed")
+        ax.bar(x + 0.2, [t[mod]["simulated"][b] for b in bins], width=0.4, color="0.75", edgecolor="black", lw=0.4,
+               hatch="///", label="v3 simulated")
+        ax.set_title(f"{mod} (TV {t[mod]['tv']:.2f})", fontsize=8)
+        ax.set_xticks(x, [labels[b] for b in bins], rotation=60, fontsize=6)
+    np.atleast_1d(axes)[0].set_ylabel("share of on-time submissions")
+    np.atleast_1d(axes)[0].legend(frameon=False, fontsize=6)
+    save(fig, "fig11_v3_timing", root)

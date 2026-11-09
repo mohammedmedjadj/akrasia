@@ -388,6 +388,12 @@ if __name__ == "__main__":
             put("idStopMax", max(p_["with_submission"]["windows_for_se_beta_0.1"] for p_ in ws), "{:.0f}")
             put("idNoStopMin", intc(round(min(p_["windows_for_se_beta_0.1"] for p_ in ws))))
             put("idNoStopMax", intc(round(max(p_["windows_for_se_beta_0.1"] for p_ in ws))))
+    rv = load("recovery_v3.json")
+    if rv and {"EXP", "QHN"} <= set(rv["models"]):
+        put("rvJointDelta", rv["models"]["EXP"]["joint"]["disc"])
+        put("rvEffDelta", rv["models"]["EXP"]["effort_only"]["disc"])
+        put("rvBeta", rv["models"]["QHN"]["joint"]["disc"])
+        put("rvGtSeven", pct(rv["models"]["EXP"]["simulated_days_early_share"]["gt7"]))
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")
