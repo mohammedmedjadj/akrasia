@@ -438,3 +438,22 @@ simulated agents in step 47). Check: refit QHN (v3b) with the β axis extended d
 Reported: where the population mass moves, the change in held-out joint log-likelihood, and whether the
 QHN − EXPc difference keeps its sign. No directional prediction; quantitative statements about β in the
 paper are limited to what survives this check.
+
+### A17 — 2026-11-09, POST HOC decisive control (after the A16 diagnostic), written before running it
+
+A16 showed that extending β downwards improves the held-out joint log-likelihood by 67 millinats/day while
+leaving effort prediction unchanged (−0.7444 vs −0.7446): the gain comes from the submission decisions. In the
+joint agents the submission logit is λ_s · (Q_submit − Q_continue); with the fitted h = 0 this is
+λ_s · β · (δ^τ R − δ G) for β-δ agents, so β can act as a free submission-precision scale while λ_s is fixed
+(3,000, the top of the v3 grid) in v3b and in the EXPc control. The present-bias signal of A11–A13.3 may
+therefore be an artefact of the fixed submission precision.
+
+Control: both agents with λ_s free on {30, 100, 300, 1,000, 3,000} and c free; h fixed at 0 (posterior mean h < 0.0002
+in the v3b, EXPc and low-β fits); background as in v3b.
+- EXPcs: δ (8) × c (4) × f (5) × λ (6) × ω (5) × λ_s (5) = 24,000 θ (`configs/models_v3bcs.yaml`).
+- QHNcs: β {0.05, 0.1, 0.2, 0.36, 0.52, 0.68, 1.0} × δ {0.9, 0.99, 1} × c {0.001, 0.003, 0.01} × f (4) × λ (5) ×
+  ω (4) × λ_s (5) = 25,200 θ (`configs/models_v3bcs_qhn.yaml`).
+Decision rule (fixed now): the claim that decreasing impatience / present bias beats exponential discounting in
+the joint model is kept only if QHNcs − EXPcs > 0 with a paired-bootstrap 95 % CI excluding 0 on held-out joint
+log-likelihood. Otherwise the paper reports the earlier signal as an artefact of the fixed submission precision
+and withdraws the claim. The same comparison on effort-only held-out log-likelihood is reported.
