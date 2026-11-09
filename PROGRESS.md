@@ -103,9 +103,10 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
   chunks of targets in the background (each chunk < 2 h).
 - Review passes: `docs/review_log.md` (Reviews 1–4).
 - Session 4 added `make` targets (mechanism, identification, stakes, submission, ceiling, dday, reliability,
-  v3, v3b, presentbias, drift). Clean-clone check (2026-11-09): mechanism … dday reproduced byte for byte;
-  the rest is being re-run (an OOM kill interrupted the first attempt when two fits overlapped — never run
-  two fits at once, D-053).
+  v3, v3b, presentbias, drift). **Clean-clone check (2026-11-09): every session-4 output reproduced byte for
+  byte** (after adopting regenerated `recovery_v3.json`, `fits_v3*.parquet`, `v3*_summary.json` — see review
+  item 51 — and making the drift aggregation deterministic, D-062); `paper/numbers.tex` and `README.md`
+  identical; 54 tests pass. Never run two fits at once (an overlap caused an OOM kill, D-053).
 - Papers not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` and
   `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
 

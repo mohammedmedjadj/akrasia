@@ -73,9 +73,6 @@
       }
     }
   },
-  "max_false_alarm": 0.0,
-  "min_power": 1.0,
-  "n_modules_false_alarm_le_10pct": 7,
   "real_QHN_minus_EXPc_joint_per_day_by_module": {
     "AAA": 0.012486248738895651,
     "BBB": 0.006663142868375094,
@@ -85,5 +82,8 @@
     "FFF": 0.036924788353066944,
     "GGG": -0.007072176571419071
   },
-  "n_modules_real_QHN_better": 6
+  "n_modules_real_QHN_better": 6,
+  "max_false_alarm": 0.0,
+  "min_power": 1.0,
+  "n_modules_false_alarm_le_10pct": 7
 }
