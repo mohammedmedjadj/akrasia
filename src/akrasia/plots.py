@@ -476,3 +476,21 @@ def fig11_v3_timing(res: dict, root, stem: str = "fig11_v3_timing") -> None:
     np.atleast_1d(axes)[0].set_ylabel("share of on-time submissions")
     np.atleast_1d(axes)[0].legend(frameon=False, fontsize=6)
     save(fig, stem, root)
+
+
+def fig13_drift(res: dict, root) -> None:
+    """Share of active days and rush ratio by the window's position in the student's sequence."""
+    bp = res["by_position"]
+    x = [r["pos"] for r in bp]
+    fig, a1 = plt.subplots(figsize=(5.2, 3.0))
+    a1.plot(x, [r["act"] for r in bp], color="0.1", marker="o", ms=3.5, label="share of active days (left)")
+    a1.set_xlabel("position of the window in the student's sequence (0 = first, 1 = last)")
+    a1.set_ylabel("share of active days")
+    a2 = a1.twinx()
+    a2.spines["right"].set_visible(True)
+    a2.plot(x, [r["rush"] for r in bp], color="0.5", ls="--", marker="s", ms=3.5, label="rush ratio (right)")
+    a2.set_ylabel("rush ratio (last-3-days share / uniform)")
+    h1, l1 = a1.get_legend_handles_labels()
+    h2, l2 = a2.get_legend_handles_labels()
+    a1.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
+    save(fig, "fig13_drift", root)

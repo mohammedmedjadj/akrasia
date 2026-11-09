@@ -417,6 +417,16 @@ if __name__ == "__main__":
     if gc:
         put("vtGrid", f"{gc['grid_effect_millinats']:.1f}")
         put("vtSubEff", f"{gc['submission_choice_effect_millinats']:.1f}")
+    dr = load("drift.json")
+    if dr:
+        put("drActFirst", dr["first_vs_last"]["act"][0])
+        put("drActLast", dr["first_vs_last"]["act"][1])
+        put("drRushFirst", dr["first_vs_last"]["rush"][0], "{:.1f}")
+        put("drRushLast", dr["first_vs_last"]["rush"][1], "{:.1f}")
+        put("drN", intc(dr["n_students"]))
+        put("drNmod", len(dr["per_module"]), "{:d}")
+        put("drActFalls", dr["n_modules_activity_falls"], "{:d}")
+        put("drRushRises", dr["n_modules_rush_rises"], "{:d}")
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")

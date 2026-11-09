@@ -167,7 +167,8 @@ populations gives split-half correlations of \relFSim, \relLamSim, \relBetaSim{}
 $\beta$ estimate correlates with the true value only at \relBetaTruth{} (with the true population distribution as
 prior). The observed reliabilities are below the model-implied ones for every parameter, most for the choice
 precision (gap up to \relMaxGap): how decisively students choose varies between assessments more than the agents
-allow --- another sign of misspecification. (Of the predictions pre-registered for this analysis, A8, only a
+allow --- another sign of misspecification, consistent with the drift of behaviour over a course
+(Figure~\ref{fig:drift}). (Of the predictions pre-registered for this analysis, A8, only a
 reliability of at least 0.5 for log $f$ is supported; log $\lambda$ falls below 0.5, the discount parameters are not
 less reliable than $f$ and $\lambda$, and the gaps to the model-implied values exceed 0.15.)
 
@@ -226,6 +227,20 @@ vs.\ \sbOnOne). (A noon cut-off, the current Open University rule, would predict
 too.) Aligning on a chosen event conditions on that choice, so the peak also reflects students submitting when
 they are done; still, the event that organises effort is the student's own submission --- a stopping decision
 the agents do not model.
+
+\paragraph{Procrastination grows over a course.} For the \drN{} students with at least six windows (\drNmod{}
+modules), the share of active days falls from \drActFirst{} in their first window to \drActLast{} in their last, and the
+rush ratio (last-three-days share relative to uniform, which adjusts for window length) rises from \drRushFirst{} to
+\drRushLast{} (Figure~\ref{fig:drift}); within modules activity falls with position in \drActFalls{} of \drNmod{} and
+the rush ratio rises in \drRushRises. Position is confounded with which assessment is due, but the agents' assumption of
+fixed parameters within a presentation is at odds with this drift.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.6\linewidth]{fig13_drift.pdf}
+\caption{Share of active days (solid) and rush ratio (dashed) by the position of the window in each student's
+sequence (students with at least six windows). Students study on fewer days and concentrate effort more before the
+deadline as the course progresses.}\label{fig:drift}
+\end{figure}
 
 \paragraph{Stakes do not modulate effort.} Across \sbStakesN{} windows of modules whose assessments differ in
 weight (0--35\,\% of the grade), the within-module rank correlation of weight with mean effort (\sbRawLevel) and
