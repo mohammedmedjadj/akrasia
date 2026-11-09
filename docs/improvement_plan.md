@@ -78,9 +78,9 @@ Done (all pre-registered as A8–A12 before the corresponding fits; numbers in `
   recoverable in all 7 modules (0 % false alarms).
 
 Plan for the next session (in order):
-1. **Confirmatory test** of the present-bias signal: pre-register a hold-out (e.g. the 2014J presentations
-   of every module, untouched by fitting choices so far? — they were used; so: a different dataset or a
-   later cohort), or at minimum re-fit with presentations split into discovery/confirmation halves.
+1. **Confirmatory test** of the present-bias signal. Every OULAD presentation has informed modelling
+   choices, so the test needs new data (another learning-analytics dataset or a later cohort) or, at
+   minimum, a discovery/confirmation split of presentations pre-registered before refitting from scratch.
 2. Remaining effort–submission tension (done-state, background not counted as progress, drift).
 3. Experiment 4 re-run on v3b populations; optimal deadline schedules in the planning regime.
 4. Paper: once (1) is done, restructure around the joint model (v2 becomes the "effort-only" baseline).
