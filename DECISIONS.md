@@ -328,3 +328,7 @@ Format: `D-NNN (date) — decision. Reason.`
   fixed random pairing.
 - **D-066 — Demo uses the joint model** (`demo.analyse_joint`): prior = fitted v3b population of DDD, background
   distribution of DDD, θ restricted to the prior's support; the effort-only analysis stays below it.
+- **D-067 (2026-11-09) — Title updated (choice delegated by Mohammed, D-050):** "What Daily Study Logs Can and
+  Cannot Reveal About Procrastination: Effort, Submission and Present Bias in 27,769 Course Enrolments". The
+  paper is restructured around one argument (effort alone does not identify present bias; the decision to
+  submit does, under functional-form assumptions; tests as severe as the data allow).
