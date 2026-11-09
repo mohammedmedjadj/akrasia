@@ -63,3 +63,24 @@ organisation of the work. Status is kept in `PROGRESS.md`; decisions in `DECISIO
 - Pre-registration (A8) committed before any of the real-data analyses above is run.
 - Background jobs ≤ 2 h, never two memory-heavy fits at the same time (D-053).
 - Commit and push after each completed item.
+
+## 5. Status at the end of session 4 (2026-11-09)
+
+Done (all pre-registered as A8–A12 before the corresponding fits; numbers in `results/`):
+- Audit: Experiment 4 explained (commitment benefit vs concave-split penalty), not a bug.
+- Why β is not identified from effort alone: choice regime, Cramér–Rao bound, reliability (observed
+  below model-implied), drift over a course.
+- What the agents miss: the rush is a rush to the **submission**; ~half of daily activity is background
+  study; a flexible predictor captures far more.
+- Model v3/v3b (effort + submission + background): planning regime, much better submission timing,
+  65 % of the effort loss recovered, individual β recovered at r ≈ 0.70 in the fitted regime.
+- Exploratory present-bias signal under v3b that survives cost-scale controls (A11, A12) and is reliably
+  recoverable in all 7 modules (0 % false alarms).
+
+Plan for the next session (in order):
+1. **Confirmatory test** of the present-bias signal: pre-register a hold-out (e.g. the 2014J presentations
+   of every module, untouched by fitting choices so far? — they were used; so: a different dataset or a
+   later cohort), or at minimum re-fit with presentations split into discovery/confirmation halves.
+2. Remaining effort–submission tension (done-state, background not counted as progress, drift).
+3. Experiment 4 re-run on v3b populations; optimal deadline schedules in the planning regime.
+4. Paper: once (1) is done, restructure around the joint model (v2 becomes the "effort-only" baseline).

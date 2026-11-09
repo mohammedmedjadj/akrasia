@@ -83,7 +83,8 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       (`results/v3b_summary.json`, Figure 12).
 - [x] Present bias under v3b (exploratory, A11–A12; `results/present_bias_v3b.json`,
       `results/recovery_v3b_fitted.json`): a free-cost EXP control closes 77 % of the QHN advantage, the rest
-      (18.8 millinats/day, CI excludes 0) survives, population-level recovery has no false alarms, and
+      (18.8 millinats/day, CI excludes 0) survives, population-level recovery has no false alarms in any of
+      the 7 modules (`results/present_bias_recovery_all.json`; real data favour β-δ in 6 of 7), and
       individual β is recovered at r = 0.70 from effort + submission (0.41 from effort alone). To be confirmed
       on new data.
 - [x] Drift (`results/drift.json`, Figure 13): active-day share 0.41 → 0.22 and rush ratio 1.6 → 2.5 from
@@ -109,9 +110,10 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
   `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
-1. **Confirm the v3b present-bias signal** (exploratory so far, A11–A12): population-level recovery in all
-   modules (only DDD so far) and with more replicates; then a confirmatory test on data not used to build
-   the model (e.g. hold out whole presentations — pre-register which — or another learning-analytics dataset).
+1. **Confirm the v3b present-bias signal** (exploratory so far, A11–A12; recovery now checked in all 7
+   modules): a confirmatory test on data not used to build the model (all OULAD presentations have been
+   used, so: another learning-analytics dataset, or a discovery/confirmation split of presentations
+   pre-registered before refitting).
 2. **Remaining effort–submission tension** (v3b removed 65 %): hidden "done" state; background clicks
    should not count as progress; drift of parameters within a presentation; widen the h and λ_s grids.
 3. Re-run Experiment 4 (interim deadlines) with the v3b populations (planning regime: the mechanism map
