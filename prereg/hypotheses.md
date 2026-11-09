@@ -329,3 +329,9 @@ Prediction: EXPc closes at least half of the QHN − EXP gap.
 `configs/models_v3bc_qhn.yaml`). If the A11 result reflects present bias rather than the cost scale, then
 (i) the population mean of the EB posterior mean of β stays below 0.9 in at least 5 of 7 modules, and
 (ii) QHNc beats EXPc on held-out joint log-likelihood (paired-bootstrap CI excluding 0).
+
+Note added 2026-11-09 (after A12): the A9 recovery numbers quoted above for EXP (δ 0.54, λ_s ≈ 0) came from
+a run made before the recovery sampler was corrected for short grid axes (the λ_s axis has 3 values and was
+held at its middle value). The clean-clone re-run with the corrected sampler gives EXP δ 0.47 (0.48 from
+effort only), f 0.59, λ 0.72, h 0.24, λ_s 0.62; QHN unchanged (β 0.07). `results/recovery_v3.json` now
+holds the re-run.

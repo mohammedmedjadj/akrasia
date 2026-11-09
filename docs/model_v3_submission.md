@@ -72,8 +72,8 @@ and the comparison is not meaningful. Exploratory; to be redone with h and λ_s 
 
 ## First fit (A9) — results
 
-- **Recovery** (uniform interior prior, 6 windows, DDD): EXP δ 0.54 (0.49 from effort only), f 0.58,
-  λ 0.73, h 0.25, λ_s ≈ 0; QHN β 0.07. Under this prior ~86–90 % of simulated windows are submitted more
+- **Recovery** (uniform interior prior, 6 windows, DDD; clean-clone re-run with the corrected sampler):
+  EXP δ 0.47 (0.48 from effort only), f 0.59, λ 0.72, h 0.24, λ_s 0.62; QHN β 0.07. Under this prior ~86–90 % of simulated windows are submitted more
   than a week early, so the prior mostly covers an unrealistic regime.
 - **Regime:** the joint fit moves the populations into the planning regime (share "never worth working"
   from 40–69 % to 0 in 6 of 7 modules; median λ 22–58, f 0.02–0.14; median daily δ 0.90).
