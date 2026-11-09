@@ -300,3 +300,10 @@ Format: `D-NNN (date) — decision. Reason.`
   approximation: background clicks are counted as progress). λ_s fixed at 3,000 and h ∈ {0, 3·10⁻⁴, 3·10⁻³}
   to keep tables at the v3 size. The mixture is computed with logaddexp (ω = 0 and ω = 1 exact).
   Grid values may now be listed explicitly in configs (`kind: values`).
+- **D-061 (2026-11-09) — Controls for the v3b present-bias signal (A11, A12).** The v3b QHN advantage was
+  first suspected to be a reward-to-cost scale artefact (c fixed, β < 1 rescales future value). Control
+  EXPc (c ∈ {0.001, 0.003, 0.01, 0.03}, coarser δ/f/λ; 20,160 θ, larger than QHN's 12,960 so the grid does
+  not favour QHN) and a population-level recovery in the fitted DDD regime (1,500 students per generating
+  model, 6 windows, odd/even split, 1,000 bootstrap resamples). Decision rule fixed in A11 before running.
+  A12 frees c for QHN as well (14,400 θ). All of this is exploratory: A11 was written after seeing the
+  QHN advantage; a confirmatory test needs new data (e.g. another OULAD-like dataset or a later cohort).
