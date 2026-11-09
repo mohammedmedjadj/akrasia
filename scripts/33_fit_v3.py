@@ -52,7 +52,7 @@ if __name__ == "__main__":
             mats[s] = count_matrices(g["unit"].to_numpy(), g["effort"].to_list(), g["submission_rel_deadline"].to_list(),
                                      g["submitted"].to_list(), g["H"].to_list(), units.height, T, e_max)
         rows, pri = [], {}
-        for m in MODELS:
+        for m in cfg3.get("models", MODELS):
             joint, marg, gr = table_stop(m, kappa, cfg3, bias=bias, background=bg)
             llf = loglik(mats["fit"][0], joint)
             llt = loglik(mats["test"][0], joint)
@@ -67,7 +67,7 @@ if __name__ == "__main__":
             post = posterior(llfull, pi)
             pri[f"{mod}_{m}"] = pi.astype(np.float32)
             cols = {f"eb_{k}": post @ (np.log(gr[k] + 1e-3) if k in ("f", "lam", "h", "lam_s") else gr[k])
-                    for k in ("disc", "delta", "f", "lam", "h", "lam_s", "omega")}
+                    for k in ("disc", "delta", "f", "lam", "h", "lam_s", "omega", "c")}
             del post, llfull
             rows.append(units.with_columns(model=pl.lit(m), kappa=pl.lit(kappa),
                                            days_test=n_days(mats["test"][1]), days_fit=n_days(mats["fit"][1]),

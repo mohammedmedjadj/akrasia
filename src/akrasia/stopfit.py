@@ -16,16 +16,17 @@ from akrasia.agents import reward_saturating
 from akrasia.policy_tables import axis_values
 from akrasia.stopping import N_ACT, log_policy_stop
 
-KEYS = ("disc", "delta", "f", "lam", "h", "lam_s", "omega")
+KEYS = ("disc", "delta", "c", "f", "lam", "h", "lam_s", "omega")
 DEFAULTS = {"delta": 1.0, "omega": 0.0}
 
 
 def grid_stop(model: str, cfg3: dict) -> dict:
+    """Flattened grid; c is fixed at cfg3["c"] unless the model's grid lists it (control A11)."""
     g = cfg3["grid"][model]
-    axes = [axis_values(g[k]) if k in g else np.array([DEFAULTS.get(k, 1.0)]) for k in KEYS]
+    defaults = {**DEFAULTS, "c": cfg3["c"]}
+    axes = [axis_values(g[k]) if k in g else np.array([defaults.get(k, 1.0)]) for k in KEYS]
     mesh = np.meshgrid(*axes, indexing="ij")
     out = {k: m.ravel() for k, m in zip(KEYS, mesh)}
-    out["c"] = np.full(out["disc"].size, cfg3["c"])
     out["axes"] = axes
     return out
 
@@ -55,7 +56,7 @@ def table_stop(model: str, kappa: float, cfg3: dict, bias=None, chunk: int = 800
     joint = np.empty((n, T, e_max + 1, N_ACT), dtype=np.float32)
     for i in range(0, n, chunk):
         sl = slice(i, i + chunk)
-        joint[sl] = log_policy_stop(model, gr["disc"][sl], cfg3["c"], gr["lam"][sl], R, T, f=gr["f"][sl],
+        joint[sl] = log_policy_stop(model, gr["disc"][sl], gr["c"][sl], gr["lam"][sl], R, T, f=gr["f"][sl],
                                     delta=gr["delta"][sl], h=gr["h"][sl], lam_s=gr["lam_s"][sl], bias=bias,
                                     plan=cfg3.get("plan", "max"),
                                     omega=gr["omega"][sl] if background is not None else None, background=background)

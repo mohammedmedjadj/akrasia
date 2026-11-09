@@ -59,7 +59,8 @@ if __name__ == "__main__":
     v3 = pl.read_parquet(path(f"results/fits_{args.tag}.parquet")).filter((pl.col("n_windows") >= 2) & (pl.col("days_test") > 0))
     v2 = pl.read_parquet(path("results/fits_subtrunc.parquet")).filter((pl.col("n_windows") >= 2) & (pl.col("days_test") > 0))
     out = {"effort_heldout": {}, "regime_never_worth_working": {}, "timing": {}, "medians": {}}
-    for m in ("EXP", "QHN"):
+    models = [m for m in ("EXP", "QHN") if m in v3["model"].unique().to_list()]
+    for m in models:
         a = v3.filter(pl.col("model") == m).select(KEYS + ["days_test", "eb_ll_test_effort"])
         b = v2.filter(pl.col("model") == m).select(KEYS + [pl.col("days_test").alias("d2"), "eb_ll_test"])
         j = a.join(b, on=KEYS)
@@ -79,7 +80,7 @@ if __name__ == "__main__":
     traj = pl.read_parquet(path("data/processed/trajectories.parquet"))
     T, e_max, c = cfg3["t_max"], cfg3["e_max"], cfg3["c"]
     sims = {}
-    for m in ("EXP", "QHN"):
+    for m in models:
         gr = grid_stop(m, cfg3)
         for mod in sorted(traj["code_module"].unique().to_list()):
             sub = traj.filter(pl.col("code_module") == mod)
@@ -87,9 +88,9 @@ if __name__ == "__main__":
             pi = pri[f"{mod}_{m}"].astype(np.float64)
             pi /= pi.sum()
             e = np.arange(1, 4)
-            gain = (1 - np.exp(-e / kappa))[None, :] - c * e[None, :] ** 2 - gr["f"][:, None]
+            gain = (1 - np.exp(-e / kappa))[None, :] - gr["c"][:, None] * e[None, :] ** 2 - gr["f"][:, None]
             out["regime_never_worth_working"].setdefault(m, {})[mod] = float(pi[gain.max(1) <= 0].sum())
-            out["medians"].setdefault(m, {})[mod] = {k: wmedian(gr[k], pi) for k in ("disc", "delta", "f", "lam", "h", "lam_s", "omega")}
+            out["medians"].setdefault(m, {})[mod] = {k: wmedian(gr[k], pi) for k in ("disc", "delta", "c", "f", "lam", "h", "lam_s", "omega")}
             out.setdefault("share_omega_ge_half", {}).setdefault(m, {})[mod] = float(pi[gr["omega"] >= 0.5].sum())
             ontime = sub.filter(pl.col("submitted") & (pl.col("submission_rel_deadline") <= 0)
                                 & (-pl.col("submission_rel_deadline") <= pl.col("H") - 1))
@@ -99,7 +100,7 @@ if __name__ == "__main__":
             R = reward_saturating(np.arange(e_max + 1), kappa)
             bgk = f"background_{mod}"
             bg = pri[bgk][np.arange(T) % 7] if bgk in pri.files else None
-            lp = log_policy_stop(m, gr["disc"][idx], c, gr["lam"][idx], R, T, f=gr["f"][idx], delta=gr["delta"][idx],
+            lp = log_policy_stop(m, gr["disc"][idx], gr["c"][idx], gr["lam"][idx], R, T, f=gr["f"][idx], delta=gr["delta"][idx],
                                  h=gr["h"][idx], lam_s=gr["lam_s"][idx], bias=bias, plan=cfg3.get("plan", "max"),
                                  omega=gr["omega"][idx] if bg is not None else None, background=bg)
             H = rng.choice(sub["H"].to_numpy(), size=N_SIM)
@@ -115,7 +116,9 @@ if __name__ == "__main__":
     out["tv_EXP_median"] = float(np.median([v["tv"] for v in out["timing"]["EXP"].values()]))
     out["tv_EXP_DDD"] = out["timing"]["EXP"]["DDD"]["tv"]
     out["tv_v2_DDD_best"] = json.loads(path("results/submission_explore.json").read_text())["best_run"]["total_variation_vs_observed"]
-    if args.tag == "v3":
+    if args.tag not in ("v3", "v3b"):
+        pass
+    elif args.tag == "v3":
         out["prereg_A9"] = {"1_regime_lower_in_5_of_7": out["n_modules_regime_lower_than_v2_EXP"] >= 5,
                             "2_tv_below_0.3": out["tv_EXP_median"] < 0.3}
     else:

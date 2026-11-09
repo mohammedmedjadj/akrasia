@@ -1,0 +1,23 @@
+# Control A11: v3b EXP agent with a free quadratic effort cost c (reward-to-cost scale), same number of
+# free parameters as v3b QHN (δ, c, f, λ, h, ω). δ, f, λ axes coarsened to keep the table size.
+# EXPc: δ × c × f × λ × h × ω = 8 × 4 × 6 × 7 × 3 × 5 = 20,160 θ
+e_max: 105
+t_max: 35
+seed: 20261109
+plan: max
+background: true
+models: [EXP]
+grid:
+  EXP:
+    disc:  {kind: one_minus_geom, lo: 0.003, hi: 0.5, n: 7, include_one: true}
+    c:     {kind: values, values: [0.001, 0.003, 0.01, 0.03]}
+    f:     {kind: geom, lo: 0.003, hi: 1.0, n: 5, include_zero: true}
+    lam:   {kind: geom, lo: 3.0, hi: 3000.0, n: 7}
+    h:     {kind: geom, lo: 0.0003, hi: 0.003, n: 2, include_zero: true}
+    lam_s: {kind: geom, lo: 3000.0, hi: 3000.0, n: 1}
+    omega: {kind: values, values: [0.0, 0.25, 0.5, 0.75, 0.9]}
+c: 0.003
+recovery:
+  module: DDD
+  n_agents: 1000
+  n_windows: 6
