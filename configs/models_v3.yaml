@@ -1,0 +1,27 @@
+# Model v3 candidate: agents that choose when to submit (docs/model_v3_submission.md, D-058, D-059).
+# Coarser grids than v2 because of the two extra parameters (holding cost h, submission precision λ_s).
+# EXP: δ × f × λ × h × λ_s = 13 × 8 × 8 × 5 × 3 = 12,480 θ
+# QHN: β × qh_delta × f × λ × h × λ_s = 6 × 4 × 6 × 6 × 4 × 2 = 6,912 θ
+e_max: 105
+t_max: 35
+seed: 20261109
+plan: max                # naive planners plan with max over future choices (as v2)
+grid:
+  EXP:
+    disc:  {kind: one_minus_geom, lo: 0.002, hi: 0.9, n: 12, include_one: true}
+    f:     {kind: geom, lo: 0.003, hi: 1.0, n: 7, include_zero: true}
+    lam:   {kind: geom, lo: 3.0, hi: 3000.0, n: 8}
+    h:     {kind: geom, lo: 0.0003, hi: 0.03, n: 4, include_zero: true}
+    lam_s: {kind: geom, lo: 30.0, hi: 3000.0, n: 3}
+  QHN:
+    disc:  {kind: lin, lo: 0.2, hi: 1.0, n: 6}
+    delta: {kind: one_minus_geom, lo: 0.01, hi: 0.3, n: 3, include_one: true}
+    f:     {kind: geom, lo: 0.003, hi: 1.0, n: 5, include_zero: true}
+    lam:   {kind: geom, lo: 3.0, hi: 1000.0, n: 6}
+    h:     {kind: geom, lo: 0.0003, hi: 0.03, n: 3, include_zero: true}
+    lam_s: {kind: geom, lo: 30.0, hi: 3000.0, n: 2}
+c: 0.003
+recovery:
+  module: DDD
+  n_agents: 1000
+  n_windows: 6

@@ -261,3 +261,25 @@ they can be checked.
    class, cumulative effort relative to κ, student summaries from the fit windows only) evaluated on
    the test windows, log-likelihood per day. Expectation (not a test): it beats the best agent by
    more than the best agent beats the pooled constant baseline.
+
+### A9 — 2026-11-09, model v3 candidate (agents that choose when to submit), before fitting it to real data
+
+Model: `src/akrasia/stopping.py`, design `docs/model_v3_submission.md`, grids `configs/models_v3.yaml`
+(EXP: δ, f, λ, h, λ_s; QHN: β, δ, f, λ, h, λ_s; c fixed; naive "max" planning; weekday bias of v2).
+Observed days as in A7 (up to and including an on-time submission; late or missing submissions are
+censored at the deadline day). EB estimator as v2 (odd windows fit, even windows test).
+
+Recovery (`results/recovery_v3.json`, uniform interior prior, 6 windows, DDD): EXP r = 0.54 (δ), 0.58
+(f), 0.73 (λ), 0.25 (h), ≈ 0 (λ_s); QHN β r = 0.07. Individual parameters are therefore NOT interpreted;
+the fit is a model check at the population level.
+
+Predictions (exploratory, population level):
+1. The joint fit moves the population towards planning agents: the share of population mass for which a
+   noiseless agent never finds working worth its start cost is lower than in v2 (40–69 %) in at least
+   5 of 7 modules.
+2. Students simulated from the v3 fitted populations reproduce the observed timing of on-time
+   submissions much better than v2 populations given a submission rule (total-variation distance over
+   the four timing bins below 0.3, vs ≥ 0.88 for v2 in `results/submission_explore.json`).
+3. Held-out effort prediction (effort-only marginal of v3 vs v2 subtrunc fits, same days): no
+   directional prediction (v3 has coarser grids).
+4. Population-level QHN vs EXP comparison is reported but not interpreted (recovery).
