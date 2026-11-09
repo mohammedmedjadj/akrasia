@@ -485,3 +485,9 @@ A13.2 and A13.3 were all run with λ_s fixed; they are repeated with λ_s free.
 - A17.5 Cross-cohort replication: QHNcs and EXPcs refitted from scratch on the 2013 and on the 2014
   presentations. Prediction: QHNcs − EXPcs CI above 0 in both cohorts and positive in at least 10 of 13
   module-cohorts (same rule as A13.3).
+- A17.6 Predictive validity (protocol of A13.4, step 44) with the QHNcs agent fitted on pre-cutoff windows; features =
+  posterior means of β, log λ_s, log c, log(1 − δ), log f, log λ, ω. Predictions as in A13.4: AUC gain over M0 > 0.005,
+  and a negative β coefficient (cluster-bootstrap CI below 0). The λ_s coefficient is reported without prediction.
+- A17.7 Interim deadlines (protocol of A13.5, step 47) with agents drawn from the fitted QHNcs and EXPcs populations.
+  Predictions as in A13.5 (which were not supported with the fixed-λ_s agents): benefit for the β-δ population in at
+  least 5 of 7 modules, and a negative Spearman correlation between β and the benefit.
