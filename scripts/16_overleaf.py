@@ -1,5 +1,5 @@
 """Step 16: build paper/akrasia_overleaf.zip — everything Overleaf needs to compile the paper
-(main.tex, numbers.tex, refs.bib and the PDF figures it includes, under figures/)."""
+(main.tex, numbers.tex, refs.bib, the generated tables it inputs and the PDF figures it includes, under figures/)."""
 import re
 import zipfile
 
@@ -10,7 +10,8 @@ if __name__ == "__main__":
     figs = sorted(set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)))
     out = path("paper/akrasia_overleaf.zip")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in ("main.tex", "numbers.tex", "refs.bib"):
+        tables = sorted(set(re.findall(r"\\input\{(table_[a-z_]+)\}", tex)))      # generated tables
+        for f in ("main.tex", "numbers.tex", "refs.bib", *[f"{t}.tex" for t in tables]):
             z.write(path(f"paper/{f}"), f)
         for f in figs:
             src = path(f"figures/{f}")

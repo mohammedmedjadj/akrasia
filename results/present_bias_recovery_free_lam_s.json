@@ -1,0 +1,66 @@
+{
+  "n_students": 1000,
+  "n_windows": 6,
+  "modules": {
+    "AAA": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 2345.867479356546,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -846.9979320870129,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "BBB": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 1716.4866208387145,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -251.95577530559046,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "CCC": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 1917.9209556106916,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -314.2708609912336,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "DDD": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 3450.262172945224,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -323.5305919488633,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "EEE": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 2111.729385395154,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -953.1762164275475,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "FFF": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 3259.5807399712276,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -614.2776955553331,
+        "share_resamples_QHN_wins": 0.0
+      }
+    }
+  }
+}
