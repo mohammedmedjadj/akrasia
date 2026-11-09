@@ -28,3 +28,15 @@ def test_optimal_schedule_lookup(tmp_path):
     assert r["interim_days"] == [10, 20] and r["n_deadlines"] == 3
     assert demo.optimal_schedule("QHN", 0.9, p)["interim_days"] == []
     assert demo.optimal_schedule("EXP", 0.9, p) is None
+
+
+def test_joint_analysis_runs_and_normalises():
+    import yaml
+    cfg3 = yaml.safe_load(path("configs/models_v3b.yaml").read_text())
+    pp = path("results/priors_v3b.npz")
+    if not pp.exists():
+        return
+    levels = [0] * 20 + [1, 0, 0, 2, 3, 3, 2, 0]
+    r = demo.analyse_joint(levels, 2, 13.0, cfg3, pp)
+    assert abs(sum(v["model_prob"] for v in r["models"].values()) - 1) < 1e-9
+    assert 0 < r["models"]["QHN"]["post_mean_disc"] <= 1

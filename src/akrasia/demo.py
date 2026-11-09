@@ -127,3 +127,50 @@ def optimal_schedule(model: str, disc: float, table_path: Path) -> dict | None:
     return {"interim_days": [int(d) for d in days], "n_deadlines": int(r["n_deadlines"]),
             "completion_best": float(r["completion_best"]), "completion_single": float(r["completion_single"]),
             "profile_disc": float(r["disc"]), "quintile": int(r["quintile"])}
+
+
+def analyse_joint(levels: list[int], submit_days_before: int | None, kappa: float, cfg3: dict, priors_path: Path,
+                  module: str = REFERENCE_MODULE) -> dict | None:
+    """Joint model (effort + decision to submit + background study; paper Section 'Modelling the decision to
+    submit'): posterior over the β-δ (QHN) and exponential (EXP) joint agents with the fitted v3b population of
+    the reference module as prior. ``submit_days_before``: days before the deadline the work was handed in
+    (0 = on the deadline day; None = late or not submitted, censored at the deadline). Returns None if the
+    joint-model priors are missing."""
+    from akrasia.stopfit import count_matrices, grid_stop
+    from akrasia.stopping import log_policy_stop
+
+    if not Path(priors_path).exists():
+        return None
+    pri = np.load(priors_path)
+    H = len(levels)
+    T = cfg3["t_max"]
+    bg = pri[f"background_{module}"][np.arange(T) % 7]
+    R = reward_saturating(np.arange(cfg3["e_max"] + 1), kappa)
+    rel = None if submit_days_before is None else -int(submit_days_before)
+    Nj, _ = count_matrices(np.array([0]), [list(levels)], [rel], [rel is not None], [H], 1, T, cfg3["e_max"])
+    rows, cols = Nj.nonzero()
+    counts = np.asarray(Nj[rows, cols]).ravel()
+    res, log_ev = {"models": {}}, {}
+    for m in ("EXP", "QHN"):
+        gr = grid_stop(m, cfg3)
+        prior = pri[f"{module}_{m}"].astype(np.float64)
+        prior /= prior.sum()
+        support = np.flatnonzero(prior > 1e-8 * prior.max())
+        lp = log_policy_stop(m, gr["disc"][support], gr["c"][support], gr["lam"][support], R, T, f=gr["f"][support],
+                             delta=gr["delta"][support], h=gr["h"][support], lam_s=gr["lam_s"][support],
+                             omega=gr["omega"][support], background=bg, dtype=np.float64)
+        ll = (lp.reshape(support.size, -1)[:, cols] * counts[None, :]).sum(1)
+        a = ll + np.log(prior[support])
+        log_ev[m] = float(logsumexp(a))
+        post = np.exp(a - log_ev[m])
+        res["models"][m] = {"post_mean_disc": float(post @ gr["disc"][support]),
+                            "post_sd_disc": float(np.sqrt(max(post @ gr["disc"][support] ** 2
+                                                              - (post @ gr["disc"][support]) ** 2, 0.0))),
+                            "post_mean_omega": float(post @ gr["omega"][support]),
+                            "post_mean_delta": float(post @ gr["delta"][support])}
+    lev = np.array([log_ev[m] for m in ("EXP", "QHN")])
+    prob = np.exp(lev - logsumexp(lev))
+    for m, p in zip(("EXP", "QHN"), prob):
+        res["models"][m]["model_prob"] = float(p)
+    res["p_present_bias"] = float(prob[1])
+    return res

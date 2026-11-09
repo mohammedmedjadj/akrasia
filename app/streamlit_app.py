@@ -38,6 +38,38 @@ except ValueError:
 if not ok:
     st.error("Please enter 14 to 35 integers between 0 and 3, separated by commas.")
     st.stop()
+sub_txt = st.text_input("How many days before the deadline did you hand the work in? "
+                        "(0 = on the deadline day; leave empty if late or never)", "1")
+try:
+    submit_days_before = None if sub_txt.strip() == "" else int(sub_txt)
+    ok_sub = submit_days_before is None or 0 <= submit_days_before < len(levels)
+except ValueError:
+    ok_sub = False
+if not ok_sub:
+    st.error("Please enter a whole number of days between 0 and the number of days entered, or leave it empty.")
+    st.stop()
+
+
+@st.cache_data(show_spinner="Fitting the effort-and-submission model…")
+def run_joint(levels, submit_days_before):
+    import yaml
+    cfg3 = yaml.safe_load((ROOT / "configs" / "models_v3b.yaml").read_text())
+    return demo.analyse_joint(list(levels), submit_days_before, KAPPA, cfg3, ROOT / "results" / "priors_v3b.npz")
+
+
+joint = run_joint(tuple(levels), submit_days_before)
+if joint is not None:
+    st.subheader("With your decision to hand in (the paper's main model)")
+    q = joint["models"]["QHN"]
+    st.metric("Probability that a present-biased agent explains you better than a steady one",
+              f"{100 * joint['p_present_bias']:.0f} %")
+    st.write(f"Estimated present bias β ≈ {q['post_mean_disc']:.2f} (± {q['post_sd_disc']:.2f}; 1 = none). "
+             f"Share of your activity attributed to background study (not this deadline): "
+             f"≈ {100 * q['post_mean_omega']:.0f} %.")
+    st.caption("In the paper, β becomes recoverable only when the hand-in day is observed; with one trajectory the "
+               "estimate stays rough, and it rests on the model's assumptions.")
+    st.divider()
+    st.subheader("Effort only (earlier models)")
 
 
 @st.cache_data(show_spinner="Fitting the four models…")
