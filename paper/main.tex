@@ -52,7 +52,13 @@ about the mechanisms of procrastination. Contributions:
   \item Five agents fitted to every student with precomputed policy tables and an empirical-Bayes
         hierarchical model, compared at the population level on held-out windows (Experiment~2).
   \item A systematic identifiability analysis (parameter, model and population-level recovery, in
-        OULAD and in an external semester task), which determines which conclusions are licensed.
+        OULAD and in an external semester task), which determines which conclusions are licensed, and an
+        explanation of its result: a Cramér--Rao bound computed exactly for the planning agents, the choice
+        regime of the fitted populations, and split-half reliability against model-implied reliability.
+  \item Evidence that the agents are misspecified in an informative way: effort peaks on the day students
+        submit rather than on the deadline, behaviour drifts over a course, a flexible predictor captures far
+        more of daily activity, and a first agent that also chooses when to submit fits submission timing at
+        the expense of daily effort.
   \item A prediction benchmark against a black box (Experiment~3), simulations of interim deadlines on the
         calibrated populations (Experiment~4), a learned discount function (Experiment~5), and an
         external validation attempt against a lab-measured discount rate \citep{zhang2024temporal}.
@@ -395,6 +401,19 @@ vs.\ \vtTvVtwo{} for DDD), but still submit more than a week early too often and
 effort log-likelihood drops by \vtEffDiff{} millinats per day, of which only \vtGrid{} is due to the coarser grid and
 \vtSubEff{} to explaining submission as well. A single planning agent therefore cannot account at once for when
 students work and when they hand in --- the clearest misspecification found in this study.
+
+\paragraph{Background activity (pre-registered A10).} After students submit, their daily activity looks much like the
+first week of the window: much early-window activity is study not aimed at the current assessment, which the agents
+can only explain as choice noise. Adding a background process --- with probability $\omega$ (a per-student parameter)
+the day's level comes from a module-level distribution estimated on post-submission days of the fitting windows,
+otherwise from the agent --- recovers \vbEffVsVthree{} millinats per day of effort prediction relative to the first
+joint agent (prediction of at least 40: supported), leaving a gap of \vbEffVsVtwo{} to the effort-only agent (QHN:
+\vbEffVsVtwoQHN; \vtGrid{} of it is the grid). Half or more of the population mass has $\omega\ge0.5$ in \vbOmegaMaj{}
+of 7 modules (median $\omega$ \vbOmegaMed; supported), and the planning regime is kept outside GGG (share never worth
+working at most \vbRegimeOthersMax{} elsewhere, \vbRegimeMax{} in \vbRegimeMaxMod). Submission timing is slightly worse
+than with the first joint agent (distance \vtTv{} $\to$ \vbTv; prediction $\le 0.40$: not supported). $\omega$ itself is
+poorly recovered ($r=\rvbOmega$), so the decomposition is read at the population level only. Background activity thus
+removes \vbShareResolved{} of the effort-prediction loss of the first joint agent; the rest of the tension remains open.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig11_v3_timing.pdf}

@@ -427,6 +427,25 @@ if __name__ == "__main__":
         put("drNmod", len(dr["per_module"]), "{:d}")
         put("drActFalls", dr["n_modules_activity_falls"], "{:d}")
         put("drRushRises", dr["n_modules_rush_rises"], "{:d}")
+    vb = load("v3b_summary.json")
+    if vb:
+        put("vbEffVsVthree", milli(vb["vs_v3_EXP"]["effort"]["diff_ll_per_day"]))
+        put("vbEffVsVtwo", milli(vb["effort_heldout"]["EXP"]["v3_minus_v2"]["diff_ll_per_day"]))
+        put("vbEffVsVtwoQHN", milli(vb["effort_heldout"]["QHN"]["v3_minus_v2"]["diff_ll_per_day"]))
+        put("vbTv", vb["tv_EXP_median"])
+        if vt:
+            put("vbShareResolved", pct(vb["vs_v3_EXP"]["effort"]["diff_ll_per_day"]
+                                       / -vt["effort_heldout"]["EXP"]["v3_minus_v2"]["diff_ll_per_day"]))
+        om = vb["share_omega_ge_half"]["EXP"]
+        put("vbOmegaMaj", sum(v > 0.5 for v in om.values()), "{:d}")
+        put("vbOmegaMed", float(np.median([v["omega"] for v in vb["medians"]["EXP"].values()])), "{:.2f}")
+        rg = vb["regime_never_worth_working"]["EXP"]
+        put("vbRegimeMax", pct(max(rg.values())))
+        put("vbRegimeMaxMod", max(rg, key=rg.get))
+        put("vbRegimeOthersMax", pct(sorted(rg.values())[-2]))
+    rvb = load("recovery_v3b.json")
+    if rvb and "EXP" in rvb["models"]:
+        put("rvbOmega", rvb["models"]["EXP"]["joint"]["omega"])
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")
