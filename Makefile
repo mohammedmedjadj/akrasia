@@ -2,10 +2,10 @@
 # (≈ 3–4 h on 4 CPUs; long steps are resumable through data/cache/).
 PY := uv run python
 
-.PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
-        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift paper readme app test clean
+.PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
+        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 external paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 external paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -117,6 +117,26 @@ presentbias:     ## present bias under v3b (A11, A12): fitted-regime recovery, f
 
 drift:           ## behaviour drift over a presentation (descriptive)
 	$(PY) scripts/36_drift.py
+
+session5:        ## frozen joint model, prereg A13 + A16: recovery all modules, hyperbolic control, cohort refits, prediction, interim deadlines, grid edge (≈ 2.5 h)
+	$(PY) scripts/37_recovery_v3b_fitted.py
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bc_hyp.yaml --tag v3bch
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3b.yaml --tag v3b_2013 --models QHN --presentations 2013B,2013J
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bc.yaml --tag v3bc_2013 --presentations 2013B,2013J
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3b.yaml --tag v3b_2014 --models QHN --presentations 2014B,2014J
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bc.yaml --tag v3bc_2014 --presentations 2014B,2014J
+	$(PY) scripts/49_present_bias_controls.py
+	$(PY) scripts/44_predict_v3b.py
+	$(PY) scripts/47_exp4_v3b.py
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3b_lowbeta.yaml --tag v3b_lowbeta
+	$(PY) scripts/50_lowbeta_check.py
+
+external:        ## randomized deadline experiment (Hyndman & Bisin 2026; prereg A14, A15): download, test, bootstrap, figure
+	$(PY) scripts/45_hb_download.py
+	$(PY) scripts/46_hb_test.py main
+	$(PY) scripts/46_hb_test.py supp
+	$(PY) scripts/48_hb_bootstrap.py
+	$(PY) scripts/51_external_figure.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
