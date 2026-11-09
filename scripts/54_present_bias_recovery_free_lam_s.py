@@ -41,7 +41,8 @@ if __name__ == "__main__":
         bias = weekday_bias(units_for_module(traj)[0], T)
         bg = pb[f"background_{mod}"][np.arange(T) % 7]
         R = reward_saturating(np.arange(e_max + 1), kappa)
-        specs = {"QHN": ("QHN", cfg_b, pb[f"{mod}_QHN"]), "EXPc": ("EXP", cfg_c, pc_[f"{mod}_EXP"])   # EXPcs (key kept as in step 40)}
+        # "EXPc" is EXPcs here (key names kept as in step 40)
+        specs = {"QHN": ("QHN", cfg_b, pb[f"{mod}_QHN"]), "EXPc": ("EXP", cfg_c, pc_[f"{mod}_EXP"])}
         tabs = {name: table_stop(m, kappa, cfg, bias=bias, background=bg)[0::2] for name, (m, cfg, _) in specs.items()}
         res = {}
         for gen, (m, _cfg, pri) in specs.items():

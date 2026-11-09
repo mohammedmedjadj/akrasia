@@ -102,5 +102,35 @@ if __name__ == "__main__":
     out["n_modules_joint_ci_above_0"] = sum(v["joint"]["ci95"][0] > 0 for v in out["modules"].values())
     out["prereg_A17"] = {"QHNcs_beats_EXPcs_joint_ci_above_0": bool(d["ci95"][0] > 0),
                          "claim_kept": bool(d["ci95"][0] > 0)}
+    # Progression of the present-bias comparison under successive controls, on one common set of students
+    # (paper table): (label, present-biased fit, exponential fit, cost c free?, λ_s free?)
+    rows = [("beta-delta vs exponential (v3b)", ("v3b", "QHN"), ("v3b", "EXP"), "fixed", "fixed"),
+            ("beta-delta vs exponential with free cost (A11)", ("v3b", "QHN"), ("v3bc", "EXP"), "exp. only", "fixed"),
+            ("both with free cost (A12)", ("v3bcq", "QHN"), ("v3bc", "EXP"), "free", "fixed"),
+            ("hyperbolic, both with free cost (A13.2)", ("v3bch", "HYP"), ("v3bc", "EXP"), "free", "fixed"),
+            ("beta axis extended to 0.05 (A16)", ("v3b_lowbeta", "QHN"), ("v3bc", "EXP"), "exp. only", "fixed"),
+            ("both with free cost and submission precision (A17)", ("v3bcsq", "QHN"), ("v3bcs", "EXP"), "free", "free"),
+            ("hyperbolic, free cost and submission precision (A17.4)", ("v3bcsh", "HYP"), ("v3bcs", "EXP"), "free", "free")]
+    rows = [r for r in rows if path(f"results/fits_{r[1][0]}.parquet").exists() and path(f"results/fits_{r[2][0]}.parquet").exists()]
+    fits = {}
+    for r in rows:
+        for t, m in (r[1], r[2]):
+            fits[(t, m)] = load(t, m)
+    common = None
+    for f in fits.values():
+        k = f.select(KEYS + ["days_test"])
+        common = k if common is None else common.join(k.drop("days_test"), on=KEYS)
+    prog = []
+    rng2 = np.random.default_rng([20261109, 52, 2])
+    for label, a, b, c_free, ls_free in rows:
+        x = common.join(fits[a].drop("days_test"), on=KEYS).join(fits[b].drop("days_test"), on=KEYS, suffix="_b")
+        dd = x["days_test"].to_numpy()
+        ja, jb = f"eb_ll_test_joint_{a[0]}", f"eb_ll_test_joint_{b[0]}" + ("_b" if a[0] == b[0] else "")
+        ea, eb = f"eb_ll_test_effort_{a[0]}", f"eb_ll_test_effort_{b[0]}" + ("_b" if a[0] == b[0] else "")
+        prog.append({"label": label, "present_biased": list(a), "exponential": list(b), "cost": c_free,
+                     "submission_precision": ls_free,
+                     "joint": paired(x[ja].to_numpy(), x[jb].to_numpy(), dd, rng2),
+                     "effort": paired(x[ea].to_numpy(), x[eb].to_numpy(), dd, rng2)})
+    out["progression"] = {"n_units": common.height, "rows": prog}
     save_json(out, "results/submission_precision.json")
     print({k: v for k, v in out.items() if k not in ("modules", "population")})

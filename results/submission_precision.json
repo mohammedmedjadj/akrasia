@@ -388,5 +388,196 @@
   "prereg_A17": {
     "QHNcs_beats_EXPcs_joint_ci_above_0": true,
     "claim_kept": true
+  },
+  "progression": {
+    "n_units": 26637,
+    "rows": [
+      {
+        "label": "beta-delta vs exponential (v3b)",
+        "present_biased": [
+          "v3b",
+          "QHN"
+        ],
+        "exponential": [
+          "v3b",
+          "EXP"
+        ],
+        "cost": "fixed",
+        "submission_precision": "fixed",
+        "joint": {
+          "diff_ll_per_day": 0.08166529380988055,
+          "ci95": [
+            0.07923256389284355,
+            0.08412238475369327
+          ],
+          "share_students_first_better": 0.702894470097984,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.011279026803280155,
+          "ci95": [
+            0.010830167132142353,
+            0.011723172412657606
+          ],
+          "share_students_first_better": 0.5773548072230357,
+          "n_units": 26637
+        }
+      },
+      {
+        "label": "beta-delta vs exponential with free cost (A11)",
+        "present_biased": [
+          "v3b",
+          "QHN"
+        ],
+        "exponential": [
+          "v3bc",
+          "EXP"
+        ],
+        "cost": "exp. only",
+        "submission_precision": "fixed",
+        "joint": {
+          "diff_ll_per_day": 0.018772561410103604,
+          "ci95": [
+            0.017444694331001015,
+            0.020188976327171527
+          ],
+          "share_students_first_better": 0.6108045200285317,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.006681724240261395,
+          "ci95": [
+            0.0062776153831607335,
+            0.007085130263945167
+          ],
+          "share_students_first_better": 0.5561437098772384,
+          "n_units": 26637
+        }
+      },
+      {
+        "label": "both with free cost (A12)",
+        "present_biased": [
+          "v3bcq",
+          "QHN"
+        ],
+        "exponential": [
+          "v3bc",
+          "EXP"
+        ],
+        "cost": "free",
+        "submission_precision": "fixed",
+        "joint": {
+          "diff_ll_per_day": 0.0502607680659175,
+          "ci95": [
+            0.04909453704884143,
+            0.05142860467349799
+          ],
+          "share_students_first_better": 0.7187746367834216,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.008735183229888527,
+          "ci95": [
+            0.008333405924851418,
+            0.009159814861737737
+          ],
+          "share_students_first_better": 0.5714232083192552,
+          "n_units": 26637
+        }
+      },
+      {
+        "label": "hyperbolic, both with free cost (A13.2)",
+        "present_biased": [
+          "v3bch",
+          "HYP"
+        ],
+        "exponential": [
+          "v3bc",
+          "EXP"
+        ],
+        "cost": "free",
+        "submission_precision": "fixed",
+        "joint": {
+          "diff_ll_per_day": 0.0553954434853375,
+          "ci95": [
+            0.05413406890669858,
+            0.05659711398729241
+          ],
+          "share_students_first_better": 0.7305627510605549,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.010577085859606565,
+          "ci95": [
+            0.010252895634102132,
+            0.010925070943491213
+          ],
+          "share_students_first_better": 0.6121935653414423,
+          "n_units": 26637
+        }
+      },
+      {
+        "label": "beta axis extended to 0.05 (A16)",
+        "present_biased": [
+          "v3b_lowbeta",
+          "QHN"
+        ],
+        "exponential": [
+          "v3bc",
+          "EXP"
+        ],
+        "cost": "exp. only",
+        "submission_precision": "fixed",
+        "joint": {
+          "diff_ll_per_day": 0.08594188144455234,
+          "ci95": [
+            0.08407625895802254,
+            0.08777982433309484
+          ],
+          "share_students_first_better": 0.7470435859894132,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.006887812535951931,
+          "ci95": [
+            0.006461948382983081,
+            0.007301156405207644
+          ],
+          "share_students_first_better": 0.5560686263468109,
+          "n_units": 26637
+        }
+      },
+      {
+        "label": "both with free cost and submission precision (A17)",
+        "present_biased": [
+          "v3bcsq",
+          "QHN"
+        ],
+        "exponential": [
+          "v3bcs",
+          "EXP"
+        ],
+        "cost": "free",
+        "submission_precision": "free",
+        "joint": {
+          "diff_ll_per_day": 0.026102645351996273,
+          "ci95": [
+            0.025536552086292182,
+            0.026665273138925846
+          ],
+          "share_students_first_better": 0.6791680744828622,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.013972624984202795,
+          "ci95": [
+            0.013573065778892838,
+            0.014402715146692729
+          ],
+          "share_students_first_better": 0.6010061193077298,
+          "n_units": 26637
+        }
+      }
+    ]
   }
 }
