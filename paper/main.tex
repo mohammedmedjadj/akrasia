@@ -146,7 +146,7 @@ the per-student model-recovery confusion matrix (right) is close to chance.}\lab
 \end{figure}
 
 \subsection{Why individual present bias is not identified}\label{sec:why}
-Two analyses explain the recovery results. First, the expected Fisher information of one assessment window
+Three analyses explain the recovery results. First, the expected Fisher information of one assessment window
 (computed exactly by propagating the distribution of cumulative effort under the agent's own policy, and
 checked against a Monte-Carlo estimate) gives a Cramér--Rao bound on the precision of $\beta$
 (Figure~\ref{fig:fisher}). Precise agents with a small start cost ($\lambda=100$, $f=0.03$) would reveal
@@ -161,7 +161,7 @@ Second, the fitted populations sit in a regime where planning matters little. Fo
 of each module's population mass (EXP), a noiseless agent would never find a day of work worth its start cost,
 even on the deadline day with nothing done. Such students' activity is a graded softmax response to small
 value differences: it constrains the choice precision and the start cost, but hardly the shape of the
-discount function. Present bias is identified only where choices are precise and cheap to start
+discount function. From effort alone, present bias is identified only where choices are precise and cheap to start
 ($\lambda\ge100$, $f\le0.03$), and at most \mcPreciseMax{} of any module's fitted QHN population lies there.
 
 Third, estimates are reliable but less stable than the model implies. For the \relN{} students with at least
@@ -175,7 +175,7 @@ precision (gap up to \relMaxGap): how decisively students choose varies between 
 allow --- another sign of misspecification, consistent with the drift of behaviour over a course
 (Figure~\ref{fig:drift}). (Of the predictions pre-registered for this analysis, A8, only a
 reliability of at least 0.5 for log $f$ is supported; log $\lambda$ falls below 0.5, the discount parameters are not
-less reliable than $f$ and $\lambda$, and the gaps to the model-implied values exceed 0.15.)
+less reliable than $f$ and $\lambda$, and not all gaps to the model-implied values are below 0.15.)
 
 \begin{figure}[t]\centering
 \includegraphics[width=.5\linewidth]{fig9_reliability.pdf}
@@ -397,7 +397,7 @@ the top of its grid in \vtLamSEdge). Students simulated from these populations r
 submissions far better than the effort-only populations (total-variation distance \vtTv, range \vtTvMin--\vtTvMax,
 vs.\ \vtTvVtwo{} for DDD), but still submit more than a week early too often and too rarely one to three days early
 (Figure~\ref{fig:v3}; prediction of a distance below 0.3: not supported). The price is effort prediction: held-out
-effort log-likelihood drops by \vtEffDiff{} millinats per day, of which only \vtGrid{} is due to the coarser grid and
+effort log-likelihood changes by \vtEffDiff{} millinats per day, of which only \vtGrid{} is due to the coarser grid and
 \vtSubEff{} to explaining submission as well. A single planning agent therefore cannot account at once for when
 students work and when they hand in --- the clearest misspecification found in this study.
 
@@ -406,8 +406,8 @@ first week of the window: much early-window activity is study not aimed at the c
 can only explain as choice noise. Adding a background process --- with probability $\omega$ (a per-student parameter)
 the day's level comes from a module-level distribution estimated on post-submission days of the fitting windows,
 otherwise from the agent --- recovers \vbEffVsVthree{} millinats per day of effort prediction relative to the first
-joint agent (prediction of at least 40: supported), leaving a gap of \vbEffVsVtwo{} to the effort-only agent (QHN:
-\vbEffVsVtwoQHN; \vtGrid{} of it is the grid). Half or more of the population mass has $\omega\ge0.5$ in \vbOmegaMaj{}
+joint agent (prediction of at least 40: supported), leaving a difference of \vbEffVsVtwo{} to the effort-only agent
+(QHN: \vbEffVsVtwoQHN; for EXP, \vtGrid{} of it is the grid). Half or more of the population mass has $\omega\ge0.5$ in \vbOmegaMaj{}
 of 7 modules (median $\omega$ \vbOmegaMed; supported), and the planning regime is kept outside GGG (share never worth
 working at most \vbRegimeOthersMax{} elsewhere, \vbRegimeMax{} in \vbRegimeMaxMod). Submission timing is slightly worse
 than with the first joint agent (distance \vtTv{} $\to$ \vbTv; prediction $\le 0.40$: not supported). $\omega$ itself is
