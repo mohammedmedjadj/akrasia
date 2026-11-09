@@ -34,6 +34,8 @@ is not evidence that any intervention works on people.**
 - **How much do the agents explain?** A flexible predictor with the same information beats the best agent by 42 millinats/day: the agent captures 23 % of the achievable gain over the pooled baseline.
 - **Why present bias is not identified:** 40 %–69 % of each fitted population would never find working worth its start cost without choice noise; at that precision and start cost the Cramér–Rao bound needs 271–1,020 windows per student to estimate β to ±0.1 (5–9 for precise, low-cost agents; OULAD median: 6).
 - **Effort and submission jointly (exploratory, prereg A9):** agents drawn from the effort-only fits, given a submission decision, would submit more than a week early in ≥ 95 % of windows vs 6 % observed. A first agent fitted to effort and submission reproduces submission timing much better (total-variation distance 0.33 vs 0.88) but predicts daily effort worse (-81 millinats/day beyond a -9-millinat grid effect): one value function does not explain both (`docs/model_v3_submission.md`).
+- **Background activity (prereg A10):** days after an early submission look like the first week of a window; modelling part of daily activity as background (median share 0.50, estimated on post-submission days) removes 65 % of that effort-prediction loss.
+- **Procrastination grows over a course:** from a student's first to last assessment window the share of active days falls from 0.41 to 0.22 and the rush ratio rises from 1.6 to 2.5.
 <!-- RESULTS:END -->
 
 ![Figure 1 — the last-minute rush](figures/fig1_mean_effort_by_tau.png)

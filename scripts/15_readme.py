@@ -2,6 +2,7 @@
 import json
 import re
 
+import numpy as np
 import polars as pl
 
 from akrasia.config import path
@@ -116,6 +117,17 @@ if __name__ == "__main__":
                  f"{vt['tv_v2_DDD_best']:.2f}) but predicts daily effort worse ({gc['submission_choice_effect_millinats']:.0f} "
                  f"millinats/day beyond a {gc['grid_effect_millinats']:.0f}-millinat grid effect): one value function does not "
                  f"explain both (`docs/model_v3_submission.md`).")
+    vb, dr = j("v3b_summary.json"), j("drift.json")
+    if vb and vt:
+        share = vb["vs_v3_EXP"]["effort"]["diff_ll_per_day"] / -vt["effort_heldout"]["EXP"]["v3_minus_v2"]["diff_ll_per_day"]
+        L.append(f"- **Background activity (prereg A10):** days after an early submission look like the first week of a window; "
+                 f"modelling part of daily activity as background (median share "
+                 f"{float(np.median([v['omega'] for v in vb['medians']['EXP'].values()])):.2f}, estimated on post-submission days) "
+                 f"removes {pc(share)} of that effort-prediction loss.")
+    if dr:
+        L.append(f"- **Procrastination grows over a course:** from a student's first to last assessment window the share of active "
+                 f"days falls from {dr['first_vs_last']['act'][0]:.2f} to {dr['first_vs_last']['act'][1]:.2f} and the rush ratio "
+                 f"rises from {dr['first_vs_last']['rush'][0]:.1f} to {dr['first_vs_last']['rush'][1]:.1f}.")
     txt = path("README.md").read_text()
     new = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
                  "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.DOTALL)
