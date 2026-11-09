@@ -15,20 +15,19 @@
 \maketitle
 
 \begin{abstract}
-Procrastination is usually modelled as intertemporal choice. We fit five computational agents ---
-exponential, hyperbolic, naive and sophisticated quasi-hyperbolic ($\beta$-$\delta$) discounters and an
-undiscounted ``urgency'' agent --- to the daily study activity of \nUnits{} student-course registrations
-of the Open University Learning Analytics Dataset (\nPairs{} assessment windows), with a hierarchical
-(empirical-Bayes) estimator, a weekly rhythm and a fixed cost of starting work. Students show a clear
-last-minute rush (\lastThreeShare{} of window effort in the last three days vs.\ \lastThreeUniform{} if uniform).
-Forward-looking discounting is needed to reproduce it: the urgency agent predicts held-out days far worse
-(\urgDiff{} millinats per day). Freeing the long-run discount factor of the $\beta$-$\delta$ agents and
-modelling the weekly rhythm both improve prediction (pre-registered H7 and H6 supported). However,
-simulation-based recovery shows that, from such logs, individual discount parameters and the distinction
-between present bias and exponential discounting are not identifiable --- even at the population level in
-some modules. We therefore report which conclusions the data support: steep daily discounting with a large
-start cost, a weekly cycle, and parameters that predict failure or withdrawal with \aucRatio{} of a black
-box's ROC AUC. Interim-deadline effects are explored only in simulation.
+Procrastination is usually modelled as intertemporal choice. We fit five computational agents --- exponential,
+hyperbolic, naive and sophisticated quasi-hyperbolic ($\beta$-$\delta$) discounters and an undiscounted ``urgency''
+agent --- to the daily study activity of \nUnits{} student-course registrations of the Open University Learning
+Analytics Dataset (\nPairs{} assessment windows) with a hierarchical (empirical-Bayes) estimator. Students show a
+last-minute rush (\lastThreeShare{} of window effort in the last three days vs.\ \lastThreeUniform{} if uniform), and
+forward-looking discounting is needed to reproduce it (urgency agent: \urgDiff{} millinats per day). Individual
+present bias, however, is not identifiable from such logs: the fitted populations sit in a regime where activity is
+a noisy response to small value differences, a Cramér--Rao bound requires hundreds of assessments per student to
+estimate $\beta$, and estimates are less stable across assessments than the model implies. The agents capture
+\ceShare{} of the predictable structure of daily activity, and they ignore what organises it: effort peaks on the
+day students submit, not on the deadline. A first agent that also chooses when to submit reproduces submission
+timing better but predicts daily effort worse: one value function does not explain both. Simulated
+interim deadlines help only precise, present-biased agents.
 \end{abstract}
 
 \section{Introduction}
@@ -361,6 +360,34 @@ from comparing a pooled curve with over-fitted individual estimates, not from a 
 \caption{Learned discount curves (thin: modules; thick: mean) vs.\ median fitted parametric curves.}\label{fig:exp5}
 \end{figure}
 
+\subsection{Exploratory: effort and submission jointly}\label{sec:v3}
+Because effort is organised around submission (Figure~\ref{fig:submission}), we fitted a first agent that also
+chooses when to submit (pre-registered A9 after a recovery study). Each day it chooses an effort level and then
+whether to hand in; the grade is valued at the deadline whatever the submission day, an open task costs $h$ per
+day, and the submission decision has its own precision $\lambda_s$ (a single softmax over joint actions makes
+submission a coin flip every day). Late or missing submissions are censored at the deadline, and the observed days
+are those of the submission-aware fit (A7), so effort predictions of both versions are scored on identical days.
+Individual parameters are not interpreted (recovery: $\beta$ $r=\rvBeta$).
+
+The joint fit moves the populations into the planning regime: the share of population mass that would never find
+working worth its start cost falls from \mcNeverMin--\mcNeverMax{} to zero in \vtRegimeZero{} of 7 modules (at most
+\vtRegimeMax), with median choice precision \vtLamMin--\vtLamMax{} and start cost \vtFMin--\vtFMax{} (median daily
+$\delta$ \vtDeltaMed; the fitted holding cost is zero in \vtHZero{} of 7 modules and the submission precision sits at
+the top of its grid in \vtLamSEdge). Students simulated from these populations reproduce the timing of on-time
+submissions far better than the effort-only populations (total-variation distance \vtTv, range \vtTvMin--\vtTvMax,
+vs.\ \vtTvVtwo{} for DDD), but still submit more than a week early too often and too rarely one to three days early
+(Figure~\ref{fig:v3}; prediction of a distance below 0.3: not supported). The price is effort prediction: held-out
+effort log-likelihood drops by \vtEffDiff{} millinats per day, of which only \vtGrid{} is due to the coarser grid and
+\vtSubEff{} to explaining submission as well. A single planning agent therefore cannot account at once for when
+students work and when they hand in --- the clearest misspecification found in this study.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig11_v3_timing.pdf}
+\caption{Timing of on-time submissions: observed vs.\ simulated from the populations of the joint effort--submission
+agent (EXP), per module (TV: total-variation distance). The joint agent captures deadline-day submissions but submits
+more than a week early too often. Exploratory.}\label{fig:v3}
+\end{figure}
+
 \section{Discussion}
 Three-parameter planning agents with a cost of getting started and a weekly rhythm reproduce the weekly cycle
 and the rise before deadlines (though not its full height) and predict held-out days better than a pooled
@@ -377,16 +404,17 @@ students hand in their work when they are done, and effort peaks on the day they
 (Figure~\ref{fig:submission}). Agents drawn from the fitted populations and given a submission decision would hand
 in their work more than a week early in at least \subSimEarlyMin{} of windows across \subNRuns{} variants of the
 decision rule, against \subObsEarly{} observed (\subObsLast{} of on-time submissions fall in the last three days or
-on the deadline day). Fitting effort and submission jointly should therefore move the population towards agents
-that plan --- the regime where present bias is identifiable. In a preliminary Cramér--Rao analysis of such an
-agent, observing submission lowers the number of windows needed to estimate $\beta$ to $\pm0.1$ from
-\idNoStopMin--\idNoStopMax{} to \idStopMin--\idStopMax{} where agents keep the task open; but in a recovery
+on the deadline day). Fitting effort and submission jointly does move the population towards agents that plan (Section~\ref{sec:v3}), and in a
+preliminary Cramér--Rao analysis observing submission lowers the number of windows needed to estimate $\beta$ to
+$\pm0.1$ from \idNoStopMin--\idNoStopMax{} to \idStopMin--\idStopMax{} where agents keep the task open; but in a recovery
 simulation with parameters drawn uniformly over the grid, where most agents (\rvGtSeven) submit more than a week
 early, observing submission raised the recovery of $\delta$ only from \rvEffDelta{} to \rvJointDelta{} and did not
-recover $\beta$ ($r=\rvBeta$). Present bias then acts on
-both sides of the choice \citep{odonoghue1999doing}: it postpones effort, whose cost is immediate, and hastens
-submission, which ends an immediately felt open task. This joint model is the next step (design in the
-repository, \texttt{docs/model\_v3\_submission.md}).
+recover $\beta$ ($r=\rvBeta$). And the joint agent buys its account of submission with a much worse account of daily
+effort. Present bias would act on both sides of this choice \citep{odonoghue1999doing} --- postponing effort, whose cost
+is immediate, and hastening the end of an immediately felt open task --- but the data suggest that daily clicks and
+the decision to hand in are not governed by one value function. Candidate explanations to test next: clicks that are
+not work on the assessment at hand (general study, other modules), a hidden ``done'' state reached at a variable
+effort, or effort and submission driven by different time scales.
 
 Finally, a flexible predictor shows that the agents capture about \ceShare{} of the predictable structure in daily
 activity: they are a coarse description, useful for the questions they can answer (the size of the rush, the

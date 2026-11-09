@@ -394,6 +394,29 @@ if __name__ == "__main__":
         put("rvEffDelta", rv["models"]["EXP"]["effort_only"]["disc"])
         put("rvBeta", rv["models"]["QHN"]["joint"]["disc"])
         put("rvGtSeven", pct(rv["models"]["EXP"]["simulated_days_early_share"]["gt7"]))
+    vt, gc = load("v3_summary.json"), load("v3_grid_control.json")
+    if vt:
+        rg = vt["regime_never_worth_working"]["EXP"]
+        put("vtRegimeZero", sum(v == 0 for v in rg.values()), "{:d}")
+        put("vtRegimeMax", pct(max(rg.values())))
+        md = vt["medians"]["EXP"]
+        put("vtLamMin", min(v["lam"] for v in md.values()), "{:.0f}")
+        put("vtLamMax", max(v["lam"] for v in md.values()), "{:.0f}")
+        put("vtFMin", min(v["f"] for v in md.values()), "{:.2f}")
+        put("vtFMax", max(v["f"] for v in md.values()), "{:.2f}")
+        put("vtDeltaMed", float(np.median([v["disc"] for v in md.values()])), "{:.2f}")
+        put("vtHZero", sum(v["h"] == 0 for v in md.values()), "{:d}")
+        lam_s_top = max(v["lam_s"] for v in md.values())
+        put("vtLamSEdge", sum(v["lam_s"] == lam_s_top for v in md.values()), "{:d}")
+        tv = [v["tv"] for v in vt["timing"]["EXP"].values()]
+        put("vtTv", vt["tv_EXP_median"])
+        put("vtTvMin", min(tv))
+        put("vtTvMax", max(tv))
+        put("vtTvVtwo", vt["tv_v2_DDD_best"])
+        put("vtEffDiff", milli(vt["effort_heldout"]["EXP"]["v3_minus_v2"]["diff_ll_per_day"]))
+    if gc:
+        put("vtGrid", f"{gc['grid_effect_millinats']:.1f}")
+        put("vtSubEff", f"{gc['submission_choice_effect_millinats']:.1f}")
     dy = load("dday_summary.json")
     if dy:
         put("dyNZero", dy["n_modules_d_zero"], "{:d}")

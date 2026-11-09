@@ -3,9 +3,9 @@
 PY := uv run python
 
 .PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
-        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability paper readme app test clean
+        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -94,6 +94,12 @@ dday:            ## deadline-day term variant (A8): fit (≈ 40 min) + compariso
 
 reliability:     ## split-half reliability of EB parameters, observed vs model-implied (A8, ≈ 30 min)
 	$(PY) scripts/26_reliability.py
+
+v3:              ## model v3 candidate (effort + submission): recovery, fit (≈ 15 min), comparison, grid control (A9)
+	$(PY) scripts/32_recovery_v3.py
+	$(PY) scripts/33_fit_v3.py
+	$(PY) scripts/34_compare_v3.py
+	$(PY) scripts/35_v3_grid_control.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
