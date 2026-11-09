@@ -305,3 +305,20 @@ Predictions (exploratory, population level):
    than v3 (EXP), on the same days.
 2. Submission timing stays as good as v3 (median total-variation distance ≤ 0.40).
 3. The fitted population mass at ω ≥ 0.5 is above one half in at least 5 of 7 modules.
+
+### A11 — 2026-11-09, control for the v3b QHN advantage (written after seeing it, before the control)
+
+Seen (exploratory): in v3b, QHN beats EXP on held-out joint log-likelihood by about 82 millinats/day and
+on effort by about 11, with fitted mean β ≈ 0.3 in every module. Suspected artefact: c (quadratic effort
+cost) is fixed, and β < 1 scales all future value relative to the immediate effort cost — a free
+reward-to-cost scale that EXP lacks. Scaling the reward is equivalent to freeing c (f and λ are free).
+
+Control "EXPc": the v3b EXP agent with c free on a grid (same number of free parameters as QHN). Then a
+population-level model recovery in the fitted regime (DDD): simulate students from the fitted EXPc and
+QHN populations, fit both, compare held-out joint log-likelihood summed over students.
+
+Decision rule (fixed now): present bias is reported as supported at the population level under v3b only
+if (i) QHN beats EXPc on held-out joint log-likelihood with a paired-bootstrap 95 % CI excluding 0, and
+(ii) in the recovery, EXPc-generated populations are attributed to EXPc (not QHN) in ≥ 90 % of bootstrap
+resamples. Otherwise the QHN advantage is attributed to the cost scale (or reported as unresolved).
+Prediction: EXPc closes at least half of the QHN − EXP gap.
