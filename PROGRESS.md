@@ -92,7 +92,7 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] Paper: new subsections (submission rush, stakes, why β is not identified, Exp 4 mechanism, ceiling),
       new Discussion and Limitations, Review 4 in `docs/review_log.md`.
 
-### Session 5 (2026-11-09 evening) — making the joint-model result as solid as OULAD allows (prereg A13–A16)
+### Session 5 (2026-11-09 evening) — making the joint-model result as solid as OULAD allows (prereg A13–A17)
 - [x] A13.1 Individual β recovered in every module from effort + submission (r 0.65–0.83; effort alone 0.16–0.54).
 - [x] A13.2 Hyperbolic joint agent (new): decreasing impatience beats exponential (+55 millinats/day with free cost);
       hyperbolic and β-δ are close (QHNc − HYPc = −5): the claim is present bias in the broad sense.
@@ -105,7 +105,18 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       rush replicates; pre-registered primary test uninformative (recovery criterion fails for nested models); β-δ predicts
       the effects of imposed deadlines better (missed deadlines, no gain in work); calibrated post hoc test p = 0.093 / 0.053,
       pooled 0.047; 69–75 % of participants choose interim deadlines (commitment demand).
-- [~] A16 grid-edge check for β (see `results/lowbeta_check.json`).
+- [x] A16 grid-edge check for β (post hoc): extending β to 0.05 puts 81 % of the mass at β ≤ 0.1 and improves the joint
+      fit by 67 millinats/day, but effort prediction by only 0.2: the gain is in the submission decisions.
+- [x] A17 (post hoc, decisive): with h = 0, β and the submission precision λ_s enter the hand-in decisions only as a
+      product, and λ_s had been fixed at 3,000. Both agents refitted with c and λ_s free (EXPcs, QHNcs): freeing λ_s
+      improves EXP by +104 and β-δ by +79 millinats/day; β-δ still wins by +26.1 [25.5, 26.7] (all 7 modules), and by
+      +14.0 on effort alone (where the confound does not operate). Claim kept, smaller; the progression is a paper table.
+  - [x] A17.2 β recovery with λ_s free: r 0.78–0.86 in all modules (effort alone 0.63–0.82 in this regime).
+  - [x] A17.3 No false alarm (0 % of resamples in every module).
+  - [ ] A17.4 hyperbolic with free c and λ_s (HYPcs); A17.5 cohort replication; A17.6 predictive validity; A17.7
+        interim deadlines — queued (`scripts/55`, `56`, `57`).
+- [x] Memory-lean EB helpers (blocked by units, exact; D-068) after an OOM kill on FFF; demo uses the A17 agents (D-069).
+- [x] Paper compiled locally for the first time (TeX Live installed in the VM): 22 pages, no errors.
 - [x] Demo uses the joint model (hand-in day input); README "argument in five points"; CogSci paper rewritten; main paper
       restructured around one argument with a new title (D-067).
 
@@ -124,8 +135,9 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
   byte** (after adopting regenerated `recovery_v3.json`, `fits_v3*.parquet`, `v3*_summary.json` — see review
   item 51 — and making the drift aggregation deterministic, D-062); `paper/numbers.tex` and `README.md`
   identical; 54 tests pass. Never run two fits at once (an overlap caused an OOM kill, D-053).
-- Papers not compiled in the VM (no LaTeX) — `paper/akrasia_overleaf.zip` and
-  `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
+- Papers: `paper/akrasia_overleaf.zip` and `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`). TeX Live is not
+  in the base image; in session 5 it was installed with `apt-get install texlive-latex-base texlive-latex-recommended
+  texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra lmodern` to compile and check the PDF.
 
 ## Next steps (model improvement, in order)
 1. **Confirm the v3b present-bias signal** (exploratory so far, A11–A12; recovery now checked in all 7
