@@ -1,0 +1,551 @@
+{
+  "dip_by_module": [
+    {
+      "code_module": "AAA",
+      "e0": 0.9179548156956004,
+      "e1": 1.0912604042806182,
+      "len": 3364
+    },
+    {
+      "code_module": "BBB",
+      "e0": 0.5515920269220813,
+      "e1": 0.6633704374838209,
+      "len": 38630
+    },
+    {
+      "code_module": "CCC",
+      "e0": 0.9588538149898717,
+      "e1": 0.9655216070222823,
+      "len": 23696
+    },
+    {
+      "code_module": "DDD",
+      "e0": 0.9007746600103288,
+      "e1": 0.9952831812704425,
+      "len": 29045
+    },
+    {
+      "code_module": "EEE",
+      "e0": 0.8735788046312715,
+      "e1": 1.1713779075831856,
+      "len": 9587
+    },
+    {
+      "code_module": "FFF",
+      "e0": 0.9305724038705673,
+      "e1": 1.277371850932378,
+      "len": 35447
+    },
+    {
+      "code_module": "GGG",
+      "e0": 0.30500054001512045,
+      "e1": 0.4244518846527703,
+      "len": 9259
+    }
+  ],
+  "dip_by_submission_timing": [
+    {
+      "timing": "after deadline",
+      "e0": 1.0545303259932841,
+      "e1": 1.0164036729963448,
+      "len": 33651
+    },
+    {
+      "timing": "before deadline day",
+      "e0": 0.6502031940681592,
+      "e1": 1.142806217025524,
+      "len": 56104
+    },
+    {
+      "timing": "not submitted",
+      "e0": 0.14665141302331333,
+      "e1": 0.15401026528971615,
+      "len": 32342
+    },
+    {
+      "timing": "on deadline day",
+      "e0": 1.5133860606735732,
+      "e1": 1.4192937506962238,
+      "len": 26931
+    }
+  ],
+  "dip_by_module_and_timing": [
+    {
+      "code_module": "AAA",
+      "timing": "after deadline",
+      "e0": 0.7599009900990099,
+      "e1": 0.8131188118811881,
+      "len": 808
+    },
+    {
+      "code_module": "AAA",
+      "timing": "before deadline day",
+      "e0": 0.6278674596431606,
+      "e1": 1.158878504672897,
+      "len": 1177
+    },
+    {
+      "code_module": "AAA",
+      "timing": "not submitted",
+      "e0": 0.26217228464419473,
+      "e1": 0.2958801498127341,
+      "len": 267
+    },
+    {
+      "code_module": "AAA",
+      "timing": "on deadline day",
+      "e0": 1.4973021582733812,
+      "e1": 1.4127697841726619,
+      "len": 1112
+    },
+    {
+      "code_module": "BBB",
+      "timing": "after deadline",
+      "e0": 0.652414124429498,
+      "e1": 0.6390823925054048,
+      "len": 8326
+    },
+    {
+      "code_module": "BBB",
+      "timing": "before deadline day",
+      "e0": 0.4070121951219512,
+      "e1": 0.8262195121951219,
+      "len": 15088
+    },
+    {
+      "code_module": "BBB",
+      "timing": "not submitted",
+      "e0": 0.14132122804921754,
+      "e1": 0.10608051606737547,
+      "len": 8371
+    },
+    {
+      "code_module": "BBB",
+      "timing": "on deadline day",
+      "e0": 1.2493791088385684,
+      "e1": 1.0154857560262966,
+      "len": 6845
+    },
+    {
+      "code_module": "CCC",
+      "timing": "after deadline",
+      "e0": 1.421951219512195,
+      "e1": 1.3441734417344173,
+      "len": 11070
+    },
+    {
+      "code_module": "CCC",
+      "timing": "before deadline day",
+      "e0": 0.6548885077186964,
+      "e1": 0.9979416809605489,
+      "len": 2915
+    },
+    {
+      "code_module": "CCC",
+      "timing": "not submitted",
+      "e0": 0.2422799422799423,
+      "e1": 0.2754689754689755,
+      "len": 6930
+    },
+    {
+      "code_module": "CCC",
+      "timing": "on deadline day",
+      "e0": 1.2197051420352392,
+      "e1": 1.1438331535418913,
+      "len": 2781
+    },
+    {
+      "code_module": "DDD",
+      "timing": "after deadline",
+      "e0": 1.2337060267248432,
+      "e1": 1.080583583310608,
+      "len": 7334
+    },
+    {
+      "code_module": "DDD",
+      "timing": "before deadline day",
+      "e0": 0.6777215462474426,
+      "e1": 1.2333369225799504,
+      "len": 9287
+    },
+    {
+      "code_module": "DDD",
+      "timing": "not submitted",
+      "e0": 0.14267873868248518,
+      "e1": 0.14439587886356542,
+      "len": 6406
+    },
+    {
+      "code_module": "DDD",
+      "timing": "on deadline day",
+      "e0": 1.6462279827185111,
+      "e1": 1.4297108673978065,
+      "len": 6018
+    },
+    {
+      "code_module": "EEE",
+      "timing": "after deadline",
+      "e0": 0.8151700087183958,
+      "e1": 0.8735832606800349,
+      "len": 1147
+    },
+    {
+      "code_module": "EEE",
+      "timing": "before deadline day",
+      "e0": 0.6192953416883424,
+      "e1": 1.3383778671080633,
+      "len": 4229
+    },
+    {
+      "code_module": "EEE",
+      "timing": "not submitted",
+      "e0": 0.11781445645987479,
+      "e1": 0.10756972111553785,
+      "len": 1757
+    },
+    {
+      "code_module": "EEE",
+      "timing": "on deadline day",
+      "e0": 1.880195599022005,
+      "e1": 1.7844335778321108,
+      "len": 2454
+    },
+    {
+      "code_module": "FFF",
+      "timing": "after deadline",
+      "e0": 0.8678716904276986,
+      "e1": 1.035641547861507,
+      "len": 3928
+    },
+    {
+      "code_module": "FFF",
+      "timing": "before deadline day",
+      "e0": 0.9484831460674157,
+      "e1": 1.5292134831460673,
+      "len": 17800
+    },
+    {
+      "code_module": "FFF",
+      "timing": "not submitted",
+      "e0": 0.09640859581984104,
+      "e1": 0.1405652045922873,
+      "len": 6794
+    },
+    {
+      "code_module": "FFF",
+      "timing": "on deadline day",
+      "e0": 1.7384837545126355,
+      "e1": 1.8824548736462094,
+      "len": 6925
+    },
+    {
+      "code_module": "GGG",
+      "timing": "after deadline",
+      "e0": 0.2957610789980732,
+      "e1": 0.3371868978805395,
+      "len": 1038
+    },
+    {
+      "code_module": "GGG",
+      "timing": "before deadline day",
+      "e0": 0.3377318116975749,
+      "e1": 0.5426176890156919,
+      "len": 5608
+    },
+    {
+      "code_module": "GGG",
+      "timing": "not submitted",
+      "e0": 0.01926252063841497,
+      "e1": 0.01981287837094111,
+      "len": 1817
+    },
+    {
+      "code_module": "GGG",
+      "timing": "on deadline day",
+      "e0": 0.7386934673366834,
+      "e1": 0.6293969849246231,
+      "len": 796
+    }
+  ],
+  "share_submissions_by_timing": {
+    "after deadline": 0.22580320476688945,
+    "before deadline day": 0.3764661674316236,
+    "not submitted": 0.2170196204740049,
+    "on deadline day": 0.18071100732748208
+  },
+  "aligned_on_submission": {
+    "assessment_type": "TMA",
+    "days": [
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "mean_effort": [
+      0.7270491048526065,
+      0.680915308975857,
+      0.6619273508753538,
+      0.7008675625809659,
+      0.8270351496145303,
+      0.9732678953688717,
+      1.2117418463023095,
+      1.5904215807649704,
+      0.6270126120345678,
+      0.6387874638673361,
+      0.6254922399814686,
+      0.6243989894874094,
+      0.6172906297338239,
+      0.625,
+      0.6477526299011794
+    ],
+    "n": [
+      76021.0,
+      76171.0,
+      76312.0,
+      76421.0,
+      76530.0,
+      76612.0,
+      76683.0,
+      76735.0,
+      49873.0,
+      26292.0,
+      17268.0,
+      12271.0,
+      9242.0,
+      7552.0,
+      6274.0
+    ],
+    "n_pairs": 76735,
+    "argmax_day": 0
+  },
+  "aligned_on_deadline_same_pairs": {
+    "days": [
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "mean_effort": [
+      0.6992767316087835,
+      0.6460024760539519,
+      0.6515540496513976,
+      0.7850133576594774,
+      0.9601746269629243,
+      1.0827914250342086,
+      1.2345735322864404,
+      0.9419039551703916
+    ]
+  },
+  "stakes": {
+    "per_module": {
+      "AAA": {
+        "n_windows": 10,
+        "weights": [
+          10.0,
+          20.0,
+          30.0
+        ],
+        "spearman_weight_mean_level": {
+          "rho": -0.7706746355884523,
+          "p": 0.009077964528829276
+        },
+        "spearman_weight_rush_ratio": {
+          "rho": 0.8257228238447704,
+          "p": 0.003251623909441522
+        },
+        "spearman_weight_share_active": {
+          "rho": -0.7706746355884523,
+          "p": 0.009077964528829276
+        }
+      },
+      "BBB": {
+        "n_windows": 26,
+        "weights": [
+          0.0,
+          1.0,
+          5.0,
+          10.0,
+          18.0,
+          20.0,
+          35.0
+        ],
+        "spearman_weight_mean_level": {
+          "rho": -0.5675912479121873,
+          "p": 0.00249238479988233
+        },
+        "spearman_weight_rush_ratio": {
+          "rho": 0.662824678769937,
+          "p": 0.00022440147349135511
+        },
+        "spearman_weight_share_active": {
+          "rho": -0.0651396667067007,
+          "p": 0.7518894739367654
+        }
+      },
+      "CCC": {
+        "n_windows": 16,
+        "weights": [
+          2.0,
+          7.0,
+          8.0,
+          9.0,
+          22.0
+        ],
+        "spearman_weight_mean_level": {
+          "rho": -0.7444007919740454,
+          "p": 0.0009417404825205879
+        },
+        "spearman_weight_rush_ratio": {
+          "rho": -0.20135431258314346,
+          "p": 0.45458431121029735
+        },
+        "spearman_weight_share_active": {
+          "rho": -0.5155890731295643,
+          "p": 0.04093870944291683
+        }
+      },
+      "DDD": {
+        "n_windows": 25,
+        "weights": [
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          10.0,
+          12.5,
+          15.0,
+          17.5,
+          20.0,
+          25.0
+        ],
+        "spearman_weight_mean_level": {
+          "rho": -0.6248426265342372,
+          "p": 0.0008401423979374255
+        },
+        "spearman_weight_rush_ratio": {
+          "rho": 0.6866658857868467,
+          "p": 0.00015022829902377712
+        },
+        "spearman_weight_share_active": {
+          "rho": -0.35733066196948593,
+          "p": 0.07949749965315792
+        }
+      },
+      "EEE": {
+        "n_windows": 12,
+        "weights": [
+          16.0,
+          28.0
+        ],
+        "spearman_weight_mean_level": {
+          "rho": -0.7526178090063816,
+          "p": 0.0047327429180268835
+        },
+        "spearman_weight_rush_ratio": {
+          "rho": 0.7526178090063816,
+          "p": 0.0047327429180268835
+        },
+        "spearman_weight_share_active": {
+          "rho": -0.7526178090063816,
+          "p": 0.0047327429180268835
+        }
+      },
+      "FFF": {
+        "n_windows": 24,
+        "weights": [
+          0.0,
+          12.5,
+          25.0
+        ],
+        "spearman_weight_mean_level": {
+          "rho": -0.35023801430836526,
+          "p": 0.09337872398584453
+        },
+        "spearman_weight_rush_ratio": {
+          "rho": 0.30074786011261795,
+          "p": 0.15328807746132417
+        },
+        "spearman_weight_share_active": {
+          "rho": -0.09136643851522572,
+          "p": 0.6711299873526816
+        }
+      },
+      "GGG": {
+        "n_windows": 12,
+        "weights": [
+          0.0
+        ]
+      }
+    },
+    "pooled_within_module": {
+      "n_windows": 113,
+      "partial_within_module_mean_level_given_H": 0.027477959525386196,
+      "partial_within_module_rush_ratio_given_H": 0.0179443380066662,
+      "spearman_within_module_weight_H": 0.715485534967198,
+      "spearman_within_module_mean_level": -0.260465711447988,
+      "spearman_within_module_rush_ratio": 0.6057475382564813
+    },
+    "weight0_vs_weighted_within_module": {
+      "BBB": {
+        "weight0": {
+          "n": 1,
+          "mean_level": 0.463893653516295,
+          "rush_ratio": 1.1378166586883491,
+          "share_active": 0.9428244711263579
+        },
+        "weighted": {
+          "n": 25,
+          "mean_level": 0.3922009644369359,
+          "rush_ratio": 2.2309061525457556,
+          "share_active": 0.803111159099563
+        }
+      },
+      "FFF": {
+        "weight0": {
+          "n": 4,
+          "mean_level": 0.5812500966174942,
+          "rush_ratio": 2.2926040845663773,
+          "share_active": 0.7734716096504723
+        },
+        "weighted": {
+          "n": 20,
+          "mean_level": 0.7220038318183598,
+          "rush_ratio": 2.0452084335104073,
+          "share_active": 0.8866860898499237
+        }
+      }
+    },
+    "weight0_windows": {
+      "n": 17,
+      "modules": [
+        "BBB",
+        "FFF",
+        "GGG"
+      ],
+      "mean_rush_ratio": 1.8176298539076878,
+      "share_windows_rush_ratio_gt_1": 1.0,
+      "mean_level": 0.34159637572084034
+    },
+    "weighted_windows": {
+      "n": 108,
+      "mean_rush_ratio": 2.1268712105743566,
+      "share_windows_rush_ratio_gt_1": 1.0,
+      "mean_level": 0.5697807494929833
+    }
+  }
+}
