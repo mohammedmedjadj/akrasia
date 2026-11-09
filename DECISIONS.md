@@ -268,3 +268,22 @@ Format: `D-NNN (date) — decision. Reason.`
   subsamples. Result: the posterior mean of the population median δ moves across subsamples (GGG
   0.38–0.57, AAA 0.78–0.86), about as much as a single fit's 95 % interval, so the paper reports the range
   and treats NumPyro as indicative only. Earlier single-subsample values (GGG 0.47, AAA 0.85) are superseded.
+- **D-057 (2026-11-09) — Session-4 analyses (prereg A8), defaults chosen without asking.**
+  (1) Exp 4 mechanism: QHN with δ = 1, no weekday bias, κ of DDD, β × λ grid 10 × 13, f ∈ {0, population
+  median}, 400 runs per cell. (2) Identification: Fisher information computed exactly by propagating the
+  effort-state distribution under the agent's policy (finite-difference scores, ε = 10⁻³), validated
+  against a Monte-Carlo estimate in a test; 24 QHN parameter points. (3) Deadline-day term: module-level
+  logit d on τ = 0 chosen on the grid {−3, −2, −1.5, −1, −0.6, −0.3, 0, 0.3, 0.6} by the EB marginal
+  likelihood of the fit windows under EXP, then held fixed for all agents. (4) Reliability: students with
+  ≥ 4 windows, posterior means from odd vs even windows with the full-data population prior; model-implied
+  benchmark re-simulates the same students (same window lengths) from the fitted population. (5) Ceiling:
+  LightGBM (300 rounds, 63 leaves, learning rate 0.1) on test windows with 5-fold GroupKFold by student;
+  person features from fit windows only; window length H is an extra feature the agents do not use.
+  (6) Submission alignment uses TMAs only (a CMA is submitted through a quiz whose clicks count as effort).
+- **D-058 (2026-11-09) — Model v3 candidate (agents that choose when to submit), design only.**
+  The grade is valued at the deadline whatever the submission day and an open task costs h per day; a
+  first version that paid the grade at submission made every impatient agent submit an empty assignment
+  on day one and was rejected. Two-stage choice (effort softmax λ, then logistic submission with its own
+  precision λ_s): a single softmax over the 8 joint actions makes submission a coin flip every day at the
+  fitted precision. Not fitted to real data; recovery and pre-registration (A9) come first
+  (`docs/model_v3_submission.md`).
