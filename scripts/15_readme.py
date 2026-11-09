@@ -131,6 +131,7 @@ if __name__ == "__main__":
                  f"{float(np.median([v['omega'] for v in vb['medians']['EXP'].values()])):.2f}, estimated on post-submission days) "
                  f"removes {pc(share)} of that effort-prediction loss.")
     pbv, rf, pn = j("present_bias_v3b.json"), j("recovery_v3b_fitted.json"), j("present_bias_nested.json")
+    pba = j("present_bias_recovery_all.json")
     if pbv and rf and pn:
         r_ = pbv["real"]
         mb = [x["mean_beta"] for x in pn["beta_by_module"]]
@@ -139,7 +140,10 @@ if __name__ == "__main__":
                  f"but the rest survives ({1000 * r_['QHN_minus_EXPc_joint']['diff_ll_per_day']:+.1f} millinats/day; "
                  f"{1000 * pn['QHNc_minus_EXPc_joint']['diff_ll_per_day']:+.1f} with a free cost for both, module mean β "
                  f"{min(mb):.2f}–{max(mb):.2f}); population-level recovery in the fitted regime has "
-                 f"{pc(pbv['recovery_DDD']['EXPc_generated']['share_resamples_QHN_wins'])} false alarms, and individual β is "
+                 f"{pc(pba['max_false_alarm'] if pba else pbv['recovery_DDD']['EXPc_generated']['share_resamples_QHN_wins'])} "
+                 f"false alarms{' in all ' + str(len(pba['modules'])) + ' modules' if pba else ''}"
+                 f"{'; real data favour β-δ in ' + str(pba['n_modules_real_QHN_better']) + ' of ' + str(len(pba['modules'])) + ' modules' if pba and 'n_modules_real_QHN_better' in pba else ''}"
+                 f", and individual β is "
                  f"recovered at r = {rf['mean']['joint']['beta']:.2f} from effort + submission ({rf['mean']['effort_only']['beta']:.2f} "
                  f"from effort alone). A hypothesis for a confirmatory test on new data, not a finding.")
     if dr:
