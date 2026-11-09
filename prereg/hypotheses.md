@@ -322,3 +322,10 @@ if (i) QHN beats EXPc on held-out joint log-likelihood with a paired-bootstrap 9
 (ii) in the recovery, EXPc-generated populations are attributed to EXPc (not QHN) in ≥ 90 % of bootstrap
 resamples. Otherwise the QHN advantage is attributed to the cost scale (or reported as unresolved).
 Prediction: EXPc closes at least half of the QHN − EXP gap.
+
+### A12 — 2026-11-09, nested robustness for A11 (before running it)
+
+"QHNc": the v3b naive β-δ agent with c also free (c ∈ {0.001, 0.003, 0.01}; coarser β, δ, f, λ, h, ω axes,
+`configs/models_v3bc_qhn.yaml`). If the A11 result reflects present bias rather than the cost scale, then
+(i) the population mean of the EB posterior mean of β stays below 0.9 in at least 5 of 7 modules, and
+(ii) QHNc beats EXPc on held-out joint log-likelihood (paired-bootstrap CI excluding 0).
