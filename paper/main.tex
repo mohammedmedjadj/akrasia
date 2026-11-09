@@ -385,8 +385,18 @@ Because effort is organised around submission (Figure~\ref{fig:submission}), we 
 chooses when to submit (pre-registered A9 after a recovery study). Each day it chooses an effort level and then
 whether to hand in; the grade is valued at the deadline whatever the submission day, an open task costs $h$ per
 day, and the submission decision has its own precision $\lambda_s$ (a single softmax over joint actions makes
-submission a coin flip every day). Late or missing submissions are censored at the deadline, and the observed days
-are those of the submission-aware fit (A7), so effort predictions of both versions are scored on identical days.
+submission a coin flip every day). Formally, with $G$ the exponential value of the plan believed from
+tomorrow on ($G_0(E)=\max_e[-C(e)+R(E+e)]$, $G_\tau(E)=\max_e\max\{-C(e)+\delta^\tau R(E+e),\,-C(e)-h+\delta
+G_{\tau-1}(E+e)\}$, $C(e)=ce^2+f\,\mathbb{1}[e>0]$), today's values are
+\begin{align*}
+Q_\tau(E,e,\text{submit}) &= -C(e) + \beta\delta^\tau R(E+e), &
+Q_\tau(E,e,\text{continue}) &= -C(e) - h + \beta\delta\, G_{\tau-1}(E+e),
+\end{align*}
+($\beta=1$ for EXP; on the deadline day submission is forced and $R$ is not discounted). The effort level follows a
+softmax with precision $\lambda$ over $\max_s Q_\tau(E,e,s)$ plus the weekday bias, and the submission decision a
+logistic choice with precision $\lambda_s$ on $Q(\text{submit})-Q(\text{continue})$. Late or missing submissions are
+censored at the deadline, and the observed days are those of the submission-aware fit (A7), so effort predictions of
+both versions are scored on identical days.
 Individual parameters are not interpreted (recovery: $\beta$ $r=\rvBeta$).
 
 The joint fit moves the populations into the planning regime: the share of population mass that would never find
@@ -403,9 +413,9 @@ students work and when they hand in --- the clearest misspecification found in t
 
 \paragraph{Background activity (pre-registered A10).} After students submit, their daily activity looks much like the
 first week of the window: much early-window activity is study not aimed at the current assessment, which the agents
-can only explain as choice noise. Adding a background process --- with probability $\omega$ (a per-student parameter)
-the day's level comes from a module-level distribution estimated on post-submission days of the fitting windows,
-otherwise from the agent --- recovers \vbEffVsVthree{} millinats per day of effort prediction relative to the first
+can only explain as choice noise. Adding a background process --- the observed level has probability
+$\omega\,p^{\mathrm{bg}}_m(e\mid\tau \bmod 7) + (1-\omega)\,\pi_\tau(e\mid E)$, with $\omega$ a per-student parameter and
+$p^{\mathrm{bg}}_m$ a module-level distribution estimated on post-submission days of the fitting windows --- recovers \vbEffVsVthree{} millinats per day of effort prediction relative to the first
 joint agent (prediction of at least 40: supported), leaving a difference of \vbEffVsVtwo{} to the effort-only agent
 (QHN: \vbEffVsVtwoQHN; for EXP, \vtGrid{} of it is the grid). Half or more of the population mass has $\omega\ge0.5$ in \vbOmegaMaj{}
 of 7 modules (median $\omega$ \vbOmegaMed; supported), and the planning regime is kept outside GGG (share never worth
