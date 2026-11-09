@@ -92,6 +92,23 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] Paper: new subsections (submission rush, stakes, why β is not identified, Exp 4 mechanism, ceiling),
       new Discussion and Limitations, Review 4 in `docs/review_log.md`.
 
+### Session 5 (2026-11-09 evening) — making the joint-model result as solid as OULAD allows (prereg A13–A16)
+- [x] A13.1 Individual β recovered in every module from effort + submission (r 0.65–0.83; effort alone 0.16–0.54).
+- [x] A13.2 Hyperbolic joint agent (new): decreasing impatience beats exponential (+55 millinats/day with free cost);
+      hyperbolic and β-δ are close (QHNc − HYPc = −5): the claim is present bias in the broad sense.
+- [x] A13.3 Internal cross-cohort replication: 2013 and 2014 refitted separately, β-δ > free-cost exponential in both
+      (+24, +15 millinats/day), 11/13 module-cohorts.
+- [x] A13.4 Predictive validity: joint parameters raise failure/withdrawal AUC 0.736 → 0.758; β coefficient negative.
+- [x] A13.5 Interim deadlines with joint agents (simulation): no benefit for strongly present-biased agents (prediction
+      not supported); consistent with the randomized experiment.
+- [x] External test (A14–A15) on the Hyndman & Bisin (2026) randomized deadline experiment (ResearchBox 3063): submission
+      rush replicates; pre-registered primary test uninformative (recovery criterion fails for nested models); β-δ predicts
+      the effects of imposed deadlines better (missed deadlines, no gain in work); calibrated post hoc test p = 0.093 / 0.053,
+      pooled 0.047; 69–75 % of participants choose interim deadlines (commitment demand).
+- [~] A16 grid-edge check for β (see `results/lowbeta_check.json`).
+- [x] Demo uses the joint model (hand-in day input); README "argument in five points"; CogSci paper rewritten; main paper
+      restructured around one argument with a new title (D-067).
+
 ## Quality gate (§13)
 - `pytest`: 44 passed (incl. paper-macro tests for the main paper and the CogSci paper).
 - **Full `make all` from a clean clone (2026-11-02/03): done.** Every committed result was reproduced
