@@ -1,0 +1,56 @@
+{
+  "A13_2": {
+    "joint_per_day": {
+      "QHN": -0.910316780379047,
+      "EXPc": -0.9290893417891505,
+      "HYPc": -0.8736938983038129
+    },
+    "HYPc_minus_EXPc_joint": {
+      "diff_ll_per_day": 0.0553954434853375,
+      "ci95": [
+        0.054128716093806394,
+        0.05663126203777456
+      ],
+      "share_students_first_better": 0.7305627510605549,
+      "n_units": 26637
+    },
+    "QHN_minus_HYPc_joint": {
+      "diff_ll_per_day": -0.03662288207523389,
+      "ci95": [
+        -0.038026694596231314,
+        -0.0352907371160499
+      ],
+      "share_students_first_better": 0.40804144610879606,
+      "n_units": 26637
+    },
+    "HYPc_minus_EXPc_effort": {
+      "diff_ll_per_day": 0.010577085859606565,
+      "ci95": [
+        0.010236568192286938,
+        0.010935835417658883
+      ],
+      "share_students_first_better": 0.6121935653414423,
+      "n_units": 26637
+    },
+    "QHN_minus_HYPc_effort": {
+      "diff_ll_per_day": -0.0038953616193451697,
+      "ci95": [
+        -0.004199475875303782,
+        -0.0036139789439169363
+      ],
+      "share_students_first_better": 0.4581597026692195,
+      "n_units": 26637
+    },
+    "QHNc_minus_HYPc_joint": {
+      "diff_ll_per_day": -0.005134675419419998,
+      "ci95": [
+        -0.006082775013702551,
+        -0.0042341575226722255
+      ],
+      "share_students_first_better": 0.5242332094455081,
+      "n_units": 26637
+    },
+    "prediction_HYPc_beats_EXPc": true,
+    "claim": "decreasing impatience (HYPc >= QHN)"
+  }
+}

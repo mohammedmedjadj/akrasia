@@ -45,6 +45,12 @@ if __name__ == "__main__":
         "HYPc_minus_EXPc_effort": paired(col("eb_ll_test_effort_v3bch"), col("eb_ll_test_effort_v3bc"), days, rng),
         "QHN_minus_HYPc_effort": paired(col("eb_ll_test_effort_v3b"), col("eb_ll_test_effort_v3bch"), days, rng),
     }
+    if path("results/fits_v3bcq.parquet").exists():          # β-δ with a free cost (A12) vs HYPc: equal footing
+        qc = load("v3bcq", "QHN")
+        jq = qc.join(h.drop("days_test"), on=KEYS)
+        dq = jq["days_test"].to_numpy()
+        out["A13_2"]["QHNc_minus_HYPc_joint"] = paired(jq["eb_ll_test_joint_v3bcq"].to_numpy(),
+                                                        jq["eb_ll_test_joint_v3bch"].to_numpy(), dq, rng)
     out["A13_2"]["prediction_HYPc_beats_EXPc"] = out["A13_2"]["HYPc_minus_EXPc_joint"]["ci95"][0] > 0
     d = out["A13_2"]["QHN_minus_HYPc_joint"]
     out["A13_2"]["claim"] = ("beta-delta specifically (QHN > HYPc)" if d["ci95"][0] > 0 else
@@ -52,6 +58,9 @@ if __name__ == "__main__":
     print(out["A13_2"], flush=True)
     # A13.3 cross-cohort replication
     per = {}
+    if not all(path(f"results/fits_{t}_{c}.parquet").exists() for t in ("v3b", "v3bc") for c in ("2013", "2014")):
+        save_json(out, "results/present_bias_controls.json")
+        raise SystemExit("cohort fits not available yet")
     for coh in ("2013", "2014"):
         qq, ee = load(f"v3b_{coh}", "QHN", ("eb_ll_test_joint",)), load(f"v3bc_{coh}", "EXP", ("eb_ll_test_joint",))
         jj = qq.join(ee.drop("days_test"), on=KEYS)

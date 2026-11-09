@@ -597,6 +597,9 @@ if __name__ == "__main__":
         put("hcQhnHypCI", "[" + ", ".join(milli(x) for x in a["QHN_minus_HYPc_joint"]["ci95"]) + "]")
         put("hcQhnHypEff", milli(a["QHN_minus_HYPc_effort"]["diff_ll_per_day"]))
         put("hcVerdict", "supported" if a["prediction_HYPc_beats_EXPc"] else "not supported")
+        if "QHNc_minus_HYPc_joint" in a:
+            put("hcQhncHyp", milli(a["QHNc_minus_HYPc_joint"]["diff_ll_per_day"]))
+            put("hcQhncHypCI", "[" + ", ".join(milli(x) for x in a["QHNc_minus_HYPc_joint"]["ci95"]) + "]")
         put("hcClaim", "the quasi-hyperbolic form specifically" if a["QHN_minus_HYPc_joint"]["ci95"][0] > 0
             else "decreasing impatience in general rather than the quasi-hyperbolic form specifically")
         c = pc2["A13_3"]
@@ -635,6 +638,16 @@ if __name__ == "__main__":
                      < abs(h["predicted_effects"]["EXP"][k] - h["observed_effects"][k]["diff"])
                      for h in (hm, hs) for k in ("pages_completed", "late_days"))
         put("hbCloser", "on both outcomes in both studies" if closer == 4 else f"in {closer} of 4 outcome-study comparisons")
+    if rf and "prereg_A13_1" in rf:
+        put("vAthirteenOneA", verdict(rf["prereg_A13_1"]["r_ge_0.6_in_5_of_7"]))
+        put("vAthirteenOneB", verdict(rf["prereg_A13_1"]["joint_gt_effort_in_all"]))
+    if ev and "prereg_A13_5" in ev:
+        put("vAthirteenFiveA", verdict(ev["prereg_A13_5"]["benefit_in_5_of_7"]))
+        put("vAthirteenFiveB", verdict(ev["prereg_A13_5"]["spearman_beta_benefit_negative"]))
+    if hm and hs and "primary" in hm and "primary" in hs:
+        put("vAfourteenOne", f"{hm['primary']['verdict']} (Main); {hs['primary']['verdict']} (Supplemental)")
+        put("vAfourteenTwo", "supported in both studies" if hm["secondary_QHN_closer_on_pages"] and hs["secondary_QHN_closer_on_pages"]
+            else "not supported in both studies")
     hbb = load("hb_bootstrap.json")
     if hbb and "pooled" in hbb:
         for study, tag in (("main", "Main"), ("supp", "Supp")):
@@ -642,6 +655,8 @@ if __name__ == "__main__":
             put(f"hb{tag}P", b["p_value"], "{:.3f}")
             put(f"hb{tag}Power", pct(b["power_at_0.05"]))
         put("hbPooledP", hbb["pooled"]["p_value"], "{:.3f}")
+        put("vAfifteen", f"p = {hbb['studies']['main']['p_value']:.3f} (Main), {hbb['studies']['supp']['p_value']:.3f} "
+                         f"(Supplemental), {hbb['pooled']['p_value']:.3f} (pooled)")
         put("hbNrep", hbb["n_replications"], "{:d}")
 
     # ---------------- v1 (appendix) ----------------
