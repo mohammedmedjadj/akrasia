@@ -50,6 +50,14 @@ Checks (tests): probabilities sum to one; forced submission at τ = 0; QHN with 
 precise exponential agent works late and submits on the deadline day; without holding cost agents do
 not hand in empty work.
 
+## Preliminary identification result (Cramér–Rao, `results/identification.json`, key `with_submission`)
+
+Same 24 QHN parameter points as the v2 analysis, with h = 0.005 and λ_s = 1,000 fixed. Where the agent
+keeps the task open for a while (δ = 0.99, f = 0.03: expected submission 8–25 days into the window),
+observing submission lowers the bound for SE(β) ≤ 0.1 at λ = 10 from about 1,400–1,600 windows to
+41–119, and leaves it at 5–10 windows at λ = 100. Elsewhere the simulated agents submit almost at once
+and the comparison is not meaningful. Exploratory; to be redone with h and λ_s free and fitted values.
+
 ## Open design choices (to settle before fitting; pre-register as A9)
 
 1. **Late submissions** (25 % of DDD pairs, 29 % overall): extend the horizon past the deadline with a

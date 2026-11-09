@@ -25,7 +25,7 @@ from akrasia import plots
 from akrasia.compare import units_for_module
 from akrasia.config import load_config, path
 from akrasia.data import save_json
-from akrasia.identification import fisher
+from akrasia.identification import fisher, fisher_stop
 from akrasia.weekday import weekday_bias
 
 MODULE = "DDD"
@@ -69,6 +69,16 @@ if __name__ == "__main__":
                               "se_delta_one_window": float(se_delta_1),
                               "windows_for_se_delta_0.01": float((se_delta_1 / 0.01) ** 2),
                               "corr_inverse": (cov / np.outer(sd, sd)).tolist()})
+    # exploratory (model v3 design, docs/model_v3_submission.md): same QHN points when the agent also
+    # chooses when to submit (holding cost h = 0.005, submission precision λ_s = 1000 fixed, "max" plans)
+    for p_ in [p for p in out["points"] if p["model"] == "QHN"]:
+        beta = p_["beta"]
+        phi = np.array([np.log(beta / (1 - beta)), np.log(1 - p_["delta"]), np.log(p_["f"]), np.log(p_["lam"]), np.log(0.005)])
+        with np.errstate(invalid="ignore"):
+            I3, sub_day = fisher_stop("QHN", phi, kappa, H_counts, cfg, bias, lam_s=1000.0)
+        se3 = np.sqrt(max(np.linalg.pinv(I3)[0, 0], 0)) * beta * (1 - beta)
+        p_["with_submission"] = {"h": 0.005, "lam_s": 1000.0, "expected_submission_day_index": float(sub_day),
+                                 "windows_for_se_beta_0.1": float((se3 / 0.1) ** 2)}
     q = [p for p in out["points"] if p["model"] == "QHN"]
     n = np.array([p["windows_for_se_beta_0.1"] for p in q])
     out["summary"] = {

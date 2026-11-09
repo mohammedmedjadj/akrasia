@@ -50,10 +50,11 @@ def fisher(model, phi0, kappa, H_counts, cfg, bias, eps=EPS):
     return I / tot
 
 
-def fisher_stop(model, phi0, kappa, H_counts, cfg, bias, eps=EPS):
+def fisher_stop(model, phi0, kappa, H_counts, cfg, bias, eps=EPS, lam_s=None, plan="max"):
     """Same as `fisher` for the submission-choice agents (akrasia.stopping): days are observed until
     the agent submits; each observation is the pair (effort, submit). φ has one more component than in
-    `fisher`: log h (holding cost), last. Returns (information, expected submission day index)."""
+    `fisher`: log h (holding cost), last. ``lam_s`` (submission precision) and ``plan`` are fixed.
+    Returns (information, expected submission day index)."""
     from akrasia.stopping import EFFORT_OF, SUBMIT_OF, log_policy_stop
     k = phi0.size
     T, e_max = cfg["t_max"], cfg["e_max"]
@@ -62,7 +63,7 @@ def fisher_stop(model, phi0, kappa, H_counts, cfg, bias, eps=EPS):
     P = np.vstack([phi0] + [phi0 + s * eps * np.eye(k)[j] for j in range(k) for s in (1, -1)])
     th = to_theta(model, P[:, :-1])
     lp = log_policy_stop(model, th["disc"], c, th["lam"], R, T, f=th["f"], delta=th["delta"], h=np.exp(P[:, -1]),
-                         bias=bias, dtype=np.float64)
+                         lam_s=lam_s, bias=bias, dtype=np.float64, plan=plan)
     pi = np.exp(lp[0])
     grad = np.stack([(lp[1 + 2 * j] - lp[2 + 2 * j]) / (2 * eps) for j in range(k)], -1)
     grad = np.where(np.isfinite(grad), grad, 0.0)          # impossible actions (τ = 0, continue)
