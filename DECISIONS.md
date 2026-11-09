@@ -310,3 +310,21 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-062 (2026-11-09) — Deterministic drift aggregation.** Re-running `scripts/36_drift.py` changed
   `results/drift.json` in the 15th digit (Polars' parallel group-by summation). Aggregation now uses NumPy on a
   sorted frame; two consecutive runs are byte-identical.
+- **D-063 (2026-11-09, session 5) — Frozen joint model for the confirmatory-style checks (A13).** Grids,
+  background estimation and controls of A10–A12 are kept unchanged for A13.1–A13.5; new code only adds
+  the hyperbolic joint agent (re-plans every day; k grid geometric 0.003–3 plus 0; same sizes as EXPc) and
+  filters (`--models`, `--presentations`) for the cohort refits (2013B+2013J vs 2014B+2014J; CCC has no 2013
+  presentation, hence 13 module-cohorts).
+- **D-064 — External data: Hyndman & Bisin (2026), ResearchBox 3063 (CC BY 4.0).** Raw files are downloaded by
+  `scripts/45_hb_download.py` (size and MD5 checked) into `data/raw/hyndman_bisin/` (gitignored); only the data
+  files are read (`python -I`), no code from the archive is run. The Main Study participant file of session 2
+  contains both sessions (de-duplicated: 124 participants). Days are indexed from the session end (19:00 or
+  17:00), late work is modelled for 4 days; pages per day are the effort unit (no cap: up to a whole task);
+  money per completed page = $0.20 × correctly found errors per completed page among NoDeadlines participants of
+  the same study ($1.15 Main, $0.99 Supplemental). Grids (`configs/hb.yaml`) were committed before fitting.
+- **D-065 — Calibrated test for nested models (A15, post hoc).** "Which model wins" recovery criteria cannot be
+  met by nested models under the simpler truth (the larger model wins about half of the null replications); the
+  A15 parametric bootstrap gives a calibrated p-value instead. Pooled test: per-study null draws summed after a
+  fixed random pairing.
+- **D-066 — Demo uses the joint model** (`demo.analyse_joint`): prior = fitted v3b population of DDD, background
+  distribution of DDD, θ restricted to the prior's support; the effort-only analysis stays below it.
