@@ -410,7 +410,7 @@ vs.\ \vtTvVtwo{} for DDD), but still submit more than a week early too often and
 (Figure~\ref{fig:v3}; prediction of a distance below 0.3: not supported). The price is effort prediction: held-out
 effort log-likelihood changes by \vtEffDiff{} millinats per day, of which only \vtGrid{} is due to the coarser grid and
 \vtSubEff{} to explaining submission as well. A single planning agent therefore cannot account at once for when
-students work and when they hand in --- the clearest misspecification found in this study.
+students work and when they hand in --- the clearest misspecification found in this study (Figure~\ref{fig:progression}).
 
 \paragraph{Background activity (pre-registered A10).} After students submit, their daily activity looks much like the
 first week of the window: much early-window activity is study not aimed at the current assessment, which the agents
@@ -446,6 +446,16 @@ individual $\beta$ is recovered at $r=$ \rfBetaJoint{} from effort and submissio
 results are conditional on a model that still misfits (timing distance \vbTv; effort below the effort-only agent) and
 come from an analysis designed after seeing the data; they define the hypothesis for a
 confirmatory test on new data rather than a finding.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig14_model_progression.pdf}
+\caption{Three model generations (EXP agents). Left: held-out effort log-likelihood relative to the effort-only agent
+on identical days. Middle: distance between simulated and observed timing of on-time submissions (v2: best of
+\subNRuns{} submission rules added to the effort-only populations, DDD; v3, v3b: median over modules). Right: share of
+population mass that would never find working worth its start cost (range over modules). Modelling submission moves
+the population into a planning regime and fits submission timing; background activity recovers most of the effort
+fit. Exploratory.}\label{fig:progression}
+\end{figure}
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig11_v3_timing.pdf}

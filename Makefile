@@ -113,6 +113,7 @@ presentbias:     ## present bias under v3b (A11, A12): fitted-regime recovery, f
 	$(PY) scripts/38_present_bias_v3b.py
 	$(PY) scripts/39_present_bias_nested.py
 	$(PY) scripts/40_present_bias_recovery_all.py
+	$(PY) scripts/41_model_progression.py
 
 drift:           ## behaviour drift over a presentation (descriptive)
 	$(PY) scripts/36_drift.py

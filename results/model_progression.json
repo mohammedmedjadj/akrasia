@@ -1,0 +1,32 @@
+{
+  "labels": [
+    "effort only (v2)",
+    "effort + submission (v3)",
+    "+ background (v3b)"
+  ],
+  "effort_ll_per_day_EXP": [
+    -0.7241852879524231,
+    -0.8149375319480896,
+    -0.7558761835098267
+  ],
+  "timing_tv": [
+    0.8814585324343784,
+    0.33482382762991125,
+    0.4273361264900992
+  ],
+  "timing_tv_note": "v2: best of 24 submission rules on DDD; v3/v3b: median over modules",
+  "never_worth_working_range": [
+    [
+      0.3971594946808509,
+      0.6882316046764534
+    ],
+    [
+      0.0,
+      0.257700769963783
+    ],
+    [
+      0.00218127256875146,
+      0.4987550807068173
+    ]
+  ]
+}

@@ -494,3 +494,28 @@ def fig13_drift(res: dict, root) -> None:
     h2, l2 = a2.get_legend_handles_labels()
     a1.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
     save(fig, "fig13_drift", root)
+
+
+def fig14_model_progression(res: dict, root) -> None:
+    """Three model generations on three criteria (higher is better for the first, lower for the others)."""
+    labels = ["v2\neffort", "v3\n+submit", "v3b\n+backgr."]
+    fig, axes = plt.subplots(1, 3, figsize=(8.4, 2.9))
+    x = np.arange(3)
+    axes[0].bar(x, [1000 * (v - res["effort_ll_per_day_EXP"][0]) for v in res["effort_ll_per_day_EXP"]],
+                color=["0.25", "0.55", "0.8"], edgecolor="black", lw=0.5)
+    axes[0].set_ylabel("held-out effort log-lik.\nvs v2 (millinats/day)")
+    axes[0].axhline(0, color="0.4", lw=0.6)
+    axes[1].bar(x, res["timing_tv"], color=["0.25", "0.55", "0.8"], edgecolor="black", lw=0.5)
+    axes[1].set_ylabel("submission timing: TV distance\n(simulated vs observed; lower = better)")
+    lo = [100 * r[0] for r in res["never_worth_working_range"]]
+    hi = [100 * r[1] for r in res["never_worth_working_range"]]
+    axes[2].vlines(x, lo, hi, color="black", lw=3)
+    axes[2].plot(x, lo, "_", color="black", ms=12)
+    axes[2].plot(x, hi, "_", color="black", ms=12)
+    axes[2].set_ylabel("population 'never worth working'\n(% of mass, module range)")
+    axes[2].set_ylim(-3, 100)
+    for ax in axes:
+        ax.set_xticks(x, labels, fontsize=7)
+        ax.set_xlim(-0.6, 2.6)
+    fig.tight_layout()
+    save(fig, "fig14_model_progression", root)
