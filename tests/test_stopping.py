@@ -34,7 +34,7 @@ def test_no_empty_early_submission_without_holding_cost():
     """With h = 0 and a cheap task, agents do not hand in early with nothing done."""
     rng = np.random.default_rng(1)
     lp = log_policy_stop("EXP", np.full(2000, 0.95), 0.003, np.full(2000, 300.0), R, 10, f=0.0, h=0.0)
-    acts, sub = simulate_stop(lp, np.full(2000, 10), rng)
+    acts, _ = simulate_stop(lp, np.full(2000, 10), rng)
     E_at_sub = np.array([a[a >= 0].sum() for a in acts])
     assert (E_at_sub > 0).mean() > 0.95
 
