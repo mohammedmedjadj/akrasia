@@ -70,11 +70,14 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] Predictive ceiling (`results/ceiling.json`): LightGBM with the same information beats the best agent
       by 42 millinats/day; the agent captures 23 % of the achievable gain.
 - [x] Deadline-day term variant (`results/dday_summary.json`): null (term 0 in 4/7 modules, no gain).
-- [~] Split-half reliability (`results/reliability.json`, Figure 9): running/see results.
-- [x] Model v3 design (`docs/model_v3_submission.md`, `src/akrasia/stopping.py`): agents that choose when
-      to submit; v2 fitted populations would submit > 1 week early in ≥ 95 % of windows vs 6 % observed
-      (`results/submission_explore.json`); preliminary Cramér–Rao: submission data cut the windows needed
-      for β from ~1,400 to 41–119 where agents keep the task open.
+- [x] Split-half reliability (`results/reliability.json`, Figure 9): observed below model-implied for
+      every parameter, most for λ (0.41 vs 0.66) — parameters vary between assessments more than allowed.
+- [x] Model v3 candidate (`docs/model_v3_submission.md`, `src/akrasia/stopping.py`, `stopfit.py`, prereg A9):
+      agents that choose when to submit. v2 populations would submit > 1 week early in ≥ 95 % of windows
+      vs 6 % observed. Recovery under a uniform prior: β not recovered (0.07). First real fit: populations
+      move into the planning regime and submission timing is reproduced much better (TV 0.33 vs 0.88), but
+      effort prediction drops by 81 millinats/day beyond the grid effect — one value function does not
+      explain both clicks and submission (`results/v3_summary.json`, Figure 11).
 - [x] Paper: new subsections (submission rush, stakes, why β is not identified, Exp 4 mechanism, ceiling),
       new Discussion and Limitations, Review 4 in `docs/review_log.md`.
 
@@ -94,15 +97,14 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
   `paper/akrasia_cogsci_overleaf.zip` (built by `make paper`).
 
 ## Next steps (model improvement, in order)
-1. **Model v3: effort + submission jointly** (`docs/model_v3_submission.md`). Settle the open choices
-   (late submissions: censor first; λ_s free or tied; grid), Fisher information and parameter recovery
-   with h and λ_s free, pre-register A9, then fit EXP and QHN; compare held-out effort log-likelihood
-   with v2 and the predictive ceiling (42 millinats/day above v2).
+1. **Resolve the effort–submission tension** found by the v3 fit (`docs/model_v3_submission.md`, "Next
+   steps"): hidden "done" state; baseline activity not tied to the assessment; widen the h and λ_s grids;
+   recovery of β in the fitted (planning) regime. Pre-register each change (A10, …) before fitting.
 2. Why is λ less stable across windows than the model implies (reliability)? Test parameter drift
    (first vs second half of a presentation) and window-specific engagement.
 3. Choices that separate present bias from impatience (commitment, self-set deadlines → Korpus protocol).
 4. NumPyro for QHN and all modules (needs a faster likelihood: GPU, a coarser grid, or SVI).
-5. Clean-clone `make all` including the session-4 targets.
+5. Clean-clone `make all` including the session-4 targets (≈ +2 h).
 6. Self-experiment: Mohammed logs `data/self/worklog.csv` (copy `worklog_template.csv`).
 
 ## Open questions for Mohammed (his decisions)

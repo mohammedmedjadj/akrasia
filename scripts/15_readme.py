@@ -106,11 +106,16 @@ if __name__ == "__main__":
                  f"bound needs {min(noisy):,.0f}–{max(noisy):,.0f} windows per student to estimate β to ±0.1 "
                  f"({min(precise):.0f}–{max(precise):.0f} for precise, low-cost agents; OULAD median: "
                  f"{int(pl.read_parquet(path('data/processed/trajectories.parquet')).group_by('code_module', 'code_presentation', 'id_student').len()['len'].median())}).")
-    if se_:
-        L.append(f"- **Next model (design):** agents drawn from the fitted populations, given a submission decision, would "
-                 f"submit more than a week early in ≥ {pc(min(r['simulated']['more_than_7_days_early'] for r in se_['runs']))} "
-                 f"of windows vs {pc(se_['observed_on_time']['more_than_7_days_early'])} observed — modelling submission jointly "
-                 f"with effort is the next step (`docs/model_v3_submission.md`).")
+    vt, gc = j("v3_summary.json"), j("v3_grid_control.json")
+    if se_ and vt and gc:
+        L.append(f"- **Effort and submission jointly (exploratory, prereg A9):** agents drawn from the effort-only fits, given a "
+                 f"submission decision, would submit more than a week early in ≥ "
+                 f"{pc(min(r['simulated']['more_than_7_days_early'] for r in se_['runs']))} of windows vs "
+                 f"{pc(se_['observed_on_time']['more_than_7_days_early'])} observed. A first agent fitted to effort and submission "
+                 f"reproduces submission timing much better (total-variation distance {vt['tv_EXP_median']:.2f} vs "
+                 f"{vt['tv_v2_DDD_best']:.2f}) but predicts daily effort worse ({gc['submission_choice_effect_millinats']:.0f} "
+                 f"millinats/day beyond a {gc['grid_effect_millinats']:.0f}-millinat grid effect): one value function does not "
+                 f"explain both (`docs/model_v3_submission.md`).")
     txt = path("README.md").read_text()
     new = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
                  "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.DOTALL)
