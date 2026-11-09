@@ -519,3 +519,26 @@ def fig14_model_progression(res: dict, root) -> None:
         ax.set_xlim(-0.6, 2.6)
     fig.tight_layout()
     save(fig, "fig14_model_progression", root)
+
+
+def fig15_exp4_v3b(res: dict, root) -> None:
+    """SIMULATION. Interim deadlines for agents drawn from the joint-model populations: change in mean
+    reward (three deadlines − one) per module, β-δ vs exponential agents; and by β (pooled β-δ agents)."""
+    mods = sorted(res["modules"])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.2, 3.1))
+    x = np.arange(len(mods))
+    for k, (m, col, h) in enumerate((("QHN", "0.3", None), ("EXP", "0.75", "///"))):
+        v = [100 * res["modules"][mod][m]["mean_benefit"] for mod in mods]
+        a1.bar(x + (k - 0.5) * 0.38, v, width=0.38, color=col, edgecolor="black", lw=0.5, hatch=h,
+               label="β-δ agents" if m == "QHN" else "exponential agents")
+    a1.axhline(0, color="0.4", lw=0.6)
+    a1.set_xticks(x, mods)
+    a1.set_ylabel("Δ mean reward, 3 deadlines − 1\n(% of maximum, simulated)")
+    a1.legend(frameon=False, fontsize=7)
+    bb = [r for r in res["pooled_QHN"]["benefit_by_beta"] if r["len"] >= 50]
+    a2.plot([r["b"] for r in bb], [100 * r["benefit"] for r in bb], color="black", marker="o", ms=4)
+    a2.axhline(0, color="0.5", lw=0.6, ls=":")
+    a2.set_xlabel("present bias β of the simulated agent")
+    a2.set_ylabel("Δ mean reward (% of maximum)")
+    fig.tight_layout()
+    save(fig, "fig15_exp4_v3b", root)

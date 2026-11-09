@@ -1,0 +1,188 @@
+{
+  "study": "main",
+  "n": {
+    "NoDeadlines": 41,
+    "Exogenous": 41,
+    "Endogenous": 42
+  },
+  "earnings_per_page": 1.1477124183006537,
+  "grid_sizes": {
+    "EXP": 900,
+    "QHN": 2700
+  },
+  "fit_NoDeadlines": {
+    "EXP": {
+      "marginal_ll": -346.1652176080518,
+      "population_mean": {
+        "disc": 0.923934118834929,
+        "delta": 1.0,
+        "c": 0.1915082473437455,
+        "f": 7.0782427296987995,
+        "lam": 1.5481263151019322
+      },
+      "share_beta_lt_1": null
+    },
+    "QHN": {
+      "marginal_ll": -346.5239202601968,
+      "population_mean": {
+        "disc": 0.6259202673059172,
+        "delta": 0.9856613867098756,
+        "c": 0.15479695409700436,
+        "f": 5.986650048807618,
+        "lam": 1.949519102992582
+      },
+      "share_beta_lt_1": 0.7928680019389275
+    }
+  },
+  "recovery": {
+    "EXP": {
+      "share_generating_model_wins": 0.55,
+      "replications": 20
+    },
+    "QHN": {
+      "share_generating_model_wins": 0.85,
+      "replications": 20
+    }
+  },
+  "recovery_passed": false,
+  "primary": {
+    "exogenous_marginal_ll_per_day": {
+      "EXP": -0.6873844849004547,
+      "QHN": -0.6638758196598328
+    },
+    "QHN_minus_EXP_per_day": 0.023508665240621906,
+    "ci95": [
+      -0.010950795512100785,
+      0.0588588149919718
+    ],
+    "share_participants_QHN_better": 0.6585365853658537,
+    "verdict": "uninformative (recovery failed)"
+  },
+  "observed_effects": {
+    "pages_completed": {
+      "diff": 2.2682926829268286,
+      "ci95": [
+        -2.6853658536585354,
+        7.195121951219512
+      ]
+    },
+    "late_days": {
+      "diff": 7.926829268292684,
+      "ci95": [
+        2.9024390243902456,
+        13.243902439024389
+      ]
+    },
+    "share_near_deadline": {
+      "diff": 0.27716866096866094,
+      "ci95": [
+        0.0888074358974359,
+        0.45873212250712236
+      ]
+    }
+  },
+  "observed_means": {
+    "NoDeadlines": {
+      "pages_completed": 11.195121951219512,
+      "late_days": 8.731707317073171,
+      "share_near_deadline": 0.2135179487179487
+    },
+    "Exogenous": {
+      "pages_completed": 13.463414634146341,
+      "late_days": 16.658536585365855,
+      "share_near_deadline": 0.4906866096866097
+    }
+  },
+  "predicted_effects": {
+    "EXP": {
+      "pages_completed": 6.130000000000003,
+      "late_days": 1.9536585365853654,
+      "share_near_deadline": 0.07616644199043737,
+      "levels": {
+        "NoDeadlines": {
+          "pages_completed": 11.658048780487803,
+          "late_days": 8.809756097560975,
+          "share_near_deadline": 0.1795581878467562
+        },
+        "Exogenous": {
+          "pages_completed": 17.788048780487806,
+          "late_days": 10.76341463414634,
+          "share_near_deadline": 0.2557246298371936
+        }
+      }
+    },
+    "QHN": {
+      "pages_completed": 3.180365853658534,
+      "late_days": 7.2492682926829275,
+      "share_near_deadline": 0.1335106065444745,
+      "levels": {
+        "NoDeadlines": {
+          "pages_completed": 11.667804878048782,
+          "late_days": 8.937439024390244,
+          "share_near_deadline": 0.1497028988267809
+        },
+        "Exogenous": {
+          "pages_completed": 14.848170731707317,
+          "late_days": 16.18670731707317,
+          "share_near_deadline": 0.2832135053712554
+        }
+      }
+    }
+  },
+  "secondary_QHN_closer_on_pages": true,
+  "aligned_on_task_submission_NoDeadlines": {
+    "days": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "mean_pages": [
+      0.3333333333333333,
+      0.1111111111111111,
+      1.3617021276595744,
+      1.0638297872340425,
+      1.6808510638297873,
+      13.444444444444445,
+      0.7407407407407407,
+      0.803921568627451,
+      0.7450980392156863
+    ]
+  },
+  "aligned_on_end_NoDeadlines": {
+    "days": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "mean_pages": [
+      0.024390243902439025,
+      0.07317073170731707,
+      0.6585365853658537,
+      0.21951219512195122,
+      0.3902439024390244,
+      2.292682926829268,
+      0.6585365853658537,
+      0.0,
+      0.6341463414634146
+    ]
+  },
+  "endogenous_share_any_interim_deadline": 0.6904761904761905,
+  "endogenous_mean_deadlines_days_before_end": [
+    10.523809523809524,
+    7.0,
+    3.5
+  ],
+  "seconds": 170
+}
