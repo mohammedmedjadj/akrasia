@@ -307,3 +307,6 @@ Format: `D-NNN (date) — decision. Reason.`
   model, 6 windows, odd/even split, 1,000 bootstrap resamples). Decision rule fixed in A11 before running.
   A12 frees c for QHN as well (14,400 θ). All of this is exploratory: A11 was written after seeing the
   QHN advantage; a confirmatory test needs new data (e.g. another OULAD-like dataset or a later cohort).
+- **D-062 (2026-11-09) — Deterministic drift aggregation.** Re-running `scripts/36_drift.py` changed
+  `results/drift.json` in the 15th digit (Polars' parallel group-by summation). Aggregation now uses NumPy on a
+  sorted frame; two consecutive runs are byte-identical.
