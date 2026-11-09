@@ -491,3 +491,8 @@ A13.2 and A13.3 were all run with λ_s fixed; they are repeated with λ_s free.
 - A17.7 Interim deadlines (protocol of A13.5, step 47) with agents drawn from the fitted QHNcs and EXPcs populations.
   Predictions as in A13.5 (which were not supported with the fixed-λ_s agents): benefit for the β-δ population in at
   least 5 of 7 modules, and a negative Spearman correlation between β and the benefit.
+
+A17.2 result (2026-11-09, results/recovery_free_lam_s.json): supported. With λ_s free, joint β recovery r = 0.78–0.86 in
+all 7 modules (fixed-λ_s A13.1: 0.65–0.83), λ_s r = 0.81–0.88. Effort-only β recovery in this fitted regime is also
+high (0.63–0.82, vs 0.16–0.54 in the v3b regime): in the regime selected by the free-precision joint fit, effort alone
+carries much of the information about β, and observing submission adds 0.00–0.14.
