@@ -47,3 +47,26 @@ def test_background_mixture_limits():
     w1 = log_policy_stop("EXP", [0.95], 0.003, [30.0], R, 10, f=0.05, h=0.001, dtype=np.float64, omega=[1.0], background=bg)
     pe = np.exp(w1[0]).reshape(10, 31, 4, 2).sum(-1)              # effort marginal
     assert np.allclose(pe, bg[:, None, :])
+
+
+def test_count_matrices_truncate_at_submission_and_censor():
+    from akrasia.stopfit import N_ACT, count_matrices
+    T, e_max = 10, 30
+    seqs = [[1, 0, 2, 3, 1], [0, 1, 1, 0, 2]]
+    # unit 0 submitted 1 day early (day index 3 of 5); unit 1 submitted late (censored at the deadline)
+    Nj, Nm = count_matrices(np.array([0, 1]), seqs, [-1, 2], [True, True], [5, 5], 2, T, e_max)
+    assert Nj[0].sum() == 4 and Nm[0].sum() == 4                    # days after submission dropped
+    assert Nj[1].sum() == 5
+    cols = Nj[0].indices
+    flat = cols % N_ACT
+    assert (flat % 2 == 1).sum() == 1 and 2 * 3 + 1 in flat          # submit flag only on the submission day (e = 3)
+
+
+def test_background_levels_from_post_submission_days():
+    import polars as pl
+
+    from akrasia.stopfit import background_levels
+    t = pl.DataFrame({"effort": [[0, 0, 3, 0, 0, 0, 0]], "submission_rel_deadline": [-4], "submitted": [True], "H": [7]})
+    bg = background_levels(t, 14)
+    assert bg.shape == (14, 4) and np.allclose(bg.sum(1), 1)
+    assert bg[:4, 0].min() > bg[:4, 3].max()                         # post-submission days were all inactive
