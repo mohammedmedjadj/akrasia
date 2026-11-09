@@ -1,4 +1,9 @@
 {
+  "dip_pairs_not_submitted_early": {
+    "e0": 0.87152942189316,
+    "e1": 0.8330140760191124,
+    "n": 92924
+  },
   "dip_by_module": [
     {
       "code_module": "AAA",

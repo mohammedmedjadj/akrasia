@@ -409,8 +409,17 @@ $\delta = 1$ can only jump on the deadline day, which motivated the second versi
 agent remains worse than the best discounting agent (\stUrgDiff{} millinats per day), HYP remains worse than
 EXP (\stHypExp), and QHN vs.\ EXP is \stQhnExp. Mean observed effort on the day before vs.\ the deadline day
 changes from \stDipAllOne{} vs.\ \stDipAllZero{} (all days) to \stDipTruncOne{} vs.\ \stDipTruncZero{}
-(pre-submission days only): the dip shrinks but does not disappear, so only part of it comes from students
-who have already submitted.
+(pre-submission days only): the dip shrinks but does not disappear. The remainder is also a composition effect:
+for students who submit the day before the deadline, that day (their most active, Figure~\ref{fig:submission})
+is kept and the deadline day is removed. Among pairs not submitted before the deadline day, for which both days
+are kept, effort is \sbBothOne{} the day before and \sbBothZero{} on the deadline day: no dip.
+
+\paragraph{Deadline-day term (A8).} A module-level logit term for working on the deadline day, chosen on the
+fitting windows by the EB marginal likelihood (EXP) and then fixed for all agents, is zero in \dyNZero{} of 7
+modules (\dyTerms) and does not improve held-out prediction (best agent: \dyGain{} millinats per day); the
+conclusions \dyHold{} (pre-registered predictions that the term would be negative in every module and improve
+every agent: not supported). This is consistent with the dip being a composition effect rather than a property
+of the deadline day.
 
 Sensitivity to the fixed quadratic cost ($c \in \{0.001, 0.003, 0.01\}$, EXP and QHN, two modules): the main
 value is best in \cBestMain{} of \cCells{} module-model cells and held-out log-likelihood varies by at most

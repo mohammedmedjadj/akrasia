@@ -34,7 +34,10 @@ if __name__ == "__main__":
     dip_time = t.group_by("timing").agg(pl.col("e0").mean(), pl.col("e1").mean(), pl.len()).sort("timing")
     dip_mod_time = (t.group_by("code_module", "timing").agg(pl.col("e0").mean(), pl.col("e1").mean(), pl.len())
                     .sort("code_module", "timing"))
-    out = {"dip_by_module": dip_mod.to_dicts(), "dip_by_submission_timing": dip_time.to_dicts(),
+    both = t.filter(pl.col("timing") != "before deadline day")       # τ = 1 and τ = 0 both pre-submission
+    out = {"dip_pairs_not_submitted_early": {"e0": float(both["e0"].mean()), "e1": float(both["e1"].mean()),
+                                             "n": both.height},
+           "dip_by_module": dip_mod.to_dicts(), "dip_by_submission_timing": dip_time.to_dicts(),
            "dip_by_module_and_timing": dip_mod_time.to_dicts(),
            "share_submissions_by_timing": {r["timing"]: r["len"] / t.height for r in dip_time.to_dicts()}}
     # (a2) effort aligned on the submission day (submitted within the window, on time)

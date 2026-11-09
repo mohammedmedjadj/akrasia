@@ -3,9 +3,9 @@
 PY := uv run python
 
 .PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
-        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling paper readme app test clean
+        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -87,6 +87,10 @@ submission:      ## can submission-choice agents reproduce submission timing? (e
 
 ceiling:         ## flexible predictive ceiling for daily effort (LightGBM, ≈ 30 min; A8)
 	$(PY) scripts/29_ceiling.py
+
+dday:            ## deadline-day term variant (A8): fit (≈ 40 min) + comparison with v2 main
+	$(PY) scripts/07_fit.py --variant dday
+	$(PY) scripts/31_dday_compare.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py

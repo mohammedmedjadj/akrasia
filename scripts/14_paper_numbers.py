@@ -334,6 +334,8 @@ if __name__ == "__main__":
         put("sbOnZero", tm["on deadline day"]["e0"])
         put("sbOnOne", tm["on deadline day"]["e1"])
         sh = ds_["share_submissions_by_timing"]
+        put("sbBothZero", ds_["dip_pairs_not_submitted_early"]["e0"])
+        put("sbBothOne", ds_["dip_pairs_not_submitted_early"]["e1"])
         put("sbShareEarly", pct(sh["before deadline day"] / (1 - sh["not submitted"])))   # of submitted pairs
         pw = ds_["stakes"]["pooled_within_module"]
         put("sbWeightH", pw["spearman_within_module_weight_H"])
