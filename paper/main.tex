@@ -159,7 +159,25 @@ even on the deadline day with nothing done. Such students' activity is a graded 
 value differences: it constrains the choice precision and the start cost, but hardly the shape of the
 discount function. Present bias is identified only where choices are precise and cheap to start
 ($\lambda\ge100$, $f\le0.03$), and at most \mcPreciseMax{} of any module's fitted QHN population lies there.
-RELIABILITY_PLACEHOLDER
+
+Third, estimates are reliable but less stable than the model implies. For the \relN{} students with at least
+\relMinWindows{} windows, empirical-Bayes estimates from odd and from even windows correlate at \relFObs{} (log $f$),
+\relLamObs{} (log $\lambda$), \relBetaObs{} ($\beta$) and \relDeltaQObs{} (log$(1-\delta)$, QHN), averaged over modules
+(Figure~\ref{fig:reliability}). Reliability is not validity: re-simulating the same students from the fitted
+populations gives split-half correlations of \relFSim, \relLamSim, \relBetaSim{} and \relDeltaQSim, although one half's
+$\beta$ estimate correlates with the true value only at \relBetaTruth{} (with the true population distribution as
+prior). The observed reliabilities are below the model-implied ones for every parameter, most for the choice
+precision (gap up to \relMaxGap): how decisively students choose varies between assessments more than the agents
+allow --- another sign of misspecification. (Of the predictions pre-registered for this analysis, A8, only a
+reliability of at least 0.5 for log $f$ is supported; log $\lambda$ falls below 0.5, the discount parameters are not
+less reliable than $f$ and $\lambda$, and the gaps to the model-implied values exceed 0.15.)
+
+\begin{figure}[t]\centering
+\includegraphics[width=.5\linewidth]{fig9_reliability.pdf}
+\caption{Split-half reliability of EB estimates (odd vs.\ even windows), observed in real students vs.\ implied by
+the fitted model (same students re-simulated), one point per module and parameter. All points fall below the
+diagonal, most for the choice precision $\lambda$.}\label{fig:reliability}
+\end{figure}
 \begin{figure}[t]\centering
 \includegraphics[width=.7\linewidth]{fig8_identification.pdf}
 \caption{Cramér--Rao bound: assessment windows per student needed to estimate $\beta$ with a standard error of

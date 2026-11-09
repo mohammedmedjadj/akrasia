@@ -434,7 +434,10 @@ def fig9_reliability(res: dict, root) -> None:
         o = [res["modules"][mod][m]["observed"][k]["split_half_r"] for mod in res["modules"]]
         s = [res["modules"][mod][m]["model_implied"][k]["split_half_r"] for mod in res["modules"]]
         ax.scatter(s, o, marker=STYLES[j][1], s=22, facecolors="none" if j % 2 else GRAYS[j], edgecolors=GRAYS[j], label=lab)
-    ax.plot([-0.2, 1], [-0.2, 1], color="0.5", lw=0.7, ls=":")
+    ax.plot([0.2, 1], [0.2, 1], color="0.5", lw=0.7, ls=":")
+    ax.set_xlim(0.2, 1.0)
+    ax.set_ylim(0.2, 1.0)
+    ax.text(0.95, 0.9, "observed = implied", fontsize=7, color="0.4", ha="right", rotation=40)
     ax.set_xlabel("model-implied split-half r (simulated students)")
     ax.set_ylabel("observed split-half r (real students)")
     ax.legend(frameon=False, fontsize=7)
