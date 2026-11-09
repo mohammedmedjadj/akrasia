@@ -413,3 +413,19 @@ softmax choice with precision λ over today's values. EXPc: (δ, c, f, λ); QHN:
 Note to A14 (same day, before any analysis): the Main Study's `Session_02_PE.xlsx` contains both
 sessions, so the Main Study has 124 unique participants (NoDeadlines 41, Exogenous 41, Endogenous 42),
 not 195; participants are de-duplicated by participant code.
+
+### A15 — 2026-11-09, POST HOC (written after seeing the A14 results of both studies), before running it
+
+A14's primary test was uninformative in both studies because the recovery criterion was not met: when
+the truth is exponential, the nested β-δ model wins about half of the synthetic experiments by chance
+(55 % and 65 % EXP wins), which a "who wins" criterion cannot avoid for nested models. Observed point
+estimates favoured QHN in both studies (+0.024 nats/day, CI including 0; +0.082, CI excluding 0).
+
+Calibrated test (parametric bootstrap under the null): for each study, simulate 300 synthetic experiments
+(NoDeadlines and Exogenous groups of the real sizes and environments) from the EXPc population fitted on
+the real NoDeadlines group; refit both agents on each synthetic NoDeadlines group and compute the same
+statistic as A14 (QHN − EXPc marginal log-likelihood of the Exogenous group per day). p = share of null
+replications with a statistic at least as large as the observed one; pooled test: sum of the per-study
+statistics against the sum of independent null draws. Reported as post hoc; significance level 0.05.
+Power: the same procedure with synthetic experiments generated from the QHN-fitted population (300
+replications) gives the share of replications with p < 0.05 against the null distribution.
