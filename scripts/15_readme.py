@@ -58,8 +58,14 @@ if __name__ == "__main__":
                  f"(r = {mx[1]['individual_recovery_QHN']['beta']:.2f} at {mx[0]} windows).")
     if st:
         ok = all(st["conclusions_hold"][k] for k in ("URG_worse", "HYP_worse_than_EXP"))
+        dsx = j("deadline_stakes.json")
+        tail = ""
+        if dsx and "dip_pairs_not_submitted_early" in dsx:
+            dp = dsx["dip_pairs_not_submitted_early"]
+            tail = (f"; the remaining deadline-day dip is a composition effect (pairs not submitted early: "
+                    f"{dp['e1']:.2f} the day before vs {dp['e0']:.2f} on the deadline day)")
         L.append(f"- **Robustness (days after an early submission removed, prereg A7):** conclusions "
-                 f"{'hold' if ok else 'change'}; the deadline-day dip shrinks but remains.")
+                 f"{'hold' if ok else 'change'}{tail}.")
     e3 = j("exp3_summary.json")
     r = e3["results"]
     L.append(f"- **Experiment 3 — predicting fail/withdraw before day {e3['cutoff_day']}:** 3 {e3['model_for_parameters']} parameters "
@@ -124,6 +130,18 @@ if __name__ == "__main__":
                  f"modelling part of daily activity as background (median share "
                  f"{float(np.median([v['omega'] for v in vb['medians']['EXP'].values()])):.2f}, estimated on post-submission days) "
                  f"removes {pc(share)} of that effort-prediction loss.")
+    pbv, rf, pn = j("present_bias_v3b.json"), j("recovery_v3b_fitted.json"), j("present_bias_nested.json")
+    if pbv and rf and pn:
+        r_ = pbv["real"]
+        mb = [x["mean_beta"] for x in pn["beta_by_module"]]
+        L.append(f"- **A present-bias signal once submission is modelled (exploratory, prereg A11–A12):** an exponential control "
+                 f"with a free effort cost closes {pc(r_['share_of_QHN_EXP_gap_closed_by_EXPc'])} of the β-δ agent's advantage, "
+                 f"but the rest survives ({1000 * r_['QHN_minus_EXPc_joint']['diff_ll_per_day']:+.1f} millinats/day; "
+                 f"{1000 * pn['QHNc_minus_EXPc_joint']['diff_ll_per_day']:+.1f} with a free cost for both, module mean β "
+                 f"{min(mb):.2f}–{max(mb):.2f}); population-level recovery in the fitted regime has "
+                 f"{pc(pbv['recovery_DDD']['EXPc_generated']['share_resamples_QHN_wins'])} false alarms, and individual β is "
+                 f"recovered at r = {rf['mean']['joint']['beta']:.2f} from effort + submission ({rf['mean']['effort_only']['beta']:.2f} "
+                 f"from effort alone). A hypothesis for a confirmatory test on new data, not a finding.")
     if dr:
         L.append(f"- **Procrastination grows over a course:** from a student's first to last assessment window the share of active "
                  f"days falls from {dr['first_vs_last']['act'][0]:.2f} to {dr['first_vs_last']['act'][1]:.2f} and the rush ratio "

@@ -9,7 +9,8 @@ naive β-δ (QHN) and sophisticated β-δ (QHS) — to the day-by-day study acti
 Open University (OULAD), checks the fitted parameters against a lab-measured discount rate
 (Zhang & Ma, 2024), and uses the calibrated "virtual students" to simulate interim deadlines.
 
-**Status:** model v2 (second version) — working draft, not for publication yet. See `PROGRESS.md` for what is next,
+**Status:** model v2 (second version) plus an exploratory joint model of effort and submission (v3/v3b,
+session 4) — working draft, not for publication yet. See `PROGRESS.md` for what is next,
 `DECISIONS.md` for every methodological choice, `prereg/hypotheses.md` for the pre-registered
 hypotheses and their dated amendments, and `paper/main.tex` for the draft paper.
 
@@ -25,7 +26,7 @@ is not evidence that any intervention works on people.**
 - **Identifiability (simulation):** start cost and noise are recoverable, individual discount parameters are not (EB r: EXP 0.55, HYP 0.67, QHN 0.37, QHS 0.34); per-student model recovery is at chance (26 %); population-level comparison recovers HYP/QHN/QHS but not EXP vs HYP, and present bias vs exponential discounting is not reliably separable even at the population level (`results/population_recovery.json`).
 - **Experiment 2 — population-level comparison (held-out, empirical Bayes):** the weekly rhythm improves every agent (H6 supported), a free daily δ improves the β-δ agent by +5.3 millinats/day (H7 supported); QHN vs EXP -0.04 (H5 contradicted, but uninformative given recovery); an agent without discounting (URG) is far worse (-29.4); the best agent beats a pooled constant baseline by +12.7 millinats/day.
 - **How much data would be needed? (simulation):** with the OULAD median of 6 assessment windows per student, a present-biased population is detected in 27 % of bootstrap resamples; with 48 windows in 100 %. Individual β stays hard to recover (r = 0.62 at 48 windows).
-- **Robustness (days after an early submission removed, prereg A7):** conclusions hold; the deadline-day dip shrinks but remains.
+- **Robustness (days after an early submission removed, prereg A7):** conclusions hold; the remaining deadline-day dip is a composition effect (pairs not submitted early: 0.83 the day before vs 0.87 on the deadline day).
 - **Experiment 3 — predicting fail/withdraw before day 100:** 3 EXP parameters AUC 0.736 vs black box 0.819 (90 % of its AUC).
 - **Validation (Zhang & Ma 2024, n = 84 reproduced, r = 0.28):** discount parameters are not recoverable from one 110-day trajectory (EB r ≤ 0.35), so the pre-registered correlations are uninterpretable.
 - **Experiment 4 — interim deadlines (SIMULATION, not evidence about people):** completion 35.7 % / 35.3 % / 35.4 % with 1 / 2 / 3 deadlines (EXP population); H4a not supported, H4b supported, H4c not supported.
@@ -35,6 +36,7 @@ is not evidence that any intervention works on people.**
 - **Why present bias is not identified:** 40 %–69 % of each fitted population would never find working worth its start cost without choice noise; at that precision and start cost the Cramér–Rao bound needs 271–1,020 windows per student to estimate β to ±0.1 (5–9 for precise, low-cost agents; OULAD median: 6).
 - **Effort and submission jointly (exploratory, prereg A9):** agents drawn from the effort-only fits, given a submission decision, would submit more than a week early in ≥ 95 % of windows vs 6 % observed. A first agent fitted to effort and submission reproduces submission timing much better (total-variation distance 0.33 vs 0.88) but predicts daily effort worse (-81 millinats/day beyond a -9-millinat grid effect): one value function does not explain both (`docs/model_v3_submission.md`).
 - **Background activity (prereg A10):** days after an early submission look like the first week of a window; modelling part of daily activity as background (median share 0.50, estimated on post-submission days) removes 65 % of that effort-prediction loss.
+- **A present-bias signal once submission is modelled (exploratory, prereg A11–A12):** an exponential control with a free effort cost closes 77 % of the β-δ agent's advantage, but the rest survives (+18.8 millinats/day; +50.3 with a free cost for both, module mean β 0.27–0.39); population-level recovery in the fitted regime has 0 % false alarms, and individual β is recovered at r = 0.70 from effort + submission (0.41 from effort alone). A hypothesis for a confirmatory test on new data, not a finding.
 - **Procrastination grows over a course:** from a student's first to last assessment window the share of active days falls from 0.41 to 0.22 and the rush ratio rises from 1.6 to 2.5.
 <!-- RESULTS:END -->
 
