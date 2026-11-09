@@ -1,0 +1,112 @@
+{
+  "A17_4": {
+    "joint_per_day": {
+      "QHNcs": -0.7994713180781514,
+      "EXPcs": -0.8255739634301476,
+      "HYPcs": -0.8119629259439514
+    },
+    "HYPcs_minus_EXPcs_joint": {
+      "diff_ll_per_day": 0.013611037486196341,
+      "ci95": [
+        0.013195267229322565,
+        0.014017039440688307
+      ],
+      "share_students_first_better": 0.6146337800803394,
+      "n_units": 26637
+    },
+    "HYPcs_minus_EXPcs_effort": {
+      "diff_ll_per_day": 0.011499787010575588,
+      "ci95": [
+        0.011135699547049106,
+        0.01185887997011691
+      ],
+      "share_students_first_better": 0.5995795322296055,
+      "n_units": 26637
+    },
+    "QHNcs_minus_HYPcs_joint": {
+      "diff_ll_per_day": 0.012491607865799932,
+      "ci95": [
+        0.01204080684591884,
+        0.01298829575309903
+      ],
+      "share_students_first_better": 0.5898937568044449,
+      "n_units": 26637
+    },
+    "QHNcs_minus_HYPcs_effort": {
+      "diff_ll_per_day": 0.002472837973627208,
+      "ci95": [
+        0.002205115208746882,
+        0.0027387629256501764
+      ],
+      "share_students_first_better": 0.5207418252806247,
+      "n_units": 26637
+    },
+    "modules_QHNcs_minus_HYPcs_joint": {
+      "AAA": {
+        "diff_ll_per_day": 0.011845024931540386,
+        "ci95": [
+          0.0094481670242145,
+          0.01438355033305779
+        ],
+        "share_students_first_better": 0.6107954545454546,
+        "n_units": 704
+      },
+      "BBB": {
+        "diff_ll_per_day": 0.012463504657179571,
+        "ci95": [
+          0.011633433192532775,
+          0.013314681121328314
+        ],
+        "share_students_first_better": 0.5699284009546539,
+        "n_units": 6285
+      },
+      "CCC": {
+        "diff_ll_per_day": 0.019014648599594102,
+        "ci95": [
+          0.017410885483708484,
+          0.020753621747054394
+        ],
+        "share_students_first_better": 0.6023885814156714,
+        "n_units": 3433
+      },
+      "DDD": {
+        "diff_ll_per_day": 0.013291593285869515,
+        "ci95": [
+          0.01231612324864038,
+          0.014196303471274433
+        ],
+        "share_students_first_better": 0.6171349426197071,
+        "n_units": 5054
+      },
+      "EEE": {
+        "diff_ll_per_day": 0.005994833340108135,
+        "ci95": [
+          0.00489232920706306,
+          0.0072577421290619505
+        ],
+        "share_students_first_better": 0.5980432123929882,
+        "n_units": 2453
+      },
+      "FFF": {
+        "diff_ll_per_day": 0.01186767019473201,
+        "ci95": [
+          0.010930007116373614,
+          0.012816213137551423
+        ],
+        "share_students_first_better": 0.5919071518193224,
+        "n_units": 6376
+      },
+      "GGG": {
+        "diff_ll_per_day": 0.009415097569561529,
+        "ci95": [
+          0.007117308671255104,
+          0.011709367358921717
+        ],
+        "share_students_first_better": 0.5458833619210978,
+        "n_units": 2332
+      }
+    },
+    "prediction_HYPcs_beats_EXPcs": true,
+    "form": "beta-delta"
+  }
+}
