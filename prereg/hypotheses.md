@@ -335,3 +335,35 @@ a run made before the recovery sampler was corrected for short grid axes (the λ
 held at its middle value). The clean-clone re-run with the corrected sampler gives EXP δ 0.47 (0.48 from
 effort only), f 0.59, λ 0.72, h 0.24, λ_s 0.62; QHN unchanged (β 0.07). `results/recovery_v3.json` now
 holds the re-run.
+
+### A13 — 2026-11-09 (session 5), before any of the analyses below is run
+
+Goal: test the exploratory v3b present-bias signal (A11–A12) as severely as OULAD allows, and use the
+joint model for what the project is for (individual differences, prediction, interventions). Model,
+grids, background estimation and controls are FROZEN as in A10–A12 (`configs/models_v3b.yaml`,
+`models_v3bc.yaml`); no change is made after seeing the results below.
+
+1. **Individual recovery in every module** (fitted v3b QHN population of each module, 6 windows,
+   effort + submission vs effort only). Prediction: β r ≥ 0.6 in at least 5 of 7 modules, and the joint
+   r exceeds the effort-only r in all 7. Individual β is used in analyses 4–5 only in modules where
+   joint r ≥ 0.6.
+2. **Is it present bias or any decreasing impatience?** New control HYPc: naive hyperbolic agent
+   (D(s) = 1/(1+ks)) with submission choice, background and a free cost c, same grid sizes as EXPc.
+   Predictions: HYPc beats EXPc on held-out joint log-likelihood (CI excluding 0). No directional
+   prediction for QHN vs HYPc; if HYPc ≥ QHN, the paper claims "decreasing impatience", not β-δ
+   specifically.
+3. **Internal cross-cohort replication** (not independent: these data informed the model). QHN (v3b
+   grid) and EXPc are refitted from scratch separately on the 2013 presentations and on the 2014
+   presentations (separate EB populations per module and cohort). Predictions: QHN − EXPc > 0 with a CI
+   excluding 0 in each cohort (pooled over modules), and positive in at least 10 of the 13 module-cohorts
+   (CCC has no 2013 presentation).
+4. **Predictive validity** (Experiment 3 protocol: windows ending before day 100, students registered at
+   day 100, GroupKFold by presentation). The v3b QHN EB parameters (β, δ, f, λ, ω) fitted on pre-cutoff
+   windows are added to the v2 three-parameter logistic model. Predictions: ROC AUC improves (paired over
+   folds, mean gain > 0.005), and the standardised logistic coefficient of β is negative (more present
+   bias, more failure/withdrawal). No prediction for adding them to the black box.
+5. **Interim deadlines in the planning regime** (Experiment 4 with agents drawn from the v3b fitted QHN
+   populations, each segment with its own submission; same task split as Experiment 4). Predictions:
+   three evenly spaced deadlines raise mean final reward in at least 5 of 7 modules, and the benefit is
+   larger for more present-biased agents (Spearman ρ(β, benefit) < 0 pooled over modules). SIMULATION —
+   not evidence about people.

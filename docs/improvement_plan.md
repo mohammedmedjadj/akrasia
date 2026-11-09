@@ -84,3 +84,17 @@ Plan for the next session (in order):
 2. Remaining effort–submission tension (done-state, background not counted as progress, drift).
 3. Experiment 4 re-run on v3b populations; optimal deadline schedules in the planning regime.
 4. Paper: once (1) is done, restructure around the joint model (v2 becomes the "effort-only" baseline).
+
+## 6. Session 5 plan (2026-11-09 evening) — make the joint-model result as solid as OULAD allows
+
+Critical review before starting (what a hostile reviewer would say now):
+- "Your present-bias signal was found after many model changes (forking paths)." → frozen-model internal
+  replication across cohorts (A13.3); external data search for a true confirmation.
+- "β-δ wins against exponential, but would any decreasing-impatience function?" → hyperbolic control (A13.2).
+- "Individual β recovered only in one module." → recovery in all modules (A13.1).
+- "Does the parameter mean anything?" → predictive validity for failure/withdrawal (A13.4).
+- "The simulator was run with the wrong (noise-regime) model." → Experiment 4 with v3b agents (A13.5).
+- "The paper is an accumulation of analyses." → restructure around one argument: effort-only logs cannot
+  identify present bias; modelling the decision to submit can.
+
+Compute rule: one fit at a time (D-053); fits are queued in one background chain.
