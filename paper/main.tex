@@ -411,6 +411,10 @@ estimate.
         by \spJoint{} millinats per day (CI \spJointCI), with the CI above zero in \spModPos{} of 7 modules and for
         \spShare{} of the students individually. Its advantage on effort alone, where the confound does not operate,
         grew with each control, to \spEff{} (CI \spEffCI).
+  \item \emph{False alarms} (A17.3). Simulating 1{,}000 students from each module's fitted free-precision exponential
+        population and refitting both agents, the $\beta$-$\delta$ agent wins in at most \pfMaxFA{} of bootstrap resamples;
+        from the $\beta$-$\delta$ populations it wins in at least \pfMinPower{} (all \pfNmod{} modules). The comparison is
+        therefore not won by the larger grid when there is no present bias to find.
   \item \emph{Size of $\beta$.} The mean of the fitted population is \spBeta, with \spMassMin{} of the mass at the lowest
         grid value (0.05) and \spMassOne{} at $\beta=1$. The magnitude is not determined; only the direction is
         interpreted.
