@@ -40,3 +40,15 @@ def test_joint_analysis_runs_and_normalises():
     r = demo.analyse_joint(levels, 2, 13.0, cfg3, pp)
     assert abs(sum(v["model_prob"] for v in r["models"].values()) - 1) < 1e-9
     assert 0 < r["models"]["QHN"]["post_mean_disc"] <= 1
+
+
+def test_joint_analysis_free_precision_agents():
+    import yaml
+    specs = {"EXP": (yaml.safe_load(path("configs/models_v3bcs.yaml").read_text()), path("results/priors_v3bcs.npz")),
+             "QHN": (yaml.safe_load(path("configs/models_v3bcs_qhn.yaml").read_text()), path("results/priors_v3bcsq.npz"))}
+    if not all(pp.exists() for _, pp in specs.values()):
+        return
+    levels = [0] * 20 + [1, 0, 0, 2, 3, 3, 2, 0]
+    r = demo.analyse_joint(levels, 2, 13.0, specs["QHN"][0], specs["QHN"][1], specs=specs)
+    assert abs(sum(v["model_prob"] for v in r["models"].values()) - 1) < 1e-9
+    assert 0 < r["models"]["QHN"]["post_mean_disc"] <= 1 and 1 <= r["models"]["QHN"]["post_mean_log10_lam_s"] <= 4

@@ -130,18 +130,21 @@ def optimal_schedule(model: str, disc: float, table_path: Path) -> dict | None:
 
 
 def analyse_joint(levels: list[int], submit_days_before: int | None, kappa: float, cfg3: dict, priors_path: Path,
-                  module: str = REFERENCE_MODULE) -> dict | None:
+                  module: str = REFERENCE_MODULE, specs: dict | None = None) -> dict | None:
     """Joint model (effort + decision to submit + background study; paper Section 'Modelling the decision to
-    submit'): posterior over the β-δ (QHN) and exponential (EXP) joint agents with the fitted v3b population of
-    the reference module as prior. ``submit_days_before``: days before the deadline the work was handed in
-    (0 = on the deadline day; None = late or not submitted, censored at the deadline). Returns None if the
-    joint-model priors are missing."""
+    submit'): posterior over the β-δ (QHN) and exponential (EXP) joint agents with the fitted population of
+    the reference module as prior. ``specs`` = {"EXP": (cfg, priors_path), "QHN": (cfg, priors_path)} when the
+    two agents come from different fits (the A17 agents with free cost and submission precision, D-069);
+    otherwise both use ``cfg3`` and ``priors_path``. ``submit_days_before``: days before the deadline the work
+    was handed in (0 = on the deadline day; None = late or not submitted, censored at the deadline). Returns
+    None if the joint-model priors are missing."""
     from akrasia.stopfit import count_matrices, grid_stop
     from akrasia.stopping import log_policy_stop
 
-    if not Path(priors_path).exists():
+    specs = specs or {m: (cfg3, priors_path) for m in ("EXP", "QHN")}
+    if not all(Path(pp).exists() for _, pp in specs.values()):
         return None
-    pri = np.load(priors_path)
+    pri = np.load(specs["QHN"][1])
     H = len(levels)
     T = cfg3["t_max"]
     bg = pri[f"background_{module}"][np.arange(T) % 7]
@@ -152,8 +155,8 @@ def analyse_joint(levels: list[int], submit_days_before: int | None, kappa: floa
     counts = np.asarray(Nj[rows, cols]).ravel()
     res, log_ev = {"models": {}}, {}
     for m in ("EXP", "QHN"):
-        gr = grid_stop(m, cfg3)
-        prior = pri[f"{module}_{m}"].astype(np.float64)
+        gr = grid_stop(m, specs[m][0])
+        prior = np.load(specs[m][1])[f"{module}_{m}"].astype(np.float64)
         prior /= prior.sum()
         support = np.flatnonzero(prior > 1e-8 * prior.max())
         lp = log_policy_stop(m, gr["disc"][support], gr["c"][support], gr["lam"][support], R, T, f=gr["f"][support],
@@ -167,7 +170,8 @@ def analyse_joint(levels: list[int], submit_days_before: int | None, kappa: floa
                             "post_sd_disc": float(np.sqrt(max(post @ gr["disc"][support] ** 2
                                                               - (post @ gr["disc"][support]) ** 2, 0.0))),
                             "post_mean_omega": float(post @ gr["omega"][support]),
-                            "post_mean_delta": float(post @ gr["delta"][support])}
+                            "post_mean_delta": float(post @ gr["delta"][support]),
+                            "post_mean_log10_lam_s": float(post @ np.log10(gr["lam_s"][support]))}
     lev = np.array([log_ev[m] for m in ("EXP", "QHN")])
     prob = np.exp(lev - logsumexp(lev))
     for m, p in zip(("EXP", "QHN"), prob):

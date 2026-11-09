@@ -340,3 +340,7 @@ Format: `D-NNN (date) — decision. Reason.`
   `posterior` and `posterior_predictive_ll` now work in blocks of 1,000 units, `npmle` exponentiates in place and
   step 33 frees each table as soon as it is used. Results are identical (checked to 0.0 absolute difference on
   random inputs; per-row operations), so cached modules of the interrupted run were kept.
+- **D-069 (2026-11-09) — The demo and the joint-model downstream analyses use the A17 agents.** After A17, the
+  free-precision agents (QHNcs, EXPcs) replace the v3b agents in the demo (`demo.analyse_joint(..., specs=...)`) and
+  in the re-run of predictive validity (step 56, A17.6) and interim deadlines (step 57, A17.7). The v3b results
+  (steps 44, 47) are kept and reported as the fixed-precision versions.

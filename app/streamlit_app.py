@@ -53,8 +53,10 @@ if not ok_sub:
 @st.cache_data(show_spinner="Fitting the effort-and-submission model…")
 def run_joint(levels, submit_days_before):
     import yaml
-    cfg3 = yaml.safe_load((ROOT / "configs" / "models_v3b.yaml").read_text())
-    return demo.analyse_joint(list(levels), submit_days_before, KAPPA, cfg3, ROOT / "results" / "priors_v3b.npz")
+    cfg = lambda f: yaml.safe_load((ROOT / "configs" / f).read_text())
+    specs = {"EXP": (cfg("models_v3bcs.yaml"), ROOT / "results" / "priors_v3bcs.npz"),       # free cost and
+             "QHN": (cfg("models_v3bcs_qhn.yaml"), ROOT / "results" / "priors_v3bcsq.npz")}  # submission precision
+    return demo.analyse_joint(list(levels), submit_days_before, KAPPA, specs["QHN"][0], specs["QHN"][1], specs=specs)
 
 
 joint = run_joint(tuple(levels), submit_days_before)
@@ -66,8 +68,10 @@ if joint is not None:
     st.write(f"Estimated present bias β ≈ {q['post_mean_disc']:.2f} (± {q['post_sd_disc']:.2f}; 1 = none). "
              f"Share of your activity attributed to background study (not this deadline): "
              f"≈ {100 * q['post_mean_omega']:.0f} %.")
-    st.caption("In the paper, β becomes recoverable only when the hand-in day is observed; with one trajectory the "
-               "estimate stays rough, and it rests on the model's assumptions.")
+    st.caption("In the paper, β becomes recoverable only when the hand-in day is observed, and it is estimated "
+               "together with how precisely the hand-in day follows its value (submission precision, here ≈ "
+               f"{10 ** q['post_mean_log10_lam_s']:,.0f}). With one trajectory the estimate stays rough, and it rests on "
+               "the model's assumptions.")
     st.divider()
     st.subheader("Effort only (earlier models)")
 
