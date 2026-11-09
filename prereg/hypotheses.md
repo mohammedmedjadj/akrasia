@@ -367,3 +367,45 @@ grids, background estimation and controls are FROZEN as in A10–A12 (`configs/m
    three evenly spaced deadlines raise mean final reward in at least 5 of 7 modules, and the benefit is
    larger for more present-biased agents (Spearman ρ(β, benefit) < 0 pooled over modules). SIMULATION —
    not evidence about people.
+
+### A14 — 2026-11-09 (session 5), external test on a randomized deadline experiment, written before any comparison between conditions
+
+Data: Hyndman & Bisin (2026) replication of Ariely & Wertenbroch (2002) Study 2 (ResearchBox 3063,
+CC BY 4.0, DOI 10.5281/zenodo.19901824). Participants were randomized to evenly spaced experimenter
+deadlines (Exogenous), self-chosen deadlines (Endogenous) or one end deadline (NoDeadlines) for three
+proofreading tasks (about 8–9 pages each); $0.20 per correctly found error, $2 per day late per task.
+Main Study (2025, two sessions, N = 195) is primary; the Supplemental Study (2024, two sessions) is a
+replication sample. Seen before writing this: file structure, the pooled (all conditions) distribution of
+pages per active day (1–15+, spikes at a whole task), at most 3 days of late work, 21-day horizon. No
+outcome has been compared between conditions.
+
+Data construction: days are indexed by τ = floor((session end − t) / 24 h) (τ = 0: last 24 h before the
+end; negative τ: late days, at most L = 4). Daily effort = number of pages submitted that day (page-level
+timestamps); a participant's sequence runs from the session's first day until all three tasks are
+complete, or to the end of the late window. Task lengths and deadlines are the participant's own.
+
+Model ("HB agents", naive planners, money paid after the late window): each day choose a number of pages
+a (feasible: up to the pages left, at most 15), immediate cost c a² + f [a > 0]; money (valued at the
+payment date): r per completed page (r = $0.20 × mean correctly found errors per completed page among
+NoDeadlines participants of the same study) minus $2 per task per day completed after its deadline day;
+softmax choice with precision λ over today's values. EXPc: (δ, c, f, λ); QHN: (β, δ, c, f, λ), naive
+(believes future selves are exponential). Grids fixed in `configs/hb.yaml` before fitting.
+
+1. **Primary (identification by randomized deadlines).** Both agents are fitted by EB (population
+   distribution on the grid) on the NoDeadlines participants only. Each Exogenous participant is scored
+   by the marginal likelihood of their daily choices under the NoDeadlines population (log Σ_θ π(θ)
+   L_i(θ), with their imposed deadlines). Prediction: QHN > EXPc, paired bootstrap over Exogenous
+   participants, 95 % CI excluding 0. Run first: a recovery study in this environment (synthetic
+   NoDeadlines and Exogenous groups of the real sizes, generated from QHN and from EXPc populations); if
+   the generating model is identified in < 80 % of synthetic replications, the primary test is reported as
+   uninformative.
+2. **Secondary (effects).** Observed Exogenous − NoDeadlines differences (bootstrap CI) in: pages completed
+   by the end of the late window, total late days, share of pages done in the last 3 days before each
+   deadline; compared with the differences predicted by simulating each fitted NoDeadlines population
+   under the Exogenous schedule. Prediction: QHN's predicted effect on pages completed is closer to the
+   observed effect than EXPc's.
+3. **Replication** of 1 in the Supplemental Study (fit on its NoDeadlines, score its Exogenous).
+4. **Descriptive replication of the OULAD submission rush:** in NoDeadlines participants, pages per day
+   peak on the day each task is submitted (alignment on task submission vs on the end deadline).
+5. **Descriptive:** share of Endogenous participants who set at least one deadline before the end
+   (commitment demand); naive agents predict none.
