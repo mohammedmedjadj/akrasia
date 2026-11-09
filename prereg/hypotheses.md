@@ -409,3 +409,7 @@ softmax choice with precision λ over today's values. EXPc: (δ, c, f, λ); QHN:
    peak on the day each task is submitted (alignment on task submission vs on the end deadline).
 5. **Descriptive:** share of Endogenous participants who set at least one deadline before the end
    (commitment demand); naive agents predict none.
+
+Note to A14 (same day, before any analysis): the Main Study's `Session_02_PE.xlsx` contains both
+sessions, so the Main Study has 124 unique participants (NoDeadlines 41, Exogenous 41, Endogenous 42),
+not 195; participants are de-duplicated by participant code.
