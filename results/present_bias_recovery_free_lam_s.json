@@ -61,6 +61,33 @@
         "QHN_minus_EXPc_total": -614.2776955553331,
         "share_resamples_QHN_wins": 0.0
       }
+    },
+    "GGG": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 1605.5597123667262,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -386.50631571041026,
+        "share_resamples_QHN_wins": 0.0
+      }
     }
+  },
+  "real_QHN_minus_EXPc_joint_per_day_by_module": {
+    "AAA": 0.02033919037412837,
+    "BBB": 0.015906203942568822,
+    "CCC": 0.030246385262365692,
+    "DDD": 0.03475516585905859,
+    "EEE": 0.022421769495134657,
+    "FFF": 0.0335385714885782,
+    "GGG": 0.012928674202534643
+  },
+  "n_modules_real_QHN_better": 7,
+  "max_false_alarm": 0.0,
+  "min_power": 1.0,
+  "n_modules_false_alarm_le_10pct": 7,
+  "prereg_A17_3": {
+    "false_alarm_le_10pct_in_all": true,
+    "claim_withdrawn": false
   }
 }
