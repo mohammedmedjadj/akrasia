@@ -48,3 +48,39 @@ def fisher(model, phi0, kappa, H_counts, cfg, bias, eps=EPS):
             p = q
         tot += cnt
     return I / tot
+
+
+def fisher_stop(model, phi0, kappa, H_counts, cfg, bias, eps=EPS):
+    """Same as `fisher` for the submission-choice agents (akrasia.stopping): days are observed until
+    the agent submits; each observation is the pair (effort, submit). φ has one more component than in
+    `fisher`: log h (holding cost), last. Returns (information, expected submission day index)."""
+    from akrasia.stopping import EFFORT_OF, SUBMIT_OF, log_policy_stop
+    k = phi0.size
+    T, e_max = cfg["t_max"], cfg["e_max"]
+    R = reward_saturating(np.arange(e_max + 1), kappa)
+    c = float(cfg["grid"]["c"]["lo"])
+    P = np.vstack([phi0] + [phi0 + s * eps * np.eye(k)[j] for j in range(k) for s in (1, -1)])
+    th = to_theta(model, P[:, :-1])
+    lp = log_policy_stop(model, th["disc"], c, th["lam"], R, T, f=th["f"], delta=th["delta"], h=np.exp(P[:, -1]),
+                         bias=bias, dtype=np.float64)
+    pi = np.exp(lp[0])
+    grad = np.stack([(lp[1 + 2 * j] - lp[2 + 2 * j]) / (2 * eps) for j in range(k)], -1)
+    grad = np.where(np.isfinite(grad), grad, 0.0)          # impossible actions (τ = 0, continue)
+    per_state = np.einsum("tea,teai,teaj->teij", pi, grad, grad)
+    nxt = np.minimum(np.arange(e_max + 1)[:, None] + EFFORT_OF[None, :], e_max)   # [E+1, 8]
+    cont = SUBMIT_OF == 0
+    I = np.zeros((k, k))
+    tot = 0
+    exp_sub_day = 0.0
+    for H, cnt in H_counts.items():
+        p = np.zeros(e_max + 1)
+        p[0] = 1.0
+        for d, tau in enumerate(range(H - 1, -1, -1)):
+            I += cnt * np.einsum("e,eij->ij", p, per_state[tau])
+            stop_mass = (p[:, None] * pi[tau][:, ~cont]).sum()
+            exp_sub_day += cnt * d * stop_mass
+            q = np.zeros(e_max + 1)
+            np.add.at(q, nxt[:, cont].ravel(), (p[:, None] * pi[tau][:, cont]).ravel())
+            p = q
+        tot += cnt
+    return I / tot, exp_sub_day / tot

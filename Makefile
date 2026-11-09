@@ -3,9 +3,9 @@
 PY := uv run python
 
 .PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict \
-        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes paper readme app test clean
+        simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -81,6 +81,9 @@ identification:  ## Fisher information / Cramér–Rao bound for β (A8)
 
 stakes:          ## deadline-day dip, submission-aligned effort, assessment weight (descriptive, A8)
 	$(PY) scripts/28_deadline_stakes.py
+
+submission:      ## can submission-choice agents reproduce submission timing? (exploratory, model v3 design)
+	$(PY) scripts/30_submission_explore.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py

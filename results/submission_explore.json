@@ -1,0 +1,345 @@
+{
+  "module": "DDD",
+  "n_agents": 3000,
+  "observed_on_time": {
+    "more_than_7_days_early": 0.06454146756562153,
+    "4_7_days_early": 0.0881063035936375,
+    "1_3_days_early": 0.4534267199057407,
+    "on_deadline_day": 0.39392550893500033
+  },
+  "observed_share_late_of_pairs": 0.25250473403339646,
+  "observed_n_on_time": 15277,
+  "runs": [
+    {
+      "plan": "max",
+      "h": 0.0,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 0.995,
+        "4_7_days_early": 0.0026666666666666666,
+        "1_3_days_early": 0.001,
+        "on_deadline_day": 0.0013333333333333333
+      },
+      "total_variation_vs_observed": 0.9304585324343785,
+      "mean_effort_before_submission": 1.1713333333333333
+    },
+    {
+      "plan": "max",
+      "h": 0.0,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9836666666666667,
+        "4_7_days_early": 0.006666666666666667,
+        "1_3_days_early": 0.004,
+        "on_deadline_day": 0.005666666666666667
+      },
+      "total_variation_vs_observed": 0.9191251991010452,
+      "mean_effort_before_submission": 1.9386666666666668
+    },
+    {
+      "plan": "max",
+      "h": 0.0,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.946,
+        "4_7_days_early": 0.017,
+        "1_3_days_early": 0.015333333333333332,
+        "on_deadline_day": 0.021666666666666667
+      },
+      "total_variation_vs_observed": 0.8814585324343784,
+      "mean_effort_before_submission": 2.5793333333333335
+    },
+    {
+      "plan": "max",
+      "h": 0.001,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 0.9953333333333333,
+        "4_7_days_early": 0.0026666666666666666,
+        "1_3_days_early": 0.001,
+        "on_deadline_day": 0.001
+      },
+      "total_variation_vs_observed": 0.9307918657677118,
+      "mean_effort_before_submission": 1.1613333333333333
+    },
+    {
+      "plan": "max",
+      "h": 0.001,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9876666666666667,
+        "4_7_days_early": 0.006333333333333333,
+        "1_3_days_early": 0.004,
+        "on_deadline_day": 0.002
+      },
+      "total_variation_vs_observed": 0.9231251991010452,
+      "mean_effort_before_submission": 1.81
+    },
+    {
+      "plan": "max",
+      "h": 0.001,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.971,
+        "4_7_days_early": 0.009333333333333334,
+        "1_3_days_early": 0.006666666666666667,
+        "on_deadline_day": 0.013
+      },
+      "total_variation_vs_observed": 0.9064585324343785,
+      "mean_effort_before_submission": 1.9223333333333332
+    },
+    {
+      "plan": "max",
+      "h": 0.005,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 0.9993333333333333,
+        "4_7_days_early": 0.0006666666666666666,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9347918657677118,
+      "mean_effort_before_submission": 1.038
+    },
+    {
+      "plan": "max",
+      "h": 0.005,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9943333333333333,
+        "4_7_days_early": 0.0033333333333333335,
+        "1_3_days_early": 0.002,
+        "on_deadline_day": 0.0003333333333333333
+      },
+      "total_variation_vs_observed": 0.9297918657677118,
+      "mean_effort_before_submission": 1.505
+    },
+    {
+      "plan": "max",
+      "h": 0.005,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9893333333333333,
+        "4_7_days_early": 0.008,
+        "1_3_days_early": 0.0013333333333333333,
+        "on_deadline_day": 0.0013333333333333333
+      },
+      "total_variation_vs_observed": 0.9247918657677118,
+      "mean_effort_before_submission": 1.361
+    },
+    {
+      "plan": "max",
+      "h": 0.02,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 1.0,
+        "4_7_days_early": 0.0,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9354585324343785,
+      "mean_effort_before_submission": 0.928
+    },
+    {
+      "plan": "max",
+      "h": 0.02,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.998,
+        "4_7_days_early": 0.0016666666666666668,
+        "1_3_days_early": 0.0003333333333333333,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9334585324343785,
+      "mean_effort_before_submission": 1.1003333333333334
+    },
+    {
+      "plan": "max",
+      "h": 0.02,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.998,
+        "4_7_days_early": 0.0016666666666666668,
+        "1_3_days_early": 0.0003333333333333333,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9334585324343785,
+      "mean_effort_before_submission": 1.1163333333333334
+    },
+    {
+      "plan": "soft",
+      "h": 0.0,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 0.9993333333333333,
+        "4_7_days_early": 0.0,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0006666666666666666
+      },
+      "total_variation_vs_observed": 0.9347918657677118,
+      "mean_effort_before_submission": 0.8526666666666667
+    },
+    {
+      "plan": "soft",
+      "h": 0.0,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9946666666666667,
+        "4_7_days_early": 0.003,
+        "1_3_days_early": 0.0023333333333333335,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9301251991010452,
+      "mean_effort_before_submission": 1.3036666666666668
+    },
+    {
+      "plan": "soft",
+      "h": 0.0,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9903333333333333,
+        "4_7_days_early": 0.006,
+        "1_3_days_early": 0.002,
+        "on_deadline_day": 0.0016666666666666668
+      },
+      "total_variation_vs_observed": 0.9257918657677118,
+      "mean_effort_before_submission": 1.4083333333333334
+    },
+    {
+      "plan": "soft",
+      "h": 0.001,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 0.9996666666666667,
+        "4_7_days_early": 0.0,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0003333333333333333
+      },
+      "total_variation_vs_observed": 0.9351251991010452,
+      "mean_effort_before_submission": 0.9613333333333334
+    },
+    {
+      "plan": "soft",
+      "h": 0.001,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9956666666666667,
+        "4_7_days_early": 0.0033333333333333335,
+        "1_3_days_early": 0.0006666666666666666,
+        "on_deadline_day": 0.0003333333333333333
+      },
+      "total_variation_vs_observed": 0.9311251991010452,
+      "mean_effort_before_submission": 1.2876666666666667
+    },
+    {
+      "plan": "soft",
+      "h": 0.001,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9903333333333333,
+        "4_7_days_early": 0.006666666666666667,
+        "1_3_days_early": 0.0016666666666666668,
+        "on_deadline_day": 0.0013333333333333333
+      },
+      "total_variation_vs_observed": 0.9257918657677118,
+      "mean_effort_before_submission": 1.36
+    },
+    {
+      "plan": "soft",
+      "h": 0.005,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 1.0,
+        "4_7_days_early": 0.0,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9354585324343785,
+      "mean_effort_before_submission": 0.858
+    },
+    {
+      "plan": "soft",
+      "h": 0.005,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9973333333333333,
+        "4_7_days_early": 0.0023333333333333335,
+        "1_3_days_early": 0.0003333333333333333,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9327918657677118,
+      "mean_effort_before_submission": 1.1543333333333334
+    },
+    {
+      "plan": "soft",
+      "h": 0.005,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9943333333333333,
+        "4_7_days_early": 0.005,
+        "1_3_days_early": 0.0003333333333333333,
+        "on_deadline_day": 0.0003333333333333333
+      },
+      "total_variation_vs_observed": 0.9297918657677118,
+      "mean_effort_before_submission": 1.276
+    },
+    {
+      "plan": "soft",
+      "h": 0.02,
+      "lam_s": "lam",
+      "simulated": {
+        "more_than_7_days_early": 1.0,
+        "4_7_days_early": 0.0,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9354585324343785,
+      "mean_effort_before_submission": 0.816
+    },
+    {
+      "plan": "soft",
+      "h": 0.02,
+      "lam_s": 100.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9993333333333333,
+        "4_7_days_early": 0.0006666666666666666,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9347918657677118,
+      "mean_effort_before_submission": 0.9473333333333334
+    },
+    {
+      "plan": "soft",
+      "h": 0.02,
+      "lam_s": 1000.0,
+      "simulated": {
+        "more_than_7_days_early": 0.9993333333333333,
+        "4_7_days_early": 0.0006666666666666666,
+        "1_3_days_early": 0.0,
+        "on_deadline_day": 0.0
+      },
+      "total_variation_vs_observed": 0.9347918657677118,
+      "mean_effort_before_submission": 1.0163333333333333
+    }
+  ],
+  "best_run": {
+    "plan": "max",
+    "h": 0.0,
+    "lam_s": 1000.0,
+    "simulated": {
+      "more_than_7_days_early": 0.946,
+      "4_7_days_early": 0.017,
+      "1_3_days_early": 0.015333333333333332,
+      "on_deadline_day": 0.021666666666666667
+    },
+    "total_variation_vs_observed": 0.8814585324343784,
+    "mean_effort_before_submission": 2.5793333333333335
+  },
+  "observed_line": {
+    "more_than_7_days_early": 0.06454146756562153,
+    "4_7_days_early": 0.0881063035936375,
+    "1_3_days_early": 0.4534267199057407,
+    "on_deadline_day": 0.39392550893500033
+  }
+}
