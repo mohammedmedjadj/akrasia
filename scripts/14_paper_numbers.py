@@ -465,6 +465,17 @@ if __name__ == "__main__":
         put("pbRecExpc", pct(pbv["recovery_DDD"]["EXPc_generated"]["share_resamples_QHN_wins"]))
         put("pbRecQhn", pct(pbv["recovery_DDD"]["QHN_generated"]["share_resamples_QHN_wins"]))
         put("pbVerdict", "supported" if pbv["decision_A11"]["present_bias_supported_population_level_v3b"] else "not supported")
+    pba = load("present_bias_recovery_all.json")
+    if pba and "max_false_alarm" in pba:
+        put("pbaMaxFA", pct(pba["max_false_alarm"]))
+        put("pbaMinPower", pct(pba["min_power"]))
+        put("pbaNmod", len(pba["modules"]), "{:d}")
+        put("pbaNok", pba["n_modules_false_alarm_le_10pct"], "{:d}")
+        if "n_modules_real_QHN_better" in pba:
+            put("pbaRealBetter", pba["n_modules_real_QHN_better"], "{:d}")
+            rd = pba["real_QHN_minus_EXPc_joint_per_day_by_module"].values()
+            put("pbaRealMin", milli(min(rd)))
+            put("pbaRealMax", milli(max(rd)))
     pn = load("present_bias_nested.json")
     if pn:
         mb = [r["mean_beta"] for r in pn["beta_by_module"]]

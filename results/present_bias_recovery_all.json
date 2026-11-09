@@ -1,0 +1,89 @@
+{
+  "n_students": 1000,
+  "n_windows": 6,
+  "modules": {
+    "AAA": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 1649.7639607068913,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -5280.863575334717,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "BBB": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 833.6673343511852,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -3069.176610026954,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "CCC": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 1544.9374547512573,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -3110.130843180396,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "DDD": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 2606.974423881304,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -7390.518546530634,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "EEE": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 1888.2987355557816,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -3482.6629280065795,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "FFF": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 2353.8866262462793,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -4838.653125791274,
+        "share_resamples_QHN_wins": 0.0
+      }
+    },
+    "GGG": {
+      "QHN_generated": {
+        "QHN_minus_EXPc_total": 753.2357830418364,
+        "share_resamples_QHN_wins": 1.0
+      },
+      "EXPc_generated": {
+        "QHN_minus_EXPc_total": -1170.1548513587882,
+        "share_resamples_QHN_wins": 0.0
+      }
+    }
+  },
+  "max_false_alarm": 0.0,
+  "min_power": 1.0,
+  "n_modules_false_alarm_le_10pct": 7,
+  "real_QHN_minus_EXPc_joint_per_day_by_module": {
+    "AAA": 0.012486248738895651,
+    "BBB": 0.006663142868375094,
+    "CCC": 0.018633932552904287,
+    "DDD": 0.017222563366354703,
+    "EEE": 0.03219928003076806,
+    "FFF": 0.036924788353066944,
+    "GGG": -0.007072176571419071
+  },
+  "n_modules_real_QHN_better": 6
+}

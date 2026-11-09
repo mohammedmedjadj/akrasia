@@ -80,8 +80,19 @@ if __name__ == "__main__":
         save_json(out, "results/present_bias_recovery_all.json")
         print(mod, res, flush=True)
     mods = out["modules"]
+    # real data, per module: held-out joint log-likelihood per day, QHN (v3b) − EXPc (v3bc)
+    keys = ["code_module", "code_presentation", "id_student"]
+    q = pl.read_parquet(path("results/fits_v3b.parquet")).filter(pl.col("model") == "QHN")
+    e = pl.read_parquet(path("results/fits_v3bc.parquet")).filter(pl.col("model") == "EXP")
+    j = (q.select(keys + ["n_windows", "days_test", pl.col("eb_ll_test_joint").alias("qj")])
+         .join(e.select(keys + [pl.col("eb_ll_test_joint").alias("cj")]), on=keys)
+         .filter((pl.col("n_windows") >= 2) & (pl.col("days_test") > 0)))
+    real = j.group_by("code_module").agg(((pl.col("qj") - pl.col("cj")).sum() / pl.col("days_test").sum()).alias("d")).sort("code_module")
+    out["real_QHN_minus_EXPc_joint_per_day_by_module"] = dict(zip(real["code_module"].to_list(), real["d"].to_list()))
+    out["n_modules_real_QHN_better"] = int((real["d"] > 0).sum())
     out["max_false_alarm"] = max(v["EXPc_generated"]["share_resamples_QHN_wins"] for v in mods.values())
     out["min_power"] = min(v["QHN_generated"]["share_resamples_QHN_wins"] for v in mods.values())
     out["n_modules_false_alarm_le_10pct"] = sum(v["EXPc_generated"]["share_resamples_QHN_wins"] <= 0.10 for v in mods.values())
     save_json(out, "results/present_bias_recovery_all.json")
-    print({k: out[k] for k in ("max_false_alarm", "min_power", "n_modules_false_alarm_le_10pct")})
+    print({k: out[k] for k in ("max_false_alarm", "min_power", "n_modules_false_alarm_le_10pct",
+                               "real_QHN_minus_EXPc_joint_per_day_by_module", "n_modules_real_QHN_better")})
