@@ -741,6 +741,7 @@ if __name__ == "__main__":
         put("gwEffCI", ci(w["QHNcs_minus_EXPw_effort"]))
         put("gwExpGain", milli(w["EXPw_minus_EXPcs_joint"]["diff_ll_per_day"]))
         put("gwModPos", w["n_modules_ci_above_0"], "{:d}")
+        put("gwShare", pct(w["QHNcs_minus_EXPw_joint"]["share_students_first_better"]))
         put("gwVerdict", "kept" if w["prereg_A18"]["claim_kept"] else "withdrawn")
         put("vAeighteenTwo", verdict(w["prereg_A18"]["QHNcs_beats_EXPw_ci_above_0"]))
     rl = load("recovery_free_lam_s.json")
