@@ -1,0 +1,241 @@
+{
+  "n_agents_per_module": 1000,
+  "n_runs": 60,
+  "H": 35,
+  "modules": {
+    "AAA": {
+      "QHN": {
+        "mean_reward_S0": 0.6361207015809078,
+        "mean_reward_S2": 0.6227409468688873,
+        "completion_S0": 0.30260000000000004,
+        "completion_S2": 0.2578666666666667,
+        "last3_share_S0": 0.14769950811385327,
+        "last3_share_S2": 0.30935483296943145,
+        "days_early_S0": 1.5796166666666667,
+        "days_early_S2": 1.3850277777777777,
+        "mean_benefit": -0.013379754712020566,
+        "share_agents_benefit": 0.316,
+        "spearman_beta_benefit": 0.17993153460415068
+      },
+      "EXP": {
+        "mean_reward_S0": 0.6349358074424488,
+        "mean_reward_S2": 0.6297526889224011,
+        "completion_S0": 0.30173333333333335,
+        "completion_S2": 0.25598333333333334,
+        "last3_share_S0": 0.11622675269706996,
+        "last3_share_S2": 0.2610837420799569,
+        "days_early_S0": 4.062133333333334,
+        "days_early_S2": 1.8421333333333334,
+        "mean_benefit": -0.005183118520047762,
+        "share_agents_benefit": 0.38
+      }
+    },
+    "BBB": {
+      "QHN": {
+        "mean_reward_S0": 0.7303401126034638,
+        "mean_reward_S2": 0.6664232115185118,
+        "completion_S0": 0.4731,
+        "completion_S2": 0.37565,
+        "last3_share_S0": 0.16668470125761195,
+        "last3_share_S2": 0.30869716776436923,
+        "days_early_S0": 5.5830166666666665,
+        "days_early_S2": 3.2301277777777777,
+        "mean_benefit": -0.06391690108495195,
+        "share_agents_benefit": 0.14,
+        "spearman_beta_benefit": 0.13449056626233344
+      },
+      "EXP": {
+        "mean_reward_S0": 0.7319133236345317,
+        "mean_reward_S2": 0.6891322735815436,
+        "completion_S0": 0.50615,
+        "completion_S2": 0.4014,
+        "last3_share_S0": 0.1295496290402321,
+        "last3_share_S2": 0.2587732423267984,
+        "days_early_S0": 8.307483333333334,
+        "days_early_S2": 3.6382833333333333,
+        "mean_benefit": -0.04278105005298804,
+        "share_agents_benefit": 0.206
+      }
+    },
+    "CCC": {
+      "QHN": {
+        "mean_reward_S0": 0.7440627636703755,
+        "mean_reward_S2": 0.7201346455470047,
+        "completion_S0": 0.5028333333333332,
+        "completion_S2": 0.44481666666666664,
+        "last3_share_S0": 0.20686820012442406,
+        "last3_share_S2": 0.33429972543115277,
+        "days_early_S0": 3.320666666666667,
+        "days_early_S2": 2.2815444444444446,
+        "mean_benefit": -0.02392811812337076,
+        "share_agents_benefit": 0.297,
+        "spearman_beta_benefit": -0.02353348021746833
+      },
+      "EXP": {
+        "mean_reward_S0": 0.7406386205855593,
+        "mean_reward_S2": 0.71972306331492,
+        "completion_S0": 0.5201166666666666,
+        "completion_S2": 0.4254,
+        "last3_share_S0": 0.14088404948332375,
+        "last3_share_S2": 0.2581837315287565,
+        "days_early_S0": 6.78635,
+        "days_early_S2": 3.082927777777778,
+        "mean_benefit": -0.0209155572706393,
+        "share_agents_benefit": 0.234
+      }
+    },
+    "DDD": {
+      "QHN": {
+        "mean_reward_S0": 0.6701446784480892,
+        "mean_reward_S2": 0.656344058626929,
+        "completion_S0": 0.3349166666666667,
+        "completion_S2": 0.2620833333333334,
+        "last3_share_S0": 0.15541660992755296,
+        "last3_share_S2": 0.32749214481756755,
+        "days_early_S0": 2.5707,
+        "days_early_S2": 1.7785722222222222,
+        "mean_benefit": -0.013800619821160197,
+        "share_agents_benefit": 0.342,
+        "spearman_beta_benefit": -0.1543875376768346
+      },
+      "EXP": {
+        "mean_reward_S0": 0.6669983657440967,
+        "mean_reward_S2": 0.6595599691815996,
+        "completion_S0": 0.37426666666666664,
+        "completion_S2": 0.28681666666666666,
+        "last3_share_S0": 0.11600519202675365,
+        "last3_share_S2": 0.27330489352762294,
+        "days_early_S0": 6.003683333333333,
+        "days_early_S2": 2.601288888888889,
+        "mean_benefit": -0.0074383965624972275,
+        "share_agents_benefit": 0.379
+      }
+    },
+    "EEE": {
+      "QHN": {
+        "mean_reward_S0": 0.5964544340148841,
+        "mean_reward_S2": 0.5869007887674288,
+        "completion_S0": 0.21505000000000002,
+        "completion_S2": 0.1635,
+        "last3_share_S0": 0.1617795206686701,
+        "last3_share_S2": 0.3386562957823601,
+        "days_early_S0": 1.2049666666666667,
+        "days_early_S2": 1.2664222222222221,
+        "mean_benefit": -0.009553645247455275,
+        "share_agents_benefit": 0.33,
+        "spearman_beta_benefit": -0.28608528779180986
+      },
+      "EXP": {
+        "mean_reward_S0": 0.6192406109216276,
+        "mean_reward_S2": 0.6012738249093071,
+        "completion_S0": 0.19628333333333334,
+        "completion_S2": 0.16246666666666668,
+        "last3_share_S0": 0.14496904415555253,
+        "last3_share_S2": 0.27584368937593556,
+        "days_early_S0": 2.0925,
+        "days_early_S2": 1.7699,
+        "mean_benefit": -0.017966786012320504,
+        "share_agents_benefit": 0.359
+      }
+    },
+    "FFF": {
+      "QHN": {
+        "mean_reward_S0": 0.6157230323040289,
+        "mean_reward_S2": 0.5940152817299366,
+        "completion_S0": 0.29378333333333334,
+        "completion_S2": 0.23238333333333333,
+        "last3_share_S0": 0.11756883387217519,
+        "last3_share_S2": 0.2593585779229551,
+        "days_early_S0": 3.9545333333333335,
+        "days_early_S2": 2.370633333333333,
+        "mean_benefit": -0.021707750574092508,
+        "share_agents_benefit": 0.241,
+        "spearman_beta_benefit": -0.041830074529432285
+      },
+      "EXP": {
+        "mean_reward_S0": 0.5966059756686669,
+        "mean_reward_S2": 0.5958128799688184,
+        "completion_S0": 0.31061666666666665,
+        "completion_S2": 0.23035,
+        "last3_share_S0": 0.12048017515377595,
+        "last3_share_S2": 0.23456587009249064,
+        "days_early_S0": 8.09995,
+        "days_early_S2": 3.1262833333333333,
+        "mean_benefit": -0.0007930956998485249,
+        "share_agents_benefit": 0.342
+      }
+    },
+    "GGG": {
+      "QHN": {
+        "mean_reward_S0": 0.6085227765311076,
+        "mean_reward_S2": 0.5090330356927102,
+        "completion_S0": 0.26344999999999996,
+        "completion_S2": 0.18248333333333336,
+        "last3_share_S0": 0.20700208099646017,
+        "last3_share_S2": 0.31964728676176646,
+        "days_early_S0": 5.071466666666667,
+        "days_early_S2": 3.6848722222222223,
+        "mean_benefit": -0.09948974083839747,
+        "share_agents_benefit": 0.105,
+        "spearman_beta_benefit": -0.15819548183589807
+      },
+      "EXP": {
+        "mean_reward_S0": 0.5738447615302696,
+        "mean_reward_S2": 0.511172854843057,
+        "completion_S0": 0.29893333333333333,
+        "completion_S2": 0.18643333333333334,
+        "last3_share_S0": 0.1428298692358964,
+        "last3_share_S2": 0.24661550909415414,
+        "days_early_S0": 9.740633333333333,
+        "days_early_S2": 4.125205555555556,
+        "mean_benefit": -0.06267190668721274,
+        "share_agents_benefit": 0.108
+      }
+    }
+  },
+  "pooled_QHN": {
+    "spearman_beta_benefit": 0.07847079081497582,
+    "benefit_by_beta": [
+      {
+        "b": 0.0,
+        "benefit": -0.022022211073292795,
+        "len": 2190
+      },
+      {
+        "b": 0.1,
+        "benefit": -0.07103802706982384,
+        "len": 1276
+      },
+      {
+        "b": 0.2,
+        "benefit": -0.0467298809705985,
+        "len": 751
+      },
+      {
+        "b": 0.4,
+        "benefit": -0.04179146561724784,
+        "len": 582
+      },
+      {
+        "b": 0.5,
+        "benefit": -0.034450759970433516,
+        "len": 557
+      },
+      {
+        "b": 0.7,
+        "benefit": -0.02493543342106172,
+        "len": 491
+      },
+      {
+        "b": 1.0,
+        "benefit": -0.0139238689491863,
+        "len": 1153
+      }
+    ]
+  },
+  "n_modules_QHN_benefit_positive": 0,
+  "prereg_A17_7": {
+    "benefit_in_5_of_7": false,
+    "spearman_beta_benefit_negative": false
+  }
+}

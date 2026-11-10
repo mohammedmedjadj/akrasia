@@ -543,3 +543,10 @@ than present bias. The on-grid false-alarm check (A17.3) cannot see this.
   10, 30, 50} × λ {0.02, 0.05} ∪ the original 6 = 2,352 θ (`configs/hb_wide.yaml`; β-δ grid unchanged, 2,700 θ), with
   the same primary statistic, effect predictions and calibrated bootstrap (A15). No directional prediction; the
   wide-grid numbers replace the original ones as the primary external result, whatever they are.
+
+A17.6 result (2026-11-10, results/exp3_free_lam_s.json): both predictions supported. AUC 0.736 → 0.771 (mean fold gain
++0.035); standardised β coefficient −0.20 [−0.26, −0.14]. λ_s coefficient +0.69 [0.63, 0.74] (no prediction). No gain
+for the black box (0.819 → 0.819).
+A17.7 result (results/exp4_free_lam_s.json; simulation): neither prediction supported. Three deadlines lower the mean
+reward of the β-δ populations in 7 of 7 modules (−1.0 % to −9.9 % of the maximum) and of the exponential populations
+in 7 of 7; Spearman ρ(β, benefit) = +0.08.

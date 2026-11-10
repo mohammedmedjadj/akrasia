@@ -511,7 +511,12 @@ prediction of a gain above 0.005: \pvVerdictA); on their own they reach \pvAucTw
 is \pvBeta{} (cluster-bootstrap CI \pvBetaCI; prediction of a negative sign: \pvVerdictB): beyond the effort-only
 parameters, students estimated to be more present-biased are more likely to fail or withdraw. Added to the black box, the
 joint parameters change its AUC from \pvRaw{} to \pvRawPlus: what they capture is already in the raw activity features,
-but in a form that can be interpreted.
+but in a form that can be interpreted. With the free-precision agent of Section~\ref{sec:joint} (pre-registered A17.6) the
+logistic AUC rises from \fvAucZero{} to \fvAucOne{} (gain \fvGain; \vAseventeenSixA), the coefficient of $\beta$ is \fvBeta{}
+(CI \fvBetaCI; \vAseventeenSixB), and the black box is again unchanged (\fvRaw{} $\to$ \fvRawPlus). The largest new
+coefficient is that of the submission precision (\fvLamS, CI \fvLamSCI), for which we had no prediction: students whose
+hand-in day follows the model's values more sharply fail or withdraw more often, which we report without
+interpretation.
 
 \subsection{Interim deadlines}
 \paragraph{Effort-only agents.} Agents were drawn from the fitted effort-only populations and simulated on a 35-day task
@@ -533,6 +538,10 @@ exponential populations by \evXMin{} to \evXMax{} (positive in \evXPos{} of 7); 
 present-biased agents ($\rho=\evRho$; both predictions not supported; \evLowShare{} of the simulated $\beta$-$\delta$ agents sit at
 the lowest $\beta$ of the grid, Figure~\ref{fig:exp4v3b}). The simulator calibrated on OULAD therefore does not predict that
 imposed deadlines raise performance --- and neither did the randomized experiment (Section~\ref{sec:external}).
+With the free-precision populations (A17.7) the answer is sharper: three deadlines lower the mean reward of the
+$\beta$-$\delta$ populations in every module (\feQMin{} to \feQMax; positive in \fePos{} of 7) and of the exponential ones
+(\feXMin{} to \feXMax), again without a larger benefit for more present-biased agents ($\rho=\feRho$; both predictions
+not supported).
 \textbf{These are properties of simulated agents}; the experiment, not the simulator, is the evidence about people.
 
 \begin{figure}[t]\centering
@@ -719,6 +728,10 @@ A17.3 & \ldots{} exponential-generated data attributed to $\beta$-$\delta$ in at
 A17.4 & \ldots{} a hyperbolic joint agent beats the exponential one (CI above 0) & \vAseventeenFourA \\
 A17.5 & \ldots{} $\beta$-$\delta$ beats exponential in each cohort (CI above 0) & \vAseventeenFiveA \\
       & \ldots{} and in at least 10 of 13 module-cohorts & \vAseventeenFiveB \\
+A17.6 & \ldots{} free-precision parameters raise the AUC by more than 0.005 & \vAseventeenSixA \\
+      & \ldots{} with a negative coefficient for $\beta$ & \vAseventeenSixB \\
+A17.7 & \ldots{} simulated interim deadlines raise the reward of $\beta$-$\delta$ populations in at least 5 of 7 modules & \vAseventeenSevenA \\
+      & \ldots{} more so for lower $\beta$ & \vAseventeenSevenB \\
 \bottomrule
 \end{tabular}
 \end{center}
