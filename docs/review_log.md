@@ -83,3 +83,14 @@ as evidence? Findings and what was done.
 | 54 | **Individual β recovery (A13.1) used the true λ_s.** | High | A17.2: with λ_s free, β r = 0.78–0.86 in all modules, λ_s r = 0.81–0.88. Effort alone also recovers β in that regime (0.63–0.82): the paper now says identifiability comes mostly from the regime the joint model reveals, only partly from the extra observations. |
 | 55 | **OOM kill on the largest module** with 24,000-θ grids (14 GB). | Medium | EB helpers blocked by units (exact), tables freed early (D-068); interrupted modules resumed from cache. |
 | 56 | **Paper never compiled in the VM.** | Medium | TeX Live installed; first local compile found a Unicode minus (error), a table 78 pt too wide, a non-rendering \mathbb{1}, bitmap fonts and caption quotes lost to shell expansion; all fixed. |
+
+## Review 6 — 2026-11-10 (session 6: full audit of the joint-model pipeline)
+
+| # | Issue | Severity | Action |
+|---|---|---|---|
+| 57 | **Implicit freedoms of the β-δ agent in the effort choice.** λ(−C + βM) = λβ(−C/β + M): the β-δ grid reaches today-costs (c/β ≤ 0.2, f/β ≤ 4) and precisions (λβ ≥ 0.15) outside the exponential grid (c ≤ 0.03, f ≤ 1, λ ≥ 3); 23–61 % of the fitted β-δ mass per module lies there. On-grid recovery studies cannot detect this. | High | A18 pre-registered before running, with a decision rule: off-grid false-alarm simulation (A18.1: false advantage −2.6 to +2.8 vs real +12.9 to +34.8 millinats/day) and a wide exponential agent on a superset grid of 76,800 θ (A18.2), whose comparison replaces the earlier one as the primary number. |
+| 58 | **Same range problem in the external test** (HB grids: c/β ≤ 1.5 vs c ≤ 0.3; f/β ≤ 50 vs f ≤ 10; λβ ≥ 0.02 vs λ ≥ 0.1), and A15's bootstrap null is on-grid. | High | A18.3: both studies and the bootstrap re-run with a wide exponential grid; its numbers become the primary external result. |
+| 59 | **β-δ had one parameter more than the hyperbolic agent** in the form comparison (A17.4). | Medium | A17.8: β-δ with δ = 1 (six parameters); still +12.2 over hyperbolic, located in hand-in timing (effort only +1.5). |
+| 60 | **Grid too large for memory** (A18.2). | Medium | Likelihoods streamed by chunks of θ in float32 (`stopfit.loglik_stream`), unit-tested against the table path. |
+| 61 | **Long steps lost on container restarts** (three restarts in sessions 5–6). | Medium | Steps 53, 54, 56, 58 and all fits resume per module; queued chains are restartable. |
+| 62 | **No confirmatory dataset.** Three open datasets checked; none has deadlines and submission times with daily activity. | High | Stated in the paper's limitations; present-bias claims remain exploratory. |
