@@ -25,7 +25,8 @@ identifiable: the fitted agents act in a noise-dominated regime and a Cramér--R
 assessments per student. The missing observation is the decision to hand work in: effort peaks on the submission
 day, not on the deadline, both in these logs and in a randomized deadline experiment. Agents that choose effort and
 submission, with background study, move into a planning regime where individual present bias becomes recoverable in
-simulation and where decreasing impatience outperforms exponential discounting under cost-scale controls. Fitted to
+simulation; there, present-biased agents predict held-out choices better, an advantage that shrank from \pbQhnExp{} to
+\gwJoint{} millinats per day under successive controls and then held. Fitted to
 the single-deadline group of the randomized experiment, present-biased agents predicted the response to imposed
 deadlines --- including missed deadlines --- better, although the calibrated test is only suggestive. Behavioural
 parameters from big data should be read through identifiability analyses and choices that carry the information.
@@ -73,10 +74,18 @@ median: 6). A flexible predictor captures far more of daily activity (the agents
 \paragraph{Modelling the decision to submit.} Joint agents fitted to effort and submission move into a planning regime
 (``never worth working'' mass \vtRegimeZero{}/7 modules at zero), reproduce submission timing far better (distance \vtTv{} vs.\
 \vtTvVtwo), and with background study recover \vbShareResolved{} of the effort-prediction loss this entails
-(Fig.~\ref{fig:progression}). In this regime individual $\beta$ is recovered in simulation at $r$ = \raJointMin--\raJointMax{}
-across modules (\raEffMin--\raEffMax{} from effort alone). Decreasing impatience beats exponential discounting once the cost
-scale is free (hyperbolic \hcHypExp, $\beta$-$\delta$ \pnJoint{} millinats/day; both CIs above zero; the two forms differ by
-\hcQhncHyp), population-level recovery shows no false alarm in any module, and the signal \ccClaimShort.
+(Fig.~\ref{fig:progression}). In this regime individual $\beta$ is recovered in simulation at $r$ = \rlJointMin--\rlJointMax{}
+across modules (\rlEffMin--\rlEffMax{} from effort alone).
+
+\paragraph{A present-bias signal that shrank under control.} The $\beta$-$\delta$ agent at first predicted held-out choices
+better than the exponential one by \pbQhnExp{} millinats/day. Three auxiliary freedoms had inflated this: $\beta$ acted as
+a cost scale, as the precision of the hand-in decision (with which it enters that decision only as a product), and as an
+extension of the parameter grid. With cost and submission precision free for both agents and the exponential agent on a
+grid three times larger, each control pre-registered with its decision rule, the advantage is \gwJoint{} (95\,\% CI
+\gwJointCI; \gwModPos{} of 7 modules; \gwEff{} on effort alone). Simulated exponential students produce no false alarm
+on the grid (at most \pfMaxFA{} of resamples) and at most \ogMax{} off it; the signal holds in both cohorts
+(\fcCIpos{} of \fcN{} module-cohorts), and at equal numbers of parameters the $\beta$-$\delta$ form beats the hyperbolic one
+(\fqHyp), through the timing of hand-ins.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig14_model_progression.pdf}
@@ -99,8 +108,9 @@ single-deadline group.}\label{fig:external}
 
 \section{Discussion}
 From daily effort, logs identify the shape of the rush, a weekly rhythm and costs, not individual present bias. The
-decision to submit carries the information that effort lacks; with it, present bias in the broad sense becomes
-estimable and is favoured, under functional-form assumptions \citep{heidhues2021identifying}. The randomized experiment
+decision to submit carries the information that effort lacks; with it, present bias becomes
+estimable and is favoured, under functional-form assumptions \citep{heidhues2021identifying} --- by a margin that
+auxiliary scale parameters had first inflated severalfold (Results), which standard recovery checks did not reveal. The randomized experiment
 points the same way but is small. Behavioural parameters from big data should be accompanied by recovery analyses at the
 level at which they are interpreted, and by the choices that make them identifiable. All analyses were pre-registered as
 dated amendments; code and results: \url{https://github.com/mohammedmedjadj/akrasia}.
