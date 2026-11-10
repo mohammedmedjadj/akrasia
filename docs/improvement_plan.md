@@ -98,3 +98,30 @@ Critical review before starting (what a hostile reviewer would say now):
   identify present bias; modelling the decision to submit can.
 
 Compute rule: one fit at a time (D-053); fits are queued in one background chain.
+
+## 7. Session 6 (2026-11-10) — full audit after the A17 artefact
+
+**Why an audit.** A17 showed that a fixed auxiliary parameter (the submission precision) had inflated the
+present-bias advantage by a factor of two. One artefact of this kind makes others likely, so the whole joint-model
+pipeline was re-read with one question: *which freedoms does the β-δ agent get implicitly that the exponential agent
+does not get explicitly?*
+
+**Method of the audit (reusable rule).** For each term of the choice rule, write the β-δ agent as an exponential agent
+with transformed parameters, and list the transformed values its grid reaches. Any value outside the exponential
+grid is a potential artefact and needs a control before the comparison is interpreted.
+- Submission decision: log-odds λ_s·β·(…) → β is a submission precision (A17, done).
+- Effort choice: λ(−C + βM) = λβ(−C/β + M) → β widens and refines the range of today's costs (c/β, f/β) and lowers
+  the choice precision (λβ) beyond the exponential grid (A18.1–A18.2, pre-registered before running).
+- The same holds in the external test on the randomized experiment (A18.3).
+- On-grid recovery studies (A11, A17.3, A15's null) cannot detect such artefacts because the simulated truth lies on
+  the grid; off-grid simulations are needed (A18.1).
+
+**Search for confirmatory data (2026-11-10).** A true confirmation needs per-student daily activity, assessment
+deadlines and submission times, untouched by model development. Checked and not usable: the KU Leuven clickstream
+dataset (Tiukhova et al., 2026, Scientific Data: timestamped accesses, no deadlines or submission times), a Canvas
+case-study dataset on Mendeley Data (figure-level data, University of Minnesota), a Moodle log dataset on IEEE DataPort
+(one course, 152 students, deadlines not documented). None is cited in the paper. Until such data exist, the paper's
+claims about present bias stay exploratory and say so.
+
+**Organisation.** `make freeprecision`, `make gridcontrol` and the wide-grid external runs are part of `make all`;
+steps that take more than a few minutes are resumable per module (container restarts happened twice).
