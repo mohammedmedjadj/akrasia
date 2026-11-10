@@ -113,12 +113,28 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       +14.0 on effort alone (where the confound does not operate). Claim kept, smaller; the progression is a paper table.
   - [x] A17.2 β recovery with λ_s free: r 0.78–0.86 in all modules (effort alone 0.63–0.82 in this regime).
   - [x] A17.3 No false alarm (0 % of resamples in every module).
-  - [ ] A17.4 hyperbolic with free c and λ_s (HYPcs); A17.5 cohort replication; A17.6 predictive validity; A17.7
-        interim deadlines — queued (`scripts/55`, `56`, `57`).
+  - [x] A17.4 hyperbolic also beats exponential (+13.6); A17.8 equal-parameter form test: β-δ (δ = 1) beats
+        exponential by +25.8 and hyperbolic by +12.2 (all modules) — the difference is in hand-in timing.
+  - [x] A17.5 replicates in both cohorts refitted separately (+26.9, +25.9; 13/13 module-cohorts).
+  - [x] A17.6 predictive validity: AUC 0.736 → 0.771, β coefficient −0.20 [−0.26, −0.14].
+  - [x] A17.7 (simulation) interim deadlines lower the reward in 7/7 modules: prediction not supported.
 - [x] Memory-lean EB helpers (blocked by units, exact; D-068) after an OOM kill on FFF; demo uses the A17 agents (D-069).
 - [x] Paper compiled locally for the first time (TeX Live installed in the VM): 22 pages, no errors.
 - [x] Demo uses the joint model (hand-in day input); README "argument in five points"; CogSci paper rewritten; main paper
       restructured around one argument with a new title (D-067).
+
+### Session 6 (2026-11-10) — full audit (new model taking over) and prereg A18
+- [x] Code audit of the joint-model pipeline (agents, likelihood counts, EB, split, external-test module): no bug found;
+      one more comparison artefact candidate found: the β-δ grid reaches today-costs c/β, f/β and precisions λβ outside
+      the exponential grid (23–61 % of the fitted β-δ mass per module lies there). Rule written in
+      `docs/improvement_plan.md` §7.
+- [x] A18.1 off-grid false alarms: with an exponential truth off the grid, β-δ "wins" by −2.6 to +2.8 millinats/day
+      (real: +12.9 to +34.8) — grid effects are an order of magnitude too small.
+- [ ] A18.2 wide exponential agent (76,800 θ, streamed float32 likelihoods; `make gridcontrol`) — **decisive, running**.
+- [ ] A18.3 the same control on the external randomized experiment (`46/48 … wide`) — queued.
+- [x] `make freeprecision`, `make gridcontrol` in `make all`; streamed likelihoods unit-tested; step 56 resumable.
+- [x] Search for confirmatory data: three candidates checked, none has deadlines + submission times (plan §7).
+- [ ] After A18: final abstract/introduction/discussion, CogSci paper, review log, clean-clone check of the new targets.
 
 ## Quality gate (§13)
 - `pytest`: 44 passed (incl. paper-macro tests for the main paper and the CogSci paper).
