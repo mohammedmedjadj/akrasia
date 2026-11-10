@@ -90,6 +90,16 @@ if __name__ == "__main__":
                            jj["days_test"].to_numpy(), rng)
     out["population"] = {"QHNcs": population("v3bcsq", "QHN", "configs/models_v3bcs_qhn.yaml"),
                          "EXPcs": population("v3bcs", "EXP", "configs/models_v3bcs.yaml")}
+    # audit (A18): share of the fitted β-δ mass whose today-values c/β, f/β, λβ lie outside the EXPcs grid's range
+    gq = grid_stop("QHN", yaml.safe_load(path("configs/models_v3bcs_qhn.yaml").read_text()))
+    ge = grid_stop("EXP", yaml.safe_load(path("configs/models_v3bcs.yaml").read_text()))
+    pq_ = np.load(path("results/priors_v3bcsq.npz"))
+    outside = ((gq["c"] / gq["disc"] > ge["c"].max() * 1.01) | (gq["f"] / gq["disc"] > ge["f"].max() * 1.01)
+               | (gq["lam"] * gq["disc"] < ge["lam"].min() * 0.99))
+    out["mass_outside_EXPcs_range"] = {}
+    for k in sorted(f for f in pq_.files if f.endswith("_QHN")):
+        pi = pq_[k].astype(np.float64)
+        out["mass_outside_EXPcs_range"][k[:3]] = float(pi[outside].sum() / pi.sum())
     pq = out["population"]["QHNcs"]
     out["population_mean"] = {"QHNcs_mean_beta": float(np.mean([v["mean_beta"] for v in pq.values()])),
                               "QHNcs_mass_beta_min": float(np.mean([v["mass_beta_min"] for v in pq.values()])),
