@@ -130,7 +130,9 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       `docs/improvement_plan.md` §7.
 - [x] A18.1 off-grid false alarms: with an exponential truth off the grid, β-δ "wins" by −2.6 to +2.8 millinats/day
       (real: +12.9 to +34.8) — grid effects are an order of magnitude too small.
-- [ ] A18.2 wide exponential agent (76,800 θ, streamed float32 likelihoods; `make gridcontrol`) — **decisive, running**.
+- [x] A18.2 wide exponential agent (76,800 θ, streamed float32 likelihoods; `make gridcontrol`): QHNcs − EXPw = +24.4
+      [23.8, 24.9] millinats/day (effort +12.6), CI above 0 in 7/7 modules; the wide grid gains the exponential agent only
+      +1.7. **Claim kept** by the pre-registered rule; +24.4 is now the primary number (paper, README).
 - [ ] A18.3 the same control on the external randomized experiment (`46/48 … wide`) — queued.
 - [x] `make freeprecision`, `make gridcontrol` in `make all`; streamed likelihoods unit-tested; step 56 resumable.
 - [x] Search for confirmatory data: three candidates checked, none has deadlines + submission times (plan §7).

@@ -344,3 +344,11 @@ Format: `D-NNN (date) — decision. Reason.`
   free-precision agents (QHNcs, EXPcs) replace the v3b agents in the demo (`demo.analyse_joint(..., specs=...)`) and
   in the re-run of predictive validity (step 56, A17.6) and interim deadlines (step 57, A17.7). The v3b results
   (steps 44, 47) are kept and reported as the fixed-precision versions.
+- **D-070 (2026-11-10) — A18: grid-range control; the wide-grid comparison is the primary number.** Audit finding:
+  the effort choice of the β-δ agent is that of an exponential agent with c/β, f/β and λβ, so the QHNcs grid reached
+  values outside the EXPcs grid. Prereg A18 (written before running): off-grid simulations (step 58) and an
+  exponential agent on a superset grid (EXPw, `configs/models_v3bcsw.yaml`, 76,800 θ). The likelihood matrix does
+  not fit in memory at that size, so step 33 has a `--stream` mode (`stopfit.loglik_stream`, policy tables computed
+  and consumed in chunks of θ; unit-tested against the in-memory path). QHNcs − EXPw replaces QHNcs − EXPcs as
+  the reported advantage; the same control on the external experiment (`configs/hb_wide.yaml`) replaces the
+  original external numbers whatever they are, the originals being reported next to them.

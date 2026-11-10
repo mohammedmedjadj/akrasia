@@ -159,13 +159,26 @@ if __name__ == "__main__":
                  f"{1000 * sp_['QHNcs_minus_EXPcs_effort']['diff_ll_per_day']:+.1f} on effort alone"
                  + (f"; individual β is still recovered (r = {rl_['summary']['joint_beta_r_min']:.2f}–{rl_['summary']['joint_beta_r_max']:.2f})"
                     if rl_ and "summary" in rl_ else "") + ".")
+    og_ = j("offgrid_false_alarm.json")
+    if sp_ and "A18_2" in sp_ and og_ and "prereg_A18_1" in og_:
+        w = sp_["A18_2"]
+        L.append(f"- **Grid-range control (post hoc, prereg A18, found in a code audit):** for today's effort a β-δ agent is an "
+                 f"exponential agent with costs divided by β, so its parameter grid reached values the exponential grid did "
+                 f"not contain. With an exponential truth off the grid, β-δ falsely 'wins' by at most "
+                 f"{1000 * og_['max_false_advantage_per_day']:+.1f} millinats/day; against an exponential agent on a grid three "
+                 f"times larger the real advantage is {1000 * w['QHNcs_minus_EXPw_joint']['diff_ll_per_day']:+.1f} "
+                 f"(95 % CI {1000 * w['QHNcs_minus_EXPw_joint']['ci95'][0]:+.1f} to {1000 * w['QHNcs_minus_EXPw_joint']['ci95'][1]:+.1f}; "
+                 f"{w['n_modules_ci_above_0']} of 7 modules). The claim is kept by the rule written beforehand; this is the "
+                 f"number to quote.")
     if dr:
         L.append(f"- **Procrastination grows over a course:** from a student's first to last assessment window the share of active "
                  f"days falls from {dr['first_vs_last']['act'][0]:.2f} to {dr['first_vs_last']['act'][1]:.2f} and the rush ratio "
                  f"rises from {dr['first_vs_last']['rush'][0]:.1f} to {dr['first_vs_last']['rush'][1]:.1f}.")
     # ---- headline summary (session 5): the argument of the paper in five points ----
     S = []
-    pc2, hbm, hbs, hbb = j("present_bias_controls.json"), j("hb_main_wide.json") or j("hb_main.json"), j("hb_supp_wide.json") or j("hb_supp.json"), j("hb_bootstrap_wide.json") or j("hb_bootstrap.json")
+    pc2 = j("present_bias_controls.json")
+    hb_wide = all(path(f"results/hb_{k}_wide.json").exists() for k in ("main", "supp", "bootstrap"))   # A18.3, complete runs only
+    hbm, hbs, hbb = (j(f"hb_{k}_wide.json" if hb_wide else f"hb_{k}.json") for k in ("main", "supp", "bootstrap"))
     if ds_:
         a = dict(zip(ds_["aligned_on_submission"]["days"], ds_["aligned_on_submission"]["mean_effort"]))
         S.append(f"1. **The last-minute rush is a rush to the submission.** Effort peaks on the day work is handed in "
@@ -196,10 +209,14 @@ if __name__ == "__main__":
             form = {"beta-delta": "; with equal numbers of parameters the β-δ form fits better than the hyperbolic one",
                     "hyperbolic": "; with equal numbers of parameters the hyperbolic form fits better than β-δ",
                     "undetermined": "; with equal numbers of parameters the data do not separate β-δ from hyperbolic"}[f8]
+        prim = sp_["A18_2"]["QHNcs_minus_EXPw_joint"] if "A18_2" in sp_ else sp_["QHNcs_minus_EXPcs_joint"]
+        npos = sp_["A18_2"]["n_modules_ci_above_0"] if "A18_2" in sp_ else sp_["n_modules_joint_ci_above_0"]
+        wide = " and the exponential agent given a wider parameter grid (A18)" if "A18_2" in sp_ else ""
         S.append(f"4. **Decreasing impatience beats exponential discounting — by less than first estimated.** Fixing the precision "
-                 f"of the hand-in decision had inflated the advantage. With every scale parameter free, β-δ wins by "
-                 f"{1000 * sp_['QHNcs_minus_EXPcs_joint']['diff_ll_per_day']:+.1f} millinats/day (CI above zero in "
-                 f"{sp_['n_modules_joint_ci_above_0']} of 7 modules, no false alarm in simulation) and hyperbolic by "
+                 f"of the hand-in decision had inflated the advantage. With every scale parameter free{wide}, β-δ wins by "
+                 f"{1000 * prim['diff_ll_per_day']:+.1f} millinats/day (95 % CI {1000 * prim['ci95'][0]:+.1f} to "
+                 f"{1000 * prim['ci95'][1]:+.1f}; CI above zero in "
+                 f"{npos} of 7 modules, no false alarm in simulation on the grid) and hyperbolic by "
                  f"{1000 * a4['HYPcs_minus_EXPcs_joint']['diff_ll_per_day']:+.1f}{form}. Exploratory: every check was pre-registered, "
                  f"but on the data that motivated it.")
     elif pc2 and pn:
