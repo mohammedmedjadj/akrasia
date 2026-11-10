@@ -710,7 +710,8 @@ if __name__ == "__main__":
                      "both with free cost and submission precision (A17)": r"\quad cost and $\lambda_s$ free (A17)",
                      "hyperbolic, free cost and submission precision (A17.4)": r"\quad hyperbolic, cost and $\lambda_s$ free (A17.4)",
                      "beta-delta with delta = 1, free cost and submission precision (A17.8)":
-                         r"\quad $\delta=1$, cost and $\lambda_s$ free (A17.8)"}
+                         r"\quad $\delta=1$, cost and $\lambda_s$ free (A17.8)",
+                     "beta-delta vs wide exponential grid (A18.2)": r"\quad wide exponential grid (A18.2)"}
             for r in pr["rows"]:
                 lab = short.get(r["label"], r["label"])
                 tl.append(f"{lab} & {r['cost'].replace('exp. ', 'exp.~')} & {r['submission_precision']} & "

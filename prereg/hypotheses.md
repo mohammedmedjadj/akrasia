@@ -559,3 +559,8 @@ A18.1 result (results/offgrid_false_alarm.json): supported. With an exponential 
 between −2.6 and +2.8 millinats/day across modules (real data: +12.9 to +34.8), below half of the real advantage in 7
 of 7 modules. In one module (DDD) the small false advantage (+2.8, 8 % of the real one) is positive in all bootstrap
 resamples: grid effects exist but are an order of magnitude smaller than the observed advantage.
+A18.2 result (results/submission_precision.json, block A18_2; fit results/fits_v3bcsw.parquet): supported. On the same
+26,637 students, QHNcs − EXPw = +24.4 [23.8, 24.9] millinats/day on held-out joint log-likelihood (effort only +12.6
+[12.2, 13.0]); CI above 0 in 7 of 7 modules (+13.2 in GGG to +33.5 in DDD); 67 % of students better predicted by QHNcs.
+The wider grid improves the exponential agent by only +1.7 [1.6, 1.9] over EXPcs. Decision rule: both conditions met
+(A18.1 below half in 7 of 7 modules) → the claim is kept, and +24.4 replaces +26.1 as the primary number.

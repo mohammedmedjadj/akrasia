@@ -17,16 +17,17 @@
 
 \begin{abstract}
 Procrastination is usually modelled as intertemporal choice. We fit discounting agents to the daily study activity
-of \nUnits{} course registrations in the Open University Learning Analytics Dataset and ask what such logs can
-reveal. From daily effort alone, individual present bias is not identifiable: the fitted agents act in a
-noise-dominated regime, a Cramér--Rao bound requires hundreds of assessments per student, and the agents capture
-\ceShare{} of the predictable structure of activity. The missing observation is the decision to submit: effort peaks on
-the day work is handed in, not on the deadline --- also in a randomized deadline experiment. Agents that choose both
-effort and submission, with background study estimated from post-submission days, move into a planning regime in which
-individual present bias is recoverable in simulation and decreasing impatience beats exponential discounting under
-cost-scale controls, in both cohorts. Fitted only to the single-deadline group of the randomized experiment, present-biased
-agents predicted the imposed-deadline group better --- no gain in work, more missed deadlines --- but a calibrated test is
-only suggestive (pooled $p=\hbPooledP$, post hoc). All analyses were pre-registered as dated amendments.
+of \nUnits{} course registrations (Open University Learning Analytics Dataset) and ask what such logs can reveal. From
+daily effort alone, individual present bias is not identifiable: the fitted agents act in a noise-dominated regime and
+a Cramér--Rao bound requires hundreds of assessments per student. The missing observation is the decision to submit:
+effort peaks on the day work is handed in, not on the deadline --- also in a randomized deadline experiment. Agents
+that choose effort and submission move into a planning regime where individual present bias is recoverable in
+simulation, and present-biased agents predict held-out choices better than exponential ones. That advantage shrank
+under the controls we could devise --- free cost scale, free submission precision, an exponential agent on a grid
+three times larger, off-grid simulations --- from \pbQhnExp{} to \gwJoint{} millinats per day, where it remains
+(95\,\% CI \gwJointCI). Fitted to the single-deadline group of the randomized experiment, present-biased agents
+predicted the response to imposed deadlines better, but the calibrated test is only suggestive. All analyses were
+pre-registered as dated amendments; the present-bias results are exploratory.
 \end{abstract}
 
 \section{Introduction}
@@ -47,10 +48,15 @@ effort alone does not identify present bias: agents fitted to it explain the las
 discount parameters are not recoverable, for reasons we make precise. Second, the observation that is
 missing is the student's decision to hand the work in: effort peaks on the day of submission, not on the
 deadline, and agents that choose when to submit --- with a share of activity treated as background study ---
-make individual present bias recoverable and favour decreasing impatience over exponential discounting. Third, we
-test this signal as severely as the data allow: against agents with a free effort cost, between hyperbolic and
-quasi-hyperbolic forms, across cohorts, and out of sample on a randomized deadline experiment run by others
-\citep{hyndman2026replication}.
+are placed by the data in a regime where individual present bias is recoverable, and where present-biased agents
+predict held-out choices better than exponential ones. Third, that advantage is fragile in size though not in sign:
+it was first inflated by auxiliary parameters that the present-biased agent could use and the exponential agent could
+not (the cost scale, the precision of the hand-in decision, the range of the parameter grid). We removed these one by
+one, each time with a decision rule written before the fit; the advantage fell from \pbQhnExp{} to \gwJoint{} millinats
+per day and stayed there, in \gwModPos{} of 7 modules, with no false alarm in simulations on the parameter grid and
+only small ones off it. We then tested the agents out of sample on a randomized deadline experiment run by others
+\citep{hyndman2026replication}. We report the whole sequence, because the path from the first estimate to the last
+is itself a result: in models of this kind, evidence for present bias is easy to manufacture.
 
 Contributions:
 \begin{itemize}
@@ -62,8 +68,11 @@ Contributions:
         the noise-dominated choice regime of the fitted populations, and reliabilities below their
         model-implied values (Section~\ref{sec:effort}).
   \item Agents that choose effort \emph{and} submission, with background activity: in the regime where the data
-        place them, individual $\beta$ is recovered in every module, and decreasing impatience --- present bias in the
-        broad sense --- beats exponential discounting under cost-scale controls (Section~\ref{sec:joint}).
+        place them, individual $\beta$ is recovered in every module (Section~\ref{sec:joint}).
+  \item A sequence of pre-registered controls of the resulting present-bias signal (Table~\ref{tab:controls}): the
+        advantage of present-biased over exponential agents shrinks under the controls and then holds, favouring the
+        quasi-hyperbolic over the hyperbolic form through the timing of hand-ins; and a general rule for auditing
+        such comparisons (Section~\ref{sec:joint}).
   \item An out-of-sample test of the agents' predictions on a randomized deadline experiment
         (Section~\ref{sec:external}), and the uses and limits of the calibrated agents for prediction and for
         simulated interventions (Section~\ref{sec:uses}).
@@ -407,10 +416,10 @@ estimate.
         grid. Freeing $\lambda_s$ improves both agents far more than any other change (exponential \spExpGain,
         $\beta$-$\delta$ \spQhnGain{} millinats per day): the fixed precision was the largest misfit of the joint model,
         and the fitted populations put it near \spLamSQhn{} ($\beta$-$\delta$) and \spLamSExp{} (exponential). With
-        $c$ and $\lambda_s$ free for both agents (A17, the primary comparison), the $\beta$-$\delta$ agent remains better
+        $c$ and $\lambda_s$ free for both agents (A17), the $\beta$-$\delta$ agent remains better
         by \spJoint{} millinats per day (CI \spJointCI), with the CI above zero in \spModPos{} of 7 modules and for
         \spShare{} of the students individually. Its advantage on effort alone, where the confound does not operate,
-        grew with each control, to \spEff{} (CI \spEffCI).
+        did not shrink: \spEff{} (CI \spEffCI).
   \item \emph{False alarms} (A17.3). Simulating 1{,}000 students from each module's fitted free-precision exponential
         population and refitting both agents, the $\beta$-$\delta$ agent wins in at most \pfMaxFA{} of bootstrap resamples;
         from the $\beta$-$\delta$ populations it wins in at least \pfMinPower{} (all \pfNmod{} modules). The comparison is
@@ -432,7 +441,10 @@ estimate.
         exponential populations with every parameter moved off the grid: the $\beta$-$\delta$ agent then ``wins'' by
         \ogMin{} to \ogMax{} millinats per day across modules, against \ogRealMin{} to \ogRealMax{} on real data (at most
         \ogMaxRatio{} of the real advantage). Second, an exponential agent on a grid three times larger that contains
-        all those values (Table~\ref{tab:controls}, last comparison).
+        all those values: it gains \gwExpGain{} millinats per day over the smaller grid, and the $\beta$-$\delta$ agent
+        still beats it by \gwJoint{} (CI \gwJointCI; effort only \gwEff; CI above zero in \gwModPos{} of 7 modules;
+        Table~\ref{tab:controls}, row A18.2). By the rule written beforehand the claim is kept, and this is the
+        number we report as the advantage of present-biased agents.
   \item \emph{Size of $\beta$.} The mean of the fitted population is \spBeta, with \spMassMin{} of the mass at the lowest
         grid value (0.05) and \spMassOne{} at $\beta=1$. The magnitude is not determined; only the direction is
         interpreted.
@@ -443,8 +455,9 @@ estimate.
 \caption{The present-bias signal under successive controls (OULAD, joint agents with background study). Difference in
 held-out log-likelihood per day (millinats; positive: the present-biased agent predicts better), with paired bootstrap
 95\,\% CIs over students; the same \spProgN{} students in every row. ``exp.\ only'': the cost is free for the exponential
-agent only. The row with free cost and submission precision for both agents is the primary comparison (A17); the
-earlier rows had the submission precision fixed.}\label{tab:controls}
+agent only. Rows up to A16 had the submission precision fixed. The primary comparison is row A18.2, in which
+cost and submission precision are free for both agents and the exponential agent has the wider grid; the last two rows
+replace the $\beta$-$\delta$ agent of row A17 by a hyperbolic one and by one with $\delta=1$.}\label{tab:controls}
 \end{table}
 
 \begin{figure}[t]\centering
@@ -598,11 +611,23 @@ behaviour (Cramér--Rao bound: hundreds of windows per student), and their estim
 \paragraph{The decision to submit.} The observation that changes this is the student's own decision to hand the work in.
 Effort peaks on the submission day in OULAD and in a randomized experiment with a different population and task. Agents
 that choose both effort and submission, with background study estimated from post-submission days, are pushed by the data
-into a planning regime in which individual $\beta$ becomes recoverable, and in which decreasing impatience beats exponential
-discounting once the effort cost is free --- with hyperbolic and quasi-hyperbolic forms close to each other. Present bias acts on both sides of
-this choice \citep{odonoghue1999doing} --- it postpones effort, whose cost is immediate --- and the timing of hand-ins
-constrains how future value is weighed. In line with \citet{heidhues2021identifying}, the identification rests on
-functional-form assumptions (saturating reward, quadratic and start costs, a background process), not on timing alone.
+into a planning regime in which individual $\beta$ is recoverable. In that regime present-biased agents predict held-out
+choices better than exponential ones by \gwJoint{} millinats per day once every scale parameter is free for both --- a
+small difference per day, but consistent: in \gwModPos{} of 7 modules, for \gwShare{} of the students individually, and absent from
+simulated exponential students whose parameters lie on the grid (off the grid, a false advantage of at most
+\ogMax{} appears). Between forms of decreasing
+impatience, the timing of hand-ins favours a drop after today (quasi-hyperbolic) over a smooth hyperbola. In line with
+\citet{heidhues2021identifying}, this identification rests on functional-form assumptions (saturating reward,
+quadratic and start costs, a background process), not on timing alone.
+
+\paragraph{How the estimate moved.} The first comparison gave \pbQhnExp{} millinats per day; the last gives \gwJoint.
+Each step removed a freedom that the present-biased agent had implicitly and the exponential agent lacked: $\beta$ acted
+as a cost scale, then as the precision of the hand-in decision, then as an extension of the parameter grid. None of these
+was visible in the standard checks --- held-out likelihood, parameter recovery, model recovery --- because simulated
+agents share the fitted model's auxiliary assumptions. What exposed them was writing the richer agent as a transformed
+version of the simpler one, term by term, and asking which transformed values the simpler agent could not reach. We
+recommend this audit for any comparison between discounting models fitted on parameter grids or with fixed auxiliary
+parameters, and we cannot exclude that a freedom we did not think of remains.
 
 \paragraph{The randomized test.} Fitted only to students with a single deadline, the present-biased population predicted
 the response to randomly imposed deadlines better than the exponential one --- in particular that students would miss
@@ -642,8 +667,9 @@ requiring parental consent, anonymisation, opt-out and independent review; no da
 
 \section{Conclusion and availability}
 Daily study logs at scale reveal the shape of the deadline rush and the population-level costs and discounting behind it.
-On their own they do not reveal individual present bias; together with the decision to submit, they begin to --- a claim
-that now needs a confirmatory test on new data, ideally with randomized and self-chosen deadlines. Code, configuration,
+On their own they do not reveal individual present bias. Together with the decision to submit they begin to: a small,
+consistent advantage of present-biased agents survives every control we could devise, at a fraction of its first size. It needs a confirmatory test on data that played no part in building the model, ideally with randomized and
+self-chosen deadlines. Code, configuration,
 pre-registration and all results: \url{https://github.com/mohammedmedjadj/akrasia}. Data: OULAD, Kuzilek, Hlosta \& Zdrahal
 (2017), CC BY 4.0; Hyndman \& Bisin (2026), ResearchBox 3063, CC BY 4.0.
 
@@ -692,8 +718,8 @@ the EB value lies \npEbPos. Share of $\beta<1$ (QHN): \npShareBeta.
 \caption{Learned discount curves (thin: modules; thick: mean) vs.\ median fitted parametric curves (effort-only agents).}\label{fig:exp5}
 \end{figure}
 
-\section{Pre-registered predictions of the exploratory analyses (A8--A17)}\label{app:prereg}
-All predictions were committed before the corresponding analysis (A11, A15, A16 and A17 after seeing the results they
+\section{Pre-registered predictions of the exploratory analyses (A8--A18)}\label{app:prereg}
+All predictions were committed before the corresponding analysis (A11, A15, A16, A17 and A18 after seeing the results they
 follow up, and labelled post hoc); verdicts are generated from \texttt{results/}. Earlier hypotheses (H2--H7, HV1--HV3,
 A4--A7) are reported in the main text.
 
@@ -732,6 +758,15 @@ A13.4 & Joint-model parameters raise the AUC of failure/withdrawal prediction by
       & \ldots{} with a negative coefficient for $\beta$ & \pvVerdictB \\
 A13.5 & Simulated interim deadlines raise the reward of joint $\beta$-$\delta$ populations in at least 5 of 7 modules & \vAthirteenFiveA \\
       & \ldots{} more so for lower $\beta$ & \vAthirteenFiveB \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{p{0.07\linewidth}p{0.6\linewidth}p{0.25\linewidth}}
+\toprule
+ & Prediction (continued) & Verdict \\
+\midrule
 A14.1 & Randomized experiment: $\beta$-$\delta$ predicts the imposed-deadline group better (CI above 0; recovery $\ge$ 80\,\%) & \vAfourteenOne \\
 A14.2 & \ldots{} its predicted effect on pages completed is closer to the observed one & \vAfourteenTwo \\
 A15 & (post hoc) calibrated parametric-bootstrap test of A14.1 & \vAfifteen \\
@@ -746,6 +781,8 @@ A17.6 & \ldots{} free-precision parameters raise the AUC by more than 0.005 & \v
       & \ldots{} with a negative coefficient for $\beta$ & \vAseventeenSixB \\
 A17.7 & \ldots{} simulated interim deadlines raise the reward of $\beta$-$\delta$ populations in at least 5 of 7 modules & \vAseventeenSevenA \\
       & \ldots{} more so for lower $\beta$ & \vAseventeenSevenB \\
+A18.1 & \ldots{} with an exponential truth off the grid, the false advantage is below half of the real one in at least 5 of 7 modules & \vAeighteenOne \\
+A18.2 & \ldots{} $\beta$-$\delta$ beats an exponential agent on a wider grid (CI above 0) & \vAeighteenTwo \\
 \bottomrule
 \end{tabular}
 \end{center}

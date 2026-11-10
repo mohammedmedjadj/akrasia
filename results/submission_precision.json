@@ -398,6 +398,107 @@
     "QHNcs_beats_EXPcs_joint_ci_above_0": true,
     "claim_kept": true
   },
+  "A18_2": {
+    "n_units": 26637,
+    "QHNcs_minus_EXPw_joint": {
+      "diff_ll_per_day": 0.02437245301045971,
+      "ci95": [
+        0.023798736961865973,
+        0.024943954295722007
+      ],
+      "share_students_first_better": 0.6723730149791644,
+      "n_units": 26637
+    },
+    "QHNcs_minus_EXPw_effort": {
+      "diff_ll_per_day": 0.01257020063686682,
+      "ci95": [
+        0.012166396250368857,
+        0.013002227475302526
+      ],
+      "share_students_first_better": 0.5988286969253295,
+      "n_units": 26637
+    },
+    "EXPw_minus_EXPcs_joint": {
+      "diff_ll_per_day": 0.0017301923415365644,
+      "ci95": [
+        0.0015541864489376856,
+        0.0019229445668061647
+      ],
+      "share_students_first_better": 0.49138416488343284,
+      "n_units": 26637
+    },
+    "modules": {
+      "AAA": {
+        "diff_ll_per_day": 0.01881996944473909,
+        "ci95": [
+          0.016086667324049397,
+          0.02180197196296844
+        ],
+        "share_students_first_better": 0.6576704545454546,
+        "n_units": 704
+      },
+      "BBB": {
+        "diff_ll_per_day": 0.013982632760577655,
+        "ci95": [
+          0.013069930881626094,
+          0.014932181465672599
+        ],
+        "share_students_first_better": 0.6133651551312649,
+        "n_units": 6285
+      },
+      "CCC": {
+        "diff_ll_per_day": 0.030128041985036515,
+        "ci95": [
+          0.028463860798329882,
+          0.03176963761725891
+        ],
+        "share_students_first_better": 0.7145353917856102,
+        "n_units": 3433
+      },
+      "DDD": {
+        "diff_ll_per_day": 0.033495499266439466,
+        "ci95": [
+          0.032259551317672296,
+          0.03475395965605479
+        ],
+        "share_students_first_better": 0.7510882469331223,
+        "n_units": 5054
+      },
+      "EEE": {
+        "diff_ll_per_day": 0.01986906508835795,
+        "ci95": [
+          0.018131919519372115,
+          0.021588461651097603
+        ],
+        "share_students_first_better": 0.6559315124337546,
+        "n_units": 2453
+      },
+      "FFF": {
+        "diff_ll_per_day": 0.0306376369134127,
+        "ci95": [
+          0.02929563536289042,
+          0.03195987971551636
+        ],
+        "share_students_first_better": 0.6957340025094103,
+        "n_units": 6376
+      },
+      "GGG": {
+        "diff_ll_per_day": 0.013204446303403413,
+        "ci95": [
+          0.01090274850170218,
+          0.015326430789992676
+        ],
+        "share_students_first_better": 0.5566037735849056,
+        "n_units": 2332
+      }
+    },
+    "n_modules_ci_above_0": 7,
+    "prereg_A18": {
+      "QHNcs_beats_EXPw_ci_above_0": true,
+      "offgrid_below_half_in_5_of_7": true,
+      "claim_kept": true
+    }
+  },
   "progression": {
     "n_units": 26637,
     "rows": [
@@ -588,6 +689,37 @@
         }
       },
       {
+        "label": "beta-delta vs wide exponential grid (A18.2)",
+        "present_biased": [
+          "v3bcsq",
+          "QHN"
+        ],
+        "exponential": [
+          "v3bcsw",
+          "EXP"
+        ],
+        "cost": "free, wide",
+        "submission_precision": "free",
+        "joint": {
+          "diff_ll_per_day": 0.02437245301045971,
+          "ci95": [
+            0.02380890849904616,
+            0.024944939432862044
+          ],
+          "share_students_first_better": 0.6723730149791644,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.01257020063686682,
+          "ci95": [
+            0.012150106000051814,
+            0.012997035451558107
+          ],
+          "share_students_first_better": 0.5988286969253295,
+          "n_units": 26637
+        }
+      },
+      {
         "label": "hyperbolic, free cost and submission precision (A17.4)",
         "present_biased": [
           "v3bcsh",
@@ -602,8 +734,8 @@
         "joint": {
           "diff_ll_per_day": 0.013611037486196341,
           "ci95": [
-            0.013198385265279682,
-            0.014038626557278305
+            0.013204213249942934,
+            0.014034463068963858
           ],
           "share_students_first_better": 0.6146337800803394,
           "n_units": 26637
@@ -611,8 +743,8 @@
         "effort": {
           "diff_ll_per_day": 0.011499787010575588,
           "ci95": [
-            0.011151086589760245,
-            0.011849429052890775
+            0.011154411115283399,
+            0.011848708211370967
           ],
           "share_students_first_better": 0.5995795322296055,
           "n_units": 26637
@@ -633,8 +765,8 @@
         "joint": {
           "diff_ll_per_day": 0.025836510399404086,
           "ci95": [
-            0.02524948892529925,
-            0.02644234284966822
+            0.025240541493265038,
+            0.026449938454486337
           ],
           "share_students_first_better": 0.6748132297180613,
           "n_units": 26637
@@ -642,8 +774,8 @@
         "effort": {
           "diff_ll_per_day": 0.012988017144288785,
           "ci95": [
-            0.012550312363742678,
-            0.013416268101260594
+            0.012566614677395916,
+            0.013412029677333992
           ],
           "share_students_first_better": 0.590269174456583,
           "n_units": 26637
