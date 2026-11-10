@@ -544,8 +544,10 @@ if __name__ == "__main__":
         put("raEffMin", min(eb_.values()))
         put("raEffMax", max(eb_.values()))
         put("raNok", rf["summary"]["n_modules_joint_r_ge_0.6"], "{:d}")
+    HBW = "_wide" if all(path(f"results/hb_{x}_wide.json").exists() for x in ("main", "supp", "bootstrap")) else ""
+    put("hbGrid", "wide" if HBW else "original", "{}")
     for study, tag in (("main", "Main"), ("supp", "Supp")):
-        h = load(f"hb_{study}.json")
+        h = load(f"hb_{study}{HBW}.json")
         if not h or "primary" not in h:
             continue
         put(f"hb{tag}N", sum(h["n"].values()), "{:d}")
@@ -641,7 +643,7 @@ if __name__ == "__main__":
             put("lbSubGain", milli(dg["submission_gain_per_day"], 1))
             put("lbBetaOld", dg["posterior_means"]["beta"]["v3b"])
             put("lbBetaNew", dg["posterior_means"]["beta"]["lowbeta"])
-    hm, hs = load("hb_main.json"), load("hb_supp.json")
+    hm, hs = load(f"hb_main{HBW}.json"), load(f"hb_supp{HBW}.json")
     if hm and hs and "predicted_effects" in hm and "predicted_effects" in hs:
         closer = sum(abs(h["predicted_effects"]["QHN"][k] - h["observed_effects"][k]["diff"])
                      < abs(h["predicted_effects"]["EXP"][k] - h["observed_effects"][k]["diff"])
@@ -657,7 +659,13 @@ if __name__ == "__main__":
         put("vAfourteenOne", f"{hm['primary']['verdict']} (Main); {hs['primary']['verdict']} (Supplemental)")
         put("vAfourteenTwo", "supported in both studies" if hm["secondary_QHN_closer_on_pages"] and hs["secondary_QHN_closer_on_pages"]
             else "not supported in both studies")
-    hbb = load("hb_bootstrap.json")
+    if HBW:                                              # A18.3: the original (narrow exponential grid) numbers
+        ho, hbo = {x: load(f"hb_{x}.json") for x in ("main", "supp")}, load("hb_bootstrap.json")
+        for study, tag in (("main", "Main"), ("supp", "Supp")):
+            put(f"hb{tag}DiffOrig", milli(ho[study]["primary"]["QHN_minus_EXP_per_day"]))
+            put(f"hb{tag}POrig", hbo["studies"][study]["p_value"], "{:.3f}")
+        put("hbPooledPOrig", hbo["pooled"]["p_value"], "{:.3f}")
+    hbb = load(f"hb_bootstrap{HBW}.json")
     if hbb and "pooled" in hbb:
         for study, tag in (("main", "Main"), ("supp", "Supp")):
             b = hbb["studies"][study]

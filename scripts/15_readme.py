@@ -165,7 +165,7 @@ if __name__ == "__main__":
                  f"rises from {dr['first_vs_last']['rush'][0]:.1f} to {dr['first_vs_last']['rush'][1]:.1f}.")
     # ---- headline summary (session 5): the argument of the paper in five points ----
     S = []
-    pc2, hbm, hbs, hbb = j("present_bias_controls.json"), j("hb_main.json"), j("hb_supp.json"), j("hb_bootstrap.json")
+    pc2, hbm, hbs, hbb = j("present_bias_controls.json"), j("hb_main_wide.json") or j("hb_main.json"), j("hb_supp_wide.json") or j("hb_supp.json"), j("hb_bootstrap_wide.json") or j("hb_bootstrap.json")
     if ds_:
         a = dict(zip(ds_["aligned_on_submission"]["days"], ds_["aligned_on_submission"]["mean_effort"]))
         S.append(f"1. **The last-minute rush is a rush to the submission.** Effort peaks on the day work is handed in "
