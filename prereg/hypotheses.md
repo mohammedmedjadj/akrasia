@@ -511,3 +511,7 @@ A17.8 (written 2026-11-09 after the A17.4 result, before fitting). Equal-paramet
 Predictions: (a) QHN1cs − EXPcs > 0 with CI above 0; (b) the form is attributed to β-δ only if QHN1cs − HYPcs has its
 CI above 0, to the hyperbolic only if below 0, and is otherwise undetermined; A17.4's verdict on the form is replaced by
 this one.
+
+A17.5 result (2026-11-10, results/free_lam_s_controls.json): supported. Refitted from scratch on each cohort, QHNcs −
+EXPcs = +26.9 [26.0, 27.7] millinats/day (2013) and +25.9 [25.1, 26.6] (2014); positive with CI above 0 in 13 of 13
+module-cohorts.

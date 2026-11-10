@@ -577,6 +577,37 @@
           "share_students_first_better": 0.6010061193077298,
           "n_units": 26637
         }
+      },
+      {
+        "label": "hyperbolic, free cost and submission precision (A17.4)",
+        "present_biased": [
+          "v3bcsh",
+          "HYP"
+        ],
+        "exponential": [
+          "v3bcs",
+          "EXP"
+        ],
+        "cost": "free",
+        "submission_precision": "free",
+        "joint": {
+          "diff_ll_per_day": 0.013611037486196341,
+          "ci95": [
+            0.013198385265279682,
+            0.014038626557278305
+          ],
+          "share_students_first_better": 0.6146337800803394,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.011499787010575588,
+          "ci95": [
+            0.011151086589760245,
+            0.011849429052890775
+          ],
+          "share_students_first_better": 0.5995795322296055,
+          "n_units": 26637
+        }
       }
     ]
   }

@@ -108,5 +108,157 @@
     },
     "prediction_HYPcs_beats_EXPcs": true,
     "form": "beta-delta"
+  },
+  "A17_5": {
+    "cohorts": {
+      "2013": {
+        "pooled": {
+          "diff_ll_per_day": 0.026880818497265903,
+          "ci95": [
+            0.026018033848534912,
+            0.027747807112730706
+          ],
+          "share_students_first_better": 0.6744857768052517,
+          "n_units": 11425
+        },
+        "modules": {
+          "AAA": {
+            "diff_ll_per_day": 0.015951521867515982,
+            "ci95": [
+              0.011708308084968781,
+              0.019921751997546693
+            ],
+            "share_students_first_better": 0.6027397260273972,
+            "n_units": 365
+          },
+          "BBB": {
+            "diff_ll_per_day": 0.018820718345508133,
+            "ci95": [
+              0.017656156454325257,
+              0.020019015297000207
+            ],
+            "share_students_first_better": 0.6435340874350352,
+            "n_units": 3271
+          },
+          "DDD": {
+            "diff_ll_per_day": 0.03330777125337931,
+            "ci95": [
+              0.031701729109964105,
+              0.035113512786504104
+            ],
+            "share_students_first_better": 0.7461393596986817,
+            "n_units": 2655
+          },
+          "EEE": {
+            "diff_ll_per_day": 0.027040343464136495,
+            "ci95": [
+              0.023581272929921362,
+              0.030073774549621537
+            ],
+            "share_students_first_better": 0.6782122905027933,
+            "n_units": 895
+          },
+          "FFF": {
+            "diff_ll_per_day": 0.03594890038795419,
+            "ci95": [
+              0.03391830109710287,
+              0.037976205588505486
+            ],
+            "share_students_first_better": 0.7035703570357036,
+            "n_units": 3333
+          },
+          "GGG": {
+            "diff_ll_per_day": 0.00759827637924598,
+            "ci95": [
+              0.004294316469092078,
+              0.010814752749585274
+            ],
+            "share_students_first_better": 0.49448123620309054,
+            "n_units": 906
+          }
+        }
+      },
+      "2014": {
+        "pooled": {
+          "diff_ll_per_day": 0.02585969272518828,
+          "ci95": [
+            0.02512616885524496,
+            0.026617440333342048
+          ],
+          "share_students_first_better": 0.6861688140941362,
+          "n_units": 15212
+        },
+        "modules": {
+          "AAA": {
+            "diff_ll_per_day": 0.027508127600774954,
+            "ci95": [
+              0.022341063006676667,
+              0.033010711924223377
+            ],
+            "share_students_first_better": 0.7109144542772862,
+            "n_units": 339
+          },
+          "BBB": {
+            "diff_ll_per_day": 0.015588942804977335,
+            "ci95": [
+              0.01429571687424651,
+              0.016920618632392005
+            ],
+            "share_students_first_better": 0.6443264764432648,
+            "n_units": 3014
+          },
+          "CCC": {
+            "diff_ll_per_day": 0.030246385262365692,
+            "ci95": [
+              0.028604694205425184,
+              0.03203027361620289
+            ],
+            "share_students_first_better": 0.7084182930381591,
+            "n_units": 3433
+          },
+          "DDD": {
+            "diff_ll_per_day": 0.03290368295006315,
+            "ci95": [
+              0.031160123423606675,
+              0.03464984248830996
+            ],
+            "share_students_first_better": 0.7644852021675698,
+            "n_units": 2399
+          },
+          "EEE": {
+            "diff_ll_per_day": 0.021711204015407805,
+            "ci95": [
+              0.01966978762065897,
+              0.023831759154066594
+            ],
+            "share_students_first_better": 0.6835686777920411,
+            "n_units": 1558
+          },
+          "FFF": {
+            "diff_ll_per_day": 0.030810050473206035,
+            "ci95": [
+              0.028865724632324393,
+              0.03283722146746091
+            ],
+            "share_students_first_better": 0.6914229378902399,
+            "n_units": 3043
+          },
+          "GGG": {
+            "diff_ll_per_day": 0.017072200787208034,
+            "ci95": [
+              0.01394417950586786,
+              0.02012722210173072
+            ],
+            "share_students_first_better": 0.5750350631136045,
+            "n_units": 1426
+          }
+        }
+      }
+    },
+    "n_module_cohorts": 13,
+    "n_module_cohorts_positive": 13,
+    "n_module_cohorts_ci_above_0": 13,
+    "prediction_both_cohorts_ci_above_0": true,
+    "prediction_ge_10_of_13_positive": true
   }
 }
