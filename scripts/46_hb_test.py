@@ -138,7 +138,8 @@ def recovery(gen, pi, grids, nod, exo, r, rng, R):
 if __name__ == "__main__":
     t0 = time.time()
     study = sys.argv[1] if len(sys.argv) > 1 else "main"
-    cfg = yaml.safe_load(path("configs/hb.yaml").read_text())
+    SUF = "_wide" if "wide" in sys.argv[1:] else ""          # A18.3: wide exponential grid
+    cfg = yaml.safe_load(path(f"configs/hb{SUF}.yaml").read_text())
     rng = np.random.default_rng([cfg["seed"], 46, 0 if study == "main" else 1])
     parts = hb.load(study)
     r = hb.earnings_per_page(parts)
@@ -169,7 +170,7 @@ if __name__ == "__main__":
         print("recovery", gen, rec[gen], f"{time.time() - t0:.0f}s", flush=True)
     out["recovery"] = rec
     out["recovery_passed"] = all(v["share_generating_model_wins"] >= thr for v in rec.values())
-    save_json(out, f"results/hb_{study}.json")
+    save_json(out, f"results/hb_{study}{SUF}.json")
 
     # 3. primary test: out-of-sample prediction of the randomized Exogenous group
     marg = {}
@@ -227,6 +228,6 @@ if __name__ == "__main__":
     out["endogenous_share_any_interim_deadline"] = float(np.mean([max(p.deadlines) > 0 for p in endo])) if endo else None
     out["endogenous_mean_deadlines_days_before_end"] = [float(np.mean([p.deadlines[k] for p in endo])) for k in range(3)] if endo else None
     out["seconds"] = round(time.time() - t0)
-    save_json(out, f"results/hb_{study}.json")
+    save_json(out, f"results/hb_{study}{SUF}.json")
     print({k: out[k] for k in ("observed_effects", "predicted_effects", "secondary_QHN_closer_on_pages",
                                "endogenous_share_any_interim_deadline")})

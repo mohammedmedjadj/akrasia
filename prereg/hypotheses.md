@@ -537,3 +537,9 @@ than present bias. The on-grid false-alarm check (A17.3) cannot see this.
   log-likelihood AND, in A18.1, the off-grid false advantage is below half of the real advantage in at least 5 of 7
   modules. Otherwise the claim is withdrawn and the paper reports the A17 advantage as a grid artefact. Whatever the
   outcome, QHNcs − EXPw replaces QHNcs − EXPcs as the primary number.
+- A18.3 The same range problem exists in the external test (A14–A15): the HB β-δ grid reaches c/β up to 1.5, f/β up
+  to 50 and λβ down to 0.02, the HB exponential grid stops at c = 0.3, f = 10, λ = 0.1. Both studies are re-run with a
+  wide exponential grid, a superset of the original: δ (6) × c {0.003, 0.01, 0.03, 0.1, 0.3, 1, 1.5} × f {0, 0.3, 1, 3,
+  10, 30, 50} × λ {0.02, 0.05} ∪ the original 6 = 2,352 θ (`configs/hb_wide.yaml`; β-δ grid unchanged, 2,700 θ), with
+  the same primary statistic, effect predictions and calibrated bootstrap (A15). No directional prediction; the
+  wide-grid numbers replace the original ones as the primary external result, whatever they are.

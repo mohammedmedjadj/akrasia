@@ -8,6 +8,7 @@ Output: results/hb_bootstrap.json.
 """
 import importlib.util
 import json
+import sys
 
 import numpy as np
 import yaml
@@ -59,7 +60,8 @@ def stats_from(gen, pi, grids, nod, exo, r, rng, R):
 
 
 if __name__ == "__main__":
-    cfg = yaml.safe_load(path("configs/hb.yaml").read_text())
+    SUF = "_wide" if "wide" in sys.argv[1:] else ""          # A18.3: wide exponential grid
+    cfg = yaml.safe_load(path(f"configs/hb{SUF}.yaml").read_text())
     res = {"n_replications": N_REP, "studies": {}}
     nulls, obs = [], []
     for k, study in enumerate(("main", "supp")):
@@ -70,7 +72,7 @@ if __name__ == "__main__":
         exo = [p for p in parts if p.treatment == "Exogenous"]
         grids = {m: T.grid(m, cfg) for m in T.MODELS}
         pis = {m: npmle(T.ll_matrix(nod, m, grids, r), n_iter=2000)[0] for m in T.MODELS}
-        observed = json.loads(path(f"results/hb_{study}.json").read_text())["primary"]["QHN_minus_EXP_per_day"]
+        observed = json.loads(path(f"results/hb_{study}{SUF}.json").read_text())["primary"]["QHN_minus_EXP_per_day"]
         null = stats_from("EXP", pis["EXP"], grids, nod, exo, r, rng, N_REP)
         alt = stats_from("QHN", pis["QHN"], grids, nod, exo, r, rng, N_REP)
         crit = float(np.quantile(null, 0.95))
@@ -81,9 +83,9 @@ if __name__ == "__main__":
         nulls.append(null)
         obs.append(observed)
         print(study, res["studies"][study], flush=True)
-        save_json(res, "results/hb_bootstrap.json")
+        save_json(res, f"results/hb_bootstrap{SUF}.json")
     pooled_null = nulls[0] + nulls[1][np.random.default_rng(cfg["seed"]).permutation(N_REP)]
     res["pooled"] = {"observed_sum": float(sum(obs)),
                      "p_value": float((1 + np.sum(pooled_null >= sum(obs))) / (1 + N_REP))}
-    save_json(res, "results/hb_bootstrap.json")
+    save_json(res, f"results/hb_bootstrap{SUF}.json")
     print(res["pooled"])
