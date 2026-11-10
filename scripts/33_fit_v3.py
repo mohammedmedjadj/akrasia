@@ -19,7 +19,7 @@ from akrasia.compare import units_for_module
 from akrasia.config import path
 from akrasia.fit import loglik, n_days
 from akrasia.hierarchical import npmle, posterior, posterior_predictive_ll
-from akrasia.stopfit import background_levels, count_matrices, table_stop
+from akrasia.stopfit import background_levels, count_matrices, loglik_stream, table_stop
 from akrasia.weekday import weekday_bias
 
 MODELS = ("EXP", "QHN")
@@ -30,6 +30,8 @@ if __name__ == "__main__":
     ap.add_argument("--tag", default="v3")
     ap.add_argument("--models", default=None, help="comma-separated, overrides the config")
     ap.add_argument("--presentations", default=None, help="comma-separated code_presentation values to keep")
+    ap.add_argument("--stream", action="store_true",
+                    help="stream the likelihoods in float32 (grids whose table does not fit in memory; A18.2)")
     args = ap.parse_args()
     cfg3 = yaml.safe_load(path(args.config).read_text())
     if args.models:
@@ -61,12 +63,16 @@ if __name__ == "__main__":
                                      g["submitted"].to_list(), g["H"].to_list(), units.height, T, e_max)
         rows, pri = [], {}
         for m in cfg3.get("models", MODELS):
-            joint, marg, gr = table_stop(m, kappa, cfg3, bias=bias, background=bg)
-            llf = loglik(mats["fit"][0], joint)
-            llt = loglik(mats["test"][0], joint)
-            del joint                                   # free each table as soon as it is used (memory)
-            llt_e = loglik(mats["test"][1], marg)
-            del marg
+            if args.stream:
+                (llf, llt, llt_e), gr = loglik_stream(m, kappa, cfg3, [(mats["fit"][0], "joint"), (mats["test"][0], "joint"),
+                                                                       (mats["test"][1], "effort")], bias=bias, background=bg)
+            else:
+                joint, marg, gr = table_stop(m, kappa, cfg3, bias=bias, background=bg)
+                llf = loglik(mats["fit"][0], joint)
+                llt = loglik(mats["test"][0], joint)
+                del joint                               # free each table as soon as it is used (memory)
+                llt_e = loglik(mats["test"][1], marg)
+                del marg
             pi_fit, _ = npmle(llf)
             ppj = posterior_predictive_ll(llf, llt, pi_fit)
             ppe = posterior_predictive_ll(llf, llt_e, pi_fit)

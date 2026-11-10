@@ -64,6 +64,30 @@ def table_stop(model: str, kappa: float, cfg3: dict, bias=None, chunk: int = 800
     return joint, marg, gr
 
 
+def loglik_stream(model: str, kappa: float, cfg3: dict, mats: list, bias=None, chunk: int = 800, background=None
+                  ) -> tuple[list[np.ndarray], dict]:
+    """Log-likelihoods [n_units, n_θ] (float32) for grids whose table does not fit in memory: the policy is
+    computed by chunks of θ and multiplied at once with each count matrix. ``mats``: list of (sparse counts,
+    "joint" | "effort"). Same numbers as ``fit.loglik`` on ``table_stop`` up to float32 rounding (unit test)."""
+    gr = grid_stop(model, cfg3)
+    T, e_max = cfg3["t_max"], cfg3["e_max"]
+    R = reward_saturating(np.arange(e_max + 1), kappa)
+    n = gr["disc"].size
+    out = [np.empty((m.shape[0], n), dtype=np.float32) for m, _ in mats]
+    for i in range(0, n, chunk):
+        sl = slice(i, i + chunk)
+        joint = log_policy_stop(model, gr["disc"][sl], gr["c"][sl], gr["lam"][sl], R, T, f=gr["f"][sl],
+                                delta=gr["delta"][sl], h=gr["h"][sl], lam_s=gr["lam_s"][sl], bias=bias,
+                                plan=cfg3.get("plan", "max"),
+                                omega=gr["omega"][sl] if background is not None else None, background=background)
+        marg = np.logaddexp(joint[..., 0::2], joint[..., 1::2]).astype(np.float32)
+        tabs = {"joint": joint.reshape(joint.shape[0], -1).astype(np.float64),
+                "effort": marg.reshape(marg.shape[0], -1).astype(np.float64)}
+        for o, (m, kind) in zip(out, mats):
+            o[:, sl] = m @ tabs[kind].T
+    return out, gr
+
+
 def observed_days(seq, rel, submitted, H):
     """(effort list, submit flag of the last observed day) for one window, or None if the student
     submitted before the window started."""

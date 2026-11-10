@@ -102,6 +102,30 @@ if __name__ == "__main__":
     out["n_modules_joint_ci_above_0"] = sum(v["joint"]["ci95"][0] > 0 for v in out["modules"].values())
     out["prereg_A17"] = {"QHNcs_beats_EXPcs_joint_ci_above_0": bool(d["ci95"][0] > 0),
                          "claim_kept": bool(d["ci95"][0] > 0)}
+    # A18.2: wide exponential agent (superset grid reaching the β-δ agent's today-values c/β, f/β, λβ)
+    if path("results/fits_v3bcsw.parquet").exists():
+        import json
+        w = load("v3bcsw", "EXP")
+        jw = q.join(w.drop("days_test"), on=KEYS).join(e.drop("days_test"), on=KEYS)
+        dw = jw["days_test"].to_numpy()
+        cw = lambda c: jw[c].to_numpy()
+        a18 = {"n_units": jw.height,
+               "QHNcs_minus_EXPw_joint": paired(cw("eb_ll_test_joint_v3bcsq"), cw("eb_ll_test_joint_v3bcsw"), dw, rng),
+               "QHNcs_minus_EXPw_effort": paired(cw("eb_ll_test_effort_v3bcsq"), cw("eb_ll_test_effort_v3bcsw"), dw, rng),
+               "EXPw_minus_EXPcs_joint": paired(cw("eb_ll_test_joint_v3bcsw"), cw("eb_ll_test_joint_v3bcs"), dw, rng),
+               "modules": {}}
+        for mod in sorted(jw["code_module"].unique().to_list()):
+            m = (jw["code_module"] == mod).to_numpy()
+            a18["modules"][mod] = paired(cw("eb_ll_test_joint_v3bcsq")[m], cw("eb_ll_test_joint_v3bcsw")[m], dw[m], rng)
+        a18["n_modules_ci_above_0"] = sum(v["ci95"][0] > 0 for v in a18["modules"].values())
+        og = path("results/offgrid_false_alarm.json")
+        og = json.loads(og.read_text()) if og.exists() else {}
+        a18["prereg_A18"] = {"QHNcs_beats_EXPw_ci_above_0": bool(a18["QHNcs_minus_EXPw_joint"]["ci95"][0] > 0),
+                             "offgrid_below_half_in_5_of_7": og.get("prereg_A18_1", {}).get("below_half_in_5_of_7")}
+        a18["prereg_A18"]["claim_kept"] = bool(a18["prereg_A18"]["QHNcs_beats_EXPw_ci_above_0"]
+                                               and a18["prereg_A18"]["offgrid_below_half_in_5_of_7"])
+        out["A18_2"] = a18
+        print("A18.2", {k: v for k, v in a18.items() if k != "modules"}, flush=True)
     # Progression of the present-bias comparison under successive controls, on one common set of students
     # (paper table): (label, present-biased fit, exponential fit, cost c free?, λ_s free?)
     rows = [("beta-delta vs exponential (v3b)", ("v3b", "QHN"), ("v3b", "EXP"), "fixed", "fixed"),
@@ -110,6 +134,7 @@ if __name__ == "__main__":
             ("hyperbolic, both with free cost (A13.2)", ("v3bch", "HYP"), ("v3bc", "EXP"), "free", "fixed"),
             ("beta axis extended to 0.05 (A16)", ("v3b_lowbeta", "QHN"), ("v3bc", "EXP"), "exp. only", "fixed"),
             ("both with free cost and submission precision (A17)", ("v3bcsq", "QHN"), ("v3bcs", "EXP"), "free", "free"),
+            ("beta-delta vs wide exponential grid (A18.2)", ("v3bcsq", "QHN"), ("v3bcsw", "EXP"), "free, wide", "free"),
             ("hyperbolic, free cost and submission precision (A17.4)", ("v3bcsh", "HYP"), ("v3bcs", "EXP"), "free", "free"),
             ("beta-delta with delta = 1, free cost and submission precision (A17.8)", ("v3bcsq1", "QHN"), ("v3bcs", "EXP"),
              "free", "free")]

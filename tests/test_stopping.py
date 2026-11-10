@@ -88,3 +88,28 @@ def test_hyperbolic_steeper_discount_postpones_effort():
     p = [np.exp(log_policy_stop("HYP", [k], 0.003, [100.0], R, 10, f=0.02, h=0.0, lam_s=1000.0,
                                 dtype=np.float64)[0, 8, 0]).reshape(4, 2).sum(1)[1:].sum() for k in (0.01, 1.0)]
     assert p[1] < p[0]
+
+
+def test_loglik_stream_matches_table():
+    """Streamed float32 likelihoods (A18.2) equal the table-based ones."""
+    import scipy.sparse as sp
+
+    from akrasia.fit import loglik
+    from akrasia.stopfit import loglik_stream, table_stop
+    cfg = {"t_max": 10, "e_max": 20, "c": 0.003, "plan": "max",
+           "grid": {"QHN": {"disc": {"kind": "values", "values": [0.3, 1.0]}, "delta": {"kind": "values", "values": [0.95, 1.0]},
+                            "c": {"kind": "values", "values": [0.003, 0.02]}, "f": {"kind": "values", "values": [0.0, 0.1]},
+                            "lam": {"kind": "values", "values": [5.0, 50.0]}, "h": {"kind": "values", "values": [0.0]},
+                            "lam_s": {"kind": "values", "values": [30.0, 300.0]},
+                            "omega": {"kind": "values", "values": [0.0, 0.5]}}}}
+    bg = np.full((10, 4), 0.25)
+    rng = np.random.default_rng(0)
+    joint, marg, _ = table_stop("QHN", 8.0, cfg, background=bg)
+    cj = rng.integers(0, 2, (5, 10, 21, 8)).astype(np.float32)
+    cj[:, 0, :, 0::2] = 0                              # "continue" is impossible on the deadline day (log π = −inf)
+    Nj = sp.csr_matrix(cj.reshape(5, -1))
+    Nm = sp.csr_matrix(rng.integers(0, 2, (5, 10 * 21 * 4)).astype(np.float32))
+    (a, b), _ = loglik_stream("QHN", 8.0, cfg, [(Nj, "joint"), (Nm, "effort")], background=bg, chunk=7)
+    assert a.shape == (5, 128) and b.shape == (5, 128)
+    assert np.allclose(a, loglik(Nj, joint), rtol=1e-5, atol=1e-2)
+    assert np.allclose(b, loglik(Nm, marg), rtol=1e-5, atol=1e-2)
