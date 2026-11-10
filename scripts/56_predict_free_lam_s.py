@@ -36,7 +36,13 @@ V3 = ["v3_beta", "v3_log_lam_s", "v3_log_c", "v3_log_1m_delta", "v3_log_f", "v3_
 def fit_v3b_pre_cutoff(t: pl.DataFrame, cfg3: dict) -> pl.DataFrame:
     T, e_max = cfg3["t_max"], cfg3["e_max"]
     out = []
+    cache = path("data/cache/predict_free_lam_s")          # resumable per module (container restarts)
+    cache.mkdir(parents=True, exist_ok=True)
     for m in sorted(t["code_module"].unique().to_list()):
+        if (cache / f"{m}.parquet").exists():
+            out.append(pl.read_parquet(cache / f"{m}.parquet"))
+            print(m, "cached", flush=True)
+            continue
         sub = t.filter(pl.col("code_module") == m)
         kappa = float(sub["total_effort"].median())
         tt, units = units_for_module(sub)
@@ -53,6 +59,7 @@ def fit_v3b_pre_cutoff(t: pl.DataFrame, cfg3: dict) -> pl.DataFrame:
             v3_beta=post @ gr["disc"], v3_log_1m_delta=post @ np.log(1 - gr["delta"] + 1e-3),
             v3_log_f=post @ np.log(gr["f"] + 1e-3), v3_log_lam=post @ np.log(gr["lam"]),
             v3_omega=post @ gr["omega"], v3_log_lam_s=post @ np.log(gr["lam_s"]), v3_log_c=post @ np.log(gr["c"])))
+        out[-1].write_parquet(cache / f"{m}.parquet")
         del ll, post
         print(m, flush=True)
     return pl.concat(out)
