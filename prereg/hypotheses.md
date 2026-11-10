@@ -550,3 +550,12 @@ for the black box (0.819 → 0.819).
 A17.7 result (results/exp4_free_lam_s.json; simulation): neither prediction supported. Three deadlines lower the mean
 reward of the β-δ populations in 7 of 7 modules (−1.0 % to −9.9 % of the maximum) and of the exponential populations
 in 7 of 7; Spearman ρ(β, benefit) = +0.08.
+
+A17.8 result (2026-11-10, results/free_lam_s_controls.json): with δ = 1 (six parameters, as EXPcs and HYPcs) the β-δ
+agent beats EXPcs by +25.8 [25.3, 26.4] millinats/day and HYPcs by +12.2 [11.8, 12.7] (CI above 0 in all 7 modules;
+effort only +1.5 [1.2, 1.8]). By the rule the form is β-δ: the advantage over the hyperbolic agent is not due to the
+extra parameter. It is located almost entirely in the submission decisions.
+A18.1 result (results/offgrid_false_alarm.json): supported. With an exponential truth off the grid, QHNcs − EXPcs is
+between −2.6 and +2.8 millinats/day across modules (real data: +12.9 to +34.8), below half of the real advantage in 7
+of 7 modules. In one module (DDD) the small false advantage (+2.8, 8 % of the real one) is positive in all bootstrap
+resamples: grid effects exist but are an order of magnitude smaller than the observed advantage.

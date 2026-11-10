@@ -710,6 +710,31 @@ if __name__ == "__main__":
                           f"{milli(r['effort']['diff_ll_per_day'])} {ci(r['effort'])} \\\\")
             tl += [r"\bottomrule", r"\end{tabular}"]
             path("paper/table_controls.tex").write_text("\n".join(tl) + "\n")
+    og = load("offgrid_false_alarm.json")                # A18.1
+    if og and "prereg_A18_1" in og:
+        fa = [v["QHNcs_minus_EXPcs_per_day"] for v in og["modules"].values()]
+        rr = [v["real_QHNcs_minus_EXPcs_per_day"] for v in og["modules"].values()]
+        put("ogMin", milli(min(fa)))
+        put("ogMax", milli(max(fa)))
+        put("ogRealMin", milli(min(rr)))
+        put("ogRealMax", milli(max(rr)))
+        put("ogNok", og["n_modules_below_half"], "{:d}")
+        put("ogMaxRatio", pct(max(f / r for f, r in zip(fa, rr))))
+        put("vAeighteenOne", verdict(og["prereg_A18_1"]["below_half_in_5_of_7"]))
+    if sp and "mass_outside_EXPcs_range" in sp:
+        mo = sp["mass_outside_EXPcs_range"].values()
+        put("spOutMin", pct(min(mo)))
+        put("spOutMax", pct(max(mo)))
+    if sp and "A18_2" in sp:                             # A18.2: wide exponential grid
+        w = sp["A18_2"]
+        put("gwJoint", milli(w["QHNcs_minus_EXPw_joint"]["diff_ll_per_day"]))
+        put("gwJointCI", ci(w["QHNcs_minus_EXPw_joint"]))
+        put("gwEff", milli(w["QHNcs_minus_EXPw_effort"]["diff_ll_per_day"]))
+        put("gwEffCI", ci(w["QHNcs_minus_EXPw_effort"]))
+        put("gwExpGain", milli(w["EXPw_minus_EXPcs_joint"]["diff_ll_per_day"]))
+        put("gwModPos", w["n_modules_ci_above_0"], "{:d}")
+        put("gwVerdict", "kept" if w["prereg_A18"]["claim_kept"] else "withdrawn")
+        put("vAeighteenTwo", verdict(w["prereg_A18"]["QHNcs_beats_EXPw_ci_above_0"]))
     rl = load("recovery_free_lam_s.json")
     if rl and "summary" in rl:
         s_ = rl["summary"]

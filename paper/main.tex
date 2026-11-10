@@ -419,6 +419,20 @@ estimate.
         the 2014 presentations gives \fcThree{} (CI \fcThreeCI) and \fcFour{} millinats per day (CI \fcFourCI), with the CI
         above zero in \fcCIpos{} of \fcN{} module-cohorts (with the precision fixed, A13.3: \ccThree{} and \ccFour). These
         presentations informed the model, so this is an internal replication.
+  \item \emph{Which form?} (A17.4, A17.8). A naive hyperbolic agent with the same free parameters also beats the
+        exponential agent (\fhHypExp{} millinats per day, CI \fhHypExpCI), so the data favour decreasing impatience
+        whatever its form. Between forms, the $\beta$-$\delta$ agent restricted to $\delta=1$ --- the same number of free
+        parameters as the other two --- beats the exponential agent by \fqExp{} (CI \fqExpCI) and the hyperbolic one by
+        \fqHyp{} (CI \fqHypCI; CI above zero in \fqHypPos{} of 7 modules). On effort alone the two forms are nearly
+        tied (\fqHypEff): what separates a sharp drop after today from a smooth hyperbola is the timing of hand-ins.
+  \item \emph{Grid range and resolution} (A18, found in a code audit). For today's effort the $\beta$-$\delta$ agent is an
+        exponential agent with rescaled parameters, $\lambda(-C+\beta M)=\lambda\beta(-C/\beta+M)$, so its grid reaches
+        costs and precisions the exponential grid does not contain; \spOutMin--\spOutMax{} of the fitted
+        $\beta$-$\delta$ mass per module lies there. Two controls were pre-registered. First, students simulated from
+        exponential populations with every parameter moved off the grid: the $\beta$-$\delta$ agent then ``wins'' by
+        \ogMin{} to \ogMax{} millinats per day across modules, against \ogRealMin{} to \ogRealMax{} on real data (at most
+        \ogMaxRatio{} of the real advantage). Second, an exponential agent on a grid three times larger that contains
+        all those values (Table~\ref{tab:controls}, last comparison).
   \item \emph{Size of $\beta$.} The mean of the fitted population is \spBeta, with \spMassMin{} of the mass at the lowest
         grid value (0.05) and \spMassOne{} at $\beta=1$. The magnitude is not determined; only the direction is
         interpreted.
