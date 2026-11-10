@@ -515,3 +515,25 @@ this one.
 A17.5 result (2026-11-10, results/free_lam_s_controls.json): supported. Refitted from scratch on each cohort, QHNcs −
 EXPcs = +26.9 [26.0, 27.7] millinats/day (2013) and +25.9 [25.1, 26.6] (2014); positive with CI above 0 in 13 of 13
 module-cohorts.
+
+### A18 — 2026-11-10, POST HOC audit control (grid range and resolution), written before running
+
+Audit finding (full review of the joint-model code, session 6). For today's effort choice the β-δ agent is an
+exponential agent with rescaled parameters, λ(−C(e) + β M) = λβ(−C(e)/β + M): choice precision λβ, costs c/β and f/β,
+while the plan keeps c and f. On the A17 grids the β-δ agent therefore reaches today-values the exponential grid
+does not contain: c/β up to 0.2 (EXPcs: c ≤ 0.03), f/β up to 4 (EXPcs: f ≤ 1), λβ down to 0.15 (EXPcs: λ ≥ 3), and
+21 cost levels instead of 4. Part of the A17 advantage (+26.1 millinats/day) could be grid range or resolution rather
+than present bias. The on-grid false-alarm check (A17.3) cannot see this.
+
+- A18.1 Off-grid false alarms. In every module, 1,000 students simulated from the fitted EXPcs population with every
+  continuous parameter jittered off the grid (log-uniform within ± half a grid step: c, f > 0, λ, λ_s, 1 − δ; ω ± 0.125
+  clipped to [0, 0.95]), 6 windows; EXPcs and QHNcs fitted on odd windows, compared on even windows as on real data.
+  Reported: QHNcs − EXPcs per day and the share of bootstrap resamples won by QHNcs.
+- A18.2 Wide exponential agent (EXPw), a superset of the EXPcs grid: δ (8, as EXPcs) × c {0.001, 0.002, 0.003, 0.006,
+  0.01, 0.03, 0.1, 0.2} × f {0, 0.01, 0.05, 0.2, 1, 4} × λ {0.2, 0.75} ∪ EXPcs's 6 values × ω (5) × λ_s (5) = 76,800 θ
+  (`configs/models_v3bcsw.yaml`), h = 0; likelihoods streamed in float32 (the table does not fit in memory).
+- Decision rule (fixed now): the population-level claim "present bias beats exponential discounting in the joint
+  model" is kept only if QHNcs − EXPw > 0 with a paired-bootstrap 95 % CI excluding 0 on held-out joint
+  log-likelihood AND, in A18.1, the off-grid false advantage is below half of the real advantage in at least 5 of 7
+  modules. Otherwise the claim is withdrawn and the paper reports the A17 advantage as a grid artefact. Whatever the
+  outcome, QHNcs − EXPw replaces QHNcs − EXPcs as the primary number.

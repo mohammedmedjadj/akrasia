@@ -1,0 +1,72 @@
+# A18.2: wide exponential joint agent, superset of EXPcs (76,800 theta); fitted with --stream.
+e_max: 105
+t_max: 35
+seed: 20261109
+plan: max
+background: true
+models:
+- EXP
+grid:
+  EXP:
+    disc:
+      kind: one_minus_geom
+      lo: 0.003
+      hi: 0.5
+      n: 7
+      include_one: true
+    c:
+      kind: values
+      values:
+      - 0.001
+      - 0.002
+      - 0.003
+      - 0.006
+      - 0.01
+      - 0.03
+      - 0.1
+      - 0.2
+    f:
+      kind: values
+      values:
+      - 0.0
+      - 0.01
+      - 0.05
+      - 0.2
+      - 1.0
+      - 4.0
+    lam:
+      kind: values
+      values:
+      - 0.2
+      - 0.75
+      - 3.0
+      - 11.943215116604918
+      - 47.546795773833395
+      - 189.28720334405796
+      - 753.5659294528741
+      - 3000.0
+    h:
+      kind: values
+      values:
+      - 0.0
+    lam_s:
+      kind: values
+      values:
+      - 30.0
+      - 100.0
+      - 300.0
+      - 1000.0
+      - 3000.0
+    omega:
+      kind: values
+      values:
+      - 0.0
+      - 0.25
+      - 0.5
+      - 0.75
+      - 0.9
+c: 0.003
+recovery:
+  module: DDD
+  n_agents: 1000
+  n_windows: 6
