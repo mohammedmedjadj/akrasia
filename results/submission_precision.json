@@ -376,6 +376,15 @@
       }
     }
   },
+  "mass_outside_EXPcs_range": {
+    "AAA": 0.2687851115714371,
+    "BBB": 0.5583815492470684,
+    "CCC": 0.23065703456730774,
+    "DDD": 0.41119369559998686,
+    "EEE": 0.34131574309049106,
+    "FFF": 0.44757622208039155,
+    "GGG": 0.6136313202976245
+  },
   "population_mean": {
     "QHNcs_mean_beta": 0.3326809133385518,
     "QHNcs_mass_beta_min": 0.3166750638659284,
@@ -606,6 +615,37 @@
             0.011849429052890775
           ],
           "share_students_first_better": 0.5995795322296055,
+          "n_units": 26637
+        }
+      },
+      {
+        "label": "beta-delta with delta = 1, free cost and submission precision (A17.8)",
+        "present_biased": [
+          "v3bcsq1",
+          "QHN"
+        ],
+        "exponential": [
+          "v3bcs",
+          "EXP"
+        ],
+        "cost": "free",
+        "submission_precision": "free",
+        "joint": {
+          "diff_ll_per_day": 0.025836510399404086,
+          "ci95": [
+            0.02524948892529925,
+            0.02644234284966822
+          ],
+          "share_students_first_better": 0.6748132297180613,
+          "n_units": 26637
+        },
+        "effort": {
+          "diff_ll_per_day": 0.012988017144288785,
+          "ci95": [
+            0.012550312363742678,
+            0.013416268101260594
+          ],
+          "share_students_first_better": 0.590269174456583,
           "n_units": 26637
         }
       }

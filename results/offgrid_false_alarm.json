@@ -1,0 +1,89 @@
+{
+  "n_students": 1000,
+  "n_windows": 6,
+  "half_log_steps": {
+    "c": 0.55,
+    "f": 0.8,
+    "lam": 0.69,
+    "lam_s": 0.6,
+    "one_minus_delta": 0.43
+  },
+  "modules": {
+    "AAA": {
+      "QHNcs_minus_EXPcs_per_day": -0.0026018893949574947,
+      "ci95": [
+        -0.0038715798275386513,
+        -0.0013496877506428394
+      ],
+      "share_resamples_QHN_wins": 0.0,
+      "real_QHNcs_minus_EXPcs_per_day": 0.02033919037412837,
+      "false_advantage_below_half_of_real": true
+    },
+    "BBB": {
+      "QHNcs_minus_EXPcs_per_day": 0.0003839095303805904,
+      "ci95": [
+        -0.0009766151442297374,
+        0.0016099232866436952
+      ],
+      "share_resamples_QHN_wins": 0.704,
+      "real_QHNcs_minus_EXPcs_per_day": 0.015906203942568822,
+      "false_advantage_below_half_of_real": true
+    },
+    "CCC": {
+      "QHNcs_minus_EXPcs_per_day": -0.00013835071007618256,
+      "ci95": [
+        -0.0015080521347811168,
+        0.0012587049107618646
+      ],
+      "share_resamples_QHN_wins": 0.426,
+      "real_QHNcs_minus_EXPcs_per_day": 0.030246385262365692,
+      "false_advantage_below_half_of_real": true
+    },
+    "DDD": {
+      "QHNcs_minus_EXPcs_per_day": 0.002842697571857006,
+      "ci95": [
+        0.0012917413735511437,
+        0.004258999140425765
+      ],
+      "share_resamples_QHN_wins": 1.0,
+      "real_QHNcs_minus_EXPcs_per_day": 0.034755165859058586,
+      "false_advantage_below_half_of_real": true
+    },
+    "EEE": {
+      "QHNcs_minus_EXPcs_per_day": -0.000433980192632553,
+      "ci95": [
+        -0.0019896775099615543,
+        0.0009404014806792557
+      ],
+      "share_resamples_QHN_wins": 0.272,
+      "real_QHNcs_minus_EXPcs_per_day": 0.022421769495134657,
+      "false_advantage_below_half_of_real": true
+    },
+    "FFF": {
+      "QHNcs_minus_EXPcs_per_day": 0.0007951670705729181,
+      "ci95": [
+        -0.000809367606821739,
+        0.002610040975858278
+      ],
+      "share_resamples_QHN_wins": 0.834,
+      "real_QHNcs_minus_EXPcs_per_day": 0.0335385714885782,
+      "false_advantage_below_half_of_real": true
+    },
+    "GGG": {
+      "QHNcs_minus_EXPcs_per_day": -0.0017457026132104902,
+      "ci95": [
+        -0.002826444254846292,
+        -0.0007001407694602567
+      ],
+      "share_resamples_QHN_wins": 0.0,
+      "real_QHNcs_minus_EXPcs_per_day": 0.012928674202534643,
+      "false_advantage_below_half_of_real": true
+    }
+  },
+  "n_modules_below_half": 7,
+  "max_false_advantage_per_day": 0.002842697571857006,
+  "max_share_resamples_QHN_wins": 1.0,
+  "prereg_A18_1": {
+    "below_half_in_5_of_7": true
+  }
+}
