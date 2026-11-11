@@ -139,10 +139,12 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       effect predictions (more missed deadlines, no gain in work) still favour β-δ in both studies.
 - [x] `make freeprecision`, `make gridcontrol` in `make all`; streamed likelihoods unit-tested; step 56 resumable.
 - [x] Search for confirmatory data: three candidates checked, none has deadlines + submission times (plan §7).
-- [ ] After A18: final abstract/introduction/discussion, CogSci paper, review log, clean-clone check of the new targets.
+- [x] After A18: abstract, introduction, contributions, discussion and conclusion rewritten around the trajectory of the
+      estimate (+81.7 → +24.4); external section rewritten for A18.3; CogSci paper, README, review log (items 63–67).
+- [ ] Clean-clone check of `make freeprecision`, `make gridcontrol` and the wide external runs (about 10 h; not done).
 
 ## Quality gate (§13)
-- `pytest`: 44 passed (incl. paper-macro tests for the main paper and the CogSci paper).
+- `pytest`: 62 passed (2026-11-11; incl. paper-macro tests for the main paper and the CogSci paper).
 - **Full `make all` from a clean clone (2026-11-02/03): done.** Every committed result was reproduced
   byte for byte (data, trajectories, Exp 1, recovery, fits + ablations + URG, Exp 2–5, validation,
   PPC, population recovery, grid/c robustness, submission-aware robustness, data design, paper
