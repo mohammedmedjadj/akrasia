@@ -99,7 +99,7 @@ def reproduce_sample() -> tuple[pl.DataFrame, dict]:
     sample = pl.DataFrame(rows)
     report["n_final"] = sample.height
     report["n_days_per_student"] = sorted(set(sample["n_days"].to_list()))
-    report["units_total_per_student"] = sorted(set(int(sum(u)) for u in sample["units_per_day"].to_list()))
+    report["units_total_per_student"] = sorted({int(sum(u)) for u in sample["units_per_day"].to_list()})
     report["share_students_with_day_over_3_units"] = float((sample["max_units_one_day"] > 3).mean())
     m = sample["mucd"].to_numpy()
     lnk = sample["lnk_lab"].to_numpy()

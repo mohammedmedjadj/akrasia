@@ -88,10 +88,10 @@ def fit(counts_fit: np.ndarray, R: np.ndarray, c: float, T: int, init: dict, tem
     x = np.concatenate([np.asarray(init[k], dtype=np.float64).ravel() for k in keys])
     history = []
     for t in temps:
-        vg = jax.jit(jax.value_and_grad(lambda p: loss(p, t)))
+        vg = jax.jit(jax.value_and_grad(lambda p: loss(p, t)))  # noqa: B023 (used within this iteration)
 
         def f(xx):
-            v, g = vg(unflat(xx))
+            v, g = vg(unflat(xx))  # noqa: B023 (used within this iteration)
             return float(v), np.concatenate([np.asarray(g[k], dtype=np.float64).ravel() for k in keys])
 
         r = minimize(f, x, jac=True, method="L-BFGS-B", options={"maxiter": maxiter})

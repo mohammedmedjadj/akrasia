@@ -124,7 +124,7 @@ if __name__ == "__main__":
             pi /= pi.sum()
             def wq(x, q):
                 o = np.argsort(x)
-                return float(x[o][np.searchsorted(np.cumsum(pi[o]), q)])
+                return float(x[o][np.searchsorted(np.cumsum(pi[o]), q)])  # noqa: B023 (used within this iteration)
             prow.append({"model": model, "code_module": mod,
                          "share_beta_lt_1": float(pi[gr["disc"] < 0.999].sum()),
                          "share_beta_le_0.5": float(pi[gr["disc"] <= 0.5].sum()),

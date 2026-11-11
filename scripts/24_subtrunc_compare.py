@@ -17,7 +17,8 @@ KEYS = ["code_module", "code_presentation", "id_student"]
 
 def paired(a, b, days, rng, n_boot=2000):
     d = a - b
-    boot = np.array([(lambda i: d[i].sum() / days[i].sum())(rng.integers(0, d.size, d.size)) for _ in range(n_boot)])
+    idx = (rng.integers(0, d.size, d.size) for _ in range(n_boot))
+    boot = np.array([d[i].sum() / days[i].sum() for i in idx])
     return {"diff_ll_per_day": float(d.sum() / days.sum()), "ci95": np.percentile(boot, [2.5, 97.5]).tolist()}
 
 

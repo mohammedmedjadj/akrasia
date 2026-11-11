@@ -9,6 +9,8 @@ Nothing here is evidence about humans (§1.3).
 """
 from __future__ import annotations
 
+from itertools import pairwise
+
 import numpy as np
 
 from akrasia.agents import COST_SHAPE, log_policy, reward_saturating
@@ -20,7 +22,7 @@ def even_segments(H: int, n_deadlines: int) -> list[int]:
 
 def segments_from_positions(H: int, positions: tuple[int, ...]) -> list[int]:
     cuts = [0, *sorted(positions), H]
-    return [b - a for a, b in zip(cuts[:-1], cuts[1:])]
+    return [b - a for a, b in pairwise(cuts)]
 
 
 def simulate_segment(logpi: np.ndarray, n_runs: int, rng: np.random.Generator) -> np.ndarray:

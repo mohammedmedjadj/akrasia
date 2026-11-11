@@ -31,7 +31,7 @@ def rush_report(activity: pl.DataFrame, assessments: pl.DataFrame, h_max: int = 
         late_rush = float((per["late"] / per["total"] >= 0.5).mean()) if per.height else float("nan")
         sugg = ""
         if schedule_days_35:
-            sugg = " ".join(str(r["start"] + int(round(d * H / 35))) for d in schedule_days_35)
+            sugg = " ".join(str(r["start"] + round(d * H / 35)) for d in schedule_days_35)
         rows.append({"assessment": r["assessment"], "window_start": r["start"], "deadline": r["deadline"], "H": H,
                      "n_students_active": per.height, "share_clicks_last_days": share, "uniform_baseline": baseline,
                      "rush_ratio": share / baseline if baseline else float("nan"),

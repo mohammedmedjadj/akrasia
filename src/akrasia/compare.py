@@ -165,7 +165,7 @@ def multinomial_baseline_eb(traj: pl.DataFrame) -> pl.DataFrame:
         def nll(la):
             a = np.exp(la)
             A = a.sum()
-            return -(gammaln(A) - gammaln(F.sum(1) + A) + (gammaln(F + a) - gammaln(a)).sum(1)).sum()
+            return -(gammaln(A) - gammaln(F.sum(1) + A) + (gammaln(F + a) - gammaln(a)).sum(1)).sum()  # noqa: B023 (used within this iteration)
 
         a = np.exp(minimize(nll, np.zeros(4), method="L-BFGS-B").x)
         p = (F + a) / (F.sum(1, keepdims=True) + a.sum())

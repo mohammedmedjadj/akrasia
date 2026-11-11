@@ -64,8 +64,8 @@ if __name__ == "__main__":
             ll0 = unit_ll(model, start, seqs, R, T, c, bias, e_max)
 
             def unpack(z):
-                th = dict(start)
-                for zi, (k, tr, lo, hi) in zip(z, spec):
+                th = dict(start)  # noqa: B023 (used within this iteration)
+                for zi, (k, tr, lo, hi) in zip(z, spec):  # noqa: B023 (used within this iteration)
                     th[k] = float(TR[tr][1](zi))
                 return th
             z0, bounds = [], []
@@ -76,7 +76,7 @@ if __name__ == "__main__":
                 z0.append(TR[tr][0](v))
                 b = sorted([TR[tr][0](lo), TR[tr][0](hi if not (model == "EXP" and k == "disc") else 1 - 1e-4)])
                 bounds.append(tuple(b))
-            r = minimize(lambda z: -unit_ll(model, unpack(z), seqs, R, T, c, bias, e_max), np.array(z0),
+            r = minimize(lambda z: -unit_ll(model, unpack(z), seqs, R, T, c, bias, e_max), np.array(z0),  # noqa: B023 (used within this iteration)
                          method="L-BFGS-B", bounds=bounds, options={"maxiter": 60})
             gains.append(float(-r.fun - ll0))
             per_day.append(float((-r.fun - ll0) / days))

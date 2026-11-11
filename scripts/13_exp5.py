@@ -20,7 +20,7 @@ from akrasia.data import save_json
 from akrasia.fit import count_matrix
 from akrasia.weekday import weekday_bias
 
-N_UNITS = int(os.environ.get("EXP5_N_UNITS", 400))
+N_UNITS = int(os.environ.get("EXP5_N_UNITS", "400"))
 MODULES = os.environ.get("EXP5_MODULES")
 
 if __name__ == "__main__":

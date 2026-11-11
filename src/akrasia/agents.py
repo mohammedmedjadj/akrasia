@@ -175,7 +175,7 @@ def simulate(logpi: np.ndarray, H: np.ndarray, rng: np.random.Generator, e_max: 
     Returns actions [n, max(H)] in chronological order (−1 padding after the window ends is NOT
     used: rows are left-aligned, entries beyond H are −1).
     """
-    n, T, n_e, _ = logpi.shape
+    n, _, n_e, _ = logpi.shape
     e_max = n_e - 1 if e_max is None else e_max
     H = np.asarray(H)
     Hm = int(H.max())

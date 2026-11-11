@@ -31,7 +31,7 @@ from akrasia.recovery import counts_for, simulate_agents
 from akrasia.weekday import weekday_bias
 
 MODULE = "DDD"
-N_STUDENTS = int(os.environ.get("DD_N", 800))
+N_STUDENTS = int(os.environ.get("DD_N", "800"))
 DESIGNS = [int(x) for x in os.environ.get("DD_WINDOWS", "3,6,12,24,48").split(",")]
 REPS = [int(x) for x in os.environ.get("DD_REPS", "0,1,2").split(",")]   # independent simulated populations
 
