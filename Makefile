@@ -2,7 +2,7 @@
 # (≈ 3–4 h on 4 CPUs; long steps are resumable through data/cache/).
 PY := uv run python
 
-.PHONY: all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
+.PHONY: fresh all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
         simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 external paper readme app test clean
 
 all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external paper readme test
@@ -145,6 +145,10 @@ freeprecision:   ## prereg A17: free submission precision for every agent — fi
 	$(PY) scripts/55_free_lam_s_controls.py
 	$(PY) scripts/56_predict_free_lam_s.py
 	$(PY) scripts/57_exp4_free_lam_s.py
+
+fresh:           ## force resumable steps to recompute: steps 53, 54 and 58 resume from their results file, fits from data/cache
+	rm -f results/recovery_free_lam_s.json results/present_bias_recovery_free_lam_s.json results/offgrid_false_alarm.json
+	rm -rf data/cache
 
 gridcontrol:     ## prereg A18: grid range/resolution — off-grid false alarms, wide exponential agent (streamed), comparison table
 	$(PY) scripts/58_offgrid_false_alarm.py
