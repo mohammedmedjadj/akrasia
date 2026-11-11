@@ -123,5 +123,14 @@ case-study dataset on Mendeley Data (figure-level data, University of Minnesota)
 (one course, 152 students, deadlines not documented). None is cited in the paper. Until such data exist, the paper's
 claims about present bias stay exploratory and say so.
 
+**Second search (2026-11-11).** Two more candidates. (1) ISILA piloting xAPI dataset (Zenodo, DOI
+10.5281/zenodo.18793674, CC BY 4.0; metadata read from the Zenodo API and the file inspected, then deleted): 183,945
+timestamped events of 761 learners in 11 courses at 5 universities, including 6,045 "submitted" events — but no
+assessment deadlines, so the agents cannot be fitted; it could support a descriptive replication of the rush to
+submission only, which is left as future work. (2) ACcoding (Scientific Data, 2024, DOI 10.1038/s41597-024-03392-z):
+programming submissions with timestamps; the article page could not be read from this environment, so whether exercise
+deadlines are included is unverified, and it contains submissions rather than study activity. Neither is cited in the
+paper. Conclusion unchanged: no open dataset found with daily activity, deadlines and submission times.
+
 **Organisation.** `make freeprecision`, `make gridcontrol` and the wide-grid external runs are part of `make all`;
 steps that take more than a few minutes are resumable per module (container restarts happened twice).
