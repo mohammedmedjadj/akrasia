@@ -228,7 +228,11 @@ if __name__ == "__main__":
     if hbm and hbs and hbb:
         S.append(f"5. **External randomized test (Hyndman & Bisin 2026 data):** agents fitted to the single-deadline group predict "
                  f"the imposed-deadline group; the present-biased population predicts the observed effects better (more missed "
-                 f"deadlines, no gain in work), but the calibrated test is only suggestive (pooled p = {hbb['pooled']['p_value']:.3f}, post hoc).")
+                 f"deadlines, no gain in work) in both studies. Its out-of-sample likelihood is higher in the Main Study "
+                 f"({1000 * hbm['primary']['QHN_minus_EXP_per_day']:+.0f} millinats/day, calibrated p = {hbb['studies']['main']['p_value']:.3f}) "
+                 f"but not in the Supplemental Study ({1000 * hbs['primary']['QHN_minus_EXP_per_day']:+.0f}, p = {hbb['studies']['supp']['p_value']:.3f})"
+                 + ("; with the first, narrower exponential grid the pattern across studies was the reverse, so this test is not "
+                    "robust at about 40 participants per group (prereg A18.3)." if hb_wide else "."))
     if S:
         L = ["### The argument in five points", *S, "", "### Details (all generated from `results/`)", *L]
     txt = path("README.md").read_text()

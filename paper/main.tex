@@ -26,7 +26,7 @@ simulation, and present-biased agents predict held-out choices better than expon
 under the controls we could devise --- free cost scale, free submission precision, an exponential agent on a grid
 three times larger, off-grid simulations --- from \pbQhnExp{} to \gwJoint{} millinats per day, where it remains
 (95\,\% CI \gwJointCI). Fitted to the single-deadline group of the randomized experiment, present-biased agents
-predicted the response to imposed deadlines better, but the calibrated test is only suggestive. All analyses were
+predicted the response to imposed deadlines better, but the likelihood test is sensitive to the comparison model's grid. All analyses were
 pre-registered as dated amendments; the present-bias results are exploratory.
 \end{abstract}
 
@@ -489,17 +489,30 @@ the day a task is handed in (\hbMainSubPeak{} pages on average; \hbSuppSubPeak{}
 aligned on the common end deadline the peak is \hbMainEndPeak{} pages (\hbSuppEndPeak): as in OULAD, effort is
 organised around the decision to submit.
 
-\paragraph{Primary test: uninformative as pre-registered.} Scored by the marginal likelihood of their daily choices
-under the NoDeadlines-fitted populations, the Exogenous participants are predicted better by the $\beta$-$\delta$
-population in both studies (\hbMainDiff{} millinats per day, 95\,\% CI \hbMainDiffCI; Supplemental \hbSuppDiff{},
-\hbSuppDiffCI). But the pre-registered recovery criterion (80\,\%) was not met: in synthetic experiments of the same size an
-exponential truth was identified in only \hbMainRecExp{} of replications (Supplemental \hbSuppRecExp; $\beta$-$\delta$ truth:
-\hbMainRecQhn{} and \hbSuppRecQhn), so the test is reported as uninformative.
-The failure is structural: the $\beta$-$\delta$ agent nests the exponential one, so under an exponential truth it wins
-about half of the synthetic experiments by chance. A calibrated version, designed after seeing these results (post hoc,
-A15), compares the observed statistic with its distribution under the fitted exponential population
-(\hbNrep{} parametric-bootstrap replications): $p=$ \hbMainP{} in the Main Study and \hbSuppP{} in the Supplemental Study
-(pooled $p=$ \hbPooledP; power at the 5\,\% level \hbMainPower{} and \hbSuppPower).
+\paragraph{Primary test: supported in one study, uninformative in the other.} The Exogenous participants are scored
+by the marginal likelihood of their daily choices under each NoDeadlines-fitted population. The exponential agent is
+given a grid that contains the today-costs and precisions reachable by the $\beta$-$\delta$ agent (the control of
+Section~\ref{sec:joint}, pre-registered A18.3 as replacing the first analysis whatever its outcome). In the Main Study
+the $\beta$-$\delta$ population predicts better by \hbMainDiff{} millinats per day (95\,\% CI \hbMainDiffCI), and the
+pre-registered recovery criterion (80\,\%) is met: in synthetic experiments of the same size the generating model is
+identified in \hbMainRecExp{} (exponential truth) and \hbMainRecQhn{} ($\beta$-$\delta$ truth) of replications. In the
+Supplemental Study the difference is \hbSuppDiff{} (\hbSuppDiffCI) and a $\beta$-$\delta$ truth is identified in only
+\hbSuppRecQhn{} of replications, so that test is uninformative. A calibrated version (post hoc, A15) compares the
+observed statistic with its distribution under the fitted exponential population (\hbNrep{} parametric-bootstrap
+replications): $p=$ \hbMainP{} in the Main Study, the smallest value attainable with that number of replications, and
+\hbSuppP{} in the Supplemental Study (power at the 5\,\% level \hbMainPower{} and \hbSuppPower; pooled $p=$ \hbPooledP,
+carried by the Main Study).
+
+\paragraph{Sensitivity to the exponential grid.} These numbers should be read with the first analysis (A14), in which
+the exponential grid was narrower: there the differences were \hbMainDiffOrig{} (Main, calibrated $p=$ \hbMainPOrig) and
+\hbSuppDiffOrig{} (Supplemental, $p=$ \hbSuppPOrig), and recovery failed in both studies because the $\beta$-$\delta$
+agent nested the exponential one (exponential truth identified in \hbMainRecExpOrig{} and \hbSuppRecExpOrig{} of
+replications). Widening the grid made the exponential population predict the Exogenous group worse in the Main Study
+(\hbMainExpShift{} millinats per day) and better in the Supplemental Study (\hbSuppExpShift): with about
+\hbMainNnod{} participants per group, the out-of-sample likelihood of the comparison model moves by as much as the
+effect under test. The two studies therefore exchanged roles between the two analyses. We conclude that the
+likelihood test is consistent with present bias but does not establish it; the predictions of the effects of deadlines,
+below, are more stable.
 
 \paragraph{The effects of imposed deadlines.} Compared with NoDeadlines, imposed deadlines changed the number of pages
 completed by \hbMainObsPages{} (95\,\% CI \hbMainObsPagesCI; Supplemental \hbSuppObsPages, \hbSuppObsPagesCI) --- no reliable
@@ -629,11 +642,12 @@ version of the simpler one, term by term, and asking which transformed values th
 recommend this audit for any comparison between discounting models fitted on parameter grids or with fixed auxiliary
 parameters, and we cannot exclude that a freedom we did not think of remains.
 
-\paragraph{The randomized test.} Fitted only to students with a single deadline, the present-biased population predicted
-the response to randomly imposed deadlines better than the exponential one --- in particular that students would miss
-deadlines they knew in advance, which a time-consistent agent avoids --- and its out-of-sample likelihood was higher in both
-studies; but the experiment is small, the pre-registered recovery criterion failed for a structural reason, and the
-calibrated test designed afterwards does not reach significance in the Main Study (Section~\ref{sec:external}). Most
+\paragraph{The randomized test.} Fitted only to participants with a single deadline, the present-biased population predicted
+the response to randomly imposed deadlines better than the exponential one --- in particular that participants would miss
+deadlines they knew in advance, which a time-consistent agent avoids --- in both studies. Its out-of-sample likelihood is
+higher in the Main Study, where the test passes its recovery criterion, and indistinguishable in the Supplemental Study;
+with a narrower exponential grid the pattern across studies was the reverse (Section~\ref{sec:external}). The experiment
+is small and this evidence is not robust. Most
 participants who could choose set themselves interim deadlines, a sign of partial sophistication that our naive agents do
 not represent; a sophisticated joint agent fitted to those choices is the natural next model.
 
@@ -652,7 +666,7 @@ Clicks are not effort, and offline study is invisible. OULAD is observational an
 population is UK distance learners in 2013--2014. The models were revised several times after diagnostic fits; every
 revision and analysis was pre-registered before it was run, but the confirmatory tests use the data that motivated them,
 the cross-cohort replication is internal, and the present-bias analyses of Section~\ref{sec:joint} were designed after
-seeing the joint fits. The external experiment is small (power about \hbMainPower{} for the calibrated test), uses a
+seeing the joint fits. The external experiment is small (about \hbMainNnod{} participants per group; its likelihood test changes with the exponential grid), uses a
 different task, and its model is a simplification (pages as effort, money for errors approximated by money per page). In the
 joint model, a third of the fitted $\beta$ mass sits at the lowest grid value, the holding cost is fixed at its fitted value
 of zero, the agents are naive, and background clicks count toward progress. The size of the present-bias advantage
@@ -783,6 +797,7 @@ A17.7 & \ldots{} simulated interim deadlines raise the reward of $\beta$-$\delta
       & \ldots{} more so for lower $\beta$ & \vAseventeenSevenB \\
 A18.1 & \ldots{} with an exponential truth off the grid, the false advantage is below half of the real one in at least 5 of 7 modules & \vAeighteenOne \\
 A18.2 & \ldots{} $\beta$-$\delta$ beats an exponential agent on a wider grid (CI above 0) & \vAeighteenTwo \\
+A18.3 & External test re-run with a wide exponential grid: no directional prediction & reported in Section~\ref{sec:external} \\
 \bottomrule
 \end{tabular}
 \end{center}

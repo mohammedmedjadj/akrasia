@@ -1,0 +1,188 @@
+{
+  "study": "supp",
+  "n": {
+    "NoDeadlines": 40,
+    "Exogenous": 40,
+    "Endogenous": 40
+  },
+  "earnings_per_page": 0.9852998065764024,
+  "grid_sizes": {
+    "EXP": 2352,
+    "QHN": 2700
+  },
+  "fit_NoDeadlines": {
+    "EXP": {
+      "marginal_ll": -334.704007038079,
+      "population_mean": {
+        "disc": 0.963124795935399,
+        "delta": 1.0,
+        "c": 0.24680384054091922,
+        "f": 22.148089247938515,
+        "lam": 2.605188319065209
+      },
+      "share_beta_lt_1": null
+    },
+    "QHN": {
+      "marginal_ll": -343.7670073467358,
+      "population_mean": {
+        "disc": 0.7699383551601001,
+        "delta": 0.9801847092467019,
+        "c": 0.11170464720566915,
+        "f": 7.304631536118207,
+        "lam": 2.0545158156385863
+      },
+      "share_beta_lt_1": 0.44972569929256606
+    }
+  },
+  "recovery": {
+    "EXP": {
+      "share_generating_model_wins": 0.95,
+      "replications": 20
+    },
+    "QHN": {
+      "share_generating_model_wins": 0.65,
+      "replications": 20
+    }
+  },
+  "recovery_passed": false,
+  "primary": {
+    "exogenous_marginal_ll_per_day": {
+      "EXP": -0.4991670019646032,
+      "QHN": -0.497188150996083
+    },
+    "QHN_minus_EXP_per_day": 0.0019788509685202023,
+    "ci95": [
+      -0.012719276195799217,
+      0.016850611028101488
+    ],
+    "share_participants_QHN_better": 0.6,
+    "verdict": "uninformative (recovery failed)"
+  },
+  "observed_effects": {
+    "pages_completed": {
+      "diff": -1.7250000000000014,
+      "ci95": [
+        -6.625625,
+        3.1500000000000004
+      ]
+    },
+    "late_days": {
+      "diff": 12.024999999999999,
+      "ci95": [
+        6.749375,
+        17.75
+      ]
+    },
+    "share_near_deadline": {
+      "diff": -0.04068034327047604,
+      "ci95": [
+        -0.2602480552601521,
+        0.17785121016975844
+      ]
+    }
+  },
+  "observed_means": {
+    "NoDeadlines": {
+      "pages_completed": 12.925,
+      "late_days": 7.55,
+      "share_near_deadline": 0.4364285714285714
+    },
+    "Exogenous": {
+      "pages_completed": 11.2,
+      "late_days": 19.575,
+      "share_near_deadline": 0.39574822815809535
+    }
+  },
+  "predicted_effects": {
+    "EXP": {
+      "pages_completed": 7.024749999999999,
+      "late_days": -0.18087500000000212,
+      "share_near_deadline": 0.11057114988888991,
+      "levels": {
+        "NoDeadlines": {
+          "pages_completed": 13.320625000000001,
+          "late_days": 7.817750000000001,
+          "share_near_deadline": 0.24478594479340696
+        },
+        "Exogenous": {
+          "pages_completed": 20.345375,
+          "late_days": 7.636874999999999,
+          "share_near_deadline": 0.35535709468229687
+        }
+      }
+    },
+    "QHN": {
+      "pages_completed": 3.694124999999996,
+      "late_days": 4.774999999999999,
+      "share_near_deadline": 0.10176167863361713,
+      "levels": {
+        "NoDeadlines": {
+          "pages_completed": 13.162875000000003,
+          "late_days": 7.989750000000001,
+          "share_near_deadline": 0.2290078353826666
+        },
+        "Exogenous": {
+          "pages_completed": 16.857,
+          "late_days": 12.76475,
+          "share_near_deadline": 0.33076951401628374
+        }
+      }
+    }
+  },
+  "secondary_QHN_closer_on_pages": true,
+  "aligned_on_task_submission_NoDeadlines": {
+    "days": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "mean_pages": [
+      0.06666666666666667,
+      0.06666666666666667,
+      0.4666666666666667,
+      0.5166666666666667,
+      1.9333333333333333,
+      16.8,
+      1.6166666666666667,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "aligned_on_end_NoDeadlines": {
+    "days": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "mean_pages": [
+      0.95,
+      0.7,
+      1.35,
+      1.475,
+      1.525,
+      4.325,
+      0.275,
+      0.0,
+      0.0
+    ]
+  },
+  "endogenous_share_any_interim_deadline": 0.75,
+  "endogenous_mean_deadlines_days_before_end": [
+    8.475,
+    5.05,
+    1.65
+  ],
+  "seconds": 209
+}

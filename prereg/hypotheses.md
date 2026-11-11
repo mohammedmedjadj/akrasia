@@ -564,3 +564,13 @@ A18.2 result (results/submission_precision.json, block A18_2; fit results/fits_v
 [12.2, 13.0]); CI above 0 in 7 of 7 modules (+13.2 in GGG to +33.5 in DDD); 67 % of students better predicted by QHNcs.
 The wider grid improves the exponential agent by only +1.7 [1.6, 1.9] over EXPcs. Decision rule: both conditions met
 (A18.1 below half in 7 of 7 modules) → the claim is kept, and +24.4 replaces +26.1 as the primary number.
+A18.3 result (results/hb_main_wide.json, hb_supp_wide.json, hb_bootstrap_wide.json): mixed; these numbers replace the
+A14–A15 ones as the primary external result. Main Study: QHN − EXP = +86.0 [39.2, 135.5] millinats/day, recovery
+criterion met (exponential truth identified in 100 %, β-δ truth in 95 % of 20 synthetic experiments), calibrated
+p = 0.003 (1/301, the minimum with 300 replications; power 100 %). Supplemental Study: +2.0 [−12.7, 16.9], recovery not
+met (β-δ truth identified in 65 %), p = 0.130 (power 17 %). Pooled p = 0.003, carried by the Main Study. With the
+original grid the pattern was the reverse (Main +23.5, p = 0.093; Supplemental +82.3, p = 0.053): the wide grid makes
+the exponential population predict the Exogenous group worse in the Main Study (−62.4) and better in the Supplemental
+Study (+80.3). The predicted effects of imposed deadlines remain closer to the observed ones for β-δ on both outcomes
+in both studies. Reading: consistent with present bias, not robust to the grid of the comparison model at n ≈ 40 per
+group.

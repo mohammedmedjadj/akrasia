@@ -664,6 +664,9 @@ if __name__ == "__main__":
         for study, tag in (("main", "Main"), ("supp", "Supp")):
             put(f"hb{tag}DiffOrig", milli(ho[study]["primary"]["QHN_minus_EXP_per_day"]))
             put(f"hb{tag}POrig", hbo["studies"][study]["p_value"], "{:.3f}")
+            put(f"hb{tag}ExpShift", milli(load(f"hb_{study}_wide.json")["primary"]["exogenous_marginal_ll_per_day"]["EXP"]
+                                          - ho[study]["primary"]["exogenous_marginal_ll_per_day"]["EXP"]))
+            put(f"hb{tag}RecExpOrig", pct(ho[study]["recovery"]["EXP"]["share_generating_model_wins"]))
         put("hbPooledPOrig", hbo["pooled"]["p_value"], "{:.3f}")
     hbb = load(f"hb_bootstrap{HBW}.json")
     if hbb and "pooled" in hbb:

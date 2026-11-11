@@ -133,7 +133,10 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] A18.2 wide exponential agent (76,800 θ, streamed float32 likelihoods; `make gridcontrol`): QHNcs − EXPw = +24.4
       [23.8, 24.9] millinats/day (effort +12.6), CI above 0 in 7/7 modules; the wide grid gains the exponential agent only
       +1.7. **Claim kept** by the pre-registered rule; +24.4 is now the primary number (paper, README).
-- [ ] A18.3 the same control on the external randomized experiment (`46/48 … wide`) — queued.
+- [x] A18.3 the same control on the external randomized experiment (`46/48 … wide`): **mixed**. Main Study +86.0
+      [39.2, 135.5], recovery passed, p = 0.003; Supplemental +2.0 [−12.7, 16.9], uninformative (p = 0.130). With the
+      original grid the two studies had the opposite roles → the likelihood test is not robust at n ≈ 40 per group; the
+      effect predictions (more missed deadlines, no gain in work) still favour β-δ in both studies.
 - [x] `make freeprecision`, `make gridcontrol` in `make all`; streamed likelihoods unit-tested; step 56 resumable.
 - [x] Search for confirmatory data: three candidates checked, none has deadlines + submission times (plan §7).
 - [ ] After A18: final abstract/introduction/discussion, CogSci paper, review log, clean-clone check of the new targets.
