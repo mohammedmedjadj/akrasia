@@ -141,7 +141,10 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 - [x] Search for confirmatory data: three candidates checked, none has deadlines + submission times (plan §7).
 - [x] After A18: abstract, introduction, contributions, discussion and conclusion rewritten around the trajectory of the
       estimate (+81.7 → +24.4); external section rewritten for A18.3; CogSci paper, README, review log (items 63–67).
-- [ ] Clean-clone check of `make freeprecision`, `make gridcontrol` and the wide external runs (about 10 h; not done).
+- [x] Clean-clone check (2026-11-11 to 13): fresh clone, `make install data features freeprecision gridcontrol external`,
+      then steps 58, 53 and 54 recomputed from scratch (they resume from their results file; `make fresh` now forces
+      this). No step failed; every committed result is reproduced byte for byte, except the run-time field
+      `seconds` of the four `hb_*` files. `pytest` 62 passed in the clone; `ruff` clean.
 
 ## Quality gate (§13)
 - `pytest`: 62 passed (2026-11-11; incl. paper-macro tests for the main paper and the CogSci paper).
