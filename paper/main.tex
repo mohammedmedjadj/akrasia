@@ -141,6 +141,18 @@ they are done; still, the event that organises effort is the student's own submi
 that the effort-only agents do not model. The same pattern appears in the randomized experiment
 (Section~\ref{sec:external}).
 
+\paragraph{An independent replication of the pattern.} To check that this is not specific to OULAD, we pre-registered
+(A19) the same description on a dataset that played no part in this work: the ISILA xAPI logs
+\citep{lopezpernas2025isila} (CC~BY~4.0), \isEvents{} timestamped events of \isLearners{} learners in \isCourses{}
+courses at \isUniversities{} European universities in 2025. The dataset has no deadlines, so no agent can be fitted to
+it. On the \isSubDays{} days on which one of \isSubLearners{} learners submitted something in a course, that learner's
+other activity in the course --- excluding the submission itself and every event on the submitted object --- averages
+\isDayZero{} events, against \isDayBefore{} the day before and \isDayAfter{} the day after (both differences with
+bootstrap 95\,\% CIs above zero; same sign in \isUniOk{} of the \isUniN{} universities that record submissions).
+Part of this peak is work done in one sitting, such as answering a quiz before submitting it; counting page views
+only, the figures are \isViewZero, \isViewBefore{} and \isViewAfter. The description replicates; it says nothing
+about present bias.
+
 \paragraph{Procrastination grows over a course.} For the \drN{} students with at least six windows (\drNmod{}
 modules), the share of active days falls from \drActFirst{} in their first window to \drActLast{} in their last, and the
 rush ratio (last-three-days share relative to uniform, which adjusts for window length) rises from \drRushFirst{} to
@@ -675,7 +687,7 @@ comparison in which every scale parameter is free, but other auxiliary assumptio
 background process) could matter in the same way. Simulations are not interventions.
 
 \section{Ethics}
-OULAD is open and anonymised (CC BY 4.0), as are the \citet{hyndman2026replication} data (CC BY 4.0). The Zhang \& Ma data
+OULAD is open and anonymised (CC BY 4.0), as are the \citet{hyndman2026replication} data and the ISILA logs (both CC BY 4.0). The Zhang \& Ma data
 are used as shared by the authors and not redistributed. A possible study with Korpus users (minors) exists only as a design
 requiring parental consent, anonymisation, opt-out and independent review; no data were collected.
 
@@ -685,7 +697,7 @@ On their own they do not reveal individual present bias. Together with the decis
 consistent advantage of present-biased agents survives every control we could devise, at a fraction of its first size. It needs a confirmatory test on data that played no part in building the model, ideally with randomized and
 self-chosen deadlines. Code, configuration,
 pre-registration and all results: \url{https://github.com/mohammedmedjadj/akrasia}. Data: OULAD, Kuzilek, Hlosta \& Zdrahal
-(2017), CC BY 4.0; Hyndman \& Bisin (2026), ResearchBox 3063, CC BY 4.0.
+(2017), CC BY 4.0; Hyndman \& Bisin (2026), ResearchBox 3063, CC BY 4.0; L\'opez-Pernas et al.\ (2025), ISILA xAPI dataset, CC BY 4.0.
 
 \appendix
 \section{First version of the models}\label{app:v1}
@@ -732,7 +744,7 @@ the EB value lies \npEbPos. Share of $\beta<1$ (QHN): \npShareBeta.
 \caption{Learned discount curves (thin: modules; thick: mean) vs.\ median fitted parametric curves (effort-only agents).}\label{fig:exp5}
 \end{figure}
 
-\section{Pre-registered predictions of exploratory analyses A8--A18}\label{app:prereg}
+\section{Pre-registered predictions of exploratory analyses A8--A20}\label{app:prereg}
 All predictions were committed before the corresponding analysis (A11, A15, A16, A17 and A18 after seeing the results they
 follow up, and labelled post hoc); verdicts are generated from \texttt{results/}. Earlier hypotheses (H2--H7, HV1--HV3,
 A4--A7) are reported in the main text.
@@ -798,6 +810,8 @@ A17.7 & \ldots{} simulated interim deadlines raise the reward of $\beta$-$\delta
 A18.1 & \ldots{} with an exponential truth off the grid, the false advantage is below half of the real one in at least 5 of 7 modules & \vAeighteenOne \\
 A18.2 & \ldots{} $\beta$-$\delta$ beats an exponential agent on a wider grid (CI above 0) & \vAeighteenTwo \\
 A18.3 & External test re-run with a wide exponential grid: no directional prediction & reported in Section~\ref{sec:external} \\
+A19 & Independent dataset: activity peaks on the submission day (CIs above 0) & \vAnineteenOne \\
+    & \ldots{} with the same sign in the universities that record submissions & \vAnineteenTwo \\
 \bottomrule
 \end{tabular}
 \end{center}

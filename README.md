@@ -46,6 +46,7 @@ is not evidence that any intervention works on people.**
 - **Background activity (prereg A10):** days after an early submission look like the first week of a window; modelling part of daily activity as background (median share 0.50, estimated on post-submission days) removes 65 % of that effort-prediction loss.
 - **A present-bias signal once submission is modelled (exploratory, prereg A11–A12):** an exponential control with a free effort cost closes 77 % of the β-δ agent's advantage, but the rest survives (+18.8 millinats/day; +50.3 with a free cost for both, module mean β 0.27–0.39); population-level recovery in the fitted regime has 0 % false alarms in all 7 modules; real data favour β-δ in 6 of 7 modules, and individual β is recovered at r = 0.70 from effort + submission (0.41 from effort alone). A hypothesis for a confirmatory test on new data, not a finding.
 - **The decisive control (post hoc, prereg A17):** the β-δ advantage above partly came from a fixed auxiliary parameter — with no holding cost, β and the precision of the hand-in decision enter that decision only as a product. With the precision free for both agents, both fit much better (exponential +104 millinats/day) and the β-δ advantage shrinks to +26.1 millinats/day (95 % CI +25.5 to +26.7; CI above zero in 7 of 7 modules), +14.0 on effort alone; individual β is still recovered (r = 0.78–0.86).
+- **Independent replication of the rush to submission (prereg A19):** in the ISILA xAPI logs (761 learners, 11 courses, 5 European universities; Zenodo, CC BY 4.0 — never used to build the models), a learner's other activity averages 16.2 events on a submission day vs 2.6 the day before and 2.5 the day after (page views only: 5.3 vs 1.5 and 1.6). Descriptive only: the dataset has no deadlines, so no agent is fitted.
 - **Grid-range control (post hoc, prereg A18, found in a code audit):** for today's effort a β-δ agent is an exponential agent with costs divided by β, so its parameter grid reached values the exponential grid did not contain. With an exponential truth off the grid, β-δ falsely 'wins' by at most +2.8 millinats/day; against an exponential agent on a grid three times larger the real advantage is +24.4 (95 % CI +23.8 to +24.9; 7 of 7 modules). The claim is kept by the rule written beforehand; this is the number to quote.
 - **Procrastination grows over a course:** from a student's first to last assessment window the share of active days falls from 0.41 to 0.22 and the rush ratio rises from 1.6 to 2.5.
 <!-- RESULTS:END -->
@@ -121,3 +122,8 @@ The validation uses data from Zhang, P. Y., & Ma, W. J. (2024). Temporal discoun
 procrastination in the real world. *Scientific Reports*, 14, 14642,
 https://doi.org/10.1038/s41598-024-65110-4, shared on OSF (https://osf.io/z548y/). Those files are
 downloaded by `scripts/02_download_zm.py` and are not redistributed here.
+
+The independent descriptive replication (prereg A19) uses the ISILA Piloting curated xAPI dataset:
+López-Pernas, S., Jovic, J., Conde, M. A., et al. (2025), Zenodo, https://doi.org/10.5281/zenodo.18793674 —
+licensed under CC BY 4.0. The file is downloaded by `scripts/59_isila_replication.py` and is not
+redistributed here; only aggregates are in `results/isila_replication.json`.

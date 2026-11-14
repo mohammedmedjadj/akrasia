@@ -619,3 +619,10 @@ held-out even windows, as before; background, c and λ_s free, h = 0):
   says that the present-bias advantage depends on the planning assumption.
 - Limits stated in advance: EXPsoft uses the EXPcs grid, not the wide grid of A18.2 (which changed the comparison by
   +1.7 millinats/day); full sophistication is the polar case, partial sophistication is not modelled.
+
+A19 result (2026-11-14, results/isila_replication.json): both predictions supported. 2,350 submission days of 367
+learners (of 761; 3 of the 5 universities record submissions). Mean other activity: 16.2 events on the submission day,
+2.6 the day before, 2.5 the day after (differences +13.6 [12.1, 15.2] and +13.8 [12.2, 15.3]); same sign in 3 of 3
+universities (BMU +1.5/+1.7, UEF +17.6/+20.5, ULe +27.0/+25.6). Isolated submission days: 19.7 vs 1.9 and 2.4. Page
+views only: 5.3 vs 1.5 and 1.6 (+3.8 [3.3, 4.4], +3.7 [3.1, 4.3]) — the conservative figure, since part of the peak is
+work done in one sitting (quiz answers). Descriptive only.

@@ -565,6 +565,10 @@ OpenAlex metadata, see `docs/literature_check.md`):
 - Hyndman, K., & Bisin, A. (2026). ResearchBox 3063: Replication of Ariely and Wertenbroch (2002) —
   data, code and materials. https://researchbox.org/3063 — DOI 10.5281/zenodo.19901824 — CC BY 4.0
   (metadata verified via the Zenodo API, 2026-11-09). Used for the external test (prereg A14).
+- López-Pernas, S., Jovic, J., Conde, M. A., Yordanova, T., Jovanovic, J., Elmoazen, R., Georgiev, A., Konstantinov, O.,
+  Pavlović, O., Riego del Castillo, V., Rodríguez-Sedano, F. J., Grujic, A., Ivanova, M., & Saqr, M. (2025). ISILA
+  Piloting curated xAPI dataset. Zenodo. https://doi.org/10.5281/zenodo.18793674 — CC BY 4.0 (metadata verified via the
+  Zenodo API, 2026-11-14). Used for the independent descriptive replication (prereg A19).
 - Izourane, F., Bella, B., Ardchir, S., Ounacer, S., & Azzouazi, M. (2026). Decoding online student
   behavior and procrastination using clustering and predictive analytics. *iJOE*, 22(7).
   https://doi.org/10.3991/ijoe.v22i07.61225

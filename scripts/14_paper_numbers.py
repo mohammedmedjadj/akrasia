@@ -733,6 +733,25 @@ if __name__ == "__main__":
         put("ogNok", og["n_modules_below_half"], "{:d}")
         put("ogMaxRatio", pct(max(f / r for f, r in zip(fa, rr))))
         put("vAeighteenOne", verdict(og["prereg_A18_1"]["below_half_in_5_of_7"]))
+    isr = load("isila_replication.json")                 # A19: independent descriptive replication
+    if isr and "prereg_A19" in isr:
+        po, vw = isr["pooled"], isr["robustness_viewed_events_only"]
+        put("isLearners", intc(isr["n_learners"]), "{}")
+        put("isEvents", intc(isr["n_events"]), "{}")
+        put("isCourses", isr["n_courses"], "{:d}")
+        put("isUniversities", isr["n_universities"], "{:d}")
+        put("isSubDays", intc(po["n_submission_days"]), "{}")
+        put("isSubLearners", intc(po["n_learners"]), "{}")
+        put("isDayZero", po["mean_activity"]["0"], "{:.1f}")
+        put("isDayBefore", po["mean_activity"]["-1"], "{:.1f}")
+        put("isDayAfter", po["mean_activity"]["1"], "{:.1f}")
+        put("isViewZero", vw["mean_activity"]["0"], "{:.1f}")
+        put("isViewBefore", vw["mean_activity"]["-1"], "{:.1f}")
+        put("isViewAfter", vw["mean_activity"]["1"], "{:.1f}")
+        put("isUniOk", isr["prereg_A19"]["n_universities_same_sign"], "{:d}")
+        put("isUniN", isr["prereg_A19"]["n_universities_qualifying"], "{:d}")
+        put("vAnineteenOne", verdict(isr["prereg_A19"]["A19_1_peak_on_submission_day"]))
+        put("vAnineteenTwo", verdict(isr["prereg_A19"]["A19_2_universities"]))
     if sp and "mass_outside_EXPcs_range" in sp:
         mo = sp["mass_outside_EXPcs_range"].values()
         put("spOutMin", pct(min(mo)))

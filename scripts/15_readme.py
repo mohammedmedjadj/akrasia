@@ -159,6 +159,15 @@ if __name__ == "__main__":
                  f"{1000 * sp_['QHNcs_minus_EXPcs_effort']['diff_ll_per_day']:+.1f} on effort alone"
                  + (f"; individual β is still recovered (r = {rl_['summary']['joint_beta_r_min']:.2f}–{rl_['summary']['joint_beta_r_max']:.2f})"
                     if rl_ and "summary" in rl_ else "") + ".")
+    is_ = j("isila_replication.json")
+    if is_ and "prereg_A19" in is_:
+        po, vw = is_["pooled"], is_["robustness_viewed_events_only"]["mean_activity"]
+        L.append(f"- **Independent replication of the rush to submission (prereg A19):** in the ISILA xAPI logs "
+                 f"({is_['n_learners']} learners, {is_['n_courses']} courses, {is_['n_universities']} European universities; "
+                 f"Zenodo, CC BY 4.0 — never used to build the models), a learner's other activity averages "
+                 f"{po['mean_activity']['0']:.1f} events on a submission day vs {po['mean_activity']['-1']:.1f} the day before "
+                 f"and {po['mean_activity']['1']:.1f} the day after (page views only: {vw['0']:.1f} vs {vw['-1']:.1f} and "
+                 f"{vw['1']:.1f}). Descriptive only: the dataset has no deadlines, so no agent is fitted.")
     og_ = j("offgrid_false_alarm.json")
     if sp_ and "A18_2" in sp_ and og_ and "prereg_A18_1" in og_:
         w = sp_["A18_2"]

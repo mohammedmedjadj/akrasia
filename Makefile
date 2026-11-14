@@ -2,10 +2,10 @@
 # (≈ 3–4 h on 4 CPUs; long steps are resumable through data/cache/).
 PY := uv run python
 
-.PHONY: fresh all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
+.PHONY: fresh replication all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
         simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 external paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external replication paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -164,6 +164,9 @@ external:        ## randomized deadline experiment (Hyndman & Bisin 2026; prereg
 	$(PY) scripts/46_hb_test.py supp wide
 	$(PY) scripts/48_hb_bootstrap.py wide
 	$(PY) scripts/51_external_figure.py
+
+replication:     ## prereg A19: rush to submission in an independent dataset (ISILA xAPI logs, Zenodo, CC BY 4.0; descriptive)
+	$(PY) scripts/59_isila_replication.py
 
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
