@@ -461,43 +461,45 @@ the student. So:
 ## 11. Schedule and checklists
 
 ### Day 1 — Data
-- [ ] Literature check: search Google Scholar / Semantic Scholar for "OULAD" + "present bias" /
+- [x] Literature check: search Google Scholar / Semantic Scholar for "OULAD" + "present bias" /
       "quasi-hyperbolic" / "temporal discounting" / "procrastination model"; write findings in
       `docs/literature_check.md`. If someone already fitted β-δ agents to OULAD, tell Mohammed.
-- [ ] Repo scaffold (§4), pyproject, Makefile, configs, .gitignore.
-- [ ] Download OULAD (§3.1); verify file sizes and row counts; save counts to `results/data_counts.json`.
-- [ ] Build trajectories (§5); save parquet; filter counts at each step.
-- [ ] Experiment 1 figures.
-- [ ] Write `prereg/hypotheses.md` (H2, H4a–c, HV1–3), commit and push — before touching the Zhang & Ma data.
-- [ ] Download Zhang & Ma data (§3.2), parse the trajectories, reproduce their n = 84 sample.
+- [x] Repo scaffold (§4), pyproject, Makefile, configs, .gitignore.
+- [x] Download OULAD (§3.1); verify file sizes and row counts; save counts to `results/data_counts.json`.
+- [x] Build trajectories (§5); save parquet; filter counts at each step.
+- [x] Experiment 1 figures.
+- [x] Write `prereg/hypotheses.md` (H2, H4a–c, HV1–3), commit and push — before touching the Zhang & Ma data.
+- [x] Download Zhang & Ma data (§3.2), parse the trajectories, reproduce their n = 84 sample.
 
 ### Day 2 — Agents
-- [ ] Implement the four agents (§6.2–6.3) with unit tests (sanity: β = 1 naive = exponential with δ = 1;
+- [x] Implement the four agents (§6.2–6.3) with unit tests (sanity: β = 1 naive = exponential with δ = 1;
       higher c → less effort; higher λ → more deterministic).
-- [ ] Policy tables (§6.4).
-- [ ] Parameter recovery + model recovery (§6.5). Stop and report if recovery fails.
+- [x] Policy tables (§6.4).
+- [x] Parameter recovery + model recovery (§6.5). Stop and report if recovery fails.
 
 ### Day 3 — Fitting
-- [ ] Fit all four models to all students (§6.6).
-- [ ] Experiment 2 + Figure 2.
+- [x] Fit all four models to all students (§6.6).
+- [x] Experiment 2 + Figure 2.
 
 ### Day 4 — Prediction and validation
-- [ ] Experiment 3.
-- [ ] Zhang & Ma validation.
-- [ ] Experiment 4 first pass (S0–S2).
+- [x] Experiment 3.
+- [x] Zhang & Ma validation.
+- [x] Experiment 4 first pass (S0–S2).
 
 ### Day 5 — Publish
-- [ ] README (pitch, Figure 1, Figure 2, how to reproduce, CC BY 4.0 attribution).
-- [ ] Streamlit demo (solution 1).
-- [ ] Paper draft: introduction, methods, results of Experiments 1–3.
+- [x] README (pitch, Figure 1, Figure 2, how to reproduce, CC BY 4.0 attribution).
+- [x] Streamlit demo (solution 1).
+- [x] Paper draft: introduction, methods, results of Experiments 1–3.
 
 ### November → December
-- [ ] Experiment 4 complete + optimal schedules.
-- [ ] Experiment 5.
-- [ ] Hierarchical model.
-- [ ] Korpus protocol, teacher dashboard prototype, self-experiment analysis script.
-- [ ] Full paper; internal review pass (§13); send to Mohammed for reading.
+- [x] Experiment 4 complete + optimal schedules.
+- [x] Experiment 5.
+- [x] Hierarchical model.
+- [x] Korpus protocol, teacher dashboard prototype, self-experiment analysis script.
+- [x] Full paper; internal review pass (§13); send to Mohammed for reading. (Paper and review log in the repo; publication gate still Mohammed's decision.)
 - [ ] Mohammed sends the preprint for feedback (Wei Ji Ma, Falk Lieder) and submits to arXiv.
+
+(Status on 2026-11-14: every item above is done except the last one, which is Mohammed's. Details and later work — model v2/v3, controls A8–A20 — are in PROGRESS.md.)
 
 ---
 
@@ -598,5 +600,9 @@ OpenAlex metadata, see `docs/literature_check.md`):
 - Install Python dependencies from `pyproject.toml` at the start of each session (PyPI is reachable).
 - Commands time out after 2 minutes by default (10 max, then up to 30 more in the background): run
   long jobs in the background in resumable chunks.
+- The container is often restarted when the session goes idle, which kills background jobs: for anything longer than
+  a few minutes, launch it with `nohup` in resumable form and keep waiting in the foreground (until-loops of under
+  10 minutes) rather than ending the turn. Steps 53, 54, 58 and 60 resume from their results file and fits from
+  `data/cache`; `make fresh` forces a recomputation.
 - To start a later session: read CLAUDE.md, PROGRESS.md and DECISIONS.md, then continue at the next
   unchecked item of §11.
