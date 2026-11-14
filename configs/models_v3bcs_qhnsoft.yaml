@@ -1,0 +1,68 @@
+# A20: noise-aware naive beta-delta joint agent (plan: soft), same grid as QHNcs (25,200 theta).
+e_max: 105
+t_max: 35
+seed: 20261109
+plan: soft
+background: true
+models:
+- QHN
+grid:
+  QHN:
+    disc:
+      kind: values
+      values:
+      - 0.05
+      - 0.1
+      - 0.2
+      - 0.36
+      - 0.52
+      - 0.68
+      - 1.0
+    delta:
+      kind: values
+      values:
+      - 0.9
+      - 0.99
+      - 1.0
+    c:
+      kind: values
+      values:
+      - 0.001
+      - 0.003
+      - 0.01
+    f:
+      kind: values
+      values:
+      - 0.0
+      - 0.01
+      - 0.05
+      - 0.2
+    lam:
+      kind: geom
+      lo: 3.0
+      hi: 1000.0
+      n: 5
+    h:
+      kind: values
+      values:
+      - 0.0
+    lam_s:
+      kind: values
+      values:
+      - 30.0
+      - 100.0
+      - 300.0
+      - 1000.0
+      - 3000.0
+    omega:
+      kind: values
+      values:
+      - 0.0
+      - 0.25
+      - 0.5
+      - 0.75
+c: 0.003
+recovery:
+  module: DDD
+  n_agents: 1000
+  n_windows: 6

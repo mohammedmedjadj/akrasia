@@ -113,3 +113,46 @@ def test_loglik_stream_matches_table():
     assert a.shape == (5, 128) and b.shape == (5, 128)
     assert np.allclose(a, loglik(Nj, joint), rtol=1e-5, atol=1e-2)
     assert np.allclose(b, loglik(Nm, marg), rtol=1e-5, atol=1e-2)
+
+
+def test_sophisticated_equals_noise_aware_naive_without_present_bias():
+    """With β = 1 the sophisticated agent ("soph") and the noise-aware naive agent ("soft") coincide; with β < 1 they differ."""
+    kw = dict(f=0.02, delta=0.98, h=0.0, lam_s=300.0, dtype=np.float64)
+    a = log_policy_stop("QHN", [1.0], 0.003, [20.0], R, 10, plan="soph", **kw)
+    b = log_policy_stop("QHN", [1.0], 0.003, [20.0], R, 10, plan="soft", **kw)
+    assert np.allclose(np.exp(a), np.exp(b))
+    a = log_policy_stop("QHN", [0.4], 0.003, [20.0], R, 10, plan="soph", **kw)
+    b = log_policy_stop("QHN", [0.4], 0.003, [20.0], R, 10, plan="soft", **kw)
+    assert np.allclose(np.exp(a).sum(-1), 1.0)
+    assert np.abs(np.exp(a) - np.exp(b)).max() > 1e-3
+
+
+def test_sophisticated_matches_direct_recursion():
+    """The sophisticated policy equals a direct scalar implementation of the recursion (prereg A20):
+    W_0(E) = Σ_e π_0(e)[−C(e) + R(E+e)];  Q_s = −C + β δ^τ R,  Q_c = −C − h + β δ W_{τ−1};
+    W_τ(E) = Σ_e π_τ(e)[p_s(−C + δ^τ R) + (1 − p_s)(−C − h + δ W_{τ−1}(E+e))]."""
+    beta, delta, c, f, lam, lam_s, h, T = 0.5, 0.95, 0.01, 0.03, 15.0, 80.0, 0.002, 5
+    n_e = R.size
+    cost = np.array([0.0] + [c * e * e + f for e in (1, 2, 3)])
+    got = np.exp(log_policy_stop("QHN", [beta], c, [lam], R, T, f=f, delta=delta, h=h, lam_s=lam_s, plan="soph",
+                                 dtype=np.float64)[0])
+    W = np.zeros(n_e)
+    for tau in range(T):
+        Wn = np.zeros(n_e)
+        for E in range(n_e):
+            En = np.minimum(E + np.arange(4), n_e - 1)
+            if tau == 0:
+                Qs = -cost + R[En]
+                pe = np.exp(lam * Qs - np.logaddexp.reduce(lam * Qs))
+                assert np.allclose(got[0, E, 1::2], pe) and np.allclose(got[0, E, 0::2], 0.0)
+                Wn[E] = (pe * Qs).sum()
+                continue
+            Qs = -cost + beta * delta ** tau * R[En]
+            Qc = -cost - h + beta * delta * W[En]
+            V = np.maximum(Qs, Qc)
+            pe = np.exp(lam * V - np.logaddexp.reduce(lam * V))
+            ps = 1.0 / (1.0 + np.exp(-lam_s * (Qs - Qc)))
+            assert np.allclose(got[tau, E, 1::2], pe * ps, atol=1e-10)
+            assert np.allclose(got[tau, E, 0::2], pe * (1 - ps), atol=1e-10)
+            Wn[E] = (pe * (ps * (-cost + delta ** tau * R[En]) + (1 - ps) * (-cost - h + delta * W[En]))).sum()
+        W = Wn

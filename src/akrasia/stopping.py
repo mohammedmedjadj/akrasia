@@ -66,7 +66,9 @@ def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delt
     ``lam_s``: precision of the submission decision (default: λ, i.e. the same precision).
     ``plan``: "max" — the plan assumes optimal future choices (as the v2 naive agents); "soft" — the
     continuation value is the expectation under the agent's own noisy future choices with β = 1 (a
-    naive agent that knows it is noisy but not that it is present-biased).
+    naive agent that knows it is noisy but not that it is present-biased); "soph" — the expectation under the
+    choices its present-biased future selves will actually make (sophisticated β-δ; prereg A20). For β = 1,
+    "soft" and "soph" coincide.
     ``omega`` (per agent) and ``background`` ([T, 4] level probabilities by τ): background activity
     mixed into the observed effort level (v3b, prereg A10); the agent's plans ignore it."""
     lam_s = lam if lam_s is None else lam_s
@@ -84,6 +86,8 @@ def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delt
         beta, dl = disc, delta
     else:
         raise ValueError(f"stopping agent not implemented for {model}")
+    if plan not in ("max", "soft", "soph"):
+        raise ValueError(f"unknown plan {plan}")
     n = disc.size
     e_max = R.size - 1
     nxt = next_index(e_max)                          # [E+1, 4]
@@ -100,7 +104,11 @@ def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delt
             Qc = np.full_like(Qs, -np.inf)
             out[:, 0] = _two_stage(Qs, Qc, lam, lam_s, bt, last=True, omega=omega if use_bg else None,
                                    bg_tau=bg[0] if use_bg else None)
-            G = Qs.max(-1) if plan == "max" else (np.exp(out[:, 0, :, 1::2]) * Qs).sum(-1)
+            if plan == "max":
+                G = Qs.max(-1)
+            else:                                    # own (noisy) deadline-day choice, without background activity
+                lp0 = _two_stage(Qs, Qc, lam, lam_s, bt, last=True)
+                G = (np.exp(lp0[..., 1::2]) * Qs).sum(-1)
             continue
         dT = D ** tau
         cont = G[:, nxt]
@@ -112,7 +120,9 @@ def log_policy_stop(model: str, disc, c, lam, R: np.ndarray, T: int, f=0.0, delt
         if plan == "max":
             G = np.maximum(Ss, Sc).max(-1)
         else:
-            lp1 = _two_stage(Ss, Sc, lam, lam_s, bt, last=False)   # own future policy without present bias
+            # "soft": own future policy without present bias; "soph": the policy the present-biased future self
+            # will actually follow (sophisticated β-δ, O'Donoghue & Rabin 1999), valued without present bias
+            lp1 = _two_stage(Qs, Qc, lam, lam_s, bt, last=False) if plan == "soph" else _two_stage(Ss, Sc, lam, lam_s, bt, last=False)
             G = (np.exp(lp1[..., 1::2]) * Ss + np.exp(lp1[..., 0::2]) * Sc).sum(-1)
     return out.astype(dtype)
 

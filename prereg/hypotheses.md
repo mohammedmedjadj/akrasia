@@ -574,3 +574,48 @@ the exponential population predict the Exogenous group worse in the Main Study (
 Study (+80.3). The predicted effects of imposed deadlines remain closer to the observed ones for β-δ on both outcomes
 in both studies. Reading: consistent with present bias, not robust to the grid of the comparison model at n ≈ 40 per
 group.
+
+### A19 — 2026-11-14, independent descriptive replication of the rush to submission (written before any analysis of timing)
+Data: ISILA piloting curated xAPI dataset (López-Pernas et al., Zenodo, DOI 10.5281/zenodo.18793674, CC BY 4.0;
+`isila_all.csv`, md5 f1e7196930dd2fac3493d6ce286a7964): 183,945 timestamped events of 761 learners in 11 courses at 5
+universities (Canvas, Moodle, LAMS), 2025. What has been looked at before writing this: the column names, the counts of
+verbs, object types, courses and universities. Nothing about timing. The dataset has no assessment deadlines, so no agent
+is fitted; this tests only the descriptive claim that study activity is organised around the day work is handed in.
+- Unit: a (learner, course, calendar day UTC) with at least one event whose verb is "submitted" (a submission day).
+- Activity on a day: number of that learner's events in that course on that day, excluding events with verb
+  "submitted", "attained grade for" or "received" and excluding every event on an object that the learner submitted
+  that day (so the peak is not the act of submitting itself).
+- Statistic: mean activity on days −5 … +3 relative to the submission day (0 where the learner has no event).
+- A19.1 Prediction: mean activity is higher on day 0 than on day −1 and than on day +1 (95 % CIs of both differences
+  above 0; bootstrap over learners, 2,000 resamples).
+- A19.2 Prediction: the same sign of both differences in at least 4 of the universities that have at least 30
+  submission days (and in all of them if fewer than 4 qualify).
+- Robustness (reported, no prediction): isolated submission days only (no other submission day of the same learner and
+  course within ±3 days); "viewed" events only.
+- If A19.1 fails the paper says so. Whatever the outcome, this is a description: it says nothing about present bias.
+
+### A20 — 2026-11-14, sophisticated β-δ joint agent (written before any fit; the agent is implemented and unit-tested)
+The joint agents so far are naive and plan with a max over future choices. Most participants of the randomized
+experiment who could choose set themselves interim deadlines, a sign of partial sophistication. A20 asks whether a
+sophisticated agent describes the OULAD students better than a naive one. To isolate awareness of present bias from
+awareness of one's own choice noise, three agents with the same choice rule and grids are fitted (EB on odd windows,
+held-out even windows, as before; background, c and λ_s free, h = 0):
+  QHNsoft — naive: its plan is the expectation under its own noisy future choices WITHOUT present bias
+            (`configs/models_v3bcs_qhnsoft.yaml`, 25,200 θ);
+  QHS     — sophisticated: the expectation under the choices its present-biased future selves will actually make
+            (`configs/models_v3bcs_qhs.yaml`, same grid; equal to QHNsoft when β = 1, unit-tested);
+  EXPsoft — exponential with the same noise-aware plan (`configs/models_v3bcs_expsoft.yaml`, 24,000 θ).
+- A20.1 Discriminability (checked before the comparison is interpreted): in every module, 1,000 students × 6 windows
+  simulated from the fitted QHNsoft population and from the fitted QHS population; both agents refitted. A module is
+  informative if the generating agent wins (held-out joint log-likelihood) in at least 90 % of 1,000 bootstrap
+  resamples for both truths.
+- A20.2 Naive or sophisticated? QHS − QHNsoft, held-out joint log-likelihood per day, paired bootstrap over students,
+  pooled and per module. No directional prediction. Rule: "sophisticated" if the pooled CI is above 0, "naive" if below,
+  "undetermined" otherwise; the pooled label is interpreted only if at least 5 of 7 modules are informative in A20.1,
+  and per-module labels only in informative modules.
+- A20.3 Present bias among noise-aware agents (secondary; the primary comparison stays A18.2). Prediction: the better
+  of QHNsoft and QHS beats EXPsoft (pooled CI above 0, positive in at least 5 of 7 modules). Reported next to it:
+  QHNsoft − QHNcs (does noise-aware planning itself fit better than max planning?). If the prediction fails, the paper
+  says that the present-bias advantage depends on the planning assumption.
+- Limits stated in advance: EXPsoft uses the EXPcs grid, not the wide grid of A18.2 (which changed the comparison by
+  +1.7 millinats/day); full sophistication is the polar case, partial sophistication is not modelled.
