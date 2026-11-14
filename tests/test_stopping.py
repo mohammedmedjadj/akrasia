@@ -117,7 +117,7 @@ def test_loglik_stream_matches_table():
 
 def test_sophisticated_equals_noise_aware_naive_without_present_bias():
     """With β = 1 the sophisticated agent ("soph") and the noise-aware naive agent ("soft") coincide; with β < 1 they differ."""
-    kw = dict(f=0.02, delta=0.98, h=0.0, lam_s=300.0, dtype=np.float64)
+    kw = {"f": 0.02, "delta": 0.98, "h": 0.0, "lam_s": 300.0, "dtype": np.float64}
     a = log_policy_stop("QHN", [1.0], 0.003, [20.0], R, 10, plan="soph", **kw)
     b = log_policy_stop("QHN", [1.0], 0.003, [20.0], R, 10, plan="soft", **kw)
     assert np.allclose(np.exp(a), np.exp(b))
