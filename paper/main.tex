@@ -73,6 +73,8 @@ Contributions:
         advantage of present-biased over exponential agents shrinks under the controls and then holds, favouring the
         quasi-hyperbolic over the hyperbolic form through the timing of hand-ins; and a general rule for auditing
         such comparisons (Section~\ref{sec:joint}).
+  \item A test of naive against sophisticated present bias in the joint model: the two are distinguishable in
+        simulation, and the students are better described by the naive agent (Section~\ref{sec:joint}).
   \item An out-of-sample test of the agents' predictions on a randomized deadline experiment
         (Section~\ref{sec:external}), and the uses and limits of the calibrated agents for prediction and for
         simulated interventions (Section~\ref{sec:uses}).
@@ -462,6 +464,24 @@ estimate.
         interpreted.
 \end{itemize}
 
+\subsection{Naive or sophisticated?}
+All joint agents above are naive: they plan as if their future selves had no present bias. A sophisticated agent
+\citep{odonoghue1999doing} plans with the choices its present-biased future selves will actually make. To separate
+awareness of present bias from awareness of one's own choice noise, we compared (pre-registered A20) three agents with
+the same choice rule, grids and free parameters whose plans are expectations over their own noisy future choices: a
+naive $\beta$-$\delta$ agent (future selves believed unbiased), a sophisticated one (future selves as they are; the two
+coincide at $\beta=1$, unit-tested against a direct implementation of the recursion), and an exponential agent. The two
+$\beta$-$\delta$ agents can be told apart: on students simulated from either fitted population, the generating agent
+wins in at least \sqMinWin{} of bootstrap resamples in \sqInfo{} of 7 modules. On the real students the
+sophisticated agent predicts held-out choices worse than the naive one (\sqDiff{} millinats per day, CI \sqDiffCI;
+effort only \sqDiffEff), in \sqModNaive{} of 7 modules; the naive agent is the better of the two for \sqNaiveShare{}
+of the students. By the rule written beforehand, the label is ``\sqLabel''. Both beat the exponential agent with the same
+plan (naive \sqNaiveExp, CI \sqNaiveExpCI, effort only \sqNaiveExpEff, positive in \sqModPos{} of 7 modules;
+sophisticated \sqSophExp, CI \sqSophExpCI), so the present-bias advantage does not depend on the max-planning
+assumption of the primary agents. Planning over one's own noise fits slightly worse than max planning (\sqSoftMax,
+CI \sqSoftMaxCI), so the primary agents and the primary number are unchanged. Full sophistication is a polar case:
+these data favour naivety over it, and say nothing about partial sophistication.
+
 \begin{table}[t]\centering\small
 \input{table_controls}
 \caption{The present-bias signal under successive controls (OULAD, joint agents with background study). Difference in
@@ -660,8 +680,11 @@ deadlines they knew in advance, which a time-consistent agent avoids --- in both
 higher in the Main Study, where the test passes its recovery criterion, and indistinguishable in the Supplemental Study;
 with a narrower exponential grid the pattern across studies was the reverse (Section~\ref{sec:external}). The experiment
 is small and this evidence is not robust. Most
-participants who could choose set themselves interim deadlines, a sign of partial sophistication that our naive agents do
-not represent; a sophisticated joint agent fitted to those choices is the natural next model.
+participants who could choose set themselves interim deadlines, a sign of some sophistication, whereas the OULAD
+students are better described by a naive agent than by a fully sophisticated one (Section~\ref{sec:joint}). The two
+observations are compatible with partial sophistication --- people who know they procrastinate but underestimate by how
+much --- which neither polar agent represents; an agent with a free degree of sophistication, fitted to self-chosen
+deadlines, is the natural next model.
 
 \paragraph{Deadlines.} Neither the calibrated simulator nor the randomized experiment shows that imposed, evenly spaced
 deadlines raise the work done; in the experiment they mostly added missed deadlines. If students are present-biased and
@@ -812,6 +835,9 @@ A18.2 & \ldots{} $\beta$-$\delta$ beats an exponential agent on a wider grid (CI
 A18.3 & External test re-run with a wide exponential grid: no directional prediction & reported in Section~\ref{sec:external} \\
 A19 & Independent dataset: activity peaks on the submission day (CIs above 0) & \vAnineteenOne \\
     & \ldots{} with the same sign in the universities that record submissions & \vAnineteenTwo \\
+A20.1 & Naive and sophisticated joint agents can be told apart (generating agent wins in $\ge$ 90\,\% of resamples) & \vAtwentyOne \\
+A20.2 & Naive or sophisticated? (no directional prediction) & \vAtwentyTwo \\
+A20.3 & The better present-biased agent beats the exponential one under noise-aware planning & \vAtwentyThree \\
 \bottomrule
 \end{tabular}
 \end{center}

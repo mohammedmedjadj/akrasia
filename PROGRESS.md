@@ -146,6 +146,16 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       this). No step failed; every committed result is reproduced byte for byte, except the run-time field
       `seconds` of the four `hb_*` files. `pytest` 62 passed in the clone; `ruff` clean.
 
+### Session 7 (2026-11-14/15) — closing the open items
+- [x] Lint clean; appendix layout; clean-clone check of the A17/A18 targets (all results identical); `make fresh`.
+- [x] A19 (prereg before any look at timing): rush to submission replicated in an independent dataset (ISILA xAPI logs,
+      761 learners, 5 universities; 16.2 events on a submission day vs 2.6 the day before; page views only 5.3 vs 1.5).
+      Descriptive: the dataset has no deadlines. `make replication`.
+- [x] A20 (prereg before any fit): sophisticated joint agent implemented and unit-tested against a direct recursion;
+      distinguishable from the naive agent in 7/7 modules; fits worse (−14.7 [−15.1, −14.4] millinats/day, 7/7 modules) →
+      label "naive". Present bias holds under noise-aware planning (+35.6 vs noise-aware exponential). `make sophistication`.
+- [x] Paper (new subsection "Naive or sophisticated?", replication paragraph, appendix rows), CogSci, README updated.
+
 ## Quality gate (§13)
 - `pytest`: 62 passed (2026-11-11; incl. paper-macro tests for the main paper and the CogSci paper).
 - **Full `make all` from a clean clone (2026-11-02/03): done.** Every committed result was reproduced

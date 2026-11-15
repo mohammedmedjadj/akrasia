@@ -168,6 +168,16 @@ if __name__ == "__main__":
                  f"{po['mean_activity']['0']:.1f} events on a submission day vs {po['mean_activity']['-1']:.1f} the day before "
                  f"and {po['mean_activity']['1']:.1f} the day after (page views only: {vw['0']:.1f} vs {vw['-1']:.1f} and "
                  f"{vw['1']:.1f}). Descriptive only: the dataset has no deadlines, so no agent is fitted.")
+    so_ = j("sophistication.json")
+    if so_ and "prereg_A20" in so_:
+        d20, n20 = so_["QHS_minus_QHNsoft"]["joint"], so_["QHNsoft_minus_EXPsoft"]["joint"]
+        L.append(f"- **Naive rather than sophisticated (prereg A20):** a sophisticated β-δ agent — one that plans with the choices "
+                 f"its present-biased future selves will actually make — can be told apart from a naive one in simulation "
+                 f"({so_['prereg_A20']['A20_1_n_informative_modules']} of 7 modules) and fits the students worse "
+                 f"({1000 * d20['diff_ll_per_day']:+.1f} millinats/day, 95 % CI {1000 * d20['ci95'][0]:+.1f} to "
+                 f"{1000 * d20['ci95'][1]:+.1f}; label by the pre-set rule: {so_['prereg_A20']['A20_2_pooled_label']}). Under this "
+                 f"noise-aware planning the naive present-biased agent still beats the exponential one "
+                 f"({1000 * n20['diff_ll_per_day']:+.1f}).")
     og_ = j("offgrid_false_alarm.json")
     if sp_ and "A18_2" in sp_ and og_ and "prereg_A18_1" in og_:
         w = sp_["A18_2"]

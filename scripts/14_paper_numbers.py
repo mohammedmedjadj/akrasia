@@ -752,6 +752,31 @@ if __name__ == "__main__":
         put("isUniN", isr["prereg_A19"]["n_universities_qualifying"], "{:d}")
         put("vAnineteenOne", verdict(isr["prereg_A19"]["A19_1_peak_on_submission_day"]))
         put("vAnineteenTwo", verdict(isr["prereg_A19"]["A19_2_universities"]))
+    so = load("sophistication.json")                     # A20: naive or sophisticated?
+    if so and "prereg_A20" in so:
+        pr20 = so["prereg_A20"]
+        put("sqInfo", pr20["A20_1_n_informative_modules"], "{:d}")
+        put("sqMinWin", pct(min(v[f"{g}_generated"]["share_resamples_generating_wins"]
+                                for v in so["discriminability"].values() for g in ("QHNsoft", "QHS"))))
+        put("sqDiff", milli(so["QHS_minus_QHNsoft"]["joint"]["diff_ll_per_day"]))
+        put("sqDiffCI", ci(so["QHS_minus_QHNsoft"]["joint"]))
+        put("sqDiffEff", milli(so["QHS_minus_QHNsoft"]["effort"]["diff_ll_per_day"]))
+        put("sqLabel", pr20["A20_2_pooled_label"], "{}")
+        put("sqModNaive", sum(v == "naive" for v in pr20["A20_2_module_labels_informative_only"].values()), "{:d}")
+        put("sqNaiveShare", pct(1 - so["QHS_minus_QHNsoft"]["joint"]["share_students_first_better"]))
+        put("sqNaiveExp", milli(so["QHNsoft_minus_EXPsoft"]["joint"]["diff_ll_per_day"]))
+        put("sqNaiveExpCI", ci(so["QHNsoft_minus_EXPsoft"]["joint"]))
+        put("sqNaiveExpEff", milli(so["QHNsoft_minus_EXPsoft"]["effort"]["diff_ll_per_day"]))
+        put("sqSophExp", milli(so["QHS_minus_EXPsoft"]["joint"]["diff_ll_per_day"]))
+        put("sqSophExpCI", ci(so["QHS_minus_EXPsoft"]["joint"]))
+        put("sqModPos", pr20["A20_3_n_modules_positive"], "{:d}")
+        put("sqSoftMax", milli(so["QHNsoft_minus_QHNcs"]["joint"]["diff_ll_per_day"]))
+        put("sqSoftMaxCI", ci(so["QHNsoft_minus_QHNcs"]["joint"]))
+        put("sqBetaNaive", so["population_mean_beta"]["QHNsoft"])
+        put("sqBetaSoph", so["population_mean_beta"]["QHS"])
+        put("vAtwentyOne", f"informative in {pr20['A20_1_n_informative_modules']} of 7 modules", "{}")
+        put("vAtwentyTwo", pr20["A20_2_pooled_label"], "{}")
+        put("vAtwentyThree", verdict(pr20["A20_3_beats_EXPsoft"]))
     if sp and "mass_outside_EXPcs_range" in sp:
         mo = sp["mass_outside_EXPcs_range"].values()
         put("spOutMin", pct(min(mo)))

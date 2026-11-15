@@ -626,3 +626,14 @@ learners (of 761; 3 of the 5 universities record submissions). Mean other activi
 universities (BMU +1.5/+1.7, UEF +17.6/+20.5, ULe +27.0/+25.6). Isolated submission days: 19.7 vs 1.9 and 2.4. Page
 views only: 5.3 vs 1.5 and 1.6 (+3.8 [3.3, 4.4], +3.7 [3.1, 4.3]) — the conservative figure, since part of the peak is
 work done in one sitting (quiz answers). Descriptive only.
+
+A20 result (2026-11-15, results/sophistication.json; fits results/fits_v3bcsqs.parquet, fits_v3bcsqn.parquet,
+fits_v3bcse.parquet; 26,637 students).
+- A20.1: informative in 7 of 7 modules (the generating agent wins in 100 % of resamples for both truths, every module).
+- A20.2: label "naive", pooled and in each of the 7 modules. QHS − QHNsoft = −14.7 [−15.1, −14.4] millinats/day on
+  held-out joint log-likelihood (effort only −2.3); modules −8.1 (EEE) to −21.9 (GGG); QHNsoft predicts better for 66 %
+  of students.
+- A20.3: supported. QHNsoft − EXPsoft = +35.6 [35.0, 36.2] (effort only +17.1), positive in 7 of 7 modules; QHS −
+  EXPsoft = +20.9 [20.3, 21.4]. Noise-aware planning itself fits slightly worse than max planning: QHNsoft − QHNcs =
+  −6.3 [−6.7, −5.9] (better in CCC only), so the max-planning agents stay the primary ones and A18.2 the primary number.
+- Population mean β: 0.17 (QHNsoft), 0.33 (QHS).

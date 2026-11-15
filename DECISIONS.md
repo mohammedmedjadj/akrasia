@@ -352,3 +352,14 @@ Format: `D-NNN (date) — decision. Reason.`
   and consumed in chunks of θ; unit-tested against the in-memory path). QHNcs − EXPw replaces QHNcs − EXPcs as
   the reported advantage; the same control on the external experiment (`configs/hb_wide.yaml`) replaces the
   original external numbers whatever they are, the originals being reported next to them.
+- **D-071 (2026-11-14) — A19: independent descriptive replication on ISILA.** The ISILA xAPI dataset (Zenodo, CC BY 4.0)
+  has timestamped submissions but no deadlines, so it can test only the descriptive claim. Activity excludes the
+  submission events and every event on the submitted object; page views only is reported as the conservative figure.
+  Raw file in `data/raw/isila/` (gitignored), aggregates only in `results/`.
+- **D-072 (2026-11-14) — A20: how sophistication is tested.** A sophisticated agent necessarily plans with its own
+  noisy future policy, whereas the primary naive agents plan with a max. To isolate awareness of present bias, the
+  sophisticated agent (`plan: soph`) is compared with a naive agent that also plans over its own noise
+  (`plan: soft`), and with an exponential agent with the same plan; the max-planning agents remain primary because
+  they fit better (QHNsoft − QHNcs < 0). The belief about future selves includes the weekday bias and excludes the
+  background process, like every other plan in the joint model. The deadline-day value of the `soft` plan now also
+  excludes the background mixture (it previously read the mixed policy; no committed result used `soft` with background).

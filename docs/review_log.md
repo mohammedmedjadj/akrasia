@@ -101,3 +101,12 @@ as evidence? Findings and what was done.
 | 67 | **Clean-clone check of `freeprecision`, `gridcontrol` and the wide external runs.** | Medium | Done 2026-11-13 in a fresh clone: all outputs identical to the committed files (only the `seconds` field of the `hb_*` files differs). Found on the way: steps 53, 54 and 58 resume from their committed results file, so a plain `make` did not recompute them; they were re-run from scratch (identical) and `make fresh` was added. |
 | 68 | **16 lint warnings** (closures in loops used within the iteration, style). | Low | Fixed or annotated without changing behaviour; `ruff` clean, 62 tests pass. |
 | 69 | **Second search for confirmatory data** (ISILA xAPI dataset, ACcoding). | High | Neither has assessment deadlines with daily activity; recorded in `docs/improvement_plan.md` §7. Still open. |
+
+## Review 7 — 2026-11-15 (closing pass)
+
+| # | Issue | Severity | Action |
+|---|---|---|---|
+| 70 | **The descriptive claim rested on OULAD and one small experiment.** | Medium | A19: pre-registered replication on an untouched dataset (ISILA); supported; the conservative page-views-only figure is given next to the main one, and the text says the peak partly reflects work done in one sitting. |
+| 71 | **The paper named a sophisticated joint agent as future work while the original plan (§6.3) required one.** | Medium | A20: implemented, unit-tested against an independent recursion, discriminability checked first, then compared; naive fits better. Discussion updated: the commitment demand in the experiment and naivety in OULAD point to partial sophistication, which is not modelled. |
+| 72 | **`soft` plan read the background-mixed policy on the deadline day.** | Low | Fixed (D-072); no committed result affected. |
+| 73 | **Full read of the compiled paper.** | — | No inconsistency found between abstract, Table of controls, external section and discussion after the A18–A20 edits. |
