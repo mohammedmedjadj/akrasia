@@ -2,10 +2,10 @@
 # (≈ 3–4 h on 4 CPUs; long steps are resumable through data/cache/).
 PY := uv run python
 
-.PHONY: fresh replication all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
+.PHONY: fresh replication sophistication all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
         simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 external paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external replication paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external replication sophistication paper readme test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -147,7 +147,7 @@ freeprecision:   ## prereg A17: free submission precision for every agent — fi
 	$(PY) scripts/57_exp4_free_lam_s.py
 
 fresh:           ## force resumable steps to recompute: steps 53, 54 and 58 resume from their results file, fits from data/cache
-	rm -f results/recovery_free_lam_s.json results/present_bias_recovery_free_lam_s.json results/offgrid_false_alarm.json
+	rm -f results/recovery_free_lam_s.json results/present_bias_recovery_free_lam_s.json results/offgrid_false_alarm.json results/sophistication.json
 	rm -rf data/cache
 
 gridcontrol:     ## prereg A18: grid range/resolution — off-grid false alarms, wide exponential agent (streamed), comparison table
@@ -164,6 +164,12 @@ external:        ## randomized deadline experiment (Hyndman & Bisin 2026; prereg
 	$(PY) scripts/46_hb_test.py supp wide
 	$(PY) scripts/48_hb_bootstrap.py wide
 	$(PY) scripts/51_external_figure.py
+
+sophistication:  ## prereg A20: sophisticated vs naive (noise-aware) β-δ joint agents and noise-aware exponential (≈ 1.5 h)
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bcs_qhs.yaml --tag v3bcsqs
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bcs_qhnsoft.yaml --tag v3bcsqn
+	$(PY) scripts/33_fit_v3.py --config configs/models_v3bcs_expsoft.yaml --tag v3bcse
+	$(PY) scripts/60_sophistication.py
 
 replication:     ## prereg A19: rush to submission in an independent dataset (ISILA xAPI logs, Zenodo, CC BY 4.0; descriptive)
 	$(PY) scripts/59_isila_replication.py
