@@ -227,7 +227,6 @@ if __name__ == "__main__":
     out["aligned_on_end_NoDeadlines"] = {"days": list(range(-5, 4)), "mean_pages": (end_al / len(nod)).tolist()}
     out["endogenous_share_any_interim_deadline"] = float(np.mean([max(p.deadlines) > 0 for p in endo])) if endo else None
     out["endogenous_mean_deadlines_days_before_end"] = [float(np.mean([p.deadlines[k] for p in endo])) for k in range(3)] if endo else None
-    out["seconds"] = round(time.time() - t0)
     save_json(out, f"results/hb_{study}{SUF}.json")
     print({k: out[k] for k in ("observed_effects", "predicted_effects", "secondary_QHN_closer_on_pages",
                                "endogenous_share_any_interim_deadline")})
