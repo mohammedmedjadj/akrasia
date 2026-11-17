@@ -155,6 +155,9 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
       distinguishable from the naive agent in 7/7 modules; fits worse (−14.7 [−15.1, −14.4] millinats/day, 7/7 modules) →
       label "naive". Present bias holds under noise-aware planning (+35.6 vs noise-aware exponential). `make sophistication`.
 - [x] Paper (new subsection "Naive or sophisticated?", replication paragraph, appendix rows), CogSci, README updated.
+- [x] Clean-clone check of `make replication` and `make sophistication` (A19/A20 results deleted first, so recomputed
+      from scratch): no step failed, every output identical to the committed files. The external-test files no longer
+      carry a wall-clock field, so all committed results are now byte-reproducible.
 
 ## Quality gate (§13)
 - `pytest`: 62 passed (2026-11-11; incl. paper-macro tests for the main paper and the CogSci paper).

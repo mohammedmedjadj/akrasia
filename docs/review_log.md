@@ -110,3 +110,4 @@ as evidence? Findings and what was done.
 | 71 | **The paper named a sophisticated joint agent as future work while the original plan (§6.3) required one.** | Medium | A20: implemented, unit-tested against an independent recursion, discriminability checked first, then compared; naive fits better. Discussion updated: the commitment demand in the experiment and naivety in OULAD point to partial sophistication, which is not modelled. |
 | 72 | **`soft` plan read the background-mixed policy on the deadline day.** | Low | Fixed (D-072); no committed result affected. |
 | 73 | **Full read of the compiled paper.** | — | No inconsistency found between abstract, Table of controls, external section and discussion after the A18–A20 edits. |
+| 74 | **Clean-clone check of the A19/A20 targets.** | — | Done 2026-11-17: identical outputs. The `seconds` field of the external results (the only non-reproducible bytes) was removed. |
