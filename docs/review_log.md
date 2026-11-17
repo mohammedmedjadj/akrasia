@@ -111,3 +111,11 @@ as evidence? Findings and what was done.
 | 72 | **`soft` plan read the background-mixed policy on the deadline day.** | Low | Fixed (D-072); no committed result affected. |
 | 73 | **Full read of the compiled paper.** | — | No inconsistency found between abstract, Table of controls, external section and discussion after the A18–A20 edits. |
 | 74 | **Clean-clone check of the A19/A20 targets.** | — | Done 2026-11-17: identical outputs. The `seconds` field of the external results (the only non-reproducible bytes) was removed. |
+
+## Review 8 — 2026-11-17 (line-by-line audit requested by Mohammed)
+
+| # | Issue | Severity | Action |
+|---|---|---|---|
+| 75 | **Leakage in the Experiment 3 black box.** Lateness and non-submission of pre-cutoff windows used submissions made after the cutoff (1.5 % of windows). | Medium | Fixed (D-073), unit-tested, steps 10/44/56 re-run: black box 0.819 → 0.817; verdicts unchanged. It favoured the black box, so the earlier "interpretable vs black box" ratio was slightly conservative. |
+| 76 | Core code re-read: agents (EXP/HYP/QHN/QHS, joint agents incl. sophisticated plan), likelihood counts, empirical Bayes (EM, posterior predictive), windows and effort levels, weekday bias, background process, external-test agents, simulation, recovery, demo. | — | No other defect found. Checked in particular: odd/even split by window rank within student; weekday bias and background estimated on fitting windows only; κ from pre-cutoff windows in Experiment 3; deadline day forces submission; late submissions censored. |
+| 77 | Repository hygiene: no raw data, personal worklog, secrets or model identifiers tracked; largest tracked file 11 MB. | — | OK. |

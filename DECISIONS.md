@@ -363,3 +363,9 @@ Format: `D-NNN (date) — decision. Reason.`
   they fit better (QHNsoft − QHNcs < 0). The belief about future selves includes the weekday bias and excludes the
   background process, like every other plan in the joint model. The deadline-day value of the `soft` plan now also
   excludes the background mixture (it previously read the mixed policy; no committed result used `soft` with background).
+- **D-073 (2026-11-17) — Experiment 3: submission features censored at the cutoff.** The black-box features
+  `mean_lateness` and `share_not_submitted` used the final submission status of pre-cutoff windows, so 1,067 of
+  69,411 windows (1.5 %; submissions 4–198 days late) carried information from after day 100. They now use only
+  submissions made before the cutoff (unit test). Steps 10, 44 and 56 were re-run: the black-box AUC moves from
+  0.819 to 0.817; the interpretable models and every verdict are unchanged (they never used submission dates
+  after the cutoff: late submissions are censored at the deadline in the joint model).

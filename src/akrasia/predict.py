@@ -62,7 +62,7 @@ def fit_pre_cutoff(t: pl.DataFrame, model: str, cfg: dict) -> pl.DataFrame:
 
 def raw_features(t: pl.DataFrame, cutoff: int) -> pl.DataFrame:
     """Black-box features from the same windows: weekly effort sums, last-3-days share, lateness,
-    active days, and window-level totals."""
+    active days, and window-level totals. Submission features use only submissions made before the cutoff."""
     ex = t.select(KEYS + ["start", "effort"]).with_columns(day=pl.int_ranges(pl.col("start"), pl.col("start") + pl.col("effort").list.len())).explode("effort", "day")
     ex = ex.with_columns(week=(pl.col("day") // 7).cast(pl.Int32))
     n_weeks = (cutoff + 6) // 7
@@ -71,6 +71,11 @@ def raw_features(t: pl.DataFrame, cutoff: int) -> pl.DataFrame:
     weekly = weekly.rename({str(w): f"week_{w:02d}" for w in range(n_weeks) if str(w) in weekly.columns})
     # deterministic column order (pivot order follows the data and is not stable across runs)
     weekly = weekly.select(KEYS + sorted(c for c in weekly.columns if c not in KEYS))
+    # submissions are known only if made before the cutoff day (a later submission is unknown at the cutoff;
+    # review item 75, DECISIONS D-073)
+    known = pl.col("submitted") & ((pl.col("deadline") + pl.col("submission_rel_deadline")) < cutoff)
+    t = t.with_columns(sub_known=known,
+                       rel_known=pl.when(known).then(pl.col("submission_rel_deadline")).otherwise(None))
     agg = t.group_by(KEYS).agg(
         n_windows=pl.len(),
         total_effort=pl.col("total_effort").sum(),
@@ -78,8 +83,8 @@ def raw_features(t: pl.DataFrame, cutoff: int) -> pl.DataFrame:
         active_days=pl.col("effort").list.eval((pl.element() > 0).sum()).list.first().sum(),
         n_days=pl.col("H").sum(),
         last3_share=(pl.col("effort").list.tail(3).list.sum() / pl.col("total_effort").clip(1)).mean(),
-        mean_lateness=pl.col("submission_rel_deadline").mean(),
-        share_not_submitted=(~pl.col("submitted")).mean(),
+        mean_lateness=pl.col("rel_known").mean(),
+        share_not_submitted=(~pl.col("sub_known")).mean(),
     ).with_columns(active_share=pl.col("active_days") / pl.col("n_days"))
     return agg.join(weekly, on=KEYS, how="left").fill_null(0)
 
