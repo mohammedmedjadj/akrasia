@@ -2,7 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,booktabs,graphicx,url,xcolor}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url,xcolor,longtable}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \graphicspath{{../figures/}{figures/}}
@@ -10,7 +10,7 @@
 
 \title{What Daily Study Logs Can and Cannot Reveal About Procrastination:\\ Effort, Submission and Present Bias in \nUnits{} Course Enrolments}
 \author{Mohammed Reda Medjadj\\ Independent researcher, France}
-\date{Draft for comments --- \today}
+\date{Draft for comments, \today}
 
 \begin{document}
 \maketitle
@@ -18,20 +18,20 @@
 \begin{abstract}
 Procrastination is usually modelled as intertemporal choice. We fit discounting agents to the daily study activity
 of \nUnits{} course registrations (Open University Learning Analytics Dataset) and ask what such logs can reveal. From
-daily effort alone, individual present bias is not identifiable: the fitted agents act in a noise-dominated regime and
-a Cramér--Rao bound requires hundreds of assessments per student. The missing observation is the decision to submit:
-effort peaks on the day work is handed in, not on the deadline --- also in a randomized deadline experiment. Agents
-that choose effort and submission move into a planning regime where individual present bias is recoverable in
-simulation, and present-biased agents predict held-out choices better than exponential ones. That advantage shrank
-under the controls we could devise --- free cost scale, free submission precision, an exponential agent on a grid
-three times larger, off-grid simulations --- from \pbQhnExp{} to \gwJoint{} millinats per day, where it remains
-(95\,\% CI \gwJointCI). Fitted to the single-deadline group of the randomized experiment, present-biased agents
-predicted the response to imposed deadlines better, but the likelihood test is sensitive to the comparison model's grid. All analyses were
-pre-registered as dated amendments; the present-bias results are exploratory.
+daily effort alone, individual present bias is not identifiable: a Cramér--Rao bound requires hundreds of assessments
+per student. The missing observation is the decision to submit. Effort peaks on the day work is handed in, not on the
+deadline, in these logs, in a randomized deadline experiment and in an independent dataset. Agents that choose both
+effort and the day of submission make individual present bias recoverable in simulation, and present-biased agents
+predict held-out choices better than exponential ones. Under the controls we could devise (free cost scale, free
+submission precision, an exponential agent on a grid three times larger, off-grid simulations), that advantage fell
+from \pbQhnExp{} to \gwJoint{} millinats per day (95\,\% CI \gwJointCI), where it holds in every module. A naive
+present-biased agent describes the students better than a sophisticated one. Out of sample, present-biased agents
+predicted the effects of randomly imposed deadlines better, but that likelihood test depends on the comparison model.
+All analyses were pre-registered; the present-bias results are exploratory.
 \end{abstract}
 
 \section{Introduction}
-Akrasia --- acting against one's own better judgement --- has a familiar everyday form: putting work off until
+Akrasia, acting against one's own better judgement, has a familiar everyday form: putting work off until
 the deadline. A standard account treats procrastination as intertemporal choice: if future rewards are
 discounted, effort is postponed; if the near future is discounted more steeply than the far future
 (present bias), plans are not kept \citep{odonoghue1999doing}. Whether people anticipate this
@@ -47,7 +47,7 @@ and cannot reveal about the mechanism of procrastination, and our answer has thr
 effort alone does not identify present bias: agents fitted to it explain the last-minute rush, but their
 discount parameters are not recoverable, for reasons we make precise. Second, the observation that is
 missing is the student's decision to hand the work in: effort peaks on the day of submission, not on the
-deadline, and agents that choose when to submit --- with a share of activity treated as background study ---
+deadline, and agents that choose when to submit (with a share of activity treated as background study)
 are placed by the data in a regime where individual present bias is recoverable, and where present-biased agents
 predict held-out choices better than exponential ones. Third, that advantage is fragile in size though not in sign:
 it was first inflated by auxiliary parameters that the present-biased agent could use and the exponential agent could
@@ -88,7 +88,7 @@ Lab-measured discounting correlates with real procrastination in a semester-long
 (Pearson $r = 0.28$, $n = 84$; \citep{zhang2024temporal}); a reinforcement-learning model fitted to the
 same trajectories recovers discount factors that correlate with the lab measure \citep{chebolu2026now};
 see also \citep{chebolu2024optimal}. Timing data alone cannot identify present bias without assumptions
-on unobserved payoffs \citep{heidhues2021identifying} --- a theoretical result that our recovery studies
+on unobserved payoffs \citep{heidhues2021identifying}, a theoretical result that our recovery studies
 illustrate empirically. In learning analytics, submitting close to the deadline predicts lower grades but
 explains under 1\,\% of grade variance \citep{cormack2020large}; OULAD has been clustered into
 procrastination-related profiles without a choice model \citep{izourane2026decoding}. Task division can
@@ -96,8 +96,8 @@ reduce delay under hyperbolic discounting \citep{loewenstein2026stochastic}. Pro
 modelled without discounting, as rational adjustment of decision thresholds under urgency
 \citep{jagga2021modeling}, which inspires our fifth agent. Using large data sets and machine learning to
 discover decision theories \citep{peterson2021using} motivates our learned discount function. Neural accounts are debated
---- separate systems for immediate and delayed rewards \citep{mcclure2004separate} versus a single
-valuation signal \citep{kable2007neural} --- and we draw no neural conclusion from behaviour.
+(separate systems for immediate and delayed rewards \citep{mcclure2004separate} versus a single
+valuation signal \citep{kable2007neural}), and we draw no neural conclusion from behaviour.
 
 \section{Data}
 OULAD \citep{kuzilek2017oulad} (CC BY 4.0) contains \nRegistrations{} registrations of \nUniqueStudents{}
@@ -139,7 +139,7 @@ submitted before the deadline day (\sbShareEarly{} of submissions) work \sbEarly
 the day before, whereas those who submit on the deadline day work more on it than the day before (\sbOnZero{}
 vs.\ \sbOnOne). (A noon cut-off, the current Open University rule, would predict a dip for the latter group
 too.) Aligning on a chosen event conditions on that choice, so the peak also reflects students submitting when
-they are done; still, the event that organises effort is the student's own submission --- a stopping decision
+they are done; still, the event that organises effort is the student's own submission: a stopping decision
 that the effort-only agents do not model. The same pattern appears in the randomized experiment
 (Section~\ref{sec:external}).
 
@@ -148,33 +148,16 @@ that the effort-only agents do not model. The same pattern appears in the random
 \citep{lopezpernas2025isila} (CC~BY~4.0), \isEvents{} timestamped events of \isLearners{} learners in \isCourses{}
 courses at \isUniversities{} European universities in 2025. The dataset has no deadlines, so no agent can be fitted to
 it. On the \isSubDays{} days on which one of \isSubLearners{} learners submitted something in a course, that learner's
-other activity in the course --- excluding the submission itself and every event on the submitted object --- averages
+other activity in the course (excluding the submission itself and every event on the submitted object) averages
 \isDayZero{} events, against \isDayBefore{} the day before and \isDayAfter{} the day after (both differences with
 bootstrap 95\,\% CIs above zero; same sign in \isUniOk{} of the \isUniN{} universities that record submissions).
 Part of this peak is work done in one sitting, such as answering a quiz before submitting it; counting page views
 only, the figures are \isViewZero, \isViewBefore{} and \isViewAfter. The description replicates; it says nothing
 about present bias.
 
-\paragraph{Procrastination grows over a course.} For the \drN{} students with at least six windows (\drNmod{}
-modules), the share of active days falls from \drActFirst{} in their first window to \drActLast{} in their last, and the
-rush ratio (last-three-days share relative to uniform, which adjusts for window length) rises from \drRushFirst{} to
-\drRushLast{} (Figure~\ref{fig:drift}); within modules activity falls with position in \drActFalls{} of \drNmod{} and
-the rush ratio rises in \drRushRises{} of \drNmod. Position is confounded with which assessment is due, but the agents' assumption of
-fixed parameters within a presentation is at odds with this drift.
-
-\begin{figure}[t]\centering
-\includegraphics[width=.6\linewidth]{fig13_drift.pdf}
-\caption{Share of active days (solid) and rush ratio (dashed) by the position of the window in each student's
-sequence (students with at least six windows). Students study on fewer days and concentrate effort more before the
-deadline as the course progresses.}\label{fig:drift}
-\end{figure}
-
-\paragraph{Stakes do not modulate effort.} Across \sbStakesN{} windows of modules whose assessments differ in
-weight (0--35\,\% of the grade), the within-module rank correlation of weight with mean effort (\sbRawLevel) and
-with the rush ratio (\sbRawRush) vanishes once window length is controlled (partial correlations \sbPartLevel{}
-and \sbPartRush; weight and length correlate at \sbWeightH). Assessments worth 0\,\% (\sbZeroN{} windows) still
-show a rush (rush ratio \sbZeroRush{} vs.\ \sbPosRush{} for weighted ones). Stakes therefore provide no
-identifying variation for the reward scale in these data.
+Two further descriptive results are in Appendix~\ref{app:more}: procrastination grows over a course (fewer active
+days and a sharper rush in later windows), and the weight of an assessment does not change effort once window
+length is controlled.
 
 \begin{figure}[t]\centering
 \includegraphics[width=.62\linewidth]{fig1_mean_effort_by_tau.pdf}\hfill
@@ -255,29 +238,8 @@ $\beta$ is 1 in \nModsMedianBetaOne{} of 7 modules, and the median daily $\delta
 Per-student winner shares (EXP \winEXP, HYP \winHYP, QHN \winQHN, QHS \winQHS) are reported for completeness
 only.
 
-\paragraph{How much is there to explain?} A flexible gradient-boosting classifier of the daily effort level,
-given the agents' information (days left, weekday class, cumulative effort relative to $\kappa_m$) plus the
-window length and summaries of each student's fitting windows, and trained on other students (5-fold,
-grouped by student), predicts the same held-out days at \ceA{} nats per day, against \ceAgent{} for the best
-agent (\ceAgentName) and \ceBase{} for the pooled baseline. The agent thus captures \ceShare{} of the gain over
-the baseline that is achievable with this information (a gap of \ceGapA{} millinats per day); the previous two
-days' effort add another \ceLagGain{} millinats. Differences between agents (a few millinats) are small compared
-with what all of them miss.
-
-\begin{figure}[t]\centering
-\includegraphics[width=.95\linewidth]{fig2_model_comparison.pdf}
-\caption{Left: population held-out log-likelihood per day relative to EXP, per module. Right: share of each
-module's population with $\beta<1$ and $\delta<1$ in the naive $\beta$-$\delta$ agent (upper bounds).}\label{fig:exp2}
-\end{figure}
-
-\begin{figure}[t]\centering
-\includegraphics[width=.6\linewidth]{fig3_ppc.pdf}
-\caption{Generative posterior predictive check: students simulated from the fitted population distributions
-vs.\ observed mean effort by days to deadline. Discounting agents with the weekday bias reproduce the weekly
-cycle and a rise over the last days, but under-predict its height (mean level in the last three days: EXP
-\ppcLastEXP{} simulated vs.\ \ppcLastObs{} observed) and miss the dip on the deadline day; the undiscounted
-urgency agent does not reproduce the rise (\ppcLastURG).}\label{fig:ppc}
-\end{figure}
+A flexible classifier given the same information predicts daily effort much better than any agent: the agents capture
+\ceShare{} of the achievable gain over a pooled baseline (Appendix~\ref{app:more}).
 
 \subsection{Recovery studies}\label{sec:recovery}
 Before any real-data fit we simulated 1{,}000 agents per model drawn uniformly from the grid interior (6
@@ -297,12 +259,6 @@ students with $\beta<1$ is over-estimated (DDD: \prTrueDDD{} true vs.\ \prRecDDD
 110-day trajectory per student) recovery is worse still ($r$ = \zmRecEXP{} to \zmRecHYP{} for EXP and HYP,
 \zmRecQHN{} for QHN $\beta$). These results echo the identification problem of \citet{heidhues2021identifying}
 and determine the scope of every claim below.
-
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{recovery.pdf}
-\caption{Recovery (simulated agents, grid MLE). Discount parameters are recovered only for some agents;
-the per-student model-recovery confusion matrix (right) is close to chance.}\label{fig:recovery}
-\end{figure}
 
 \subsection{Why individual present bias is not identified}\label{sec:why}
 Three analyses explain the recovery results. First, the expected Fisher information of one assessment window
@@ -331,17 +287,11 @@ populations gives split-half correlations of \relFSim, \relLamSim, \relBetaSim{}
 $\beta$ estimate correlates with the true value only at \relBetaTruth{} (with the true population distribution as
 prior). The observed reliabilities are below the model-implied ones for every parameter, most for the choice
 precision (gap up to \relMaxGap): how decisively students choose varies between assessments more than the agents
-allow --- another sign of misspecification, consistent with the drift of behaviour over a course
+allow, another sign of misspecification, consistent with the drift of behaviour over a course
 (Figure~\ref{fig:drift}). (Of the predictions pre-registered for this analysis, A8, only a
 reliability of at least 0.5 for log $f$ is supported; log $\lambda$ falls below 0.5, the discount parameters are not
 less reliable than $f$ and $\lambda$, and not all gaps to the model-implied values are below 0.15.)
 
-\begin{figure}[t]\centering
-\includegraphics[width=.5\linewidth]{fig9_reliability.pdf}
-\caption{Split-half reliability of EB estimates (odd vs.\ even windows), observed in real students vs.\ implied by
-the fitted model (same students re-simulated), one point per module and parameter. All points fall below the
-diagonal, most for the choice precision $\lambda$.}\label{fig:reliability}
-\end{figure}
 \begin{figure}[t]\centering
 \includegraphics[width=.7\linewidth]{fig8_identification.pdf}
 \caption{Cramér--Rao bound: assessment windows per student needed to estimate $\beta$ with a standard error of
@@ -350,27 +300,9 @@ small start cost (dashed, bottom) are identifiable with the windows a course pro
 \label{fig:fisher}
 \end{figure}
 
-\subsection{How much data would be needed?}
-To turn the identifiability problem into a design question, we simulated students from the fitted DDD
-populations with more assessment windows per student (Figure~\ref{fig:design}). Recovery of individual
-$\beta$ reaches $r=$ \ddBetaMax{} with \ddMaxWindows{} windows (\ddBetaSix{} with the OULAD median of 6; the
-pre-registered threshold 0.7 needs \ddWindowsNeeded{} windows), and a present-biased population is
-preferred over EXP in \ddPowerMax{} of bootstrap resamples with \ddMaxWindows{} windows (\ddPowerSix{} with 6),
-with a false-alarm rate of \ddFalseMax{} when the truth is exponential (false alarms are frequent below about
-24 windows: \ddFalseSix{} with 6). Separating present bias from
-impatience in such logs therefore requires far more decisions per person than a course provides, or designs
-that elicit choices which separate the two (e.g.\ commitment options). Values are means over three
-independently simulated populations per design (Figure~\ref{fig:design}: minimum--maximum); part of the
-false alarms may come from the different grid resolutions of EXP ($\delta$: 25 values) and QHN ($\delta$: 8
-values).
-
-\begin{figure}[t]\centering
-\includegraphics[width=.95\linewidth]{fig6_data_design.pdf}
-\caption{Data-design simulation (students drawn from the fitted DDD populations). Left: individual recovery
-of QHN parameters vs.\ windows per student (dashed: OULAD median). Right: probability that population-level
-comparison prefers QHN over EXP when the truth is present-biased (power) or exponential (false alarm).}
-\label{fig:design}
-\end{figure}
+Simulating students with more assessments shows how far this is from being solved: individual $\beta$ would reach the
+pre-registered recovery threshold only with \ddWindowsNeeded{} windows per student, against a median of 6 in OULAD
+(Appendix~\ref{app:more}).
 
 \section{Modelling the decision to submit}\label{sec:joint}
 \subsection{A joint agent of effort and submission}
@@ -444,8 +376,8 @@ estimate.
         presentations informed the model, so this is an internal replication.
   \item \emph{Which form?} (A17.4, A17.8). A naive hyperbolic agent with the same free parameters also beats the
         exponential agent (\fhHypExp{} millinats per day, CI \fhHypExpCI), so the data favour decreasing impatience
-        whatever its form. Between forms, the $\beta$-$\delta$ agent restricted to $\delta=1$ --- the same number of free
-        parameters as the other two --- beats the exponential agent by \fqExp{} (CI \fqExpCI) and the hyperbolic one by
+        whatever its form. Between forms, the $\beta$-$\delta$ agent restricted to $\delta=1$ (the same number of free
+        parameters as the other two) beats the exponential agent by \fqExp{} (CI \fqExpCI) and the hyperbolic one by
         \fqHyp{} (CI \fqHypCI; CI above zero in \fqHypPos{} of 7 modules). On effort alone the two forms are nearly
         tied (\fqHypEff): what separates a sharp drop after today from a smooth hyperbola is the timing of hand-ins.
   \item \emph{Grid range and resolution} (A18, found in a code audit). For today's effort the $\beta$-$\delta$ agent is an
@@ -500,13 +432,6 @@ on identical days. Middle: distance between simulated and observed timing of on-
 population mass that would never find working worth its start cost (range over modules).}\label{fig:progression}
 \end{figure}
 
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{fig11_v3_timing.pdf}
-\caption{Timing of on-time submissions: observed vs.\ simulated from the populations of the first joint agent (EXP), per
-module (TV: total-variation distance). The joint agent captures deadline-day submissions but hands in work more than a
-week early too often.}\label{fig:v3}
-\end{figure}
-
 \section{An external test on a randomized deadline experiment}\label{sec:external}
 OULAD offers no exogenous variation in deadlines, and all of its presentations informed our modelling choices.
 The open data of \citet{hyndman2026replication} offer both: a different population and task, and deadlines assigned
@@ -514,7 +439,7 @@ at random. We adapted the agents to the experiment (pre-registered A14 before an
 each day a participant chooses how many pages to proofread, at cost $ca^2+f\,\mathbf{1}[a>0]$, for money paid after the
 experiment (\$\hbMainR{} per completed page, minus \$2 per task and day completed after its deadline); EXPc has $(\delta,c,f,\lambda)$,
 the naive $\beta$-$\delta$ agent adds $\beta$. Both were fitted by empirical Bayes on the NoDeadlines participants only, and the
-randomized Exogenous participants --- who faced evenly spaced deadlines --- were then predicted out of sample.
+randomized Exogenous participants, who faced evenly spaced deadlines, were then predicted out of sample.
 
 \paragraph{The rush to submission replicates.} Among NoDeadlines participants, the number of pages proofread peaks on
 the day a task is handed in (\hbMainSubPeak{} pages on average; \hbSuppSubPeak{} in the Supplemental Study), whereas
@@ -547,19 +472,19 @@ likelihood test is consistent with present bias but does not establish it; the p
 below, are more stable.
 
 \paragraph{The effects of imposed deadlines.} Compared with NoDeadlines, imposed deadlines changed the number of pages
-completed by \hbMainObsPages{} (95\,\% CI \hbMainObsPagesCI; Supplemental \hbSuppObsPages, \hbSuppObsPagesCI) --- no reliable
-gain, in line with the failed replication --- but increased the total days of delay by \hbMainObsLate{} (\hbMainObsLateCI;
+completed by \hbMainObsPages{} (95\,\% CI \hbMainObsPagesCI; Supplemental \hbSuppObsPages, \hbSuppObsPagesCI), no reliable
+gain, in line with the failed replication, but increased the total days of delay by \hbMainObsLate{} (\hbMainObsLateCI;
 Supplemental \hbSuppObsLate, \hbSuppObsLateCI): participants missed deadlines they knew in advance. Simulating each fitted
 NoDeadlines population under the imposed schedule, the exponential population predicts a gain of \hbMainExpPages{} pages
 and \hbMainExpLate{} days of delay (Supplemental \hbSuppExpPages{} and \hbSuppExpLate), the $\beta$-$\delta$ population
-\hbMainQhnPages{} pages and \hbMainQhnLate{} days (\hbSuppQhnPages{} and \hbSuppQhnLate) --- closer to the observed effects
+\hbMainQhnPages{} pages and \hbMainQhnLate{} days (\hbSuppQhnPages{} and \hbSuppQhnLate), closer to the observed effects
 \hbCloser{} (Figure~\ref{fig:external}). Part of the extra delay is mechanical (interim deadlines can be missed
 earlier), and both populations include it; the exponential population, which plans to meet the deadlines, predicts
-little extra delay, the naive present-biased one --- which keeps planning to work tomorrow --- predicts much of it.
+little extra delay, the naive present-biased one, which keeps planning to work tomorrow, predicts much of it.
 
 \paragraph{Demand for commitment.} When free to choose, \hbMainCommit{} of Endogenous participants (\hbSuppCommit{} in the
 Supplemental Study) set at least one deadline before the end, which costs them flexibility and can only cost money. Naive
-agents never do this; it indicates that many participants anticipate their own procrastination --- partial
+agents never do this; it indicates that many participants anticipate their own procrastination: partial
 sophistication, which our naive agents do not represent.
 
 \begin{figure}[t]\centering
@@ -591,64 +516,24 @@ hand-in day follows the model's values more sharply fail or withdraw more often,
 interpretation.
 
 \subsection{Interim deadlines}
-\paragraph{Effort-only agents.} Agents were drawn from the fitted effort-only populations and simulated on a 35-day task
-with one (S0), two (S1) or three (S2) evenly spaced deadlines, same total work and reward. For the best-describing
-agent, completion ($\ge 80\,\%$ of the maximum reward) is \compSzero, \compSone{} and \compStwo. Present-biased agents
-change by \HfourAone{} (S1) and \HfourAtwo{} (S2) percentage points (H4a \HfourAverdict); exponential agents by
-\HfourBone{} and \HfourBtwo{} (H4b \HfourBverdict); H4c \HfourCverdict. Sophisticated agents choose interim deadlines for
-themselves in \SthreeInterim{} of cases. Sweeping $\beta$ and $\lambda$ (Figure~\ref{fig:mechanism}) separates two
-opposing effects: with precise choices and no start cost, three deadlines raise the reward of strongly present-biased
-agents by up to \mcMaxCommit{} of the maximum --- the commitment effect expected from \citet{odonoghue1999doing} ---
-but splitting a concave reward into separately saturating parts penalises agents whose effort is noisy or bunched: at
-the populations' median start cost ($f=\mcFpop$) interim deadlines never help and cost up to \mcPenaltyPop{} of the
-reward. The fitted effort-only agents are noisy (median $\lambda=\mcLamPop$), hence the negative H4a result.
-
-\paragraph{Joint agents.} In the planning regime of the joint model (agents with their own hand-in decision per part,
-background activity and weekday rhythm; pre-registered A13.5), three deadlines change the mean reward of the
-$\beta$-$\delta$ populations by \evQMin{} to \evQMax{} of the maximum across modules (positive in \evPos{} of 7) and that of the
-exponential populations by \evXMin{} to \evXMax{} (positive in \evXPos{} of 7); the benefit is not larger for more
-present-biased agents ($\rho=\evRho$; both predictions not supported; \evLowShare{} of the simulated $\beta$-$\delta$ agents sit at
-the lowest $\beta$ of the grid, Figure~\ref{fig:exp4v3b}). The simulator calibrated on OULAD therefore does not predict that
-imposed deadlines raise performance --- and neither did the randomized experiment (Section~\ref{sec:external}).
-With the free-precision populations (A17.7) the answer is sharper: three deadlines lower the mean reward of the
-$\beta$-$\delta$ populations in every module (\feQMin{} to \feQMax; positive in \fePos{} of 7) and of the exponential ones
-(\feXMin{} to \feXMax), again without a larger benefit for more present-biased agents ($\rho=\feRho$; both predictions
-not supported).
-\textbf{These are properties of simulated agents}; the experiment, not the simulator, is the evidence about people.
-
-\begin{figure}[t]\centering
-\includegraphics[width=.95\linewidth]{fig7_exp4_mechanism.pdf}
-\caption{Effort-only agents: simulated change in mean reward with three deadlines instead of one, by present bias
-$\beta$ and choice precision $\lambda$ ($\delta=1$), without start cost (left) and at the fitted populations' median start
-cost (right); dashed line: median fitted $\lambda$. Interim deadlines help only precise present-biased agents.
-Simulation only.}\label{fig:mechanism}
-\end{figure}
-
-\begin{figure}[t]\centering
-\includegraphics[width=.95\linewidth]{fig15_exp4_v3b.pdf}
-\caption{Joint agents (simulation): change in mean reward with three deadlines instead of one, per module for
-$\beta$-$\delta$ and exponential populations (left), and by $\beta$ for the pooled $\beta$-$\delta$ agents (right; the points
-other than $\beta=0.2$ and $\beta=1$ rest on about 100 agents each).}\label{fig:exp4v3b}
-\end{figure}
+Simulated interim deadlines do not raise the reward of the calibrated agents. With the free-precision populations
+(pre-registered A17.7), three evenly spaced deadlines instead of one change the mean reward of the $\beta$-$\delta$
+populations by \feQMin{} to \feQMax{} of the maximum across modules (positive in \fePos{} of 7), and the benefit is not larger
+for more present-biased agents ($\rho=\feRho$); earlier agents give the same answer (Appendix~\ref{app:more}).
+\textbf{These are properties of simulated agents}; the experiment of Section~\ref{sec:external}, not the simulator, is the
+evidence about people.
 
 \subsection{Other checks}
-\paragraph{Lab discounting (Zhang \& Ma, 2024).} We reproduced the authors' sample exactly ($n = \zmN$, Pearson $r = \zmR$
-between lab $\ln k$ and mean unit completion day; mean \zmMucd). Discount parameters of effort-only agents are not
-recoverable in this environment (Section~\ref{sec:recovery}), so the pre-registered correlations with the lab discount
-rate (HV1 $\rho = \HVonerho$, HV2 $\rho = \HVtworho$) and with procrastination (HV3a $\rho = \HVthreeArho$, HV3b
-$\rho = \HVthreeBrho$) are uninterpretable; the positive link reported with a richer model \citep{chebolu2026now} is
-neither confirmed nor contradicted.
-
-\paragraph{A learned discount function.} A monotone discount curve shared by the students of a module, fitted by gradient
-descent on a differentiable planner (\fiveNunits{} students per module), is best in \fiveDone{} of \fiveNmod{} modules against
-the hierarchical agents (learned \fiveLearned{} vs.\ EXP \fiveEXP{} nats per day), but in \fiveDoneMLE{} of \fiveNmod{} against
-per-student maximum-likelihood agents (EXP \fiveMLEEXP): no evidence for a better shape of discounting (Figure~\ref{fig:exp5}).
+On the semester task of \citet{zhang2024temporal} we reproduced the authors' sample ($n=\zmN$, $r=\zmR$), but discount
+parameters are not recoverable from one trajectory per student, so the pre-registered correlations with lab discounting
+are uninterpretable. A discount curve learned by gradient descent is best in \fiveDone{} of \fiveNmod{} modules against
+the hierarchical agents. Both are detailed in Appendix~\ref{app:more}.
 
 \section{Discussion}
 \paragraph{What effort logs identify.} Planning agents with a cost of getting started and a weekly rhythm reproduce the
 weekly cycle and the rise before deadlines and predict held-out days better than a pooled per-student baseline; an agent
 without discounting does not produce the rise. But fitted to daily effort alone they identify the speed of discounting
-and the start cost of a population, not whether individual students are present-biased --- an empirical counterpart of
+and the start cost of a population, not whether individual students are present-biased. This is an empirical counterpart of
 the identification problem raised by \citet{heidhues2021identifying}. We can say why: the fitted populations act in a
 regime where most activity is a noisy response to small value differences, in which the discount function barely shapes
 behaviour (Cramér--Rao bound: hundreds of windows per student), and their estimates drift across a course.
@@ -657,7 +542,7 @@ behaviour (Cramér--Rao bound: hundreds of windows per student), and their estim
 Effort peaks on the submission day in OULAD and in a randomized experiment with a different population and task. Agents
 that choose both effort and submission, with background study estimated from post-submission days, are pushed by the data
 into a planning regime in which individual $\beta$ is recoverable. In that regime present-biased agents predict held-out
-choices better than exponential ones by \gwJoint{} millinats per day once every scale parameter is free for both --- a
+choices better than exponential ones by \gwJoint{} millinats per day once every scale parameter is free for both: a
 small difference per day, but consistent: in \gwModPos{} of 7 modules, for \gwShare{} of the students individually, and absent from
 simulated exponential students whose parameters lie on the grid (off the grid, a false advantage of at most
 \ogMax{} appears). Between forms of decreasing
@@ -668,22 +553,22 @@ quadratic and start costs, a background process), not on timing alone.
 \paragraph{How the estimate moved.} The first comparison gave \pbQhnExp{} millinats per day; the last gives \gwJoint.
 Each step removed a freedom that the present-biased agent had implicitly and the exponential agent lacked: $\beta$ acted
 as a cost scale, then as the precision of the hand-in decision, then as an extension of the parameter grid. None of these
-was visible in the standard checks --- held-out likelihood, parameter recovery, model recovery --- because simulated
+was visible in the standard checks (held-out likelihood, parameter recovery, model recovery) because simulated
 agents share the fitted model's auxiliary assumptions. What exposed them was writing the richer agent as a transformed
 version of the simpler one, term by term, and asking which transformed values the simpler agent could not reach. We
 recommend this audit for any comparison between discounting models fitted on parameter grids or with fixed auxiliary
 parameters, and we cannot exclude that a freedom we did not think of remains.
 
 \paragraph{The randomized test.} Fitted only to participants with a single deadline, the present-biased population predicted
-the response to randomly imposed deadlines better than the exponential one --- in particular that participants would miss
-deadlines they knew in advance, which a time-consistent agent avoids --- in both studies. Its out-of-sample likelihood is
+the response to randomly imposed deadlines better than the exponential one in both studies, in particular that participants would miss
+deadlines they knew in advance, which a time-consistent agent avoids. Its out-of-sample likelihood is
 higher in the Main Study, where the test passes its recovery criterion, and indistinguishable in the Supplemental Study;
 with a narrower exponential grid the pattern across studies was the reverse (Section~\ref{sec:external}). The experiment
 is small and this evidence is not robust. Most
 participants who could choose set themselves interim deadlines, a sign of some sophistication, whereas the OULAD
 students are better described by a naive agent than by a fully sophisticated one (Section~\ref{sec:joint}). The two
-observations are compatible with partial sophistication --- people who know they procrastinate but underestimate by how
-much --- which neither polar agent represents; an agent with a free degree of sophistication, fitted to self-chosen
+observations are compatible with partial sophistication (people who know they procrastinate but underestimate by how
+much), which neither polar agent represents; an agent with a free degree of sophistication, fitted to self-chosen
 deadlines, is the natural next model.
 
 \paragraph{Deadlines.} Neither the calibrated simulator nor the randomized experiment shows that imposed, evenly spaced
@@ -725,8 +610,8 @@ pre-registration and all results: \url{https://github.com/mohammedmedjadj/akrasi
 
 \paragraph{Use of AI tools.} The code, the analyses and drafts of this text were produced with extensive assistance
 from an AI coding agent (Claude Code, Anthropic) working under the author's direction. The author set the research
-question and its constraints --- pre-registration of every analysis, no number typed by hand, no publication of the
-first-version results --- reviewed the work and is responsible for its content. Every default chosen during the work is
+question and its constraints (pre-registration of every analysis, no number typed by hand, no publication of the
+first-version results), reviewed the work and is responsible for its content. Every default chosen during the work is
 logged with its reason in the repository (\texttt{DECISIONS.md}), and every analysis was pre-registered there before it
 was run (\texttt{prereg/hypotheses.md}).
 
@@ -775,16 +660,165 @@ the EB value lies \npEbPos. Share of $\beta<1$ (QHN): \npShareBeta.
 \caption{Learned discount curves (thin: modules; thick: mean) vs.\ median fitted parametric curves (effort-only agents).}\label{fig:exp5}
 \end{figure}
 
+\section{Additional results}\label{app:more}
+\subsection{Further descriptive results}
+\paragraph{Procrastination grows over a course.} For the \drN{} students with at least six windows (\drNmod{}
+modules), the share of active days falls from \drActFirst{} in their first window to \drActLast{} in their last, and the
+rush ratio (last-three-days share relative to uniform, which adjusts for window length) rises from \drRushFirst{} to
+\drRushLast{} (Figure~\ref{fig:drift}); within modules activity falls with position in \drActFalls{} of \drNmod{} and
+the rush ratio rises in \drRushRises{} of \drNmod. Position is confounded with which assessment is due, but the agents' assumption of
+fixed parameters within a presentation is at odds with this drift.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.6\linewidth]{fig13_drift.pdf}
+\caption{Share of active days (solid) and rush ratio (dashed) by the position of the window in each student's
+sequence (students with at least six windows). Students study on fewer days and concentrate effort more before the
+deadline as the course progresses.}\label{fig:drift}
+\end{figure}
+
+\paragraph{Stakes do not modulate effort.} Across \sbStakesN{} windows of modules whose assessments differ in
+weight (0--35\,\% of the grade), the within-module rank correlation of weight with mean effort (\sbRawLevel) and
+with the rush ratio (\sbRawRush) vanishes once window length is controlled (partial correlations \sbPartLevel{}
+and \sbPartRush; weight and length correlate at \sbWeightH). Assessments worth 0\,\% (\sbZeroN{} windows) still
+show a rush (rush ratio \sbZeroRush{} vs.\ \sbPosRush{} for weighted ones). Stakes therefore provide no
+identifying variation for the reward scale in these data.
+
+\subsection{How much is there to explain?}
+\paragraph{How much is there to explain?} A flexible gradient-boosting classifier of the daily effort level,
+given the agents' information (days left, weekday class, cumulative effort relative to $\kappa_m$) plus the
+window length and summaries of each student's fitting windows, and trained on other students (5-fold,
+grouped by student), predicts the same held-out days at \ceA{} nats per day, against \ceAgent{} for the best
+agent (\ceAgentName) and \ceBase{} for the pooled baseline. The agent thus captures \ceShare{} of the gain over
+the baseline that is achievable with this information (a gap of \ceGapA{} millinats per day); the previous two
+days' effort add another \ceLagGain{} millinats. Differences between agents (a few millinats) are small compared
+with what all of them miss.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig2_model_comparison.pdf}
+\caption{Left: population held-out log-likelihood per day relative to EXP, per module. Right: share of each
+module's population with $\beta<1$ and $\delta<1$ in the naive $\beta$-$\delta$ agent (upper bounds).}\label{fig:exp2}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.6\linewidth]{fig3_ppc.pdf}
+\caption{Generative posterior predictive check: students simulated from the fitted population distributions
+vs.\ observed mean effort by days to deadline. Discounting agents with the weekday bias reproduce the weekly
+cycle and a rise over the last days, but under-predict its height (mean level in the last three days: EXP
+\ppcLastEXP{} simulated vs.\ \ppcLastObs{} observed) and miss the dip on the deadline day; the undiscounted
+urgency agent does not reproduce the rise (\ppcLastURG).}\label{fig:ppc}
+\end{figure}
+
+\subsection{How much data would be needed?}
+To turn the identifiability problem into a design question, we simulated students from the fitted DDD
+populations with more assessment windows per student (Figure~\ref{fig:design}). Recovery of individual
+$\beta$ reaches $r=$ \ddBetaMax{} with \ddMaxWindows{} windows (\ddBetaSix{} with the OULAD median of 6; the
+pre-registered threshold 0.7 needs \ddWindowsNeeded{} windows), and a present-biased population is
+preferred over EXP in \ddPowerMax{} of bootstrap resamples with \ddMaxWindows{} windows (\ddPowerSix{} with 6),
+with a false-alarm rate of \ddFalseMax{} when the truth is exponential (false alarms are frequent below about
+24 windows: \ddFalseSix{} with 6). Separating present bias from
+impatience in such logs therefore requires far more decisions per person than a course provides, or designs
+that elicit choices which separate the two (e.g.\ commitment options). Values are means over three
+independently simulated populations per design (Figure~\ref{fig:design}: minimum--maximum); part of the
+false alarms may come from the different grid resolutions of EXP ($\delta$: 25 values) and QHN ($\delta$: 8
+values).
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig6_data_design.pdf}
+\caption{Data-design simulation (students drawn from the fitted DDD populations). Left: individual recovery
+of QHN parameters vs.\ windows per student (dashed: OULAD median). Right: probability that population-level
+comparison prefers QHN over EXP when the truth is present-biased (power) or exponential (false alarm).}
+\label{fig:design}
+\end{figure}
+
+\subsection{Interim deadlines in simulation}
+\paragraph{Effort-only agents.} Agents were drawn from the fitted effort-only populations and simulated on a 35-day task
+with one (S0), two (S1) or three (S2) evenly spaced deadlines, same total work and reward. For the best-describing
+agent, completion ($\ge 80\,\%$ of the maximum reward) is \compSzero, \compSone{} and \compStwo. Present-biased agents
+change by \HfourAone{} (S1) and \HfourAtwo{} (S2) percentage points (H4a \HfourAverdict); exponential agents by
+\HfourBone{} and \HfourBtwo{} (H4b \HfourBverdict); H4c \HfourCverdict. Sophisticated agents choose interim deadlines for
+themselves in \SthreeInterim{} of cases. Sweeping $\beta$ and $\lambda$ (Figure~\ref{fig:mechanism}) separates two
+opposing effects: with precise choices and no start cost, three deadlines raise the reward of strongly present-biased
+agents by up to \mcMaxCommit{} of the maximum, the commitment effect expected from \citet{odonoghue1999doing},
+but splitting a concave reward into separately saturating parts penalises agents whose effort is noisy or bunched: at
+the populations' median start cost ($f=\mcFpop$) interim deadlines never help and cost up to \mcPenaltyPop{} of the
+reward. The fitted effort-only agents are noisy (median $\lambda=\mcLamPop$), hence the negative H4a result.
+
+\paragraph{Joint agents.} In the planning regime of the joint model (agents with their own hand-in decision per part,
+background activity and weekday rhythm; pre-registered A13.5), three deadlines change the mean reward of the
+$\beta$-$\delta$ populations by \evQMin{} to \evQMax{} of the maximum across modules (positive in \evPos{} of 7) and that of the
+exponential populations by \evXMin{} to \evXMax{} (positive in \evXPos{} of 7); the benefit is not larger for more
+present-biased agents ($\rho=\evRho$; both predictions not supported; \evLowShare{} of the simulated $\beta$-$\delta$ agents sit at
+the lowest $\beta$ of the grid, Figure~\ref{fig:exp4v3b}). The simulator calibrated on OULAD therefore does not predict that
+imposed deadlines raise performance, and neither did the randomized experiment (Section~\ref{sec:external}).
+With the free-precision populations (A17.7) the answer is sharper: three deadlines lower the mean reward of the
+$\beta$-$\delta$ populations in every module (\feQMin{} to \feQMax; positive in \fePos{} of 7) and of the exponential ones
+(\feXMin{} to \feXMax), again without a larger benefit for more present-biased agents ($\rho=\feRho$; both predictions
+not supported).
+\textbf{These are properties of simulated agents}; the experiment, not the simulator, is the evidence about people.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig7_exp4_mechanism.pdf}
+\caption{Effort-only agents: simulated change in mean reward with three deadlines instead of one, by present bias
+$\beta$ and choice precision $\lambda$ ($\delta=1$), without start cost (left) and at the fitted populations' median start
+cost (right); dashed line: median fitted $\lambda$. Interim deadlines help only precise present-biased agents.
+Simulation only.}\label{fig:mechanism}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig15_exp4_v3b.pdf}
+\caption{Joint agents (simulation): change in mean reward with three deadlines instead of one, per module for
+$\beta$-$\delta$ and exponential populations (left), and by $\beta$ for the pooled $\beta$-$\delta$ agents (right; the points
+other than $\beta=0.2$ and $\beta=1$ rest on about 100 agents each).}\label{fig:exp4v3b}
+\end{figure}
+
+\subsection{Other checks}
+\paragraph{Lab discounting (Zhang \& Ma, 2024).} We reproduced the authors' sample exactly ($n = \zmN$, Pearson $r = \zmR$
+between lab $\ln k$ and mean unit completion day; mean \zmMucd). Discount parameters of effort-only agents are not
+recoverable in this environment (Section~\ref{sec:recovery}), so the pre-registered correlations with the lab discount
+rate (HV1 $\rho = \HVonerho$, HV2 $\rho = \HVtworho$) and with procrastination (HV3a $\rho = \HVthreeArho$, HV3b
+$\rho = \HVthreeBrho$) are uninterpretable; the positive link reported with a richer model \citep{chebolu2026now} is
+neither confirmed nor contradicted.
+
+\paragraph{A learned discount function.} A monotone discount curve shared by the students of a module, fitted by gradient
+descent on a differentiable planner (\fiveNunits{} students per module), is best in \fiveDone{} of \fiveNmod{} modules against
+the hierarchical agents (learned \fiveLearned{} vs.\ EXP \fiveEXP{} nats per day), but in \fiveDoneMLE{} of \fiveNmod{} against
+per-student maximum-likelihood agents (EXP \fiveMLEEXP): no evidence for a better shape of discounting (Figure~\ref{fig:exp5}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{recovery.pdf}
+\caption{Recovery (simulated agents, grid MLE). Discount parameters are recovered only for some agents;
+the per-student model-recovery confusion matrix (right) is close to chance.}\label{fig:recovery}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.5\linewidth]{fig9_reliability.pdf}
+\caption{Split-half reliability of EB estimates (odd vs.\ even windows), observed in real students vs.\ implied by
+the fitted model (same students re-simulated), one point per module and parameter. All points fall below the
+diagonal, most for the choice precision $\lambda$.}\label{fig:reliability}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig11_v3_timing.pdf}
+\caption{Timing of on-time submissions: observed vs.\ simulated from the populations of the first joint agent (EXP), per
+module (TV: total-variation distance). The joint agent captures deadline-day submissions but hands in work more than a
+week early too often.}\label{fig:v3}
+\end{figure}
+
 \section{Pre-registered predictions of exploratory analyses A8--A20}\label{app:prereg}
 All predictions were committed before the corresponding analysis (A11, A15, A16, A17 and A18 after seeing the results they
 follow up, and labelled post hoc); verdicts are generated from \texttt{results/}. Earlier hypotheses (H2--H7, HV1--HV3,
 A4--A7) are reported in the main text.
 
-\begin{center}\small
-\begin{tabular}{p{0.07\linewidth}p{0.6\linewidth}p{0.25\linewidth}}
+{\small
+\begin{longtable}{p{0.07\linewidth}p{0.6\linewidth}p{0.25\linewidth}}
 \toprule
  & Prediction & Verdict \\
 \midrule
+\endfirsthead
+\toprule
+ & Prediction (continued) & Verdict \\
+\midrule
+\endhead
 A8.1 & Interim deadlines raise the reward of present-biased agents at high $\lambda$ (fitted start cost) & \vAeightOneA \\
      & \ldots{} and lower it at low $\lambda$ for every $\beta$, including $\beta=1$ & \vAeightOneB \\
 A8.2 & Split-half reliability of log $f$ and log $\lambda$ at least 0.5 & \vAeightTwoA \\
@@ -815,15 +849,6 @@ A13.4 & Joint-model parameters raise the AUC of failure/withdrawal prediction by
       & \ldots{} with a negative coefficient for $\beta$ & \pvVerdictB \\
 A13.5 & Simulated interim deadlines raise the reward of joint $\beta$-$\delta$ populations in at least 5 of 7 modules & \vAthirteenFiveA \\
       & \ldots{} more so for lower $\beta$ & \vAthirteenFiveB \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{center}\small
-\begin{tabular}{p{0.07\linewidth}p{0.6\linewidth}p{0.25\linewidth}}
-\toprule
- & Prediction (continued) & Verdict \\
-\midrule
 A14.1 & Randomized experiment: $\beta$-$\delta$ predicts the imposed-deadline group better (CI above 0; recovery $\ge$ 80\,\%) & \vAfourteenOne \\
 A14.2 & \ldots{} its predicted effect on pages completed is closer to the observed one & \vAfourteenTwo \\
 A15 & (post hoc) calibrated parametric-bootstrap test of A14.1 & \vAfifteen \\
@@ -847,8 +872,8 @@ A20.1 & Naive and sophisticated joint agents can be told apart (generating agent
 A20.2 & Naive or sophisticated? (no directional prediction) & \vAtwentyTwo \\
 A20.3 & The better present-biased agent beats the exponential one under noise-aware planning & \vAtwentyThree \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
+}
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
