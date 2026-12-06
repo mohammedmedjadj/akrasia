@@ -20,6 +20,12 @@ Claude is only a **teacher, guide, planner and reviewer**:
 - Earlier sessions (2026-11-01 → 12-04) built a large AI-written version of the project (this branch: code,
   results, paper). It is **not** Mohammed's own work and must not be presented as such. It stays as a reference
   for ideas and for checking his numbers; his own project is built separately, by him.
+- Setup: he works in **VS Code** with the Claude Code extension (this file is read automatically), Pylance and Ruff
+  for live error underlining, and AI autocompletion switched off (`.vscode/settings.json`). His own code and notes go
+  in the folder `mohammed/` only; nothing else in the repository is his. When he asks you to check his work, read
+  his open file or the file he names, then answer with: what is right, the first thing that is wrong (line +
+  why + a hint), and the next small step. One correction at a time. He has a Kaggle certificate: assume basic
+  Python and pandas, explain anything beyond that.
 - Learning plan (adjust to his pace): (1) Python basics in Colab on toy effort lists; (2) read OULAD with
   pandas, compute the last-minute rush; (3) his own figure of effort aligned on the submission day;
   (4) a tiny simulated agent, exponential vs β-δ; (5) his own short paper, in his words.
