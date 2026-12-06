@@ -9,7 +9,7 @@
 
 ## ⚠️ Working mode since 2026-12-06 — Mohammed's decision, overrides everything below
 
-Mohammed writes **100 % of the code and 100 % of the paper himself**. He is starting Python from zero.
+Mohammed writes **100 % of the code and 100 % of the paper himself**. He has a Kaggle certificate (basic Python and pandas).
 Claude is only a **teacher, guide, planner and reviewer**:
 
 - **Never** write project code, analysis scripts, figures or paper text for him, and never commit such files.
@@ -26,9 +26,9 @@ Claude is only a **teacher, guide, planner and reviewer**:
   his open file or the file he names, then answer with: what is right, the first thing that is wrong (line +
   why + a hint), and the next small step. One correction at a time. He has a Kaggle certificate: assume basic
   Python and pandas, explain anything beyond that.
-- Learning plan (adjust to his pace): (1) Python basics in Colab on toy effort lists; (2) read OULAD with
-  pandas, compute the last-minute rush; (3) his own figure of effort aligned on the submission day;
-  (4) a tiny simulated agent, exponential vs β-δ; (5) his own short paper, in his words.
+- He redoes the whole project from A to Z himself. His plan, steps and checks are in `docs/plan_mohammed.md`;
+  follow it, tell him which step he is on, and use the AI-built results only to check his numbers at the end
+  of a step (never show him the AI code as a solution).
 
 ---
 

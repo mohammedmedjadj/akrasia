@@ -4,7 +4,6 @@
   "github.copilot.enable": { "*": false },
   // Live feedback that never writes code: errors and warnings underlined as you type.
   "python.analysis.typeCheckingMode": "basic",
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "ruff.lint.enable": true,
   "editor.formatOnSave": false
 }
