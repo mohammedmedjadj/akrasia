@@ -13,56 +13,63 @@
 4. Écrire dans le journal, avec tes mots : ce que tu as fait, ce que tu as appris, ce qui t'a bloqué.
 5. Enregistrer et envoyer ton travail sur GitHub (commit + push, voir étape 0).
 
-## Étape 0 — Installation et prise en main (1 soirée, 6 décembre)
+## Objectif fixé par Mohammed (6 décembre) : un papier écrit et publié sur arXiv avant le 1er janvier
+
+Ce qui est faisable seul en 3 semaines : un **papier court et descriptif (6 à 8 pages), entièrement à toi**.
+Titre de travail (à toi de le choisir) : « Students work on the day they submit, not on the deadline:
+daily activity of 28,000 Open University students ». La modélisation (élèves virtuels) vient après janvier.
+
+À faire **dès maintenant**, en parallèle : vérifier sur arxiv.org (ton compte → « endorsement ») dans quelle
+catégorie tu peux publier sans nouvelle recommandation. Visées : cs.CY (Computers and Society) ou stat.AP.
+
+## Étape 0 — Installation et prise en main (6–7 décembre)
 
 - Installer VS Code, Git et Python, récupérer le projet, installer les extensions, télécharger les données.
 - Créer `mohammed/JOURNAL.md` et `mohammed/00_test.ipynb`.
 - **C'est fini quand** : une cellule affiche `Bonjour`, et le panneau Claude répond à « présente-toi comme mon guide ».
 
-## Étape 1 — Explorer les données (7–10 décembre)
+## Étape 1 — Explorer les données (7–8 décembre)
 
 - Ouvrir les 7 fichiers CSV d'OULAD avec pandas. Pour chacun : que représente une ligne ? quelles colonnes ?
-- Compter : nombre d'inscriptions, d'étudiants différents, de modules, de sessions (« présentations »).
+- Compter : inscriptions, étudiants différents, modules, sessions (« présentations »).
 - **Livrable** : `mohammed/01_explorer.ipynb` + une page du journal qui décrit chaque table en 2 lignes.
-- **C'est fini quand** : tes comptes correspondent à ceux de `results/data_counts.json`.
+- **Contrôle** : tes comptes correspondent à ceux de `results/data_counts.json`.
 
-## Étape 2 — Quand les étudiants rendent-ils leurs devoirs ? (11–14 décembre)
+## Étape 2 — Quand les étudiants rendent-ils leurs devoirs ? (9–10 décembre) → figure 1 du papier
 
 - Relier les dates limites (`assessments.csv`) aux jours de rendu (`studentAssessment.csv`).
-- Calculer la part des rendus en avance, le jour même, en retard ; tracer l'histogramme du retard.
-- **Livrable** : `mohammed/02_rendus.ipynb` + ta première figure.
-- **C'est fini quand** : tu trouves environ 48 % / 23 % / 29 %, et tu sais expliquer d'où vient un écart éventuel.
+- Part des rendus en avance, le jour même, en retard ; histogramme du retard.
+- **Contrôle** : environ 48 % / 23 % / 29 % ; savoir expliquer un écart.
 
-## Étape 3 — La course de dernière minute (15–22 décembre)
+## Étape 3 — La course de dernière minute (11–15 décembre) → figure 2 du papier
 
-- Lire le gros fichier des clics (`studentVle.csv`, 433 Mo) sans saturer la mémoire.
-- Pour chaque étudiant et chaque devoir : l'activité de chacun des jours avant la date limite.
-- Tracer l'activité moyenne selon le nombre de jours restants ; calculer la part des 3 derniers jours.
-- **Livrable** : `mohammed/03_course.ipynb` + ta figure de la course de dernière minute.
-- **C'est fini quand** : ta courbe monte vers l'échéance et ta part des 3 derniers jours est nettement
-  au-dessus de ce que donnerait un travail régulier.
+- Lire `studentVle.csv` (433 Mo) sans saturer la mémoire (types de colonnes, colonnes utiles seulement).
+- Pour chaque étudiant et chaque devoir : l'activité de chaque jour avant la date limite.
+- Courbe moyenne selon les jours restants, par module ; part de l'activité dans les 3 derniers jours.
 
-## Étape 4 — Le jour du rendu plutôt que l'échéance (23–28 décembre)
+## Étape 4 — Le jour du rendu plutôt que l'échéance (16–18 décembre) → figure 3, le résultat central
 
-- Refaire la courbe en alignant chaque devoir sur le **jour où l'étudiant l'a rendu**, et non sur la date limite.
-- Comparer les deux courbes. C'est la découverte centrale du projet : la retrouver toi-même.
-- **Livrable** : `mohammed/04_rendu.ipynb` + la figure comparée + une page du journal qui l'explique.
+- Même courbe, alignée sur le **jour du rendu** de chaque étudiant ; comparaison avec l'alignement sur l'échéance.
+- Vérifications de solidité, au choix : par module ; en séparant les étudiants qui rendent tôt et le jour même ;
+  en comptant seulement certains types de pages.
 
-**Point dossiers (fin décembre)** : à ce stade tu as un vrai résultat, sur de vraies données, entièrement à toi,
-que tu sais expliquer ligne par ligne. C'est ce que tu peux présenter honnêtement.
+## Étape 5 — Écrire le papier (19–23 décembre)
 
-## Étape 5 — Coder un élève virtuel (janvier, 2–3 semaines)
+- Sur Overleaf, avec un modèle de preprint standard. Tu écris tout ; le guide relit section par section
+  et critique (clarté, affirmations trop fortes, chiffres non justifiés).
+- Plan : 1. Introduction (la question, pourquoi elle compte) ; 2. Données ; 3. Méthode ; 4. Résultats
+  (3 figures) ; 5. Discussion et limites (des clics ne sont pas du travail ; données observationnelles ;
+  étudiants britanniques à distance, 2013–2014) ; 6. Conclusion. Citer OULAD (licence CC BY 4.0).
+- Déclaration honnête : une analyse exploratoire antérieure, faite avec un assistant IA, a suggéré la question ;
+  tout le code, les figures et le texte de ce papier sont de toi. (C'est vrai et ça te protège.)
 
-- Apprendre l'idée de « valeur » d'une action et le raisonnement à rebours (planifier depuis la date limite).
-- Coder un élève exponentiel, puis un élève β-δ ; les faire « vivre » 30 jours ; comparer leurs courbes.
-- **C'est fini quand** : tu vois et sais expliquer pourquoi l'élève β-δ repousse et l'élève exponentiel non.
+## Étape 6 — Publication (24–28 décembre)
 
-## Étape 6 — Confronter les élèves virtuels aux vrais (février–mars)
+- Relecture complète, un dernier contrôle des chiffres, dépôt du code de `mohammed/` dans un dépôt public.
+- Soumission sur arXiv. Compter 1 à 3 jours de modération : soumettre au plus tard le 27 décembre.
+- 29–31 décembre : marge de sécurité, puis ajout du lien arXiv dans les dossiers.
 
-- Vraisemblance, recherche des meilleurs réglages, prédiction sur des devoirs cachés.
-- Avant tout : vérifier sur des élèves simulés que ta méthode retrouve les bons réglages.
+## Après janvier
 
-## Étape 7 — Ton papier (rédaction finale au printemps)
-
-- Dès l'étape 2, garder dans le journal les phrases qui expliquent chaque résultat : ce seront les briques du papier.
-- Le papier final est écrit par toi, avec tes figures et tes chiffres. Claude relit et critique, n'écrit pas.
+- Coder un élève virtuel (régulier contre procrastinateur), puis le confronter aux vrais étudiants.
+- Une deuxième version du papier, plus ambitieuse, si tu le souhaites.
