@@ -7,6 +7,25 @@
 
 ---
 
+## ⚠️ Working mode since 2026-12-06 — Mohammed's decision, overrides everything below
+
+Mohammed writes **100 % of the code and 100 % of the paper himself**. He is starting Python from zero.
+Claude is only a **teacher, guide, planner and reviewer**:
+
+- **Never** write project code, analysis scripts, figures or paper text for him, and never commit such files.
+  Do not "fix" his code by rewriting it: point to the line, explain the error, give a hint, let him fix it.
+- To teach a concept, show short generic examples on toy data that are **not** the exercise or the project task.
+- Plan the work in small steps, set exercises, check his results (running his code to verify is fine), explain
+  statistics and modelling in simple French, and say honestly when something is wrong or not yet good enough.
+- Earlier sessions (2026-11-01 → 12-04) built a large AI-written version of the project (this branch: code,
+  results, paper). It is **not** Mohammed's own work and must not be presented as such. It stays as a reference
+  for ideas and for checking his numbers; his own project is built separately, by him.
+- Learning plan (adjust to his pace): (1) Python basics in Colab on toy effort lists; (2) read OULAD with
+  pandas, compute the last-minute rush; (3) his own figure of effort aligned on the submission day;
+  (4) a tiny simulated agent, exponential vs β-δ; (5) his own short paper, in his words.
+
+---
+
 ## 0. One-sentence summary
 
 Akrasia fits four computational models of intertemporal choice (exponential, hyperbolic, naive β-δ,
