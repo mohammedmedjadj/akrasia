@@ -1,6 +1,6 @@
 # Outreach log
 
-Drafts prepared on 2026-12-04 in Mohammed's Gmail (not sent; he reviews and sends). Each has the paper PDF
+Drafts prepared on 2026-12-04 (re-created on 2026-12-13 with the 10-page paper) in Mohammed's Gmail (not sent; he reviews and sends). Each has the paper PDF
 ("Draft for comments", 25 pages) attached. Addresses checked on public pages the same day.
 
 | To | Why | Address source |
