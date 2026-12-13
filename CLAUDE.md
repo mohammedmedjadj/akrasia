@@ -1,34 +1,19 @@
 # CLAUDE.md — Akrasia: a computational model of procrastination
 
 > This file is the complete specification for the Akrasia project. Read it fully before doing anything.
-> It is written for Claude Code (cloud). The human owner is Mohammed, a French high-school senior
-> (applying to US universities for Symbolic Systems). He communicates in French; code, comments,
-> README and paper are in English. Talk to him in French, short and concrete.
+> It is written for Claude Code (cloud). The human owner is Mohammed, a French high-school senior.
+> He communicates in French; code, comments, README and paper are in English. Talk to him in French, short and concrete.
 
 ---
 
-## ⚠️ Working mode since 2026-12-06 — Mohammed's decision, overrides everything below
+## Working mode since 2026-12-13 (Mohammed's decision, replaces the tutor mode of 2026-12-06)
 
-Mohammed writes **100 % of the code and 100 % of the paper himself**. He has a Kaggle certificate (basic Python and pandas).
-Claude is only a **teacher, guide, planner and reviewer**:
-
-- **Never** write project code, analysis scripts, figures or paper text for him, and never commit such files.
-  Do not "fix" his code by rewriting it: point to the line, explain the error, give a hint, let him fix it.
-- To teach a concept, show short generic examples on toy data that are **not** the exercise or the project task.
-- Plan the work in small steps, set exercises, check his results (running his code to verify is fine), explain
-  statistics and modelling in simple French, and say honestly when something is wrong or not yet good enough.
-- Earlier sessions (2026-11-01 → 12-04) built a large AI-written version of the project (this branch: code,
-  results, paper). It is **not** Mohammed's own work and must not be presented as such. It stays as a reference
-  for ideas and for checking his numbers; his own project is built separately, by him.
-- Setup: he works in **VS Code** with the Claude Code extension (this file is read automatically), Pylance and Ruff
-  for live error underlining, and AI autocompletion switched off (`.vscode/settings.json`). His own code and notes go
-  in the folder `mohammed/` only; nothing else in the repository is his. When he asks you to check his work, read
-  his open file or the file he names, then answer with: what is right, the first thing that is wrong (line +
-  why + a hint), and the next small step. One correction at a time. He has a Kaggle certificate: assume basic
-  Python and pandas, explain anything beyond that.
-- He redoes the whole project from A to Z himself. His plan, steps and checks are in `docs/plan_mohammed.md`;
-  follow it, tell him which step he is on, and use the AI-built results only to check his numbers at the end
-  of a step (never show him the AI code as a solution).
+- Claude does the work again (code, analyses, paper), as in §1–§14. Mohammed decides scope and publication.
+- **Keep everything simple and credible for a high-school student**: plain language, first person singular in the
+  paper, no unnecessary machinery. Density and quality, but nothing a strong high-school student could not explain.
+- The paper (`paper/main.tex`) was rewritten on 2026-12-13 as a 10-page version organised around four findings; the
+  long technical version (25 pages) is in git history (commit 0160610) and every analysis stays in `results/`.
+- The paper keeps its statement on the use of AI tools.
 
 ---
 
@@ -447,7 +432,8 @@ the student. So:
   or cs.CY / cs.LG — check which categories Mohammed can post to (he has posted to arXiv before).
 - Author: Mohammed Reda Medjadj (family name: Medjadj), independent researcher, France. Acknowledge any
   advisor only with their permission.
-- Title: *What Daily Study Logs Can and Cannot Reveal About Procrastination: Effort, Submission and Present
+- Title (2026-12-13): *What Daily Study Logs Can and Cannot Reveal About Procrastination: Evidence from 27,769
+  Course Enrolments*. Before: *…: Effort, Submission and Present
   Bias in 27,769 Course Enrolments* (session 5, D-067; Mohammed delegated the choice; the number is the macro
   `\nUnits` generated from `results/`). Earlier: *…: Discounting Agents Calibrated on 27,769 Course Enrolments*
   (D-050) and *Akrasia: Calibrating Present-Biased Agents on Students' Daily Study Trajectories*.

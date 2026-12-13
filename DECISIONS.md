@@ -369,3 +369,11 @@ Format: `D-NNN (date) — decision. Reason.`
   submissions made before the cutoff (unit test). Steps 10, 44 and 56 were re-run: the black-box AUC moves from
   0.819 to 0.817; the interpretable models and every verdict are unchanged (they never used submission dates
   after the cutoff: late submissions are censored at the deadline in the joint model).
+- **D-074 (2026-12-13) — Mohammed: Claude works on the project again; simpler paper.** After a week in which Mohammed
+  planned to redo everything himself (tutor mode, `docs/plan_mohammed.md`, now removed), he decided to continue the
+  project as before, with one requirement: it must stay simple and credible for a high-school student. The paper was
+  rewritten as a 10-page version in plain language and first person (four findings: the rush is towards submission,
+  replicated in two other datasets; effort alone cannot reveal present bias; the hand-in decision makes it measurable,
+  with the advantage that shrank under controls; naive rather than sophisticated, and the randomized test). The
+  table of controls uses plain labels; two macros express the advantage as a probability ratio. Internal notes were
+  removed from the bibliography. Nothing in `results/` changed.
