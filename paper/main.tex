@@ -163,7 +163,10 @@ Why? I computed how much information one assignment carries about $\beta$ (the C
 Figure~\ref{fig:fisher}). For the kind of students found in the data, whose choices are imprecise and who find getting
 started costly, estimating $\beta$ to $\pm0.1$ would take \idNoisyMin{} to \idNoisyMax{} assignments per student. A
 course gives about six. Simulating students with more assignments confirms it: individual $\beta$ reaches the recovery
-target only with \ddWindowsNeeded{} assignments. Daily effort shows \emph{that} students rush, but not \emph{whether}
+target only with \ddWindowsNeeded{} assignments. The same problem appears on the semester-long task of
+\citet{zhang2024temporal}: I reproduced their sample ($n=\zmN$, $r=\zmR$), but one trajectory per student does not allow the
+discount parameters to be recovered ($r=$ \zmRecQHN{} for $\beta$ in simulation), so my pre-registered comparison with their
+lab measure of impatience cannot be interpreted. Daily effort shows \emph{that} students rush, but not \emph{whether}
 a given student is present-biased: a student who starts late because of present bias and one who starts late because the
 course matters little to them look alike.
 
