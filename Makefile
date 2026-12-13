@@ -2,7 +2,7 @@
 # (≈ 3–4 h on 4 CPUs; long steps are resumable through data/cache/).
 PY := uv run python
 
-.PHONY: fresh replication sophistication all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
+.PHONY: arxiv fresh replication sophistication all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
         simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 external paper readme app test clean
 
 all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external replication sophistication paper readme test
@@ -177,6 +177,9 @@ replication:     ## prereg A19: rush to submission in an independent dataset (IS
 paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX)
 	$(PY) scripts/14_paper_numbers.py
 	$(PY) scripts/16_overleaf.py
+
+arxiv:           ## source package for arXiv (needs pdflatex + bibtex): paper/akrasia_arxiv.tar.gz
+	$(PY) scripts/61_arxiv_package.py
 
 readme:          ## fill README key results from results/
 	$(PY) scripts/15_readme.py
