@@ -57,7 +57,7 @@ if __name__ == "__main__":
             if 0 <= h - 1 + k < h:
                 acc_d[k + 7] += e[h - 1 + k]
                 cnt_d[k + 7] += 1
-    out["aligned_on_submission"] = {"assessment_type": "TMA", "days": list(range(-7, 8)), "mean_effort": (acc / np.maximum(cnt, 1)).tolist(),
+    out["aligned_on_submission"] = {"assessment_type": "TMA", "share_before_deadline_day": float((sub["submission_rel_deadline"] < 0).mean()), "days": list(range(-7, 8)), "mean_effort": (acc / np.maximum(cnt, 1)).tolist(),
                                     "n": cnt.tolist(), "n_pairs": sub.height,
                                     "argmax_day": int(np.argmax(acc / np.maximum(cnt, 1))) - 7}
     out["aligned_on_deadline_same_pairs"] = {"days": list(range(-7, 1)),

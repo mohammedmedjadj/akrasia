@@ -70,7 +70,7 @@ if __name__ == "__main__":
     r = e3["results"]
     L.append(f"- **Experiment 3 — predicting fail/withdraw before day {e3['cutoff_day']}:** 3 {e3['model_for_parameters']} parameters "
              f"AUC {r['params_logistic']['auc_mean']:.3f} vs black box {r['raw_lightgbm']['auc_mean']:.3f} "
-             f"({pc(e3['headline_ratio_auc_params_over_blackbox'])} of its AUC).")
+             f"({pc(e3['headline_ratio_auc_params_over_blackbox'])} of its AUC, {pc(e3['headline_ratio_above_chance'])} of its gain over chance).")
     zv, zs, zr = j("zm_validation.json"), j("zm_sample.json"), j("zm_recovery.json")
     L.append(f"- **Validation (Zhang & Ma 2024, n = {zs['n_final']} reproduced, r = {zs['pearson_r_lnk_mucd']:.2f}):** discount "
              f"parameters are not recoverable from one 110-day trajectory (EB r ≤ "
@@ -200,18 +200,18 @@ if __name__ == "__main__":
     a = dict(zip(ds_["aligned_on_submission"]["days"], ds_["aligned_on_submission"]["mean_effort"]))
     first, last = j("present_bias_v3b.json")["real"]["QHN_minus_EXP_joint"], sp_["A18_2"]["QHNcs_minus_EXPw_joint"]
     S = [
-        (f"1. **Students work most on the day they hand in, not on the deadline.** Effort on a 0–3 scale is {a[0]:.2f} on the "
+        (f"1. Students work most on the day they hand in, not on the deadline. Effort on a 0–3 scale is {a[0]:.2f} on the "
         f"hand-in day and {a[1]:.2f} the day after. Two other datasets show the same peak: a randomized experiment "
         f"({hbp[0]:.1f} pages on the hand-in day) and logs from European university courses ({po['mean_activity']['0']:.1f} events, "
         f"against {po['mean_activity']['-1']:.1f} the day before)."),
-        (f"2. **Daily effort alone cannot tell whether one student is present-biased.** For students like these, it would take "
+        (f"2. Daily effort alone cannot tell whether one student is present-biased. For students like these, it would take "
         f"{min(noisy):,.0f} to {max(noisy):,.0f} assignments per student; a course gives about {median_windows}."),
-        (f"3. **Adding the decision to hand in makes present bias measurable, and the first answer was too good.** Present-biased "
-        f"simulated students predict hidden behaviour better than steadily impatient ones, but controls cut the advantage from "
+        (f"3. Adding the decision to hand in makes present bias measurable. Present-biased "
+        f"simulated students predict hidden behaviour better than steadily impatient ones, but the first estimate was too good: controls cut the advantage from "
         f"{1000 * first['diff_ll_per_day']:+.1f} to {1000 * last['diff_ll_per_day']:+.1f} (thousandths of a log-likelihood unit per "
-        f"day). What is left holds in {sp_['A18_2']['n_modules_ci_above_0']} of 7 course modules. It is still exploratory: it "
+        f"day). What is left holds in {sp_['A18_2']['n_modules_ci_above_0']} of 7 course modules, and still "
         f"needs a test on new data."),
-        ("4. **The students look naive rather than self-aware**, and a test on the randomized experiment points the same way "
+        ("4. The students look naive rather than aware of their own bias, and a test on the randomized experiment points the same way "
         "without being conclusive."),
     ]
     path("docs/all_results.md").write_text(

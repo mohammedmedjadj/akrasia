@@ -10,10 +10,10 @@ in different ways.
 ## What I found
 
 <!-- RESULTS:START -->
-1. **Students work most on the day they hand in, not on the deadline.** Effort on a 0–3 scale is 1.59 on the hand-in day and 0.63 the day after. Two other datasets show the same peak: a randomized experiment (13.4 pages on the hand-in day) and logs from European university courses (16.2 events, against 2.6 the day before).
-2. **Daily effort alone cannot tell whether one student is present-biased.** For students like these, it would take 271 to 1,020 assignments per student; a course gives about 6.
-3. **Adding the decision to hand in makes present bias measurable, and the first answer was too good.** Present-biased simulated students predict hidden behaviour better than steadily impatient ones, but controls cut the advantage from +81.7 to +24.4 (thousandths of a log-likelihood unit per day). What is left holds in 7 of 7 course modules. It is still exploratory: it needs a test on new data.
-4. **The students look naive rather than self-aware**, and a test on the randomized experiment points the same way without being conclusive.
+1. Students work most on the day they hand in, not on the deadline. Effort on a 0–3 scale is 1.59 on the hand-in day and 0.63 the day after. Two other datasets show the same peak: a randomized experiment (13.4 pages on the hand-in day) and logs from European university courses (16.2 events, against 2.6 the day before).
+2. Daily effort alone cannot tell whether one student is present-biased. For students like these, it would take 271 to 1,020 assignments per student; a course gives about 6.
+3. Adding the decision to hand in makes present bias measurable. Present-biased simulated students predict hidden behaviour better than steadily impatient ones, but the first estimate was too good: controls cut the advantage from +81.7 to +24.4 (thousandths of a log-likelihood unit per day). What is left holds in 7 of 7 course modules, and still needs a test on new data.
+4. The students look naive rather than aware of their own bias, and a test on the randomized experiment points the same way without being conclusive.
 <!-- RESULTS:END -->
 
 ![Effort by day, aligned on the hand-in day or on the deadline](figures/fig10_submission_aligned.png)
@@ -24,12 +24,12 @@ Every other result, including the predictions that failed, is in [`docs/all_resu
 
 ## How it works
 
-1. **Data.** Each course is cut into windows of up to 35 days before a deadline. Clicks on study pages become a daily
+1. Each course is cut into windows of up to 35 days before a deadline. Clicks on study pages become a daily
    effort level from 0 to 3.
-2. **Simulated students.** Each day they weigh the effort of working now against a reward that comes later. Some
+2. Simulated students weigh, each day, the effort of working now against a reward that comes later. Some
    discount the future steadily (exponential); others give extra weight to today (present bias, or β-δ).
-3. **Test.** The models are fitted on half of each student's assignments and must predict the other half.
-4. **Checks.** Before trusting a fitted number, I simulate students whose settings are known and check that the method
+3. The models are fitted on half of each student's assignments and must predict the other half.
+4. Before trusting a fitted number, I simulate students whose settings are known and check that the method
    finds them again.
 
 ## What was registered in advance
@@ -62,17 +62,19 @@ This rebuilds the trajectories and the first finding in minutes. `make all` runs
 hours on 4 CPUs. Tests: `uv run pytest -q`.
 
 **Demo.** "Which procrastinator are you?" takes your effort before one past deadline and shows the closest simulated
-student. It is a rough illustration, not a diagnosis.
+student. One assignment gives a very rough estimate.
 
 ```bash
 uv run streamlit run app/streamlit_app.py
 ```
 
+<img src="figures/app_screenshot.png" width="460" alt="Screenshot of the demo">
+
 ## Where things are
 
 | Path | Content |
 |---|---|
-| `paper/` | the paper and a 3-page short version (`paper/cogsci/`) |
+| `paper/` | the paper and a 2-page short version (`paper/cogsci/`) |
 | `src/akrasia/`, `scripts/` | the library, and one script per step |
 | `configs/` | every setting |
 | `results/`, `figures/` | all numbers and figures, produced by the scripts |

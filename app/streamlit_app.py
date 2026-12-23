@@ -61,19 +61,15 @@ def run_joint(levels, submit_days_before):
 
 joint = run_joint(tuple(levels), submit_days_before)
 if joint is not None:
-    st.subheader("With your decision to hand in (the paper's main model)")
+    st.subheader("Your result")
     q = joint["models"]["QHN"]
-    st.metric("Probability that a present-biased agent explains you better than a steady one",
+    st.metric("Chance that the present-biased model explains these days better than the steady one",
               f"{100 * joint['p_present_bias']:.0f} %")
-    st.write(f"Estimated present bias β ≈ {q['post_mean_disc']:.2f} (± {q['post_sd_disc']:.2f}; 1 = none). "
-             f"Share of your activity attributed to background study (not this deadline): "
-             f"≈ {100 * q['post_mean_omega']:.0f} %.")
-    st.caption("In the paper, β becomes recoverable only when the hand-in day is observed, and it is estimated "
-               "together with how precisely the hand-in day follows its value (submission precision, here ≈ "
-               f"{10 ** q['post_mean_log10_lam_s']:,.0f}). With one trajectory the estimate stays rough, and it rests on "
-               "the model's assumptions.")
-    st.divider()
-    st.subheader("Effort only (earlier models)")
+    st.write(f"Estimated present bias: β ≈ {q['post_mean_disc']:.2f} (± {q['post_sd_disc']:.2f}). A value of 1 means no "
+             f"bias; lower values mean that today counts more than any other day. About "
+             f"{100 * q['post_mean_omega']:.0f} % of your activity looks like background study, not work for this deadline.")
+    st.caption("This uses both your daily effort and the day you handed in. With a single assignment the estimate is very "
+               "rough: 50 % means that the two models cannot be told apart.")
 
 
 @st.cache_data(show_spinner="Fitting the four models…")
@@ -81,41 +77,44 @@ def run(levels):
     return demo.analyse(list(levels), KAPPA, cfg, ROOT / "app" / "priors.npz")
 
 
-res = run(tuple(levels))
-best = res["best_model"]
-names = {"EXP": "Exponential (steady)", "HYP": "Hyperbolic", "QHN": "Naive present-biased (β-δ)",
-         "QHS": "Sophisticated present-biased (β-δ)"}
-st.subheader(f"Best model: {names[best]}")
-s = res["models"][best]
-st.write(demo.profile_text(best, s))
-st.caption("How well each model explains your trajectory (posterior probability, equal prior on models):")
-st.bar_chart({names[m]: 100 * v["model_prob"] for m, v in res["models"].items()}, horizontal=True,
-             x_label="probability (%)")
+with st.expander("More: effort only, and simulated deadlines"):
+    st.write("These models ignore the hand-in day. The paper shows that effort alone cannot tell the types of student "
+             "apart, so read the 'closest model' as an illustration. It can disagree with the result above.")
+    res = run(tuple(levels))
+    best = res["best_model"]
+    names = {"EXP": "Exponential (steady)", "HYP": "Hyperbolic", "QHN": "Naive present-biased (β-δ)",
+             "QHS": "Sophisticated present-biased (β-δ)"}
+    st.subheader(f"Closest model: {names[best]}")
+    s = res["models"][best]
+    st.write(demo.profile_text(best, s))
+    st.caption("How well each model explains your trajectory (posterior probability, equal prior on models):")
+    st.bar_chart({names[m]: 100 * v["model_prob"] for m, v in res["models"].items()}, horizontal=True,
+                 x_label="probability (%)")
 
-theta = {"disc": s["post_mean_disc"], "f": s["post_mean_f"], "lam": float(np.exp(s["post_mean_log_lam"])),
-         "delta": s.get("post_mean_delta", 1.0)}
-curve = demo.expected_curve(best, theta, levels, KAPPA, cfg)
-st.line_chart({"you": levels, "model (expected)": curve.tolist()})
+    theta = {"disc": s["post_mean_disc"], "f": s["post_mean_f"], "lam": float(np.exp(s["post_mean_log_lam"])),
+             "delta": s.get("post_mean_delta", 1.0)}
+    curve = demo.expected_curve(best, theta, levels, KAPPA, cfg)
+    st.line_chart({"you": levels, "model (expected)": curve.tolist()})
 
-st.subheader("Would interim deadlines help a virtual student like you? (simulation)")
-benefit = demo.deadline_benefit(best, theta, KAPPA, cfg)
-cols = st.columns(3)
-base = benefit["1 deadline"]
-for col, (k, v) in zip(cols, benefit.items()):
-    col.metric(k, f"{100 * v:.0f} %", None if k == "1 deadline" else f"{100 * (v - base):+.0f} pts")
-st.caption("Probability of reaching 80 % of the reward in a 35-day task, simulated for an agent with your "
-           "estimated parameters. Same total work and reward in every schedule.")
+    st.subheader("Would interim deadlines help a simulated student like you?")
+    benefit = demo.deadline_benefit(best, theta, KAPPA, cfg)
+    cols = st.columns(3)
+    base = benefit["1 deadline"]
+    for col, (k, v) in zip(cols, benefit.items()):
+        col.metric(k, f"{100 * v:.0f} %", None if k == "1 deadline" else f"{100 * (v - base):+.0f} pts")
+    st.caption("Probability of reaching 80 % of the reward in a 35-day task, simulated for an agent with your "
+               "estimated parameters. Same total work and reward in every schedule.")
 
-st.subheader("Best deadline schedule for your profile (simulation)")
-sched = demo.optimal_schedule(best, theta["disc"], ROOT / "results" / "optimal_schedules.csv")
-if sched is None:
-    st.write("Run `make simulate` to build the schedule table.")
-elif not sched["interim_days"]:
-    st.write("For the closest simulated profile, adding interim deadlines did not raise completion: "
-             "one final deadline was best.")
-else:
-    st.write(f"For the closest simulated profile, the best schedule for a 35-day task adds interim deadlines on "
-             f"day(s) **{', '.join(map(str, sched['interim_days']))}** "
-             f"(completion {100 * sched['completion_best']:.0f} % vs {100 * sched['completion_single']:.0f} % "
-             f"with one deadline).")
-st.caption("From Experiment 4 (results/optimal_schedules.csv): simulated agents, not evidence about what works for people.")
+    st.subheader("Best deadline schedule for this simulated student")
+    sched = demo.optimal_schedule(best, theta["disc"], ROOT / "results" / "optimal_schedules.csv")
+    if sched is None:
+        st.write("Run `make simulate` to build the schedule table.")
+    elif not sched["interim_days"]:
+        st.write("For the closest simulated profile, adding interim deadlines did not raise completion: "
+                 "one final deadline was best.")
+    else:
+        st.write(f"For the closest simulated profile, the best schedule for a 35-day task adds interim deadlines on "
+                 f"day(s) **{', '.join(map(str, sched['interim_days']))}** "
+                 f"(completion {100 * sched['completion_best']:.0f} % vs {100 * sched['completion_single']:.0f} % "
+                 f"with one deadline).")
+    st.caption("Simulated students only: this is not evidence about what works for people.")

@@ -403,24 +403,25 @@ def fig7_exp4_mechanism(res: dict, root) -> None:
 
 
 def fig8_identification(res: dict, root) -> None:
-    """Cramér–Rao bound: windows per student needed for SE(β) ≤ 0.1 (QHN), by true parameter values."""
+    """Cramér–Rao bound: assignments per student needed for SE(β) ≤ 0.1 (QHN), by true parameter values."""
     q = [p for p in res["points"] if p["model"] == "QHN"]
-    fig, ax = plt.subplots(figsize=(6.2, 3.4))
+    fig, ax = plt.subplots(figsize=(6.2, 3.7))
     combos = sorted({(p["f"], p["lam"]) for p in q})
+    f_lo, lam_lo = min(f for f, _ in combos), min(lam for _, lam in combos)
     for j, (f, lam) in enumerate(combos):
         for k, delta in enumerate(sorted({p["delta"] for p in q})):
             pts = sorted([p for p in q if p["f"] == f and p["lam"] == lam and p["delta"] == delta], key=lambda p: p["beta"])
             ls, mk = STYLES[j % len(STYLES)]
+            label = f"{'low' if f == f_lo else 'high'} start cost, {'imprecise' if lam == lam_lo else 'precise'} choices"
             ax.plot([p["beta"] for p in pts], [p["windows_for_se_beta_0.1"] for p in pts], ls=ls, marker=mk,
-                    ms=4, lw=1.0, color=GRAYS[j], fillstyle="full" if k else "none",
-                    label=f"f = {f:g}, λ = {lam:g}, δ = {delta:g}")
+                    ms=4, lw=1.0, color=GRAYS[j], fillstyle="full" if k else "none", label=label if k else None)
     ax.axhline(6, color="0.4", lw=0.8, ls=":")
     ax.set_yscale("log")
     ax.set_ylim(1, None)
-    ax.text(0.95, 6 / 1.4, "OULAD median: 6 windows per student", fontsize=7, color="0.3", ha="right", va="top")
-    ax.set_xlabel("true present bias β")
-    ax.set_ylabel("windows needed for SE(β) ≤ 0.1\n(Cramér–Rao bound)")
-    ax.legend(frameon=False, fontsize=6, ncol=2)
+    ax.text(0.95, 6 / 1.4, "one course: about 6 assignments", fontsize=7, color="0.3", ha="right", va="top")
+    ax.set_xlabel("true present bias β (1 = none)")
+    ax.set_ylabel("assignments needed\nto measure β to ±0.1")
+    ax.legend(frameon=False, fontsize=7, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     save(fig, "fig8_identification", root)
 
 

@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs,graphicx,url,xcolor}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}{figures/}}
 \input{numbers}
 
@@ -42,8 +42,8 @@ These ideas matter for practice. The best-known evidence that teachers should im
 and a 2026 replication failed \citep{hyndman2026replication}. To know what helps, we first need to measure what students
 actually do and why.
 
-Online learning platforms record what tens of thousands of students do every day. This paper asks a simple question:
-\emph{what can such logs reveal about procrastination, and what can they not reveal?} I report four findings:
+Online learning platforms record what tens of thousands of students do every day. I use such records to find out how much
+they say about procrastination. I report four findings:
 \begin{enumerate}
   \item Students' effort is organised around the day they \emph{hand in} their work, not around the deadline. This holds in
         the Open University data, in a randomized experiment and in an independent dataset (Section~\ref{sec:submission}).
@@ -96,36 +96,36 @@ deadlines, or to deadlines they chose themselves (Main Study: \hbMainN{} partici
 events of \isLearners{} learners in \isCourses{} courses at \isUniversities{} European universities in 2025, including the
 moment learners submit work. They have no deadlines, so I use them only to check finding~1.
 
-\section{Finding 1: students work on the day they hand in}\label{sec:submission}
-\paragraph{The rush.} Effort rises before every deadline (Figure~\ref{fig:rush}): \lastThreeShare{} of a window's effort
+\section{Finding 1: students work most on the day they hand in}\label{sec:submission}
+\paragraph{The rush.} On average, effort rises before the deadline in every module (Figure~\ref{fig:rush}): \lastThreeShare{} of a window's effort
 falls in its last three days, against \lastThreeUniform{} if students worked evenly (\lastThreeShareMin{} to
 \lastThreeShareMax{} depending on the module).
 
-\paragraph{The rush is towards submission.} The deadline is not the whole story. When I align each assignment on the day
+\paragraph{The rush is towards submission.} The picture changes when I align each assignment on the day
 the student \emph{handed it in} (\sbSubN{} assignments submitted on time), effort peaks on that day (\sbSubPeak{} on the
 0--3 scale) and falls to \sbSubAfter{} the next day. Aligned on the deadline, the same assignments peak the day before
-(\sbDeadOne) and \emph{drop} on the deadline day (\sbDeadZero; Figure~\ref{fig:submission}). The drop has a simple
-explanation: the \sbShareEarly{} of students who submitted early have already stopped working. Those who submit on the
-deadline day work more on it than the day before (\sbOnZero{} vs.\ \sbOnOne). Part of the peak is mechanical, since
-students submit when they finish, but it shows that the event that organises effort is the student's own decision to hand
-in, not the calendar. I found this pattern while exploring the data; I had not predicted it.
+(\sbDeadOne) and \emph{drop} on the deadline day (\sbDeadZero; Figure~\ref{fig:submission}). The
+reason is that \sbShareEarly{} of these assignments had been handed in early, and their authors had stopped working on
+them. Students who submit on the deadline day work more on it than the day before (\sbOnZero{} vs.\ \sbOnOne). Part of the peak is mechanical, since
+students submit when they finish. Still, a study that only counts days to the deadline misplaces the peak of
+effort. I found this pattern while exploring the data; I had not predicted it.
 
 \paragraph{It replicates twice.} I therefore registered it as a prediction for two other datasets. In the randomized experiment, participants with a single deadline proofread most pages on
 the day they handed a text in (\hbMainSubPeak{} pages on average, \hbSuppSubPeak{} in the Supplemental Study), against a
 peak of \hbMainEndPeak{} pages (\hbSuppEndPeak) aligned on the deadline. In the ISILA data, which played no part in building
 this study, the \isSubLearners{} learners with a recorded submission show the same thing: their other activity in a course averages \isDayZero{} events on
 the day they submit something, against \isDayBefore{} the day before and \isDayAfter{} the day after (counting page views
-only: \isViewZero{}, \isViewBefore{} and \isViewAfter; same pattern in \isUniOk{} of the \isUniN{} universities that record
+only: \isViewZero{}, \isViewBefore{} and \isViewAfter; same pattern in each of the \isUniN{} universities that record
 submissions).
 
 \begin{figure}[t]\centering
-\includegraphics[width=.62\linewidth]{fig1_mean_effort_by_tau.pdf}
+\includegraphics[width=.55\linewidth]{fig1_mean_effort_by_tau.pdf}
 \caption{Mean daily effort (0--3) by days left before the deadline, one line per course module (95\,\% confidence
-intervals). Students speed up before every deadline.}\label{fig:rush}
+intervals). In every module, students do more in the last days.}\label{fig:rush}
 \end{figure}
 
 \begin{figure}[t]\centering
-\includegraphics[width=.6\linewidth]{fig10_submission_aligned.pdf}
+\includegraphics[width=.55\linewidth]{fig10_submission_aligned.pdf}
 \caption{The same assignments aligned on the day they were handed in (solid) or on the deadline (dashed). Effort peaks
 on the submission day and falls sharply the day after; the dip on the deadline day comes from students who had already
 submitted.}\label{fig:submission}
@@ -157,27 +157,27 @@ from simulated data cannot be interpreted on real data.
 
 \section{Finding 2: effort alone cannot reveal present bias}\label{sec:effort}
 Agents fitted to daily effort reproduce the rush and a weekly rhythm, and an agent that does not discount the future
-cannot produce the rush. But the recovery test fails for the parameter that matters. The cost of getting started and the
+captures much less of the rush. The recovery test, however, fails for the parameter I care about most. The cost of getting started and the
 precision are well recovered ($r=$ \recFQHN{} and \recLamQHN), while present bias is not ($r=$ \recEBQHN{} for $\beta$;
 \recEBEXP{} for the exponential $\delta$, \recEBHYP{} for the hyperbolic $k$). Even which model generated a simulated student
 is identified no better than chance (\modelRecEB, where chance is 25\,\%).
 
-Why? I computed how much information one assignment carries about $\beta$ (the Cramér--Rao bound,
+To see why, I computed how much information one assignment carries about $\beta$ (the Cramér--Rao bound,
 Figure~\ref{fig:fisher}). For the kind of students found in the data, whose choices are imprecise and who find getting
 started costly, estimating $\beta$ to $\pm0.1$ would take \idNoisyMin{} to \idNoisyMax{} assignments per student. A
 course gives about six. Simulating students with more assignments confirms it: individual $\beta$ reaches the recovery
 target only with \ddWindowsNeeded{} assignments. The same problem appears on the semester-long task of
 \citet{zhang2024temporal}: I reproduced their sample ($n=\zmN$, $r=\zmR$), but one trajectory per student does not allow the
 discount parameters to be recovered ($r=$ \zmRecQHN{} for $\beta$ in simulation), so my pre-registered comparison with their
-lab measure of impatience cannot be interpreted. Daily effort shows \emph{that} students rush, but not \emph{whether}
-a given student is present-biased: a student who starts late because of present bias and one who starts late because the
-course matters little to them look alike.
+lab measure of impatience cannot be interpreted. In daily effort, a student who starts late because of present bias looks the same as one who
+starts late because the course matters little to them.
 
 \begin{figure}[t]\centering
-\includegraphics[width=.65\linewidth]{fig8_identification.pdf}
-\caption{Number of assignments per student needed to measure $\beta$ to $\pm0.1$ (Cramér--Rao bound), depending on the
-agent's settings. Only very precise agents with a low cost of getting started could be measured with the six
-assignments a course provides (dotted line).}\label{fig:fisher}
+\includegraphics[width=.6\linewidth]{fig8_identification.pdf}
+\caption{Number of assignments per student needed to measure $\beta$ to $\pm0.1$ (Cramér--Rao bound), for four kinds of
+agents (filled markers: $\delta=0.99$; open markers: $\delta=0.9$). Only agents with precise choices and a low cost of
+getting started could be measured with the six assignments of a course (dotted line). The students in the data are closest
+to the opposite case, a high start cost and imprecise choices.}\label{fig:fisher}
 \end{figure}
 
 \section{Finding 3: the decision to hand in reveals present bias}\label{sec:joint}
@@ -191,22 +191,24 @@ days after early submissions.
 students' $\beta$ is recovered at $r=$ \rlJointMin{} to \rlJointMax{} in every module.
 
 \paragraph{Present bias predicts better, by less than it first seemed.} The first comparison gave the $\beta$-$\delta$
-agent a large advantage: \pbQhnExp{} millinats per day, about \pbProbGain{} more probability for each real choice. I did
-not trust it, and looked for ways in which the $\beta$-$\delta$ agent could win for the wrong reasons. I found three, each
-an extra freedom that $\beta$ gave this agent and that the exponential agent lacked (Table~\ref{tab:controls}):
+agent a large advantage: \pbQhnExp{} millinats per day, about \pbProbGain{} more probability for each real choice. An
+advantage this large called for a check: could the $\beta$-$\delta$ agent win for the wrong reasons? It could, in three
+ways. Each is an extra freedom that $\beta$ gave this agent and that the exponential agent lacked
+(Table~\ref{tab:controls}):
 \begin{itemize}
   \item \emph{Cost.} With the cost of effort fixed, $\beta$ could stand in for a lower cost. I freed the cost for both
         agents (rows 2--3).
   \item \emph{Hand-in precision.} In the hand-in decision, $\beta$ is multiplied by the precision of that decision, which
-        had been fixed. A small $\beta$ therefore acted as a lower precision. Freeing the precision for both agents
-        (row 5) was the biggest correction.
+        had been fixed. A small $\beta$ therefore acted as a lower precision. Allowing even smaller values of
+        $\beta$ brought the large advantage back (row 4), almost entirely through the hand-in decisions, which is how I
+        noticed the problem. Freeing the precision for both agents (row 5) removed most of it.
   \item \emph{Range of settings.} For today's effort, a $\beta$-$\delta$ agent behaves like an exponential agent with
         costs divided by $\beta$, so it could reach costs that the exponential agent's list of settings did not contain.
         I gave the exponential agent a list three times larger (row 6).
 \end{itemize}
 Each control was written down before it was run; for the decisive ones (rows 2, 5 and 6), the rule was that the claim
-would be dropped if the advantage disappeared. It did not: the final advantage is \textbf{\gwJoint{} millinats per day} (95\,\% CI \gwJointCI; about
-\gwProbGain{} more probability per choice), positive in \gwModPos{} of 7 modules and for \gwShare{} of students
+would be dropped if the advantage disappeared. It shrank but did not disappear: the final advantage is \textbf{\gwJoint{} millinats per day} (95\,\% CI \gwJointCI; about
+\gwProbGain{} more probability per choice), positive in all 7 modules and for \gwShare{} of students
 individually, and \gwEff{} on effort alone. Three further checks support it. When simulated students have no present
 bias, the method wrongly prefers present bias in \pfMaxFA{} of resamples (and only slightly when their settings
 fall between the listed values: at most \ogMax{} millinats per day). Refitting the 2013 and the 2014 courses separately gives
@@ -218,8 +220,8 @@ value allowed), so I interpret only the direction: present-biased agents describ
 
 \paragraph{Naive, not sophisticated.} A sophisticated agent plans with the choices its future, present-biased selves will
 really make. In simulation, naive and sophisticated students can be told apart (the right model wins in \sqMinWin{} of
-resamples, in \sqInfo{} of 7 modules). On the real students, the sophisticated agent predicts worse than the
-naive one (\sqDiff{} millinats per day, CI \sqDiffCI), in \sqModNaive{} of 7 modules: students behave as if they believed
+resamples, in all 7 modules). On the real students, the sophisticated agent predicts worse than the
+naive one (\sqDiff{} millinats per day, CI \sqDiffCI), in all 7 modules: students behave as if they believed
 they would work tomorrow.
 
 \begin{table}[t]\centering\small
@@ -239,10 +241,10 @@ deadlines.
 
 Imposed deadlines did not reliably increase the work done (\hbMainObsPages{} pages, 95\,\% CI \hbMainObsPagesCI) but
 increased the total days of delay by \hbMainObsLate{} (CI \hbMainObsLateCI): participants missed deadlines they knew in
-advance. The exponential agents, who plan to meet every deadline, predict a change in delay of \hbMainExpLate{} days; the
+advance. (Only this group had early deadlines to miss, so some increase is expected.) The exponential agents, who plan to meet every deadline, predict a change in delay of \hbMainExpLate{} days; the
 present-biased agents, who keep planning to work tomorrow, predict \hbMainQhnLate{} days, closer to what happened
 (Figure~\ref{fig:external}: closer \hbCloser). Scored like in Section~\ref{sec:joint}, the present-biased agents predict
-better in the Main Study (\hbMainDiff, CI \hbMainDiffCI) but not in the smaller Supplemental Study (\hbSuppDiff, CI
+better in the Main Study (\hbMainDiff, CI \hbMainDiffCI) but not in the Supplemental Study (\hbSuppDiff, CI
 \hbSuppDiffCI), and an earlier version of this test with a narrower list of settings gave the opposite pattern
 (\hbMainDiffOrig{} and \hbSuppDiffOrig). With about \hbMainNnod{} participants per group, I count this test as consistent with
 present bias but not conclusive. Finally, \hbMainCommit{} of participants who could choose their own deadlines set
@@ -250,7 +252,7 @@ themselves earlier ones, which suggests that they expected to procrastinate: a s
 University students do not show.
 
 \begin{figure}[t]\centering
-\includegraphics[width=.95\linewidth]{fig16_external.pdf}
+\includegraphics[width=.85\linewidth]{fig16_external.pdf}
 \caption{Randomized experiment: effect of three imposed deadlines on pages completed and on days of delay, observed
 (95\,\% CI) and predicted by agents fitted only to the single-deadline group.}\label{fig:external}
 \end{figure}
@@ -258,29 +260,32 @@ University students do not show.
 \section{What the simulated students are good for}\label{sec:uses}
 \paragraph{Predicting failure.} Using only the first 100 days of each course (\expThreeN{} enrolments, \expThreePos{} of which
 later ended in failure or withdrawal), three settings of each student's fitted agent predict failure or withdrawal with an AUC of
-\aucParams, against \aucRaw{} for a machine-learning model using dozens of raw activity measures: \aucRatio{} of the
-performance with three interpretable numbers. Adding the hand-in agent's settings raises the AUC from \fvAucZero{} to
-\fvAucOne, and students estimated as more present-biased fail or withdraw more often (coefficient \fvBeta, CI \fvBetaCI).
+\aucParams. (The AUC is the chance that the model ranks a student who failed above one who passed; 0.5 is a coin
+toss.) A machine-learning model with dozens of raw activity measures reaches \aucRaw. Three interpretable numbers thus
+give \aucRatioChance{} of its gain over a coin toss. Adding the hand-in agent's settings raises the AUC from \fvAucZero{}
+to \fvAucOne, and students with a lower estimated $\beta$, that is, a stronger present bias, fail or withdraw more often
+(coefficient of $\beta$: \fvBeta, CI \fvBetaCI).
 
 \paragraph{Interim deadlines.} In simulation, giving the fitted agents three evenly spaced deadlines instead of one does not
 help: the average reward changes by \feQMin{} to \feQMax{} of its maximum across modules. These are properties of simulated
 students, not evidence about people; the randomized experiment above is the evidence, and it points the same way.
 
 \section{Discussion and limitations}\label{sec:discussion}
-\paragraph{What logs can and cannot show.} Daily click logs show clearly how students organise their work in time: they
-rush, and they rush towards the moment they hand in. On their own they cannot show whether a given student is
-present-biased, because very different motives produce the same clicks. Adding the decision to hand in makes present bias
-measurable, but only under modelling assumptions (the shape of the reward and costs, the background study), as
+\paragraph{What the logs show.} Daily click logs show when students work: more as the deadline comes closer, and most of all
+on the day they hand in. They do not show why, because very different motives produce the same clicks. Adding the decision to hand in makes
+present bias measurable, but only under modelling assumptions (the shape of the reward and costs, the background study), as
 \citet{heidhues2021identifying} predicted.
 
-\paragraph{A lesson about method.} The most useful result may be how the estimate moved. A model with an extra parameter
-can win a comparison because that parameter quietly does another job. The standard checks did not reveal it, because
-simulated students share the model's assumptions. What revealed it was rewriting one model as a transformed version of the
-other and asking which behaviours only one of them could reach. I would recommend this check for any comparison of
-discounting models, and I cannot rule out a freedom I did not think of.
+\paragraph{Comparing models fairly.} A model with an extra parameter can win because that parameter does another job than
+the one it is named after. Recovery tests did not show this here, since the simulated students share the model's
+assumptions. Two things did: letting $\beta$ go lower and looking at which choices improved, and writing the
+$\beta$-$\delta$ agent as an exponential agent with other costs to see which behaviours only one of them could reach. Both
+checks are cheap and could be used in other comparisons of discounting models. There may be other freedoms that I did not
+think of.
 
 \paragraph{For teachers.} Neither the simulations nor the experiment support imposing evenly spaced deadlines to increase
-work; in the experiment they mostly added missed deadlines. Self-chosen deadlines were popular. Whether either improves
+work; in the experiment, they added delays without a clear gain in work. Most participants who could set their own
+deadlines did. Whether either improves
 learning needs randomized studies that measure learning.
 
 \paragraph{Limitations.} Clicks are not effort, and offline study is invisible. The Open University data are observational,
@@ -290,10 +295,10 @@ exploratory until they are tested on new data. The randomized experiment is smal
 day-to-day variation in activity, and students' behaviour drifts over a course in ways the models ignore.
 
 \section{Conclusion}
-Students work most on the day they hand their work in. Daily logs reveal this clearly, in three datasets. They do not reveal
-an individual's present bias from effort alone; together with the decision to hand in, they begin to, and they favour a
-naive present bias over a steady or a sophisticated one, by a margin that was easy to overestimate. The next step is a
-test on new data, ideally with randomized and self-chosen deadlines.
+Students work most on the day they hand their work in. I find this in three datasets. Daily effort alone says little
+about an individual's present bias. Once the decision to hand in is added, naive present bias describes the students
+better than steady discounting, by a small margin that I first overestimated by a factor of three. The next step is a test on new
+data, ideally with randomized and self-chosen deadlines.
 
 \paragraph{Data, code and pre-registration.} \url{https://github.com/mohammedmedjadj/akrasia}. Data: OULAD
 \citep{kuzilek2017oulad}, CC~BY~4.0; \citet{hyndman2026data}, CC~BY~4.0; \citet{lopezpernas2025isila}, CC~BY~4.0. Every

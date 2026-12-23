@@ -122,3 +122,6 @@ as evidence? Findings and what was done.
 | 78 | **"All analyses were pre-registered" was false** (abstract, introduction, limitations, short paper). | High | Checked every headline result against `prereg/hypotheses.md` and the git history; wording corrected, unregistered analyses listed at the end of the paper and in the README (D-075). |
 | 79 | **Enrolments called students** (failure prediction, controls table). | Medium | Wording corrected; 25,039 distinct students. |
 | 80 | "Stops right after", "students do their work on the day they hand it in", "only makes sense if": stronger than the data. ISILA abstract sentence counted five universities; three record submissions. | Medium | Reworded. |
+| 81 | **Wrong base for the early hand-ins** (48 % instead of 65 %) in the explanation of Figure 2. | High | Computed on the figure's own sample by step 28 (D-077). |
+| 82 | **"90 % of the performance"** compared two AUCs without their 0.5 floor. | High | Reported as 74 % of the gain over a coin toss; AUC defined in the text. |
+| 83 | Row 4 of the controls table (+85.9) unexplained; "smaller" Supplemental Study; delays that only one group could have; short paper in dense jargon; demo with two contradictory results. | Medium | Fixed (D-077). |

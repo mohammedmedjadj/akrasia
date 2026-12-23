@@ -9,8 +9,8 @@ make fit                             # ≈ 30 min (model v2), needed by everythi
 uv run pytest -q
 ```
 
-Key numbers: README "Key results" (generated) and `results/`. The paper (`paper/main.tex`) is a
-**working draft, not for publication** (Mohammed's decision D-037).
+Key numbers: `docs/all_results.md` (generated) and `results/`. The current paper is `paper/akrasia.pdf` (10 pages,
+December 2026), cleared for a preprint by Mohammed. The sections below are a dated log: older ones describe earlier versions.
 
 ## State on 2026-11-01 (end of the second working session)
 
@@ -193,7 +193,6 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 
 ## Open questions for Mohammed (his decisions)
 - Self-experiment: keep the worklog private (default) or publish anonymised numbers?
-- arXiv category (later): q-bio.NC (primary) or cs.CY / cs.LG?
 
 Resolved: title (delegated, D-050); author = Mohammed Reda Medjadj (D-036); pitch uses the calibrated count (D-035);
 no publication of v1 results (D-037).
@@ -201,4 +200,4 @@ no publication of v1 results (D-037).
 ## December 2026
 - 13 December: paper rewritten in plain language, 10 pages, four findings; the 25-page version is at commit 0160610.
 - 23 December: claims audit (D-075), public README, licence, citation file, compiled paper in the repository (D-076).
-  Left to do: post the preprint; a confirmatory test on new data with deadlines and hand-in dates.
+  Later that day: second reading (D-077). Left to do: post the preprint; a confirmatory test on new data with deadlines and hand-in dates.

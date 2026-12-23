@@ -280,6 +280,7 @@
   },
   "aligned_on_submission": {
     "assessment_type": "TMA",
+    "share_before_deadline_day": 0.6499380986512022,
     "days": [
       -7,
       -6,
