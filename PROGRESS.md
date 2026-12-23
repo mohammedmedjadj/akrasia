@@ -197,3 +197,8 @@ baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadlin
 
 Resolved: title (delegated, D-050); author = Mohammed Reda Medjadj (D-036); pitch uses the calibrated count (D-035);
 no publication of v1 results (D-037).
+
+## December 2026
+- 13 December: paper rewritten in plain language, 10 pages, four findings; the 25-page version is at commit 0160610.
+- 23 December: claims audit (D-075), public README, licence, citation file, compiled paper in the repository (D-076).
+  Left to do: post the preprint; a confirmatory test on new data with deadlines and hand-in dates.

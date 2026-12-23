@@ -1,9 +1,0 @@
-{
-  // Mohammed writes all the code himself: no AI autocompletion in this workspace.
-  "editor.inlineSuggest.enabled": false,
-  "github.copilot.enable": { "*": false },
-  // Live feedback that never writes code: errors and warnings underlined as you type.
-  "python.analysis.typeCheckingMode": "basic",
-  "ruff.lint.enable": true,
-  "editor.formatOnSave": false
-}

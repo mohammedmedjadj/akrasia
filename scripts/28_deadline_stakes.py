@@ -1,4 +1,4 @@
-"""Step 28: deadline-day dip and assessment stakes — descriptive (prereg A8 points 4–5).
+"""Step 28: deadline-day dip and assessment stakes — descriptive (prereg A8 points 4–5; the alignment on the submission day, a2, was NOT pre-registered).
 
 (a) Deadline-day dip: mean effort level on the deadline day (τ = 0) and the day before (τ = 1), per
     module and by submission timing (submitted before the deadline day, on it, after it, never).

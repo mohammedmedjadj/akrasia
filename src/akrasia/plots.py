@@ -448,13 +448,14 @@ def fig10_submission_aligned(res: dict, root) -> None:
     """Mean effort of on-time TMA submissions aligned on the submission day vs on the deadline."""
     a, d = res["aligned_on_submission"], res["aligned_on_deadline_same_pairs"]
     fig, ax = plt.subplots(figsize=(5.4, 3.2))
-    ax.plot(a["days"], a["mean_effort"], color="0.0", marker="o", ms=3.5, lw=1.4, label="aligned on the submission day")
+    ax.plot(a["days"], a["mean_effort"], color="0.0", marker="o", ms=3.5, lw=1.4, label="aligned on the hand-in day")
     ax.plot(d["days"], d["mean_effort"], color="0.45", ls="--", marker="s", ms=3.5, lw=1.2,
-            label="same students, aligned on the deadline")
+            label="same assignments, aligned on the deadline")
     ax.axvline(0, color="0.6", lw=0.7, ls=":")
     ax.set_xlabel("days relative to the submission day (solid) or the deadline (dashed)")
     ax.set_ylabel("mean daily effort level (0–3)")
-    ax.legend(frameon=False, fontsize=7, loc="upper left")
+    ax.text(0.45, 1.5, "aligned on the hand-in day", fontsize=8, color="0.0")
+    ax.text(-7.2, 1.12, "same assignments,\naligned on the deadline", fontsize=8, color="0.35")
     save(fig, "fig10_submission_aligned", root)
 
 

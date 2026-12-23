@@ -18,15 +18,15 @@
 \begin{abstract}
 Why do students put work off, and can we see it in the traces they leave online? I analyse the daily activity of
 \nUnits{} course enrolments in the Open University Learning Analytics Dataset. First, students do not mainly work
-towards the deadline: their effort peaks on the day they hand their work in and stops right after. The same pattern
-appears in a randomized deadline experiment and in an independent dataset from five European universities. Second,
+towards the deadline: their effort peaks on the day they hand their work in and falls sharply the day after. The same
+pattern appears in a randomized deadline experiment and in independent logs from European university courses. Second,
 I fit simulated students who discount the future, either steadily (exponential) or with a bias for the present
 ($\beta$-$\delta$), and show that daily effort alone cannot reveal an individual's present bias: it would take hundreds
 of assignments per student. Third, when the simulated students also decide when to hand their work in, present bias
 becomes measurable, and present-biased students predict real behaviour better than exponential ones. This advantage
 shrank by more than two thirds under controls I wrote down before running them, from \pbQhnExp{} to \gwJoint{} millinats per day,
 but it held in every course module. Naive present bias describes the students better than its sophisticated form.
-All analyses were pre-registered; the present-bias results are exploratory.
+The two replications and the controls were pre-registered; the present-bias results remain exploratory.
 \end{abstract}
 
 \section{Introduction}
@@ -54,8 +54,11 @@ Online learning platforms record what tens of thousands of students do every day
   \item The students look naive rather than sophisticated, and a test on a randomized experiment points the same way
         without being conclusive (Sections~\ref{sec:joint}--\ref{sec:external}).
 \end{enumerate}
-Before each analysis I wrote down what I expected and how I would decide, and committed it with a date to the public
-repository (\texttt{prereg/hypotheses.md}). Results that did not support my predictions are reported as well.
+For the model comparisons, the controls and the tests on other datasets, I wrote down what I would do and how I would
+decide before running them, and committed it with a date to the repository (\texttt{prereg/hypotheses.md}). Many of these
+entries were added along the way, after an earlier result had raised a doubt, and are labelled as such. A few analyses
+were not registered; they are listed at the end of the paper. Results that did not support my predictions are reported
+as well.
 
 \section{Background}\label{sec:background}
 \paragraph{Models of impatience.} A model of discounting says how much a reward $s$ days away is worth today, as a
@@ -105,12 +108,12 @@ the student \emph{handed it in} (\sbSubN{} assignments submitted on time), effor
 explanation: the \sbShareEarly{} of students who submitted early have already stopped working. Those who submit on the
 deadline day work more on it than the day before (\sbOnZero{} vs.\ \sbOnOne). Part of the peak is mechanical, since
 students submit when they finish, but it shows that the event that organises effort is the student's own decision to hand
-in, not the calendar.
+in, not the calendar. I found this pattern while exploring the data; I had not predicted it.
 
-\paragraph{It replicates twice.} In the randomized experiment, participants with a single deadline proofread most pages on
+\paragraph{It replicates twice.} I therefore registered it as a prediction for two other datasets. In the randomized experiment, participants with a single deadline proofread most pages on
 the day they handed a text in (\hbMainSubPeak{} pages on average, \hbSuppSubPeak{} in the Supplemental Study), against a
 peak of \hbMainEndPeak{} pages (\hbSuppEndPeak) aligned on the deadline. In the ISILA data, which played no part in building
-this study and for which I pre-registered the analysis, learners' other activity in a course averages \isDayZero{} events on
+this study, the \isSubLearners{} learners with a recorded submission show the same thing: their other activity in a course averages \isDayZero{} events on
 the day they submit something, against \isDayBefore{} the day before and \isDayAfter{} the day after (counting page views
 only: \isViewZero{}, \isViewBefore{} and \isViewAfter; same pattern in \isUniOk{} of the \isUniN{} universities that record
 submissions).
@@ -124,7 +127,7 @@ intervals). Students speed up before every deadline.}\label{fig:rush}
 \begin{figure}[t]\centering
 \includegraphics[width=.6\linewidth]{fig10_submission_aligned.pdf}
 \caption{The same assignments aligned on the day they were handed in (solid) or on the deadline (dashed). Effort peaks
-on the submission day and stops right after; the dip on the deadline day comes from students who had already
+on the submission day and falls sharply the day after; the dip on the deadline day comes from students who had already
 submitted.}\label{fig:submission}
 \end{figure}
 
@@ -201,8 +204,8 @@ an extra freedom that $\beta$ gave this agent and that the exponential agent lac
         costs divided by $\beta$, so it could reach costs that the exponential agent's list of settings did not contain.
         I gave the exponential agent a list three times larger (row 6).
 \end{itemize}
-Each control was written down before it was run, with the rule that the claim would be dropped if the advantage
-disappeared. It did not: the final advantage is \textbf{\gwJoint{} millinats per day} (95\,\% CI \gwJointCI; about
+Each control was written down before it was run; for the decisive ones (rows 2, 5 and 6), the rule was that the claim
+would be dropped if the advantage disappeared. It did not: the final advantage is \textbf{\gwJoint{} millinats per day} (95\,\% CI \gwJointCI; about
 \gwProbGain{} more probability per choice), positive in \gwModPos{} of 7 modules and for \gwShare{} of students
 individually, and \gwEff{} on effort alone. Three further checks support it. When simulated students have no present
 bias, the method wrongly prefers present bias in \pfMaxFA{} of resamples (and only slightly when their settings
@@ -223,7 +226,7 @@ they would work tomorrow.
 \input{table_controls}
 \caption{How the advantage of present-biased agents changed under controls. Difference in prediction score of hidden
 assignments (millinats per day, positive: the present-biased agent predicts better) with 95\,\% confidence intervals, on
-the same \spProgN{} students in every row. Row 6 is the main result. ``Effort only'' scores the effort choices without
+the same \spProgN{} enrolments in every row. Row 6 is the main result. ``Effort only'' scores the effort choices without
 the hand-in decisions. The last two rows replace the $\beta$-$\delta$ agent of row 5 by other forms of impatience.}
 \label{tab:controls}
 \end{table}
@@ -243,8 +246,8 @@ better in the Main Study (\hbMainDiff, CI \hbMainDiffCI) but not in the smaller 
 \hbSuppDiffCI), and an earlier version of this test with a narrower list of settings gave the opposite pattern
 (\hbMainDiffOrig{} and \hbSuppDiffOrig). With about \hbMainNnod{} participants per group, I count this test as consistent with
 present bias but not conclusive. Finally, \hbMainCommit{} of participants who could choose their own deadlines set
-themselves earlier ones, which only makes sense if they expected to procrastinate: some sophistication, unlike the
-Open University students.
+themselves earlier ones, which suggests that they expected to procrastinate: a sign of sophistication that the Open
+University students do not show.
 
 \begin{figure}[t]\centering
 \includegraphics[width=.95\linewidth]{fig16_external.pdf}
@@ -253,8 +256,8 @@ Open University students.
 \end{figure}
 
 \section{What the simulated students are good for}\label{sec:uses}
-\paragraph{Predicting failure.} Using only the first 100 days of each course (\expThreeN{} students, \expThreePos{} of whom
-later failed or withdrew), three settings of each student's fitted agent predict failure or withdrawal with an AUC of
+\paragraph{Predicting failure.} Using only the first 100 days of each course (\expThreeN{} enrolments, \expThreePos{} of which
+later ended in failure or withdrawal), three settings of each student's fitted agent predict failure or withdrawal with an AUC of
 \aucParams, against \aucRaw{} for a machine-learning model using dozens of raw activity measures: \aucRatio{} of the
 performance with three interpretable numbers. Adding the hand-in agent's settings raises the AUC from \fvAucZero{} to
 \fvAucOne, and students estimated as more present-biased fail or withdraw more often (coefficient \fvBeta, CI \fvBetaCI).
@@ -281,25 +284,27 @@ work; in the experiment they mostly added missed deadlines. Self-chosen deadline
 learning needs randomized studies that measure learning.
 
 \paragraph{Limitations.} Clicks are not effort, and offline study is invisible. The Open University data are observational,
-from distance learners in the UK in 2013--2014. The models were improved several times after looking at the data; every
-change was pre-registered before it was run, but the present-bias results remain exploratory until they are tested on new
-data. The randomized experiment is small and uses a different task. The agents are simple: they miss much of the
+from distance learners in the UK in 2013--2014. The models were improved several times after looking at the data.
+Writing each control down before running it limits my freedom but does not remove it, so the present-bias results remain
+exploratory until they are tested on new data. The randomized experiment is small and uses a different task. The agents are simple: they miss much of the
 day-to-day variation in activity, and students' behaviour drifts over a course in ways the models ignore.
 
 \section{Conclusion}
-Students do their work on the day they hand it in. Daily logs reveal this clearly, in three datasets. They do not reveal
+Students work most on the day they hand their work in. Daily logs reveal this clearly, in three datasets. They do not reveal
 an individual's present bias from effort alone; together with the decision to hand in, they begin to, and they favour a
 naive present bias over a steady or a sophisticated one, by a margin that was easy to overestimate. The next step is a
 test on new data, ideally with randomized and self-chosen deadlines.
 
 \paragraph{Data, code and pre-registration.} \url{https://github.com/mohammedmedjadj/akrasia}. Data: OULAD
 \citep{kuzilek2017oulad}, CC~BY~4.0; \citet{hyndman2026data}, CC~BY~4.0; \citet{lopezpernas2025isila}, CC~BY~4.0. Every
-number in this paper is produced by a script in the repository; all pre-registered predictions and their outcomes,
-including those not supported, are listed in \texttt{prereg/hypotheses.md}.
+result in this paper is produced by a script in the repository; the pre-registered predictions and their outcomes,
+including those not supported, are listed in \texttt{prereg/hypotheses.md}. Not pre-registered: the first alignment of
+effort on the hand-in day in the Open University data, the simulation with more assignments per student, and the
+prediction of failure from the effort-only agent.
 
 \paragraph{Use of AI tools.} The code, the analyses and drafts of this text were produced with extensive assistance from
 an AI coding agent (Claude Code, Anthropic) working under my direction. I set the research question and its constraints
-(pre-registration of every analysis, no number typed by hand, no publication of the first results), reviewed the work and
+(pre-registration, no result typed by hand, no publication of the first results), reviewed the work and
 am responsible for its content.
 
 \appendix
@@ -328,5 +333,5 @@ during the work with its reason (\texttt{DECISIONS.md}) and the additional analy
 repository.
 
 \bibliographystyle{unsrtnat}
-\bibliography{refs}
+{\small\bibliography{refs}}
 \end{document}

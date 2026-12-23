@@ -429,7 +429,8 @@ the student. So:
 ## 9. The paper (arXiv preprint)
 
 - LaTeX in `paper/`, arXiv-ready, ~10–14 pages + appendix. Suggested categories: q-bio.NC (primary)
-  or cs.CY / cs.LG — check which categories Mohammed can post to (he has posted to arXiv before).
+  or cs.CY / cs.LG — Mohammed has no arXiv paper yet: a first submission needs an endorsement for the
+  category (checked 2026-12-23).
 - Author: Mohammed Reda Medjadj (family name: Medjadj), independent researcher, France. Acknowledge any
   advisor only with their permission.
 - Title (2026-12-13): *What Daily Study Logs Can and Cannot Reveal About Procrastination: Evidence from 27,769
@@ -437,8 +438,10 @@ the student. So:
   Bias in 27,769 Course Enrolments* (session 5, D-067; Mohammed delegated the choice; the number is the macro
   `\nUnits` generated from `results/`). Earlier: *…: Discounting Agents Calibrated on 27,769 Course Enrolments*
   (D-050) and *Akrasia: Calibrating Present-Biased Agents on Students' Daily Study Trajectories*.
-- **Publication gate (Mohammed's decision, 2026-11-01): the paper is NOT to be published with the
-  first-version results. The model must be improved first** (see PROGRESS.md, "Model improvement plan").
+- Publication: the gate of 2026-11-01 (no publication of the first-version results) was lifted by Mohammed in December
+  2026, after the model was improved. He submits the preprint himself.
+- **Never write that "all analyses were pre-registered" or "27,769 students"** (D-075): some analyses were not
+  registered, and 27,769 counts enrolments (25,039 distinct students).
 - Structure:
   1. Abstract (≤ 200 words, numbers from results/).
   2. Introduction — akrasia, procrastination as intertemporal choice, the open status of interim

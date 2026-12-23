@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "What Daily Study Logs Can and Cannot Reveal About Procrastination: Evidence from 27,769 Course Enrolments"
+type: article
+authors:
+  - family-names: Medjadj
+    given-names: Mohammed Reda
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/mohammedmedjadj/akrasia"

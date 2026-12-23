@@ -3,7 +3,7 @@
 arXiv compiles with pdfLaTeX but does not reliably run BibTeX, so the package contains the compiled bibliography
 (main.bbl) next to main.tex, numbers.tex, the generated tables and the PDF figures. The script compiles the paper in a
 temporary folder (pdflatex, bibtex, pdflatex x2), checks that LaTeX reported no error or undefined reference, then
-writes the archive and a copy of the PDF (paper/akrasia_arxiv_preview.pdf) to check against arXiv's preview.
+writes the archive and a copy of the PDF (paper/akrasia.pdf) to check against arXiv's preview.
 Needs pdflatex and bibtex on the PATH.
 """
 import re
@@ -40,7 +40,7 @@ if __name__ == "__main__":
                 t.add(d / f, f)
             for f in figs:
                 t.add(d / "figures" / f, f"figures/{f}")
-        shutil.copy(d / "main.pdf", path("paper/akrasia_arxiv_preview.pdf"))
+        shutil.copy(d / "main.pdf", path("paper/akrasia.pdf"))
         pages = re.search(r"Output written on main.pdf \((\d+) pages", log)
-    print(f"wrote {out} ({out.stat().st_size // 1024} KB) and paper/akrasia_arxiv_preview.pdf "
+    print(f"wrote {out} ({out.stat().st_size // 1024} KB) and paper/akrasia.pdf "
           f"({pages.group(1) if pages else '?'} pages, {len(figs)} figures)")

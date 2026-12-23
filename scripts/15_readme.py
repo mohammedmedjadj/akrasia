@@ -193,70 +193,34 @@ if __name__ == "__main__":
         L.append(f"- **Procrastination grows over a course:** from a student's first to last assessment window the share of active "
                  f"days falls from {dr['first_vs_last']['act'][0]:.2f} to {dr['first_vs_last']['act'][1]:.2f} and the rush ratio "
                  f"rises from {dr['first_vs_last']['rush'][0]:.1f} to {dr['first_vs_last']['rush'][1]:.1f}.")
-    # ---- headline summary (session 5): the argument of the paper in five points ----
-    S = []
-    pc2 = j("present_bias_controls.json")
-    hb_wide = all(path(f"results/hb_{k}_wide.json").exists() for k in ("main", "supp", "bootstrap"))   # A18.3, complete runs only
-    hbm, hbs, hbb = (j(f"hb_{k}_wide.json" if hb_wide else f"hb_{k}.json") for k in ("main", "supp", "bootstrap"))
-    if ds_:
-        a = dict(zip(ds_["aligned_on_submission"]["days"], ds_["aligned_on_submission"]["mean_effort"]))
-        S.append(f"1. **The last-minute rush is a rush to the submission.** Effort peaks on the day work is handed in "
-                 f"({a[0]:.2f} vs {a[1]:.2f} the day after), not on the deadline"
-                 + (f"; the same holds in a randomized experiment ("
-                    f"{dict(zip(hbm['aligned_on_task_submission_NoDeadlines']['days'], hbm['aligned_on_task_submission_NoDeadlines']['mean_pages']))[0]:.1f} "
-                    f"pages on the hand-in day)" if hbm else "") + ".")
-    if mc and idn:
-        S.append(f"2. **From daily effort alone, individual present bias is not identifiable**: the fitted agents act in a "
-                 f"noise-dominated regime and a Cramér–Rao bound needs {min(noisy):,.0f}–{max(noisy):,.0f} windows per student "
-                 f"(OULAD median: {median_windows}).")
-    rl_, sp_, fc_ = j("recovery_free_lam_s.json"), j("submission_precision.json"), j("free_lam_s_controls.json")
-    if rl_ and "summary" in rl_:
-        sm = rl_["summary"]
-        S.append(f"3. **Modelling the decision to submit changes this**: agents that choose effort *and* hand-in day, with "
-                 f"background study, are placed by the data in a planning regime where individual β is recovered in simulation "
-                 f"(r = {sm['joint_beta_r_min']:.2f}–{sm['joint_beta_r_max']:.2f} across modules; "
-                 f"{sm['effort_beta_r_min']:.2f}–{sm['effort_beta_r_max']:.2f} from effort alone in that regime).")
-    elif rf and "summary" in rf:
-        jb = rf["summary"]["joint_beta_r"].values()
-        S.append(f"3. **Modelling the decision to submit changes this**: agents that choose effort *and* hand-in day, with "
-                 f"background study, recover individual β in simulation (r = {min(jb):.2f}–{max(jb):.2f} across modules).")
-    if sp_ and fc_ and "A17_4" in fc_:
-        a4 = fc_["A17_4"]
-        form = ""
-        if "A17_8" in fc_:
-            f8 = fc_["A17_8"]["form"]
-            form = {"beta-delta": "; with equal numbers of parameters the β-δ form fits better than the hyperbolic one",
-                    "hyperbolic": "; with equal numbers of parameters the hyperbolic form fits better than β-δ",
-                    "undetermined": "; with equal numbers of parameters the data do not separate β-δ from hyperbolic"}[f8]
-        prim = sp_["A18_2"]["QHNcs_minus_EXPw_joint"] if "A18_2" in sp_ else sp_["QHNcs_minus_EXPcs_joint"]
-        npos = sp_["A18_2"]["n_modules_ci_above_0"] if "A18_2" in sp_ else sp_["n_modules_joint_ci_above_0"]
-        wide = " and the exponential agent given a wider parameter grid (A18)" if "A18_2" in sp_ else ""
-        S.append(f"4. **Decreasing impatience beats exponential discounting — by less than first estimated.** Fixing the precision "
-                 f"of the hand-in decision had inflated the advantage. With every scale parameter free{wide}, β-δ wins by "
-                 f"{1000 * prim['diff_ll_per_day']:+.1f} millinats/day (95 % CI {1000 * prim['ci95'][0]:+.1f} to "
-                 f"{1000 * prim['ci95'][1]:+.1f}; CI above zero in "
-                 f"{npos} of 7 modules, no false alarm in simulation on the grid) and hyperbolic by "
-                 f"{1000 * a4['HYPcs_minus_EXPcs_joint']['diff_ll_per_day']:+.1f}{form}. Exploratory: every check was pre-registered, "
-                 f"but on the data that motivated it.")
-    elif pc2 and pn:
-        a2 = pc2["A13_2"]
-        S.append(f"4. **Decreasing impatience beats exponential discounting** once the cost scale is free (hyperbolic "
-                 f"{1000 * a2['HYPc_minus_EXPc_joint']['diff_ll_per_day']:+.1f}, β-δ {1000 * pn['QHNc_minus_EXPc_joint']['diff_ll_per_day']:+.1f} "
-                 f"millinats/day), with no false alarm in recovery — present bias in the broad sense, not one functional form "
-                 f"(exploratory; checks pre-registered).")
-    if hbm and hbs and hbb:
-        S.append(f"5. **External randomized test (Hyndman & Bisin 2026 data):** agents fitted to the single-deadline group predict "
-                 f"the imposed-deadline group; the present-biased population predicts the observed effects better (more missed "
-                 f"deadlines, no gain in work) in both studies. Its out-of-sample likelihood is higher in the Main Study "
-                 f"({1000 * hbm['primary']['QHN_minus_EXP_per_day']:+.0f} millinats/day, calibrated p = {hbb['studies']['main']['p_value']:.3f}) "
-                 f"but not in the Supplemental Study ({1000 * hbs['primary']['QHN_minus_EXP_per_day']:+.0f}, p = {hbb['studies']['supp']['p_value']:.3f})"
-                 + ("; with the first, narrower exponential grid the pattern across studies was the reverse, so this test is not "
-                    "robust at about 40 participants per group (prereg A18.3)." if hb_wide else "."))
-    if S:
-        L = ["### The argument in five points", *S, "", "### Details (all generated from `results/`)", *L]
+    # ---- README: the four findings of the paper in plain language; every other result goes to docs/all_results.md ----
+    hbm = j("hb_main_wide.json")
+    hbp = dict(zip(hbm["aligned_on_task_submission_NoDeadlines"]["days"],
+                   hbm["aligned_on_task_submission_NoDeadlines"]["mean_pages"]))
+    a = dict(zip(ds_["aligned_on_submission"]["days"], ds_["aligned_on_submission"]["mean_effort"]))
+    first, last = j("present_bias_v3b.json")["real"]["QHN_minus_EXP_joint"], sp_["A18_2"]["QHNcs_minus_EXPw_joint"]
+    S = [
+        (f"1. **Students work most on the day they hand in, not on the deadline.** Effort on a 0–3 scale is {a[0]:.2f} on the "
+        f"hand-in day and {a[1]:.2f} the day after. Two other datasets show the same peak: a randomized experiment "
+        f"({hbp[0]:.1f} pages on the hand-in day) and logs from European university courses ({po['mean_activity']['0']:.1f} events, "
+        f"against {po['mean_activity']['-1']:.1f} the day before)."),
+        (f"2. **Daily effort alone cannot tell whether one student is present-biased.** For students like these, it would take "
+        f"{min(noisy):,.0f} to {max(noisy):,.0f} assignments per student; a course gives about {median_windows}."),
+        (f"3. **Adding the decision to hand in makes present bias measurable, and the first answer was too good.** Present-biased "
+        f"simulated students predict hidden behaviour better than steadily impatient ones, but controls cut the advantage from "
+        f"{1000 * first['diff_ll_per_day']:+.1f} to {1000 * last['diff_ll_per_day']:+.1f} (thousandths of a log-likelihood unit per "
+        f"day). What is left holds in {sp_['A18_2']['n_modules_ci_above_0']} of 7 course modules. It is still exploratory: it "
+        f"needs a test on new data."),
+        ("4. **The students look naive rather than self-aware**, and a test on the randomized experiment points the same way "
+        "without being conclusive."),
+    ]
+    path("docs/all_results.md").write_text(
+        "# All results\n\nGenerated by `scripts/15_readme.py` from `results/`; do not edit by hand. The paper reports the main "
+        "ones in plain language. Names of agents: EXP exponential, HYP hyperbolic, QHN naive β-δ, QHS sophisticated β-δ, URG "
+        "urgency without discounting. \"Prereg A…\" refers to the dated entries of `prereg/hypotheses.md`.\n\n" + "\n".join(L) + "\n")
+    L = S
     txt = path("README.md").read_text()
     new = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
                  "<!-- RESULTS:START -->\n" + "\n".join(L) + "\n<!-- RESULTS:END -->", txt, flags=re.DOTALL)
-    new = re.sub(r"I built [\d,]+ virtual students", f"I built {tc['student_presentations_final']:,} virtual students", new)
     path("README.md").write_text(new)
     print("\n".join(L))
