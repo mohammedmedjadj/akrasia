@@ -1,4 +1,4 @@
-"""Step 6: parameter recovery and model recovery (CLAUDE.md §6.5). Must pass before fitting real data.
+"""Step 6: parameter recovery and model recovery (SPEC.md §6.5). Must pass before fitting real data.
 
 Writes results/recovery_params.json, results/recovery_params_samples.csv, results/recovery_models.json,
 figures/recovery.{pdf,png}.

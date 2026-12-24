@@ -1,6 +1,6 @@
 """Step 47: Experiment 4 in the planning regime — interim deadlines for the joint-model agents (prereg A13.5).
 
-SIMULATION ONLY (CLAUDE.md §1.3). Agents are drawn from each module's fitted v3b populations (β-δ, and
+SIMULATION ONLY (SPEC.md §1.3). Agents are drawn from each module's fitted v3b populations (β-δ, and
 exponential for contrast) and given a 35-day task with one deadline (S0) or three evenly spaced deadlines
 (S2). As in Experiment 4, segment j of length L_j carries reward w_j (1 − exp(−E_j / (κ w_j))) with
 w_j = L_j / H; here each segment also has its own submission decision (the agent hands the part in when it

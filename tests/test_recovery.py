@@ -1,4 +1,4 @@
-"""Fast recovery check (small grid, 100 agents, loose thresholds) — CLAUDE.md §6.5."""
+"""Fast recovery check (small grid, 100 agents, loose thresholds) — SPEC.md §6.5."""
 import numpy as np
 
 from akrasia.policy_tables import table

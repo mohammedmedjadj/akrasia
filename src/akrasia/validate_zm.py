@@ -1,4 +1,4 @@
-"""Zhang & Ma (2024) external validation (CLAUDE.md §3.2, §7).
+"""Zhang & Ma (2024) external validation (SPEC.md §3.2, §7).
 
 Day 1 part: parse the OSF data and reproduce the paper's main-analysis sample (n = 84), following
 their notebook `final_paper_script.ipynb`:

@@ -1,4 +1,4 @@
-"""Fitting all students and comparing models (CLAUDE.md §6.6, Experiment 2)."""
+"""Fitting all students and comparing models (SPEC.md §6.6, Experiment 2)."""
 from __future__ import annotations
 
 import numpy as np

@@ -1,4 +1,4 @@
-"""Logic of the "Which procrastinator are you?" demo (CLAUDE.md §8.1), independent of Streamlit.
+"""Logic of the "Which procrastinator are you?" demo (SPEC.md §8.1), independent of Streamlit.
 
 One past deadline, one trajectory of daily effort levels (0–3) → posterior over the grid of each
 model using the population prior of a reference module (app/priors.npz, from the hierarchical

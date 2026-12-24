@@ -1,4 +1,4 @@
-# Parameter grids (CLAUDE.md §6.4) — model v2 (DECISIONS.md D-038–D-040, prereg A4).
+# Parameter grids (SPEC.md §6.4) — model v2 (DECISIONS.md D-038–D-040, prereg A4).
 # v1 grid (v4 of the first version) archived in results/v1/models_v1.yaml.
 # EXP: δ × f × λ = 25 × 12 × 12 = 3,600 θ; HYP: k × f × λ = 3,600 θ;
 # QHN/QHS: β × qh_delta × f × λ = 16 × 8 × 12 × 12 = 18,432 θ. c is fixed.

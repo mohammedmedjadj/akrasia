@@ -1,4 +1,4 @@
-"""Assessment windows and daily effort levels (CLAUDE.md §5.1–5.2).
+"""Assessment windows and daily effort levels (SPEC.md §5.1–5.2).
 
 Output: one row per (student, presentation, assessment window) with the daily effort sequence in
 chronological order (index 0 = first day of the window, i.e. tau = H-1; last index = deadline day,

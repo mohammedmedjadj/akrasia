@@ -1,4 +1,4 @@
-"""Grid maximum likelihood with precomputed policy tables (CLAUDE.md §6.4, §6.6).
+"""Grid maximum likelihood with precomputed policy tables (SPEC.md §6.4, §6.6).
 
 A trajectory contributes log π(e_t | τ_t, E_t) for each day. For a set of fitting units (e.g.
 student-presentations) we build a sparse count matrix N[unit, state] over flattened states

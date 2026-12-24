@@ -1,4 +1,4 @@
-"""Hierarchical model, empirical-Bayes version on the parameter grid (CLAUDE.md §10).
+"""Hierarchical model, empirical-Bayes version on the parameter grid (SPEC.md §10).
 
 For one module and one model, student parameters θ_i are drawn from a module-level population
 distribution π over the grid (non-parametric, estimated by EM = NPMLE):

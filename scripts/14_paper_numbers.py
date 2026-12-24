@@ -1,6 +1,6 @@
 """Step 14: export every number used in the paper as LaTeX macros (paper/numbers.tex).
 
-The paper never contains a typed result (CLAUDE.md §1.1): it uses \\macro{} values generated here
+The paper never contains a typed result (SPEC.md §1.1): it uses \\macro{} values generated here
 from results/*.json|csv (model v2) and results/v1/ (first version, appendix). A missing input gives
 a visible "??" (and makes tests/test_paper_macros.py fail).
 """

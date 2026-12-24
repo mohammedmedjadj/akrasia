@@ -1,4 +1,4 @@
-"""Step 22: parametric hierarchical Bayesian model (NumPyro, CLAUDE.md §10; DECISIONS D-042) as a
+"""Step 22: parametric hierarchical Bayesian model (NumPyro, SPEC.md §10; DECISIONS D-042) as a
 robustness check of the non-parametric EB population distributions.
 
 For each module and for EXP and QHN: random subsample of students, grid restricted to points within

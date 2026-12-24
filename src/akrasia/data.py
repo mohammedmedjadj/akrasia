@@ -1,4 +1,4 @@
-"""Download, verify and load the OULAD dataset (CLAUDE.md §3.1).
+"""Download, verify and load the OULAD dataset (SPEC.md §3.1).
 
 OULAD: Kuzilek, Hlosta & Zdrahal (2017), Scientific Data 4:170171, CC BY 4.0.
 """

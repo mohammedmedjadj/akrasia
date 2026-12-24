@@ -1,4 +1,4 @@
-"""Parameter recovery and model recovery (CLAUDE.md §6.5)."""
+"""Parameter recovery and model recovery (SPEC.md §6.5)."""
 from __future__ import annotations
 
 import numpy as np

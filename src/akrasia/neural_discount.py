@@ -1,4 +1,4 @@
-"""Experiment 5 — let the machine discover the discount function (CLAUDE.md §7).
+"""Experiment 5 — let the machine discover the discount function (SPEC.md §7).
 
 Naive planner (as EXP/HYP/QHN) with a learned, monotone discount curve shared by all students of a
 module: D(0) = 1, D(s) = exp(−Σ_{j≤s} softplus(w_j)) for s ≥ 1. Per-student f (start cost) and λ;

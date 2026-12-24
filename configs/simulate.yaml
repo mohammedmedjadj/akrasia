@@ -1,4 +1,4 @@
-# Experiment 4 — interim deadlines (CLAUDE.md §7). SIMULATION ONLY. DECISIONS.md D-026.
+# Experiment 4 — interim deadlines (SPEC.md §7). SIMULATION ONLY. DECISIONS.md D-026.
 horizon: 35
 scenarios:                      # number of evenly spaced deadlines (segment lengths via array_split)
   S0: 1

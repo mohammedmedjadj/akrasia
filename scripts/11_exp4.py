@@ -1,4 +1,4 @@
-"""Step 11: Experiment 4 — interim deadlines (SIMULATION; CLAUDE.md §7, prereg H4a–c, A4, A5).
+"""Step 11: Experiment 4 — interim deadlines (SIMULATION; SPEC.md §7, prereg H4a–c, A4, A5).
 
 Model v2 (A5 point 4): simulated agents are drawn from each module's fitted empirical-Bayes
 population distribution (app/priors.npz) of each model, with the module's κ and weekday bias;

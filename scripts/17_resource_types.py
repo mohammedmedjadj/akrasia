@@ -1,4 +1,4 @@
-"""Step 17: what students click on as the deadline approaches (CLAUDE.md §10, "effort cost
+"""Step 17: what students click on as the deadline approaches (SPEC.md §10, "effort cost
 heterogeneity by resource type" — descriptive first step).
 
 For every (student, window) pair of the trajectories, study clicks are split by VLE activity type

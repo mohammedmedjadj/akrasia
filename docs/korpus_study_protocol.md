@@ -1,6 +1,6 @@
 # Korpus study protocol (design only — NOT implemented)
 
-Status: draft design for discussion (CLAUDE.md §8.3). **No data collection on real users is
+Status: draft design for discussion (SPEC.md §8.3). **No data collection on real users is
 implemented in this repository, and none may start before the approvals listed in §7.**
 
 ## 1. Question

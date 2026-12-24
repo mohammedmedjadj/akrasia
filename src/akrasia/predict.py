@@ -1,4 +1,4 @@
-"""Experiment 3 — do three interpretable parameters rival a black box? (CLAUDE.md §7)
+"""Experiment 3 — do three interpretable parameters rival a black box? (SPEC.md §7)
 
 No leakage: only assessment windows whose deadline is before the cutoff day are used, and only
 students still registered at the cutoff. Labels: final_result ∈ {Withdrawn, Fail} → 1.

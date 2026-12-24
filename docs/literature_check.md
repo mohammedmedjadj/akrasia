@@ -1,6 +1,6 @@
 # Literature check (Day 1, 2026-11-01)
 
-Goal (CLAUDE.md §11, Day 1): has anyone already fitted present-biased (β-δ / hyperbolic) agents to
+Goal (SPEC.md §11, Day 1): has anyone already fitted present-biased (β-δ / hyperbolic) agents to
 OULAD daily activity? Search done via web search, Crossref API, OpenAlex API and arXiv API.
 (Semantic Scholar API returned HTTP 429 — rate limited — so it was not used; Google Scholar has no API.)
 
@@ -58,18 +58,18 @@ a meaningful individual difference. The paper must cite them and say so.
    hyperbolic discounting, dividing a task (and enforced breaks) reduces delay; optimal division
    equalizes completion probabilities across subtasks. **Directly relevant to Experiment 4** (interim
    deadlines) — a theoretical prediction our simulator can be compared with.
-6. Bisin & Hyndman (2019) — already in CLAUDE.md §12 (closest structural field work).
+6. Bisin & Hyndman (2019) — already in SPEC.md §12 (closest structural field work).
 7. Zhang, J. et al. (2023). E-learning behavior categories and influencing factors of STEM courses:
    a case study of OULAD. *Sustainability*, 15(10), 8235. https://doi.org/10.3390/su15108235
    — ML / factor analysis on OULAD behaviour; no discounting. Background only.
 
-## Correction to CLAUDE.md §12
+## Correction to SPEC.md §12
 
 Crossref (DOI 10.1038/s41598-024-65110-4) lists the Zhang & Ma authors as **Pei Yuan Zhang** and
-Wei Ji Ma, *Scientific Reports* **14**, article **14642** (2024). CLAUDE.md §12 writes "Zhang, S." —
+Wei Ji Ma, *Scientific Reports* **14**, article **14642** (2024). SPEC.md §12 writes "Zhang, S." —
 use "Zhang, P. Y." in `paper/refs.bib`.
 
-## Candidates to add to CLAUDE.md §12
+## Candidates to add to SPEC.md §12
 
 Items 1–5 above were checked on 2026-11-01 (Crossref / OpenAlex metadata). They are listed here; they
 will be copied into §12 when the paper first cites them (see DECISIONS.md D-012).

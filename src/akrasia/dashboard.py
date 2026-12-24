@@ -1,4 +1,4 @@
-"""Teacher dashboard prototype (CLAUDE.md §8.4).
+"""Teacher dashboard prototype (SPEC.md §8.4).
 
 Input (CSV, documented in docs/teacher_dashboard.md):
   activity.csv     student,day,clicks          (one row per student and active day; day = integer)

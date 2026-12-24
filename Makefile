@@ -1,4 +1,4 @@
-# One target per pipeline step (CLAUDE.md §1.5). Model v2. Run `make all` from a clean clone
+# One target per pipeline step (SPEC.md §1.5). Model v2. Run `make all` from a clean clone
 # (≈ 3–4 h on 4 CPUs; long steps are resumable through data/cache/).
 PY := uv run python
 

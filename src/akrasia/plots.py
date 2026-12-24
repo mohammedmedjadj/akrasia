@@ -1,4 +1,4 @@
-"""Figures. Vector PDF, grayscale-readable (line styles + markers), labelled axes (CLAUDE.md §9)."""
+"""Figures. Vector PDF, grayscale-readable (line styles + markers), labelled axes (SPEC.md §9)."""
 from __future__ import annotations
 
 import matplotlib

@@ -1,4 +1,4 @@
-"""Step 9: Zhang & Ma (2024) validation (CLAUDE.md §7; prereg HV1–HV3 with amendments A1–A5).
+"""Step 9: Zhang & Ma (2024) validation (SPEC.md §7; prereg HV1–HV3 with amendments A1–A5).
 
 Model v2: recovery in the Zhang & Ma environment first (A5 point 3), then HV tests on per-student
 empirical-Bayes posterior means (A4). If the EB recovery of the parameter used by a test is

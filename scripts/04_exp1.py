@@ -1,4 +1,4 @@
-"""Step 4: Experiment 1 — last-minute rush (CLAUDE.md §5.3).
+"""Step 4: Experiment 1 — last-minute rush (SPEC.md §5.3).
 
 Writes results/exp1_mean_effort_by_tau.csv, results/exp1_last3_share.csv, results/exp1_clusters.json,
 figures/fig1_mean_effort_by_tau.{pdf,png}, figures/fig1b_trajectory_clusters.{pdf,png}.

@@ -1,4 +1,4 @@
-"""Step 10: Experiment 3 — 3 interpretable parameters vs a black box (CLAUDE.md §7).
+"""Step 10: Experiment 3 — 3 interpretable parameters vs a black box (SPEC.md §7).
 
 Uses the model with the best population held-out log-likelihood in Experiment 2
 (results/exp2_summary.json). Outputs results/exp3_summary.json.

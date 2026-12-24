@@ -1,4 +1,4 @@
-# Parameter grids (CLAUDE.md §6.4) — v4 (DECISIONS.md D-022, D-023, D-024: ranges widened).
+# Parameter grids (SPEC.md §6.4) — v4 (DECISIONS.md D-022, D-023, D-024: ranges widened).
 # Free parameters per model: discount (δ, k or β), f (fixed cost of starting work) and λ.
 # The quadratic cost c is FIXED (like κ): 25 × 16 × 16 = 6,400 θ per model.
 models: [EXP, HYP, QHN, QHS]

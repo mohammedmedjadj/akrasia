@@ -1,4 +1,4 @@
-"""Step 20: grid adequacy — local L-BFGS refinement after the grid MLE (CLAUDE.md §6.4, step 4).
+"""Step 20: grid adequacy — local L-BFGS refinement after the grid MLE (SPEC.md §6.4, step 4).
 
 For a random sample of units of one module, start from the grid MLE (full data) and maximise the
 log-likelihood over continuous transformed parameters (L-BFGS-B, numerical gradients; bounds = grid

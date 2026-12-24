@@ -1,4 +1,4 @@
-"""Experiment 1 — the last-minute rush (descriptive, CLAUDE.md §5.3)."""
+"""Experiment 1 — the last-minute rush (descriptive, SPEC.md §5.3)."""
 from __future__ import annotations
 
 import numpy as np

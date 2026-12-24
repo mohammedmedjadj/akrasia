@@ -1,4 +1,4 @@
-# Review log (CLAUDE.md §13)
+# Review log (SPEC.md §13)
 
 ## Review 1 — 2026-11-01, first complete version (skeptical-reviewer pass)
 
@@ -14,8 +14,8 @@ as evidence? Findings and what was done.
 | 5 | **HV3 circularity.** Fitted k and MUCD both come from the same Zhang & Ma trajectories. | Medium | Text calls HV3 a consistency check; the external tests (HV1, HV2 vs lab ln k) are the validation, and they are not supported. |
 | 6 | **Experiment 3 leakage check.** Parameters fitted only on windows with deadline < day 100; only students registered at day 100; raw features from the same windows; GroupKFold by presentation. κ_m (module median window effort) is computed from all windows of the module, i.e. it uses post-cutoff activity of other students — a module-level constant, no label information. Model choice (HYP) uses Experiment 2 on all data. | Low | Documented here and in DECISIONS D-025. Could be tightened by computing κ_m from pre-cutoff windows only (backlog). |
 | 7 | **Simulation presented as evidence?** | High risk | Experiment 4 text, figure caption, README and abstract all say "simulation, not evidence about people". H4b "supported" is phrased as a property of simulated EXP agents. |
-| 8 | **Pitch number.** The CLAUDE.md pitch says "32,593 virtual students", but 32,593 is the number of registrations; 27,769 student-presentations were actually calibrated. | Medium | README pitch changed to the calibrated number; flagged to Mohammed (his wording to decide). |
-| 9 | **Ariely & Wertenbroch (2002)** is listed as retracted by Crossref. | Medium | Cited only as an open/contested claim, with the replication and Data Colada; retraction noted in refs.bib and CLAUDE.md §12. |
+| 8 | **Pitch number.** The SPEC.md pitch says "32,593 virtual students", but 32,593 is the number of registrations; 27,769 student-presentations were actually calibrated. | Medium | README pitch changed to the calibrated number; flagged to Mohammed (his wording to decide). |
+| 9 | **Ariely & Wertenbroch (2002)** is listed as retracted by Crossref. | Medium | Cited only as an open/contested claim, with the replication and Data Colada; retraction noted in refs.bib and SPEC.md §12. |
 | 10 | **Weekly cycle and deadline-day dip** are not modelled. | Medium | Posterior predictive check figure shows it; Limitations section. |
 | 11 | Figure 1 CIs ignore within-student correlation. | Low | DECISIONS D-014; to replace by a student-cluster bootstrap. |
 | 12 | Paper not compiled in the VM (no LaTeX). | Low | Compile on Overleaf; check every macro resolves (no "??"). |

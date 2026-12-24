@@ -1,5 +1,5 @@
 """Step 32: parameter recovery of the submission-choice agents (model v3 candidate) — BEFORE any
-real-data fit (CLAUDE.md rule 6; docs/model_v3_submission.md).
+real-data fit (SPEC.md rule 6; docs/model_v3_submission.md).
 
 1,000 agents per model drawn uniformly from the grid interior (transformed scale), 6 windows each in
 the DDD environment (κ, weekday bias, window lengths), simulated with akrasia.stopping (effort until

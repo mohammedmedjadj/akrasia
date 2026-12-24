@@ -1,4 +1,4 @@
-"""Step 15: fill the "Key results" section of README.md from results/ (CLAUDE.md §1.1). Model v2."""
+"""Step 15: fill the "Key results" section of README.md from results/ (SPEC.md §1.1). Model v2."""
 import json
 import re
 

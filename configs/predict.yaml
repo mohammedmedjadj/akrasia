@@ -1,4 +1,4 @@
-# Experiment 3 (CLAUDE.md §7). DECISIONS.md D-025.
+# Experiment 3 (SPEC.md §7). DECISIONS.md D-025.
 cutoff_day: 100          # only windows with deadline < cutoff; only students registered at cutoff
 positive_classes: [Withdrawn, Fail]
 n_folds: 5

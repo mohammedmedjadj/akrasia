@@ -1,4 +1,4 @@
-"""Parameter grids and precomputed policy tables (CLAUDE.md §6.4).
+"""Parameter grids and precomputed policy tables (SPEC.md §6.4).
 
 Grid axes (flattened in this order, λ fastest): disc (δ for EXP, k for HYP, β for QHN/QHS), c
 (quadratic cost, fixed), f (fixed cost of starting), qh_delta (long-run daily factor δ of the β-δ

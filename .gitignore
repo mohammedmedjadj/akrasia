@@ -1,4 +1,4 @@
-# Raw data never goes into git (CLAUDE.md §1.4)
+# Raw data never goes into git (SPEC.md §1.4)
 data/raw/
 *.zip
 # Python
@@ -13,7 +13,7 @@ data/cache/
 results/partial/
 # OS
 .DS_Store
-# Self-experiment: personal log and results stay private by default (CLAUDE.md §8.5)
+# Self-experiment: personal log and results stay private by default (SPEC.md §8.5)
 data/self/worklog.csv
 data/self/private/
 *.tar.gz

@@ -1,5 +1,5 @@
 """Every \\macro used in paper/main.tex that looks like a result macro must be defined in
-paper/numbers.tex and must not be '??' (CLAUDE.md §1.1)."""
+paper/numbers.tex and must not be '??' (SPEC.md §1.1)."""
 import re
 
 import pytest

@@ -1,4 +1,4 @@
-"""Step 3: build (student, assessment-window) effort trajectories (CLAUDE.md §5).
+"""Step 3: build (student, assessment-window) effort trajectories (SPEC.md §5).
 
 Writes data/processed/trajectories.parquet, results/trajectory_counts.json, results/effort_cutoffs.json.
 """

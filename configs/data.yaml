@@ -1,4 +1,4 @@
-# Data configuration (CLAUDE.md §3.1, §5). All values used by src/akrasia/data.py and effort.py.
+# Data configuration (SPEC.md §3.1, §5). All values used by src/akrasia/data.py and effort.py.
 oulad:
   url: https://ndownloader.figshare.com/files/8606371
   zip_path: data/raw/oulad.zip

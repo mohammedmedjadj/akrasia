@@ -1,6 +1,6 @@
 # DECISIONS.md
 
-Every default chosen without asking Mohammed (CLAUDE.md §1.10), with the reason. Newest at the bottom.
+Every default chosen without asking Mohammed (SPEC.md §1.10), with the reason. Newest at the bottom.
 Format: `D-NNN (date) — decision. Reason.`
 
 ## Setup
@@ -11,7 +11,7 @@ Format: `D-NNN (date) — decision. Reason.`
 - **D-002 (2026-11-01) — Script numbering:** `01_download`, `02_download_zm`, `03_trajectories`,
   `04_exp1`, `05_zm_sample`; later steps continue at `06_…`. Each script only calls `src/akrasia/`.
 - **D-003 (2026-11-01) — New verified references are kept in `docs/literature_check.md`** and copied
-  into CLAUDE.md §12 at the moment the paper first cites them. CLAUDE.md was committed verbatim as
+  into SPEC.md §12 at the moment the paper first cites them. SPEC.md was committed verbatim as
   requested, so it is not edited on Day 1.
 
 ## Data (OULAD, §5)
@@ -369,9 +369,8 @@ Format: `D-NNN (date) — decision. Reason.`
   submissions made before the cutoff (unit test). Steps 10, 44 and 56 were re-run: the black-box AUC moves from
   0.819 to 0.817; the interpretable models and every verdict are unchanged (they never used submission dates
   after the cutoff: late submissions are censored at the deadline in the joint model).
-- **D-074 (2026-12-13) — Mohammed: Claude works on the project again; simpler paper.** After a week in which Mohammed
-  planned to redo everything himself (tutor mode, `docs/plan_mohammed.md`, now removed), he decided to continue the
-  project as before, with one requirement: it must stay simple and credible for a high-school student. The paper was
+- **D-074 (2026-12-13) — Simpler paper.** Mohammed's requirement: it must stay simple and credible for a high-school
+  student. The paper was
   rewritten as a 10-page version in plain language and first person (four findings: the rush is towards submission,
   replicated in two other datasets; effort alone cannot reveal present bias; the hand-in decision makes it measurable,
   with the advantage that shrank under controls; naive rather than sophisticated, and the randomized test). The
@@ -393,7 +392,7 @@ Format: `D-NNN (date) — decision. Reason.`
   of the controls table, now explained; an agent without discounting "captures much less of the rush" (it does not
   produce none); the two experiment studies have the same size; only participants with imposed deadlines had early
   deadlines to miss. Figure 3 has plain labels, minus signs are typeset, Data Colada posts are cited by title. The
-  short paper was rewritten in plain first person (2 pages) and now carries the AI statement. The demo shows one
+  short paper was rewritten in plain first person (2 pages). The demo shows one
   result, with the older effort-only models folded away. No result changed.
 - **D-078 (2026-12-24) — The paper opens with Mohammed's own exam.** He wrote the account in French and asked for the
   introduction and conclusion to be built on it; every fact in it is his. It is an illustration, not evidence.

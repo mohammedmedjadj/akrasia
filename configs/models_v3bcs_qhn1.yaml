@@ -1,4 +1,4 @@
-# A17.8: beta-delta joint agent with delta = 1 (CLAUDE.md 6.1), c and lambda_s free, h = 0, background (8,400 theta).
+# A17.8: beta-delta joint agent with delta = 1 (SPEC.md 6.1), c and lambda_s free, h = 0, background (8,400 theta).
 e_max: 105
 t_max: 35
 seed: 20261109

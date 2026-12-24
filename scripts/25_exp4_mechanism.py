@@ -1,6 +1,6 @@
 """Step 25: why do simulated interim deadlines help some agents and hurt others? (prereg A8 point 1)
 
-SIMULATION ONLY (CLAUDE.md §1.3). Exploratory decomposition of the Experiment 4 effect.
+SIMULATION ONLY (SPEC.md §1.3). Exploratory decomposition of the Experiment 4 effect.
 QHN agents (δ = 1, no weekday bias, κ of module DDD, H = 35) on a β × λ grid, for two start costs
 (f = 0 and the median f of the fitted populations). For each cell: mean final reward and completion
 (≥ 80 % of the maximum reward) under one (S0) or three (S2) evenly spaced deadlines.

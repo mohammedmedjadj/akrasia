@@ -1,6 +1,6 @@
 # PROGRESS.md
 
-How to resume in a new session: read `CLAUDE.md`, this file and `DECISIONS.md`; then
+How to resume in a new session: read `SPEC.md`, this file and `DECISIONS.md`; then
 
 ```bash
 uv sync --extra jax --extra app --extra bayes
@@ -15,7 +15,7 @@ December 2026), cleared for a preprint by Mohammed. The sections below are a dat
 ## State on 2026-11-01 (end of the second working session)
 
 ### First version (v1) — done, archived in `results/v1/`, Appendix A of the paper
-All CLAUDE.md §11 items of Days 1–5 and November–December were run once with the first model
+All SPEC.md §11 items of Days 1–5 and November–December were run once with the first model
 (β-δ with δ = 1, no weekday bias, per-student MLE). H2 contradicted; agents worse than a trivial
 baseline; posterior predictive check showed why (δ = 1 ⇒ jump only on deadline day).
 

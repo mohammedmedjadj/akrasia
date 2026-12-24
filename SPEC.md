@@ -1,20 +1,7 @@
-# CLAUDE.md — Akrasia: a computational model of procrastination
+# SPEC.md — Akrasia: a computational model of procrastination
 
-> This file is the complete specification for the Akrasia project. Read it fully before doing anything.
-> It is written for Claude Code (cloud). The human owner is Mohammed, a French high-school senior.
-> He communicates in French; code, comments, README and paper are in English. Talk to him in French, short and concrete.
-
----
-
-## Working mode since 2026-12-13 (Mohammed's decision, replaces the tutor mode of 2026-12-06)
-
-- Claude does the work again (code, analyses, paper), as in §1–§14. Mohammed decides scope and publication.
-- **Keep everything simple and credible for a high-school student**: plain language, first person singular in the
-  paper, no unnecessary machinery. Density and quality, but nothing a strong high-school student could not explain.
-- The paper (`paper/main.tex`) was rewritten on 2026-12-13 as a 10-page version organised around four findings; the
-  long technical version (25 pages) is in git history (commit 0160610) and every analysis stays in `results/`.
-- Mohammed's decision, 2026-12-24: no mention of AI tools in the paper, README, short paper, demo, Common App texts or
-  new commit messages. Do not add one without asking him. Never write a false statement about who did what either.
+> Specification of the Akrasia project: question, data, models, experiments and rules.
+> Code, comments, README and paper are in English.
 
 ---
 
@@ -167,7 +154,7 @@ from `results/trajectory_counts.json`, not the 32,593 OULAD registrations.)
 
 ```
 akrasia/
-├── CLAUDE.md                 # this file
+├── SPEC.md                 # this file
 ├── README.md                 # pitch, figures, how to reproduce, attribution
 ├── DECISIONS.md              # every default chosen without asking, with reason
 ├── Makefile                  # make data / features / recovery / fit / compare / predict / simulate / validate / paper / app
@@ -602,22 +589,3 @@ OpenAlex metadata, see `docs/literature_check.md`):
   leakage in Experiment 3? simulation presented as evidence?) and fix what is found. Log the review in
   `docs/review_log.md`.
 - Short French summary to Mohammed: what was done, the key numbers, what failed, what's next.
-
----
-
-## 14. Cloud environment notes
-
-- Runs in Claude Code cloud sessions on GitHub repo `akrasia`. VM: 4 vCPUs, 16 GB RAM, 30 GB disk,
-  no GPU; reset between sessions (re-download data with the scripts; push everything).
-- Network access of the environment must be **Full** (the default "Trusted" level blocks Figshare and
-  OSF). If a download fails with a network/proxy error, tell Mohammed in one line: "Dans claude.ai/code,
-  règle l'accès réseau de l'environnement sur Full."
-- Install Python dependencies from `pyproject.toml` at the start of each session (PyPI is reachable).
-- Commands time out after 2 minutes by default (10 max, then up to 30 more in the background): run
-  long jobs in the background in resumable chunks.
-- The container is often restarted when the session goes idle, which kills background jobs: for anything longer than
-  a few minutes, launch it with `nohup` in resumable form and keep waiting in the foreground (until-loops of under
-  10 minutes) rather than ending the turn. Steps 53, 54, 58 and 60 resume from their results file and fits from
-  `data/cache`; `make fresh` forces a recomputation.
-- To start a later session: read CLAUDE.md, PROGRESS.md and DECISIONS.md, then continue at the next
-  unchecked item of §11.

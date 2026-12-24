@@ -1,4 +1,4 @@
-"""The four agents (CLAUDE.md §6): EXP, HYP, QHN (naive planners) and QHS (sophisticated β-δ).
+"""The four agents (SPEC.md §6): EXP, HYP, QHN (naive planners) and QHS (sophisticated β-δ).
 
 Everything is vectorised over a batch of n parameter vectors. The policy only depends on the number
 of days left τ (not on the window length H), so a policy array indexed by τ = 0 … T−1 serves every

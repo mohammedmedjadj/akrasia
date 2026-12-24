@@ -1,4 +1,4 @@
-"""Step 7: fit the agents to every student-presentation (CLAUDE.md §6.6; model v2, prereg A4).
+"""Step 7: fit the agents to every student-presentation (SPEC.md §6.6; model v2, prereg A4).
 
 Variants (pre-registered ablations, A4):
   main    — v2: all four agents, weekday bias, grid MLE + empirical Bayes (primary)

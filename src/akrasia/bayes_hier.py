@@ -1,4 +1,4 @@
-"""Parametric hierarchical Bayesian model (NumPyro) on the grid likelihoods (CLAUDE.md §10).
+"""Parametric hierarchical Bayesian model (NumPyro) on the grid likelihoods (SPEC.md §10).
 
 For one module and one model, each student's parameters θ_i lie on the parameter grid. The module
 population is a multivariate normal on the transformed parameter axes (discount on its sampling

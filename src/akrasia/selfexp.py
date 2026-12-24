@@ -1,4 +1,4 @@
-"""Self-experiment (N = 1) analysis (CLAUDE.md §3.3, §8.5).
+"""Self-experiment (N = 1) analysis (SPEC.md §3.3, §8.5).
 
 worklog.csv columns: date (YYYY-MM-DD), task (ACT|DET|essay|other), minutes, deadline_date.
 Each distinct (task, deadline_date) is one window ending on the deadline (at most 35 days, starting

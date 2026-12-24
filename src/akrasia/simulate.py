@@ -1,4 +1,4 @@
-"""Experiment 4 — do interim deadlines help? SIMULATION of calibrated agents (CLAUDE.md §7).
+"""Experiment 4 — do interim deadlines help? SIMULATION of calibrated agents (SPEC.md §7).
 
 A schedule splits the horizon H into consecutive segments, each ending with a deadline. Effort
 counts only toward the current segment. Segment j of length L_j gets reward weight w_j = L_j / H
