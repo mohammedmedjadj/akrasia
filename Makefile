@@ -5,7 +5,7 @@ PY := uv run python
 .PHONY: arxiv fresh replication sophistication all install data zm_data features exp1 resources recovery fit ablations compare validate predict session5 external \
         simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 external paper readme app test clean
 
-all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external replication sophistication paper readme test
+all: data features exp1 resources zm_data recovery fit ablations compare validate predict simulate ppc poprec exp5 robustness subtrunc datadesign numpyro mechanism identification stakes submission ceiling dday reliability v3 v3b presentbias drift session5 freeprecision gridcontrol external replication sophistication paper readme demoref test
 
 install:
 	uv sync --extra jax --extra app --extra bayes
@@ -180,6 +180,9 @@ paper:           ## numbers.tex + Overleaf zip (compile on Overleaf / with LaTeX
 
 arxiv:           ## source package for arXiv (needs pdflatex + bibtex): paper/akrasia_arxiv.tar.gz
 	$(PY) scripts/61_arxiv_package.py
+
+demoref:         ## reference distributions for the demo
+	$(PY) scripts/62_demo_reference.py
 
 readme:          ## fill README key results from results/
 	$(PY) scripts/15_readme.py

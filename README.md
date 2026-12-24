@@ -6,6 +6,8 @@ in different ways.
 
 **Paper:** [doi.org/10.5281/zenodo.25613626](https://doi.org/10.5281/zenodo.25613626) (10 pages, preprint, not
 peer-reviewed), also in [`paper/akrasia.pdf`](paper/akrasia.pdf).
+**Try it:** [akrasia-demo.streamlit.app](https://akrasia-demo.streamlit.app). Draw how you worked before a deadline and
+compare yourself with real students.
 **Author:** Mohammed Reda Medjadj, high-school student, France.
 
 ## What I found
@@ -57,8 +59,7 @@ make data features exp1 stakes
 This rebuilds the trajectories and the first finding in minutes. `make all` runs everything; the model fits take many
 hours on 4 CPUs. Tests: `uv run pytest -q`.
 
-**Demo.** "Which procrastinator are you?" takes your effort before one past deadline and shows the closest simulated
-student. One assignment gives a very rough estimate.
+**Demo.** To run [the demo](https://akrasia-demo.streamlit.app) on your own computer:
 
 ```bash
 uv run streamlit run app/streamlit_app.py

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which procrastinator are you?</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e4e4e4;--soft:#f5f6f8;--you:#257de0;--others:#8b9099}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{padding:8px 4px 24px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:0 0 12px}
+.lead{color:var(--ink2);font-size:17px;margin-bottom:22px}
+.muted{color:var(--ink2);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.row>span{color:var(--ink2);font-size:14px;min-width:74px}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#b5b5b5}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,.day:focus-visible,.flag:focus-visible{outline:3px solid #9cc4f3;outline-offset:1px}
+.board{background:var(--soft);border-radius:14px;padding:16px 14px 12px;margin:14px 0 26px}
+.plot{display:flex;gap:8px}
+.ylab{display:flex;flex-direction:column;justify-content:space-between;width:52px;height:168px;font-size:12px;color:var(--ink2);text-align:right;flex:none}
+.days{flex:1;display:flex;gap:2px;height:168px;touch-action:none;user-select:none;cursor:pointer;min-width:0}
+.day{flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:3px;min-width:0;background:linear-gradient(#fff,#fff) center/100% 100%}
+.day.wk{background:#eceef2}
+.bar{background:var(--you);border-radius:4px 4px 0 0;transition:height .08s}
+.flags{display:flex;gap:2px;margin:6px 0 0 60px}
+.flag{flex:1;height:26px;border:0;border-radius:3px;background:transparent;padding:0;font-size:14px;line-height:26px;min-width:0;overflow:visible}
+.flag:hover{background:#e3e6eb}
+.flag{position:relative;color:var(--ink)}
+.flag span{position:absolute;left:50%;top:0;line-height:22px;transform:translateX(-50%);font-size:20px}
+.xlab{display:flex;justify-content:space-between;margin:4px 0 0 60px;font-size:12px;color:var(--ink2)}
+.hint{margin:10px 0 0 60px;font-size:14px;color:var(--ink2)}
+.hint label{white-space:nowrap}
+section{margin:0 0 34px}
+.hero{font-size:54px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:6px 0 6px}
+.big{font-size:18px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:620px){.charts{grid-template-columns:1fr}h1{font-size:28px}.ylab{width:42px}.flags,.xlab,.hint{margin-left:50px}}
+.charts h3{font-size:14px;margin:0 0 8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:12px system-ui,sans-serif;fill:var(--ink2)}
+svg .you{fill:var(--ink);font-weight:600}
+.wrap{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-115%);display:none;z-index:2}
+.ask{background:var(--ink);color:#fff;border-color:var(--ink);font-size:16px;padding:10px 20px}
+.ask:hover{background:#333}
+.ask:disabled{opacity:.55;cursor:default}
+.meter{position:relative;height:12px;border-radius:6px;background:#dfe3e9;margin:16px 0 6px}
+.meter i{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--you);border:3px solid #fff;box-shadow:0 0 0 1px #aab}
+.meter b{position:absolute;left:35%;right:35%;top:0;bottom:0;background:#c6ccd6}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--ink2)}
+a{color:#1a62b8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Which procrastinator are you?</h1>
+<p class="lead">Think of one past deadline. Draw how much you worked each day, and compare yourself with real students.</p>
+
+<div class="row" role="group" aria-label="Length"><span>How long?</span><div class="row" id="lengths" style="margin:0"></div></div>
+<div class="row" role="group" aria-label="Examples"><span>Examples</span><div class="row" id="presets" style="margin:0"></div></div>
+
+<div class="board">
+  <div class="plot">
+    <div class="ylab" aria-hidden="true"><div>a lot</div><div>some</div><div>a little</div><div>nothing</div></div>
+    <div class="days" id="days"></div>
+  </div>
+  <div class="flags" id="flags" role="radiogroup" aria-label="Day you handed the work in"></div>
+  <div class="xlab"><span id="xstart"></span><span>deadline</span></div>
+  <div class="hint"><span id="flaghint">⚑ is the day you handed it in. Click under a day to move it.</span> <label><input type="checkbox" id="late"> late or never</label></div>
+</div>
+
+<div id="empty" class="muted" hidden>Draw at least one day of work to see your result.</div>
+
+<div id="out">
+<section aria-live="polite">
+  <p class="muted" id="story" hidden></p>
+  <div class="hero" id="hero"></div>
+  <p class="big" id="herotext"></p>
+  <p id="rank"></p>
+</section>
+
+<section class="charts">
+  <div><h3>Share of work done in the last 3 days</h3><div class="wrap" id="hist"></div></div>
+  <div><h3>Work done so far, day by day</h3><div class="wrap" id="cum"></div></div>
+</section>
+
+<section>
+  <h2>What would the model say?</h2>
+  <p class="muted">The paper compares two simulated students. One loses interest in a reward steadily as it gets further away. The other gives extra weight to today: that is present bias, "I'll start tomorrow". Which one looks more like you?</p>
+  <button class="ask" id="ask">Ask the model</button>
+  <div id="model" hidden>
+    <p class="big" id="verdict" style="margin-top:6px"></p>
+    <div class="meter" role="img" id="meter"><b></b><i id="dot"></i></div>
+    <div class="ends"><span>steady</span><span>cannot tell</span><span>present-biased</span></div>
+    <p class="muted" id="caveat" style="margin-top:14px"></p>
+  </div>
+</section>
+</div>
+
+<footer>
+  <p id="source"></p>
+  <p>Paper: <a href="https://doi.org/10.5281/zenodo.25613626" target="_blank" rel="noopener">What Daily Study Logs Can and Cannot Reveal About Procrastination</a>. <a href="https://github.com/mohammedmedjadj/akrasia" target="_blank" rel="noopener">Code</a>. By Mohammed Reda Medjadj. Nothing you draw is saved.</p>
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const send=(type,data)=>parent.postMessage({isStreamlitMessage:true,type,...data},"*");
+const height=()=>send("streamlit:setFrameHeight",{height:Math.ceil(document.querySelector("main").getBoundingClientRect().height)+12});
+const rep=(v,n)=>Array(n).fill(v), pct=x=>Math.round(100*x)+"\u00a0%";
+let ref=null, result=null, pending=null, N=35, levels=[], submit=0, preset="oral";
+
+const PRESETS={
+  oral:{name:"My French oral",make:n=>[...rep(0,n-7),...rep(3,6),0],submit:0,story:"Example: my French oral exam in June 2026. Nothing all year, then six days of twelve hours. It is the story that opens the paper."},
+  steady:{name:"A bit every weekday",make:n=>Array.from({length:n},(_,i)=>(n-1-i)%7<2?0:1),submit:0},
+  last:{name:"Last minute",make:n=>[...rep(0,n-4),1,2,3,3],submit:0},
+  night:{name:"All-nighter",make:n=>[...rep(0,n-1),3],submit:0},
+  early:{name:"Done early",make:n=>[...rep(1,3),...rep(2,4),...rep(0,n-7)],submit:n=>n-7},
+  blank:{name:"Start from zero",make:n=>rep(0,n),submit:0},
+};
+function usePreset(k){preset=k;const p=PRESETS[k];levels=p.make(N);submit=typeof p.submit==="function"?p.submit(N):p.submit;draw();}
+function resize(n){const old=levels;N=n;
+  if(preset){usePreset(preset);return}
+  levels=n<=old.length?old.slice(old.length-n):[...rep(0,n-old.length),...old];
+  if(submit!==null&&submit>=n)submit=n-1;draw();}
+
+function buttons(){
+  $("lengths").replaceChildren(...[14,21,28,35].map(n=>{const b=document.createElement("button");b.textContent=n/7+" weeks";b.setAttribute("aria-pressed",n===N);b.onclick=()=>resize(n);return b}));
+  $("presets").replaceChildren(...Object.entries(PRESETS).map(([k,p])=>{const b=document.createElement("button");b.textContent=p.name;b.setAttribute("aria-pressed",k===preset);b.onclick=()=>usePreset(k);return b}));
+}
+const dayName=i=>{const d=N-1-i;return d===0?"deadline day":d===1?"1 day before":d+" days before"};
+const WORD=["nothing","a little","some","a lot"];
+function board(){
+  const box=$("days");
+  if(box.children.length!==N){
+    box.replaceChildren(...levels.map((_,i)=>{const d=document.createElement("div");d.className="day"+(Math.floor((N-1-i)/7)%2?" wk":"");d.tabIndex=0;d.setAttribute("role","slider");d.setAttribute("aria-valuemin",0);d.setAttribute("aria-valuemax",3);
+      const b=document.createElement("div");b.className="bar";d.append(b);
+      d.onkeydown=e=>{const s={ArrowUp:1,ArrowDown:-1}[e.key];if(s){e.preventDefault();set(i,Math.max(0,Math.min(3,levels[i]+s)))}
+        const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m&&box.children[i+m])box.children[i+m].focus()};return d}));
+    $("flags").replaceChildren(...levels.map((_,i)=>{const f=document.createElement("button");f.className="flag";f.setAttribute("role","radio");f.onclick=()=>{submit=N-1-i;preset=null;draw()};return f}));
+  }
+  levels.forEach((v,i)=>{const d=box.children[i];d.firstChild.style.height=(v/3*100)+"%";d.setAttribute("aria-valuenow",v);d.setAttribute("aria-valuetext",WORD[v]);d.setAttribute("aria-label","Work, "+dayName(i));d.title=dayName(i)+": "+WORD[v];
+    const f=$("flags").children[i],on=submit===N-1-i;f.setAttribute("aria-checked",on);f.innerHTML=on?"<span>⚑</span>":"";f.setAttribute("aria-label","Handed in "+dayName(i));f.title="Handed in: "+dayName(i)});
+  $("late").checked=submit===null;$("xstart").textContent=N/7+" weeks before";
+}
+function set(i,v){if(levels[i]===v)return;levels[i]=v;preset=null;draw()}
+let down=false;
+function paint(e){const r=$("days").getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));
+  const y=1-(e.clientY-r.top)/r.height;set(i,Math.max(0,Math.min(3,Math.ceil(y*3-.12))))}
+$("days").onpointerdown=e=>{down=true;$("days").setPointerCapture(e.pointerId);paint(e)};
+$("days").onpointermove=e=>{if(down)paint(e)};
+$("days").onpointerup=$("days").onpointercancel=()=>{down=false};
+$("late").onchange=e=>{submit=e.target.checked?null:0;preset=null;draw()};
+
+const el=(n,a,t)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(t!==undefined)x.textContent=t;return x};
+function tipFor(box){const t=document.createElement("div");t.className="tip";box.append(t);return (x,y,s)=>{if(s===null){t.style.display="none";return}t.textContent=s;t.style.display="block";
+  const w=box.clientWidth,h=t.offsetWidth/2;t.style.left=Math.max(h,Math.min(w-h,x*w))+"px";t.style.top=(y*box.clientHeight)+"px"}}
+
+function hist(share,r){
+  const W=330,H=190,B=160,h=r.last3_histogram_5pct_bins,m=Math.max(...h),bw=W/20,s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`Distribution among real students. You: ${pct(share)}`});
+  const box=$("hist");box.replaceChildren(s);const tip=tipFor(box);
+  h.forEach((v,i)=>{const y=B-v/m*120;s.append(el("path",{d:`M${i*bw+1} ${B}V${y+Math.min(3,B-y)}q0 ${-Math.min(3,B-y)} 3 ${-Math.min(3,B-y)}H${(i+1)*bw-4}q3 0 3 ${Math.min(3,B-y)}V${B}Z`,fill:"#8b9099","fill-opacity":.55}));
+    const hit=el("rect",{x:i*bw,y:0,width:bw,height:B,fill:"transparent"});hit.onpointerenter=()=>tip((i+.5)/20,(y-2)/H,`${i*5}–${i*5+5} %: ${(100*v).toFixed(1)} % of assignments`);hit.onpointerleave=()=>tip(0,0,null);s.append(hit)});
+  s.append(el("line",{x1:0,x2:W,y1:B,y2:B,stroke:"#c9c9c9"}));
+  const x=Math.max(1,Math.min(W-1,share*W));s.append(el("line",{x1:x,x2:x,y1:22,y2:B,stroke:"#257de0","stroke-width":3}));
+  s.append(el("text",{x,y:15,class:"you","text-anchor":share>.85?"end":share<.12?"start":"middle"},"you"));
+  [[0,"0 %","start"],[.5,"50 %","middle"],[1,"100 %","end"]].forEach(([p,t,a])=>s.append(el("text",{x:p*W,y:B+17,"text-anchor":a},t)));
+}
+function cumul(you,r){
+  const W=330,H=190,B=160,T=10,c=r.mean_cumulative_share,X=i=>4+i/(N-1)*(W-8),Y=v=>B-v*(B-T),box=$("cum");
+  const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Cumulative share of work: you and the average real student"});box.replaceChildren(s);const tip=tipFor(box);
+  [0,.5,1].forEach(v=>s.append(el("line",{x1:0,x2:W,y1:Y(v),y2:Y(v),stroke:v?"#ececec":"#c9c9c9"})));
+  s.append(el("text",{x:0,y:Y(1)+13},"100 %"),el("text",{x:0,y:Y(.5)-4},"50 %"));
+  const path=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+  s.append(el("path",{d:path(c),fill:"none",stroke:"#8b9099","stroke-width":2}),el("path",{d:path(you),fill:"none",stroke:"#257de0","stroke-width":2.5}));
+  // label each line where the two are furthest apart
+  let k=0;for(let i=Math.floor(N*.2);i<N*.85;i++)if(Math.abs(you[i]-c[i])>Math.abs(you[k]-c[k])||!k)k=i;
+  const up=you[k]>c[k];
+  const label=(v,above,text,cls)=>{const w=text.length*6.6,end=above&&X(k)-w-8>30,flat=Y(v)>B-16;       // keep the text inside and off the lines
+    const x=flat?Math.max(40,X(k)-w-20):end?X(k)-8:X(k)+8,y=flat?B-7:Y(v)+(above?-8:16);
+    s.append(el("text",{x,y,"text-anchor":end&&!flat?"end":"start",class:cls},text))};
+  label(c[k],!up,"real students","");label(you[k],up,"you","you");
+  s.append(el("text",{x:0,y:B+17},N/7+" weeks before"),el("text",{x:W,y:B+17,"text-anchor":"end"},"deadline"));
+  const cross=el("line",{y1:T,y2:B,stroke:"#999",visibility:"hidden"});s.append(cross);
+  const hit=el("rect",{x:0,y:0,width:W,height:B,fill:"transparent"});hit.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.round(((e.clientX-b.left)/b.width*W-4)/(W-8)*(N-1))));
+    cross.setAttribute("x1",X(i));cross.setAttribute("x2",X(i));cross.setAttribute("visibility","visible");tip(X(i)/W,Y(Math.max(you[i],c[i]))/H-.02,`${dayName(i)}: you ${pct(you[i])}, real students ${pct(c[i])}`)};
+  hit.onpointerleave=()=>{cross.setAttribute("visibility","hidden");tip(0,0,null)};s.append(hit);
+}
+
+function id(){return JSON.stringify([levels,submit])}
+function draw(){
+  buttons();board();
+  const total=levels.reduce((a,b)=>a+b,0),ok=total>0&&ref;$("out").hidden=!ok;$("empty").hidden=total>0;
+  if(ok){
+    const r=ref[N],share=levels.slice(-3).reduce((a,b)=>a+b,0)/total,q=r.last3_percentiles;
+    let acc=0;const you=levels.map(v=>(acc+=v)/total);
+    const below=q.filter(v=>v<share-1e-9).length/101,above=q.filter(v=>v>share+1e-9).length/101;
+    $("story").hidden=!(preset&&PRESETS[preset].story);if(preset&&PRESETS[preset].story)$("story").textContent=PRESETS[preset].story;
+    $("hero").textContent=pct(share);
+    $("herotext").textContent=`of your work was done in the last 3 days. For real students, the usual figure is ${pct(r.last3_median)}.`;
+    $("rank").textContent=below>=above?`You were more last-minute than ${pct(Math.min(below,.99))} of ${r.n_assignments.toLocaleString("en")} real assignments.`:`You were less last-minute than ${pct(Math.min(above,.99))} of ${r.n_assignments.toLocaleString("en")} real assignments.`;
+    hist(share,r);cumul(you,r);
+    $("source").textContent=`Real students: ${r.n_assignments.toLocaleString("en")} assignments by ${r.n_students.toLocaleString("en")} students of the Open University (UK, 2013–2014; OULAD dataset, CC BY 4.0). Their effort is measured in clicks, yours is what you remember, so take the comparison lightly.`;
+    const has=result&&result.id===id();$("model").hidden=!has;$("ask").hidden=has;
+    const busy=pending===id()&&!has;$("ask").disabled=busy;$("ask").textContent=busy?"Thinking, about 5 seconds…":"Ask the model";
+    if(has){pending=null;const p=result.p;
+      $("verdict").textContent=p>=.65?"It leans towards present bias.":p<=.35?"It leans towards the steady student.":"It cannot tell.";
+      $("dot").style.left=Math.max(2,Math.min(98,100*p))+"%";$("meter").setAttribute("aria-label",`${pct(p)} for the present-biased student`);
+      $("caveat").textContent=`The present-biased student gets ${pct(p)} of the probability, the steady one ${pct(1-p)}. This is one assignment, and one assignment says very little: that is a main result of the paper. Do not read it as a diagnosis.`}
+  }
+  height();
+}
+$("ask").onclick=()=>{pending=id();draw();send("streamlit:setComponentValue",{value:{id:id(),levels:[...levels],submit},dataType:"json"})};
+addEventListener("message",e=>{if(e.data&&e.data.type==="streamlit:render"){const a=e.data.args||{};const first=!ref;ref=a.reference;result=a.result||null;if(first)usePreset("oral");else draw()}});
+addEventListener("resize",height);
+send("streamlit:componentReady",{apiVersion:1});
+</script>
+</body>
+</html>

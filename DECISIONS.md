@@ -399,3 +399,8 @@ Format: `D-NNN (date) — decision. Reason.`
   introduction and conclusion to be built on it; every fact in it is his. It is an illustration, not evidence.
 - **D-079 (2026-12-24) — Demo ready for a free web host.** `app/requirements.txt` (four packages), no Polars in the demo
   path, grids scored in chunks of 400 (peak memory 1 GB → 0.34 GB, outputs identical), effort-only part computed on demand.
+- **D-080 (2026-12-24) — New demo.** Visitors draw their days instead of typing 35 numbers. The headline is now a comparison
+  with real assignments (`scripts/62_demo_reference.py`, share of effort in the last 3 days), because one assignment
+  is not enough for the model: it gave 89 % present bias to a student who did nothing at all. The model's reading comes
+  second, on request, with "cannot tell" between 35 % and 65 %. The effort-only models and simulated schedules left the
+  page; their code and tests stay. Hosted at https://akrasia-demo.streamlit.app.
