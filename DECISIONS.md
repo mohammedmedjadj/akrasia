@@ -395,3 +395,7 @@ Format: `D-NNN (date) — decision. Reason.`
   deadlines to miss. Figure 3 has plain labels, minus signs are typeset, Data Colada posts are cited by title. The
   short paper was rewritten in plain first person (2 pages) and now carries the AI statement. The demo shows one
   result, with the older effort-only models folded away. No result changed.
+- **D-078 (2026-12-24) — The paper opens with Mohammed's own exam.** He wrote the account in French and asked for the
+  introduction and conclusion to be built on it; every fact in it is his. It is an illustration, not evidence.
+- **D-079 (2026-12-24) — Demo ready for a free web host.** `app/requirements.txt` (four packages), no Polars in the demo
+  path, grids scored in chunks of 400 (peak memory 1 GB → 0.34 GB, outputs identical), effort-only part computed on demand.

@@ -77,7 +77,7 @@ def run(levels):
     return demo.analyse(list(levels), KAPPA, cfg, ROOT / "app" / "priors.npz")
 
 
-with st.expander("More: effort only, and simulated deadlines"):
+if st.toggle("Show more: effort only, and simulated deadlines (takes about half a minute)"):
     st.write("These models ignore the hand-in day. The paper shows that effort alone cannot tell the types of student "
              "apart, so read the 'closest model' as an illustration. It can disagree with the result above.")
     res = run(tuple(levels))

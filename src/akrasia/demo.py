@@ -8,6 +8,7 @@ diagnosis.
 """
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 import numpy as np
@@ -29,7 +30,7 @@ def load_prior(priors_path: Path, model: str, module: str = REFERENCE_MODULE) ->
         return z[key].astype(np.float64) if key in z else None
 
 
-def loglik_grid(model: str, levels: list[int], kappa: float, cfg: dict, chunk: int = 1600,
+def loglik_grid(model: str, levels: list[int], kappa: float, cfg: dict, chunk: int = 400,
                 idx: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
     """Log-likelihood of one trajectory for every grid θ of a model (or only the θ in ``idx``;
     the others get −inf)."""
@@ -113,16 +114,15 @@ def deadline_benefit(model: str, theta: dict, kappa: float, cfg: dict, n_runs: i
 def optimal_schedule(model: str, disc: float, table_path: Path) -> dict | None:
     """Closest profile (same model, nearest discount parameter) in results/optimal_schedules.csv
     (Experiment 4, simulation). Returns None if the table or the model is missing."""
-    import polars as pl
-
     if not Path(table_path).exists():
         return None
-    t = pl.read_csv(table_path).filter(pl.col("model") == model)
-    if t.height == 0:
+    with open(table_path, newline="") as fh:
+        t = [row for row in csv.DictReader(fh) if row["model"] == model]
+    if not t:
         return None
     scale = np.log if model == "HYP" else (lambda v: v)
-    i = int(np.argmin(np.abs(scale(t["disc"].to_numpy()) - scale(disc))))
-    r = t.row(i, named=True)
+    i = int(np.argmin(np.abs(scale(np.array([float(row["disc"]) for row in t])) - scale(disc))))
+    r = t[i]
     days = str(r["best_schedule_interim_days"] or "").split()
     return {"interim_days": [int(d) for d in days], "n_deadlines": int(r["n_deadlines"]),
             "completion_best": float(r["completion_best"]), "completion_single": float(r["completion_single"]),
@@ -159,10 +159,12 @@ def analyse_joint(levels: list[int], submit_days_before: int | None, kappa: floa
         prior = np.load(specs[m][1])[f"{module}_{m}"].astype(np.float64)
         prior /= prior.sum()
         support = np.flatnonzero(prior > 1e-8 * prior.max())
-        lp = log_policy_stop(m, gr["disc"][support], gr["c"][support], gr["lam"][support], R, T, f=gr["f"][support],
-                             delta=gr["delta"][support], h=gr["h"][support], lam_s=gr["lam_s"][support],
-                             omega=gr["omega"][support], background=bg, dtype=np.float64)
-        ll = (lp.reshape(support.size, -1)[:, cols] * counts[None, :]).sum(1)
+        ll = np.empty(support.size)
+        for i in range(0, support.size, 400):                     # small chunks: a free web host has about 1 GB of memory
+            k = support[i:i + 400]
+            lp = log_policy_stop(m, gr["disc"][k], gr["c"][k], gr["lam"][k], R, T, f=gr["f"][k], delta=gr["delta"][k],
+                                 h=gr["h"][k], lam_s=gr["lam_s"][k], omega=gr["omega"][k], background=bg, dtype=np.float64)
+            ll[i:i + 400] = (lp.reshape(k.size, -1)[:, cols] * counts[None, :]).sum(1)
         a = ll + np.log(prior[support])
         log_ev[m] = float(logsumexp(a))
         post = np.exp(a - log_ev[m])

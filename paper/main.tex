@@ -30,9 +30,15 @@ The two replications and the controls were pre-registered; the present-bias resu
 \end{abstract}
 
 \section{Introduction}
-Almost everyone has started an assignment later than they meant to. Economists describe this as a choice over time:
-the effort of studying is paid today, while the reward (a grade) comes later. If future rewards feel smaller than
-present costs, work gets postponed. A stronger version, \emph{present bias}, says that the present has a special weight:
+In June 2026 I took the oral exam of the French baccalaur\'eat, which meant preparing a long list of texts. My friends
+had been writing revision sheets on them all year. I had done nothing, and I knew how much work was waiting. Time was not
+the problem: classes ended on 5 June and my exam was on the 26th. What discouraged me most was the size of the task. Six
+days before the exam, I realised how close it was. From then on I got up, revised for twelve hours and went to bed, in the
+middle of a heat wave, until about eight in the evening on the day before. I got 20 out of 20.
+
+The mark was good, but the plan was not, and I had known about the exam all year. Why did the work happen in six days?
+Economists describe this as a choice over time: the effort of studying is paid today, while the reward (a grade) comes
+later. If future rewards feel smaller than present costs, work gets postponed. A stronger version, \emph{present bias}, says that the present has a special weight:
 on Monday we plan to work on Wednesday, but when Wednesday comes, Wednesday is ``today'' and we postpone again
 \citep{odonoghue1999doing}. People who know this about themselves (\emph{sophisticated}) behave differently from people who
 do not (\emph{naive}).
@@ -119,13 +125,13 @@ only: \isViewZero{}, \isViewBefore{} and \isViewAfter; same pattern in each of t
 submissions).
 
 \begin{figure}[t]\centering
-\includegraphics[width=.55\linewidth]{fig1_mean_effort_by_tau.pdf}
+\includegraphics[width=.5\linewidth]{fig1_mean_effort_by_tau.pdf}
 \caption{Mean daily effort (0--3) by days left before the deadline, one line per course module (95\,\% confidence
 intervals). In every module, students do more in the last days.}\label{fig:rush}
 \end{figure}
 
 \begin{figure}[t]\centering
-\includegraphics[width=.55\linewidth]{fig10_submission_aligned.pdf}
+\includegraphics[width=.5\linewidth]{fig10_submission_aligned.pdf}
 \caption{The same assignments aligned on the day they were handed in (solid) or on the deadline (dashed). Effort peaks
 on the submission day and falls sharply the day after; the dip on the deadline day comes from students who had already
 submitted.}\label{fig:submission}
@@ -173,7 +179,7 @@ lab measure of impatience cannot be interpreted. In daily effort, a student who 
 starts late because the course matters little to them.
 
 \begin{figure}[t]\centering
-\includegraphics[width=.6\linewidth]{fig8_identification.pdf}
+\includegraphics[width=.55\linewidth]{fig8_identification.pdf}
 \caption{Number of assignments per student needed to measure $\beta$ to $\pm0.1$ (Cramér--Rao bound), for four kinds of
 agents (filled markers: $\delta=0.99$; open markers: $\delta=0.9$). Only agents with precise choices and a low cost of
 getting started could be measured with the six assignments of a course (dotted line). The students in the data are closest
@@ -252,7 +258,7 @@ themselves earlier ones, which suggests that they expected to procrastinate: a s
 University students do not show.
 
 \begin{figure}[t]\centering
-\includegraphics[width=.85\linewidth]{fig16_external.pdf}
+\includegraphics[width=.8\linewidth]{fig16_external.pdf}
 \caption{Randomized experiment: effect of three imposed deadlines on pages completed and on days of delay, observed
 (95\,\% CI) and predicted by agents fitted only to the single-deadline group.}\label{fig:external}
 \end{figure}
@@ -295,7 +301,11 @@ exploratory until they are tested on new data. The randomized experiment is smal
 day-to-day variation in activity, and students' behaviour drifts over a course in ways the models ignore.
 
 \section{Conclusion}
-Students work most on the day they hand their work in. I find this in three datasets. Daily effort alone says little
+A log of my own revision would show nothing for months, then six very long days. It would not say whether I gave too much
+weight to the present, was put off by the size of the task, or did not care enough about the course. The data in this paper
+have the same limit.
+
+Students work most on the day they hand their work in; I find this in three datasets. Daily effort alone says little
 about an individual's present bias. Once the decision to hand in is added, naive present bias describes the students
 better than steady discounting, by a small margin that I first overestimated by a factor of three. The next step is a test on new
 data, ideally with randomized and self-chosen deadlines.
@@ -310,7 +320,7 @@ prediction of failure from the effort-only agent.
 \paragraph{Use of AI tools.} The code, the analyses and drafts of this text were produced with extensive assistance from
 an AI coding agent (Claude Code, Anthropic) working under my direction. I set the research question and its constraints
 (pre-registration, no result typed by hand, no publication of the first results), reviewed the work and
-am responsible for its content.
+am responsible for its content. The story that opens the paper is my own, translated from my French with the same tool.
 
 \appendix
 \section{The agents}\label{app:model}
@@ -333,9 +343,8 @@ With probability $\omega$, a day's activity comes from a background-study distri
 deadline day, submission is forced; late or missing submissions are treated as unobserved after the deadline. The
 sophisticated agent replaces $G$ by the value of the choices its present-biased future selves will actually make.
 
-\paragraph{More details.} The full specification, every pre-registered prediction with its outcome, every default chosen
-during the work with its reason (\texttt{DECISIONS.md}) and the additional analyses not reported here are in the
-repository.
+\paragraph{More details.} The full specification, the reason for every default (\texttt{DECISIONS.md}) and the analyses not
+reported here are in the repository.
 
 \bibliographystyle{unsrtnat}
 {\small\bibliography{refs}}
