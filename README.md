@@ -41,11 +41,6 @@ that effort peaks on the hand-in day in the Open University data (its two replic
 assignments per student, and the prediction of failure from the effort-only agent. [`DECISIONS.md`](DECISIONS.md) lists the choices made along the
 way, and [`docs/review_log.md`](docs/review_log.md) the errors found and fixed.
 
-## Use of AI
-
-The code, the analyses and drafts of the text were produced with extensive assistance from an AI coding agent (Claude
-Code, Anthropic) working under my direction. The commit history shows it, and the paper says so.
-
 ## Reproduce
 
 You need [uv](https://docs.astral.sh/uv/) and an internet connection. The scripts download the data.

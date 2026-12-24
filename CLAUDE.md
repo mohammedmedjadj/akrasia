@@ -13,7 +13,8 @@
   paper, no unnecessary machinery. Density and quality, but nothing a strong high-school student could not explain.
 - The paper (`paper/main.tex`) was rewritten on 2026-12-13 as a 10-page version organised around four findings; the
   long technical version (25 pages) is in git history (commit 0160610) and every analysis stays in `results/`.
-- The paper keeps its statement on the use of AI tools.
+- Mohammed's decision, 2026-12-24: no mention of AI tools in the paper, README, short paper, demo, Common App texts or
+  new commit messages. Do not add one without asking him. Never write a false statement about who did what either.
 
 ---
 
