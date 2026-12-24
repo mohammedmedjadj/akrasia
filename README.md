@@ -4,7 +4,8 @@ Why do students put work off, and can we see it in the traces they leave online?
 activity of 27,769 course enrolments at the Open University and compares it with simulated students who are impatient
 in different ways.
 
-**Paper:** [`paper/akrasia.pdf`](paper/akrasia.pdf) (10 pages, preprint, not peer-reviewed).
+**Paper:** [doi.org/10.5281/zenodo.25613626](https://doi.org/10.5281/zenodo.25613626) (10 pages, preprint, not
+peer-reviewed), also in [`paper/akrasia.pdf`](paper/akrasia.pdf).
 **Author:** Mohammed Reda Medjadj, high-school student, France.
 
 ## What I found

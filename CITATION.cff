@@ -5,6 +5,7 @@ type: article
 authors:
   - family-names: Medjadj
     given-names: Mohammed Reda
-date-released: 2026-12-23
-license: MIT
+date-released: 2026-12-24
+doi: 10.5281/zenodo.25613626
+license: CC-BY-4.0
 repository-code: "https://github.com/mohammedmedjadj/akrasia"
