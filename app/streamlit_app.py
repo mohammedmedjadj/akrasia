@@ -20,7 +20,7 @@ from akrasia import demo
 KAPPA = 13.0  # median total window effort of the reference module (DDD), see demo.REFERENCE_MODULE
 
 st.set_page_config(page_title="Which procrastinator are you?", layout="centered")
-st.markdown("<style>.block-container{padding:1rem 1rem 2rem;max-width:800px} header{display:none} "
+st.markdown("<style>.block-container{padding:4.5rem 1rem 2rem;max-width:800px} header{display:none} "
             "[data-stale=true]{opacity:1!important}</style>", unsafe_allow_html=True)
 
 picker = components.declare_component("effort_picker", path=str(ROOT / "app" / "effort_picker"))
